@@ -22,6 +22,7 @@ const STATIC_PATHS = [
   "/llms-full.txt",
   "/catalog.json",
   "/openapi.json",
+  "/.well-known/mcp.json",
   "/sitemap.xml",
   "/robots.txt",
 ];
@@ -35,6 +36,7 @@ const HEADER_PROBE_PATHS = [
   "/llms-full.txt",
   "/catalog.json",
   "/openapi.json",
+  "/.well-known/mcp.json",
   "/sitemap.xml",
   "/robots.txt",
   "/modules/sample.md",
@@ -372,6 +374,24 @@ async function main() {
     if (path === "/" && !r.body.includes("TechCodex")) {
       fail("/ missing TechCodex");
     }
+    if (path === "/.well-known/mcp.json") {
+      try {
+        const doc = JSON.parse(r.body);
+        if (doc.url !== "https://techcodex.org/mcp" || doc.transport !== "streamable-http" || doc.auth !== false) {
+          fail("/.well-known/mcp.json missing MCP endpoint metadata", JSON.stringify({
+            url: doc.url,
+            transport: doc.transport,
+            auth: doc.auth,
+          }));
+        }
+        const tools = Array.isArray(doc.tools) ? doc.tools : [];
+        for (const name of ["list_modules", "get_module", "get_section", "search_codex", "get_article", "get_definition"]) {
+          if (!tools.includes(name)) fail(`/.well-known/mcp.json missing tool ${name}`);
+        }
+      } catch {
+        fail("/.well-known/mcp.json invalid JSON");
+      }
+    }
     const shown = okType ? mediaTypesIn(r.contentTypes[0])[0] : "invalid-content-type";
     console.log("OK", r.status, path, shown);
   }
@@ -476,6 +496,8 @@ async function main() {
     if (!dateText.includes(d)) fail(`timeline.json missing Article 54 date ${d}`);
   }
 
+  await checkJsonNotFoundPages();
+
   if (process.exitCode) {
     console.error("Verification failed.");
     process.exit(process.exitCode);
@@ -488,6 +510,49 @@ async function main() {
 function expectCount(label, actual, expected) {
   if (actual !== expected) fail(`${label}: expected ${expected}, got ${actual}`);
   else console.log("OK", label, actual);
+}
+
+function looksLikeHtml(body) {
+  const trimmed = (body || "").trimStart();
+  return trimmed.startsWith("<") || /<!doctype html/i.test(trimmed);
+}
+
+async function checkJsonNotFoundPages() {
+  const missing = [
+    "/__missing__.json",
+    "/modules/__missing__.json",
+    "/.well-known/__missing__.json",
+    "/.well-known/__missing__",
+  ];
+  for (const path of missing) {
+    const r = await get(path);
+    if (r.status !== 404) {
+      fail(`${path} expected HTTP 404, got ${r.status}`);
+      continue;
+    }
+    const types = r.contentTypes.flatMap((v) => mediaTypesIn(v));
+    if (r.contentTypes.length !== 1 || types.length !== 1 || types[0] !== "application/json") {
+      fail(
+        `${path} 404 must have exactly one Content-Type application/json`,
+        JSON.stringify(r.contentTypes),
+      );
+    } else if (!/charset=utf-8/i.test(r.contentTypes[0])) {
+      fail(`${path} 404 Content-Type missing charset=utf-8`, r.contentTypes[0]);
+    } else {
+      console.log("OK", r.status, path, types[0]);
+    }
+    if (looksLikeHtml(r.body)) {
+      fail(`${path} 404 body is HTML while Content-Type is JSON`);
+    }
+    try {
+      const payload = JSON.parse(r.body);
+      if (payload.error !== "Not found" || payload.status !== 404) {
+        fail(`${path} 404 JSON payload`, JSON.stringify(payload));
+      }
+    } catch {
+      fail(`${path} 404 body is not JSON`);
+    }
+  }
 }
 
 main().catch((err) => {

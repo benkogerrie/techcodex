@@ -368,6 +368,52 @@ async function runSuite(call, label) {
   expect(unknownDef.json?.result?.isError === true, `${label} unknown definition isError`);
 }
 
+function looksLikeHtml(body) {
+  const trimmed = (body || "").trimStart();
+  return trimmed.startsWith("<") || /<!doctype html/i.test(trimmed);
+}
+
+async function checkWellKnownAndJson404(base) {
+  console.log(`\n== well-known + JSON 404s ${base} ==`);
+  const well = await fetch(`${base}/.well-known/mcp.json`);
+  const wellType = well.headers.get("content-type") || "";
+  const wellBody = await well.text();
+  expect(well.status === 200, `${base}/.well-known/mcp.json HTTP 200`, well.status);
+  expect(/application\/json/i.test(wellType) && !/,/.test(wellType.split(";")[0]), `${base}/.well-known/mcp.json Content-Type`, wellType);
+  let wellJson = null;
+  try {
+    wellJson = JSON.parse(wellBody);
+  } catch {
+    fail(`${base}/.well-known/mcp.json is not JSON`);
+  }
+  expect(wellJson?.url === "https://techcodex.org/mcp", "well-known url");
+  expect(wellJson?.endpoint === "https://techcodex.org/mcp", "well-known endpoint");
+  expect(wellJson?.transport === "streamable-http", "well-known transport");
+  expect(wellJson?.protocol === "JSON-RPC 2.0" || wellJson?.protocolVersion, "well-known protocol");
+  expect(wellJson?.auth === false, "well-known auth");
+  const tools = wellJson?.tools ?? [];
+  expect(
+    ["list_modules", "get_module", "get_section", "search_codex", "get_article", "get_definition"].every((n) => tools.includes(n)),
+    "well-known tools",
+    tools,
+  );
+
+  for (const path of ["/__missing__.json", "/modules/__missing__.json", "/.well-known/__missing__.json", "/.well-known/__missing__"]) {
+    const res = await fetch(base + path);
+    const type = res.headers.get("content-type") || "";
+    const body = await res.text();
+    expect(res.status === 404, `${path} HTTP 404`, res.status);
+    expect(/application\/json/i.test(type), `${path} JSON Content-Type`, type);
+    expect(!looksLikeHtml(body), `${path} body is not HTML`);
+    try {
+      const payload = JSON.parse(body);
+      expect(payload.error === "Not found" && payload.status === 404, `${path} JSON 404 payload`);
+    } catch {
+      fail(`${path} 404 body is not JSON`);
+    }
+  }
+}
+
 async function startLocalServer(handler) {
   const server = http.createServer(async (req, res) => {
     const chunks = [];
@@ -406,6 +452,9 @@ async function main() {
   expect(get.status === 200, "GET /mcp 200");
   expect(get.headers.get("access-control-allow-origin") === "*", "GET CORS *");
   expect(getJson.transport === "streamable-http", "GET discovery transport");
+  expect(getJson.auth === false, "GET discovery auth false");
+  expect(getJson.url === "https://techcodex.org/mcp", "GET discovery url");
+  expect(getJson.wellKnown === "https://techcodex.org/.well-known/mcp.json", "GET discovery wellKnown");
   expect(Array.isArray(getJson.tools) && getJson.tools.includes("search_codex"), "GET discovery tools");
   expect(getJson.tools.includes("get_article") && getJson.tools.includes("get_definition"), "GET discovery deep-dive tools");
 
@@ -426,10 +475,12 @@ async function main() {
   }
 
   if (LIVE) {
-    const mcpUrl = LIVE.endsWith("/mcp") ? LIVE : `${LIVE}/mcp`;
+    const base = LIVE.replace(/\/mcp$/, "");
+    const mcpUrl = `${base}/mcp`;
     console.log(`\n== live ${mcpUrl} ==`);
     try {
       await runSuite((payload) => postHttp(mcpUrl, payload), mcpUrl);
+      await checkWellKnownAndJson404(base);
     } catch (err) {
       fail(`live MCP request failed: ${err.message}`);
     }

@@ -1,4 +1,4 @@
-import { SITE } from "../../data/site";
+import { mcpDiscovery } from "./discovery";
 import {
   CORS_HEADERS,
   DEFAULT_PROTOCOL_VERSION,
@@ -8,9 +8,7 @@ import {
   JSONRPC_METHOD_NOT_FOUND,
   JSONRPC_PARSE_ERROR,
   jsonResponse,
-  MCP_URL,
   negotiateProtocol,
-  PROTOCOL_VERSIONS,
   rpcError,
   rpcResult,
   SERVER_INFO,
@@ -135,21 +133,7 @@ function handleRequest(msg: JsonRpcRequest): JsonRpcResponse | null {
 }
 
 function discoveryBody() {
-  return {
-    name: SERVER_INFO.name,
-    title: `${SITE.name} MCP`,
-    version: SERVER_INFO.version,
-    description:
-      "Public read-only MCP server for TechCodex. Streamable HTTP / JSON-RPC 2.0. No authentication.",
-    url: MCP_URL,
-    transport: "streamable-http",
-    protocolVersion: DEFAULT_PROTOCOL_VERSION,
-    protocolVersions: PROTOCOL_VERSIONS,
-    auth: false,
-    tools: TOOL_NAMES,
-    methods: ["initialize", "notifications/initialized", "ping", "tools/list", "tools/call"],
-    disclaimer: SITE.disclaimer,
-  };
+  return mcpDiscovery();
 }
 
 function protocolHeader(request: Request): Record<string, string> {
