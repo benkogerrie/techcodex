@@ -1,7 +1,8 @@
 // Astro build only. Preserve original structured records alongside readable items.
 import type { CatalogItem, ModuleDoc } from "../../lib/types";
 import decrees from "../../../specs/v0.5/module-12-nl-bbl-bal.json";
-import { dutch, nando } from "./index";
+import accreditation from "../../../specs/v0.5/module-13-ea-rva.json";
+import { ea, dutch, nando } from "./index";
 import notifications from "../../../specs/v0.5/module-11-nando.json";
 
 type Content = { dataset: unknown; items: CatalogItem[] };
@@ -75,7 +76,40 @@ const dutchContent = publish(dutch, {
   },
 });
 
+const { ea_directory, rva_index, nl_nando_rva_crosswalk, ...eaOverview } = accreditation;
+const eaContent = publish(ea, {
+  overview: {
+    dataset: eaOverview,
+    items: accreditation.metadata.data_boundaries.map((text, index) => ({
+      id: "boundary-" + (index + 1), title: "Coverage", citation: "EA / RvA", text,
+    })),
+  },
+  "ea-directory": {
+    dataset: ea_directory,
+    items: ea_directory.bodies.map(row => ({
+      id: row.country_iso2 + "-" + row.acronym, citation: row.country,
+      title: row.official_name, text: [row.acronym, row.membership_category].filter(Boolean).join(" · "),
+    })),
+  },
+  "rva-index": {
+    dataset: rva_index,
+    items: rva_index.registrations.map(row => ({
+      id: row.registration_number, title: row.organization_name, citation: row.registration_number,
+      text: [row.discipline, row.department, row.register_listing_state].filter(Boolean).join(" · "),
+      href: row.rva_detail_url,
+    })),
+  },
+  "nl-nando-rva-crosswalk": {
+    dataset: nl_nando_rva_crosswalk,
+    items: nl_nando_rva_crosswalk.entries.map((row, index) => ({
+      id: "match-" + (index + 1), title: row.nando_official_name, citation: row.match_confidence,
+      text: row.match_rule + " · " + row.rva_registration_count + " registrations",
+    })),
+  },
+});
+
 export const referenceContent = [
   nandoContent,
   dutchContent,
+  eaContent,
 ];

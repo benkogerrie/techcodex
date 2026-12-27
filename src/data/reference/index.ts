@@ -39,7 +39,22 @@ export const dutch = referenceModule(
   ],
 );
 
+const rva = { name: "RvA registration sitemap", url: "https://www.rva.nl/scopes-sitemap.xml" };
+
+export const ea = referenceModule(
+  "eu-accreditation-ea-rva", "European Accreditation Bodies (EA) & NL RvA Index",
+  "National accreditation bodies, Dutch registrations and name-based links to NANDO. Scope PDF contents were not extracted.",
+  { name: "EA directory", url: "https://european-accreditation.org/ea-members/directory-of-ea-members-and-mla-signatories/" },
+  [
+    ["overview", "Coverage and limitations", 4, "Source boundaries. See JSON for registry access and verification notes."],
+    ["ea-directory", "National accreditation bodies", 47, "45 directory cards have the MLA signatory label. The EA directory lists national bodies only."],
+    ["rva-index", "NL RvA registrations", 819, "Listing state and discipline by registration number. Consult detail pages for current scope and status.", rva],
+    ["nl-nando-rva-crosswalk", "NANDO and RvA name matches", 21, "22 Dutch notifications across 21 names. Match confidence describes name similarity and does not establish accreditation scope.", rva],
+  ],
+);
+
 export const referenceModules = [
   nando,
   dutch,
+  ea,
 ];
