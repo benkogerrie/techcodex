@@ -41,6 +41,46 @@ Every live section also exists at `{path}.md` and `{path}.json`. Per-article loo
 
 MCP tools: `list_modules`, `get_module`, `get_section`, `search_codex`, `get_article`, `get_definition`, `lookup_classification`, `lookup_substance`.
 
+### MCP edge telemetry (`MCP_METRICS`)
+
+The public `/mcp` Pages Function can write **anonymous, non-PII** request metrics to [Cloudflare Workers Analytics Engine](https://developers.cloudflare.com/analytics/analytics-engine/). The binding is **optional**: local dev, tests, CI, and preview environments without it keep working (writes are a no-op). Metrics never include IP addresses, user data, raw search queries, tool arguments, request bodies, or auth headers.
+
+This repo has **no** `wrangler.toml` on purpose. Cloudflare Pages treats a repo-root Wrangler config as authoritative for the project, which would risk breaking the existing Pages deploy. Bind Analytics Engine in the dashboard instead:
+
+1. Cloudflare Dashboard → **Workers & Pages** → `techcodex` (or your Pages project) → **Settings** → **Bindings**
+2. **Add** → **Analytics Engine**
+3. Variable name: `MCP_METRICS`
+4. Dataset name: `techcodex_mcp_metrics`
+5. Save and redeploy so production (and preview, if you bind it there too) pick up the binding
+
+Each `POST /mcp` and `GET /mcp` data point uses:
+
+| Field | Contents |
+| --- | --- |
+| `blobs` | `[httpMethod, rpcMethod, toolName, clientName, outcome]` |
+| `doubles` | `[latencyMs, statusCode]` |
+| `indexes` | `[toolName \|\| rpcMethod \|\| httpMethod]` |
+
+`outcome` is `ok`, `rpc_error`, `http_error`, or `discovery` (GET `/mcp`). `clientName` is `params.clientInfo.name` on `initialize`, otherwise a sanitized `User-Agent` (control characters stripped, whitespace collapsed, max 64 characters).
+
+Example SQL in the Analytics Engine query editor:
+
+```sql
+SELECT
+  blob1 AS http_method,
+  blob2 AS rpc_method,
+  blob3 AS tool_name,
+  blob4 AS client_name,
+  blob5 AS outcome,
+  index1 AS metric_index,
+  SUM(_sample_interval) AS requests,
+  AVG(double1) AS avg_latency_ms
+FROM techcodex_mcp_metrics
+WHERE timestamp >= NOW() - INTERVAL '7' DAY
+GROUP BY blob1, blob2, blob3, blob4, blob5, index1
+ORDER BY requests DESC
+```
+
 ```bash
 curl -s https://techcodex.org/mcp \
   -H 'Content-Type: application/json' \

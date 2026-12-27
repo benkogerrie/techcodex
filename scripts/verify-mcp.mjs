@@ -6,7 +6,8 @@
  *   node scripts/verify-mcp.mjs [baseUrl]
  */
 import http from "node:http";
-import { loadMcpHandler } from "./mcp-bundle.mjs";
+import { loadMcpHandler, loadPagesMcp } from "./mcp-bundle.mjs";
+import { runMetricsSuite } from "./verify-mcp-metrics.mjs";
 
 const LIVE = process.argv[2] ? process.argv[2].replace(/\/$/, "") : "";
 
@@ -943,6 +944,15 @@ async function main() {
   expect(opt.headers.get("access-control-allow-origin") === "*", "OPTIONS CORS *");
 
   await runSuite((payload) => postHandler(handler, payload), "in-process");
+
+  console.log("Loading Pages Function onRequest…");
+  const pages = await loadPagesMcp();
+  if (typeof pages.onRequest !== "function") {
+    fail("bundled Pages Function missing onRequest");
+    process.exit(1);
+  }
+  ok("Pages Function onRequest export");
+  await runMetricsSuite(pages.onRequest, expect);
 
   const local = await startLocalServer(handler);
   try {

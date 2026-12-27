@@ -87,3 +87,8 @@ export async function loadMcpHandler() {
   await bundleMcp({ pagesFunction: true });
   return import(pathToFileURL(HANDLER_OUT).href + `?t=${Date.now()}`);
 }
+
+export async function loadPagesMcp() {
+  await bundleMcp({ pagesFunction: true });
+  return import(pathToFileURL(PAGES_OUT).href + `?t=${Date.now()}`);
+}
