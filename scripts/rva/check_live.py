@@ -1,21 +1,43 @@
 """Check the exact production snapshot and MCP after a Pages deployment."""
-import json, time, subprocess
+import json
 from pathlib import Path
-expected=json.loads(Path('data/rva/summary.json').read_text())
-def fetch(path,body=None):
-    cmd=['curl','-fsS','--max-time','20','https://techcodex.org/'+path]
-    if body:cmd+=['-H','Content-Type: application/json','-d',json.dumps(body)]
+import subprocess
+import time
+
+
+def fetch(path, body=None):
+    cmd = ['curl', '-fsS', '--max-time', '20', 'https://techcodex.org/' + path]
+    if body:
+        cmd += ['-H', 'Content-Type: application/json', '-d', json.dumps(body)]
     return json.loads(subprocess.check_output(cmd))
-for attempt in range(30):
-    try:
-        feed=fetch('rva-data/changes.json')
-        mcp=fetch('mcp',dict(jsonrpc='2.0',id=1,method='tools/call',params=dict(name='get_section',
-            arguments=dict(module='nl-rva-scopes',section='changes'))))
-        data=mcp['result']['structuredContent']['dataset']
-        if all(feed.get(k)==data.get(k)==v for k,v in expected.items()) and feed['changes'][:50]==data['recent']:
-            print('Published',expected['checkedAt'])
-            break
-    except (KeyError,ValueError,subprocess.CalledProcessError):
-        pass
-    time.sleep(20)
-else:raise SystemExit('Pages did not serve the expected feed and MCP snapshot')
+
+
+def matches(summary, history, feed, dataset):
+    # Feed "recent" is a count. The section uses "recent" for the actual items.
+    return (all(feed.get(k) == v for k, v in summary.items())
+            and all(dataset.get(k) == v for k, v in summary.items() if k != 'recent')
+            and feed.get('changes') == history
+            and dataset.get('recent') == history[:50]
+            and len(history[:50]) == summary['recent'])
+
+
+def verify():
+    expected = json.loads(Path('data/rva/summary.json').read_text())
+    history = json.loads(Path('data/rva/changes.json').read_text())
+    request = dict(jsonrpc='2.0', id=1, method='tools/call', params=dict(
+        name='get_section', arguments=dict(module='nl-rva-scopes', section='changes')))
+    for attempt in range(30):
+        try:
+            feed = fetch('rva-data/changes.json')
+            data = fetch('mcp', request)['result']['structuredContent']['dataset']
+            if matches(expected, history, feed, data):
+                print('Published', expected['checkedAt'])
+                return
+        except (KeyError, ValueError, subprocess.CalledProcessError):
+            pass
+        time.sleep(20)
+    raise SystemExit('Pages did not serve the expected feed and MCP snapshot')
+
+
+if __name__ == '__main__':
+    verify()
