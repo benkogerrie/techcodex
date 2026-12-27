@@ -1,5 +1,6 @@
 """Offline regression tests. All synthetic changes stay in memory."""
 import unittest
+from check_live import matches
 from unittest.mock import patch
 from refresh import compare, previous, read, DATA
 from source import snapshot, index, statuses, SUSPENDED, WITHDRAWN
@@ -8,6 +9,15 @@ import json
 class Refresh(unittest.TestCase):
     def setUp(self):
         self.old = dict(registration_number='L999',organization_name='Example',rva_detail_url='https://www.rva.nl/alle-geaccrediteerden/l999/',status_events=[],scope_pdf_urls=[{'lang':'NL'}])
+    def test_production_contract(self):
+        for size in (0,1,51):
+            history=[{"registration":str(i)} for i in range(size)]
+            summary=dict(checkedAt="today",recent=min(50,size))
+            feed=dict(summary,changes=history)
+            dataset=dict(summary,recent=history[:50])
+            self.assertTrue(matches(summary,history,feed,dataset))
+            self.assertFalse(matches(summary,history,feed,dict(dataset,checkedAt="yesterday")))
+            self.assertFalse(matches(summary,history,feed,dict(dataset,recent=history[:50]+[{}])))
     def test_baseline(self):
         reg=read(DATA/'register.json')
         data=previous(DATA)
