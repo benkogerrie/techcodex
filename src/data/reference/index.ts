@@ -43,7 +43,7 @@ const rva = { name: "RvA registration sitemap", url: "https://www.rva.nl/scopes-
 
 export const ea = referenceModule(
   "eu-accreditation-ea-rva", "European Accreditation Bodies (EA) & NL RvA Index",
-  "National accreditation bodies, Dutch registrations and name-based links to NANDO. Scope PDF contents were not extracted.",
+  "National accreditation bodies, Dutch registrations and name-based links to NANDO. Search the separate Dutch RvA accreditation scopes module for annex records.",
   { name: "EA directory", url: "https://european-accreditation.org/ea-members/directory-of-ea-members-and-mla-signatories/" },
   [
     ["overview", "Coverage and limitations", 4, "Source boundaries. See JSON for registry access and verification notes."],
@@ -53,8 +53,20 @@ export const ea = referenceModule(
   ],
 );
 
+export const scopes = referenceModule(
+  "nl-rva-scopes", "Dutch RvA accreditation scopes",
+  "Search scope annexes by registration, activity, method or site. Results are leads for verification. Check the original annex for conditions, exclusions and struck text.",
+  { name: "Raad voor Accreditatie (RvA)", url: "https://www.rva.nl/alle-geaccrediteerden/" },
+  [
+    ["overview", "Scope register", 808, "One entry per registration with an annex. Use the linked RvA pages to confirm current status. The eleven withdrawn registrations without annexes remain in Module 13."],
+    ["method", "Coverage and interpretation", 4, "How to read extracted rows, page keywords, language editions, dates and comparison results."],
+  ],
+);
+scopes.version = scopes.lastVerified = "2026-12-28";
+
 export const referenceModules = [
   nando,
   dutch,
   ea,
+  scopes,
 ];

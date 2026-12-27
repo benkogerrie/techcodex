@@ -2,7 +2,7 @@
 import type { CatalogItem, ModuleDoc } from "../../lib/types";
 import decrees from "../../../specs/v0.5/module-12-nl-bbl-bal.json";
 import accreditation from "../../../specs/v0.5/module-13-ea-rva.json";
-import { ea, dutch, nando } from "./index";
+import { scopes, ea, dutch, nando } from "./index";
 import notifications from "../../../specs/v0.5/module-11-nando.json";
 
 type Content = { dataset: unknown; items: CatalogItem[] };
@@ -108,7 +108,30 @@ const eaContent = publish(ea, {
   },
 });
 
+const register = rva_index.registrations.filter(r => r.scope_pdf_urls.length > 0);
+const method = [
+  ["Sources", "The 28 December 2026 snapshot covers 808 registrations. Dutch is the default when both languages exist. Select EN or NL to request an explicit edition. A PDF link may later serve an updated revision."],
+  ["Evidence", "Automated extraction maps table cells to page headers where possible. Shortened labels end in an ellipsis. Page keywords may come from separate rows, notes or exclusions. Read the original for precise wording and conditions."],
+  ["Location and status", "A mapped site is stronger evidence than the organisation’s registered city. Warnings require review. No result alone establishes current eligibility. Review status changes, validity dates, struck activities, flexible scopes and footnotes."],
+  ["Comparison", "Shared reference numbers are text matches, not proof of equivalent accreditation. Compare the material, method, site, version and any restrictions in the official annexes."],
+];
+
+const scopeContent = publish(scopes, {
+  overview: {
+    dataset: { manifest: "/rva-data/catalog.json", document: "/rva-data/{registration}-{language}.json" },
+    items: register.map(r => ({
+      id: r.registration_number, citation: r.discipline, title: r.organization_name,
+      href: r.rva_detail_url, text: [r.postal_code_city, r.scope_pdf_urls.map(p=>p.lang).join(" / ")].join(" · "),
+    })),
+  },
+  method: {
+    dataset: { publisher: "Raad voor Accreditatie", extractedBy: "TechCodex" },
+    items: method.map(([title,text],i)=>({id:"note-"+i,title,text,citation:"TechCodex methodology"})),
+  },
+});
+
 export const referenceContent = [
+  scopeContent,
   nandoContent,
   dutchContent,
   eaContent,

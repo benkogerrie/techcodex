@@ -1,3 +1,4 @@
+import { rvaTools } from "./rva";
 import { referenceModules } from "../../data/reference";
 import { allModules, findLiveModule, findModule, liveModules } from "../../data/catalog";
 import { lookupClassification } from "../../data/nace/lookup";
@@ -1060,6 +1061,7 @@ function lookupSubstanceTool(args: Record<string, unknown>): ToolOutcome {
 }
 
 export const TOOLS: McpTool[] = [
+  ...rvaTools,
   {
     name: "list_modules",
     description:
@@ -1101,7 +1103,7 @@ export const TOOLS: McpTool[] = [
   {
     name: "get_section",
     description:
-      "Return one live section’s body, citations, consolidation ID, official EUR-Lex source, and canonical TechCodex URLs.",
+      "Return one live section’s body, citations, consolidation ID, official source, and canonical TechCodex URLs.",
     inputSchema: {
       type: "object",
       additionalProperties: false,
@@ -1125,7 +1127,7 @@ export const TOOLS: McpTool[] = [
   {
     name: "search_codex",
     description:
-      "Keyword search across live modules, including the Machinery Regulation (59 articles, 38 Article 3 definitions, Annex I), the EU AI Act (119 articles including 4a/60a/75a–75d, 70 Article 3 definitions, Art. 5, Annex I/III, GPAI Arts. 51–56, timeline), the EU Cyber Resilience Act (71 articles including unconsolidated EHDS 32025R0327 Art. 104 on Arts. 13/31/32, 51 Article 3 definitions, Annex I/III/IV, Arts. 13/14/24, timeline), the EU Battery Regulation (68 Article 3(1) definitions, Annex I including hexavalent chromium, Art. 8, Art. 59–60, Annex XII, Digital Battery Passport Annex XIII, timeline), the EU NIS2 Directive (41 Article 6 definitions, Annex I/II sectors, Art. 21/23/34, Implementing Regulation 32024R2690), the EU Ecodesign for Sustainable Products Regulation (58 Article 2 definitions, Digital Product Passport, 32026R1778, 32026D1736, Annex VII CN codes, Working Plan 52025DC0187), EU RoHS 2011/65/EU (28 Article 3 definitions, Annex I/II/III/IV, pin 02011L0065-20260701) and PPWR (EU) 2025/40 (71 Article 3 definitions, PFAS 25 ppb / 250 ppb / 50 ppm, 32026R2859), the EU Data Act 2023/2854 (43 Article 2 definitions, IoT data sharing, FRAND, Art. 13 blacklist/greylist, B2G exceptional need, cloud switching, 32026H2394), NACE Rev. 2.1 codes and correspondence, and REACH SVHC / EU OEL records (substance name, CAS, EC). Returns ranked hits with snippets and exact source references from the published datasets only. For CN/HS/CPA code lookup use lookup_classification. For exact CAS/EC substance lookup use lookup_substance. For full article verbatim text use get_article.",
+      "Keyword search across live modules, including the Machinery Regulation (59 articles, 38 Article 3 definitions, Annex I), the EU AI Act (119 articles including 4a/60a/75a–75d, 70 Article 3 definitions, Art. 5, Annex I/III, GPAI Arts. 51–56, timeline), the EU Cyber Resilience Act (71 articles including unconsolidated EHDS 32025R0327 Art. 104 on Arts. 13/31/32, 51 Article 3 definitions, Annex I/III/IV, Arts. 13/14/24, timeline), the EU Battery Regulation (68 Article 3(1) definitions, Annex I including hexavalent chromium, Art. 8, Art. 59–60, Annex XII, Digital Battery Passport Annex XIII, timeline), the EU NIS2 Directive (41 Article 6 definitions, Annex I/II sectors, Art. 21/23/34, Implementing Regulation 32024R2690), the EU Ecodesign for Sustainable Products Regulation (58 Article 2 definitions, Digital Product Passport, 32026R1778, 32026D1736, Annex VII CN codes, Working Plan 52025DC0187), EU RoHS 2011/65/EU (28 Article 3 definitions, Annex I/II/III/IV, pin 02011L0065-20260701) and PPWR (EU) 2025/40 (71 Article 3 definitions, PFAS 25 ppb / 250 ppb / 50 ppm, 32026R2859), the EU Data Act 2023/2854 (43 Article 2 definitions, IoT data sharing, FRAND, Art. 13 blacklist/greylist, B2G exceptional need, cloud switching, 32026H2394), NACE Rev. 2.1 codes and correspondence, and REACH SVHC / EU OEL records (substance name, CAS, EC). Returns ranked hits with snippets and exact source references from the published datasets only. For CN/HS/CPA code lookup use lookup_classification. For exact CAS/EC substance lookup use lookup_substance. For RvA scope records use search_accredited_activities or find_accredited_companies. For full article verbatim text use get_article.",
     inputSchema: {
       type: "object",
       additionalProperties: false,

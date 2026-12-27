@@ -36,7 +36,7 @@ export const GET: APIRoute = () => {
     "",
     "No login. CORS `Access-Control-Allow-Origin: *`. Tools are read-only and return published TechCodex records only.",
     "",
-    "Tools: `list_modules`, `get_module`, `get_section`, `search_codex`, `get_article`, `get_definition`, `lookup_classification`, `lookup_substance`.",
+    "Tools: `list_modules`, `get_module`, `get_section`, `search_codex`, `get_article`, `get_definition`, `lookup_classification`, `lookup_substance`, `search_accredited_activities`, `find_accredited_companies`, `get_accreditation_scope`, `compare_accreditation_scopes`.",
     "",
     "`get_article` returns one of **249** full articles: Module 1 EU Machinery Regulation (59), Module 4 EU AI Act (119, including `4a`, `60a`, `75a`–`75d`), Module 5 EU Cyber Resilience Act (71, with unconsolidated EHDS `32025R0327` Art. 104 on Articles 13, 31 and 32).",
     "",
