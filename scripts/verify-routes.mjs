@@ -695,7 +695,7 @@ async function main() {
   const batteryMod = catalog.modules?.find((m) => m.slug === batterySlug);
   if (batteryMod?.status !== "live") fail("catalog battery module is not live", batteryMod?.status);
   const liveCount = (catalog.modules || []).filter((m) => m.status === "live").length;
-  expectCount("catalog live modules", liveCount, 11);
+  expectCount("catalog live modules", liveCount, 12);
 
   const batTl = await jsonAt(`/modules/${batterySlug}/timeline.json`);
   expectCount("battery timeline.json items", batTl?.items?.length, 93);
@@ -1166,6 +1166,7 @@ function hasLink(html, { rel, type, href, hrefIncludes }) {
 
 const registrySources = {
   "eu-nando-notified-bodies": "https://webgate.ec.europa.eu/es/search-api/rest/search",
+  "nl-bbl-bal-eu-crosswalk": "https://repository.officiele-overheidspublicaties.nl",
 };
 
 function assertContentJsonLd(path, html, { types, requireBasedOn, requireDateModified, requireCitation }) {
