@@ -1,8 +1,9 @@
 /**
  * Cloudflare Pages Function for POST/GET/OPTIONS /mcp.
  * Bundled at deploy time from src/lib/mcp + slim TypeScript datasets.
- * No Node filesystem APIs. Full article verbatim texts are NOT inlined;
- * get_article loads /modules/<slug>/articles/article-{n}.json via env.ASSETS.fetch.
+ * No Node filesystem APIs. Full article verbatim texts and the Module 11
+ * NANDO snapshot are NOT inlined; get_article / get_section load static
+ * JSON via env.ASSETS.fetch.
  *
  * Optional Analytics Engine binding `MCP_METRICS` records anonymous, non-PII
  * edge telemetry. Absent bindings (local, tests, CI, preview) are a no-op.

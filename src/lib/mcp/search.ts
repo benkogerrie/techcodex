@@ -69,6 +69,7 @@ import {
   DATA_ACT_SLUG,
   dataActSourceRef,
 } from "../../data/data-act/meta";
+import { NANDO_SLUG, nandoSourceRef } from "../../data/nando/meta";
 import {
   DEFINITION_INDEX as DATA_ACT_DEFINITION_INDEX,
   definitionUrls as dataActDefinitionUrls,
@@ -642,6 +643,7 @@ function hit(rec: IndexedRecord, score: number, tokens: string[], queryLower: st
   const nis2Source = rec.module.slug === NIS2_SLUG ? nis2SourceRef() : null;
   const esprSource = rec.module.slug === ESPR_SLUG ? esprSourceRef() : null;
   const dataActSource = rec.module.slug === DATA_ACT_SLUG ? dataActSourceRef() : null;
+  const nandoSource = rec.module.slug === NANDO_SLUG ? nandoSourceRef() : null;
   const rohsPpwrIsPpwr =
     rec.module.slug === ROHS_PPWR_SLUG &&
     (section?.slug?.startsWith("ppwr") || rec.id?.startsWith("ppwr-"));
@@ -670,7 +672,9 @@ function hit(rec: IndexedRecord, score: number, tokens: string[], queryLower: st
                     : ROHS_CONSOLIDATION_ID
                   : rec.module.slug === DATA_ACT_SLUG
                     ? DATA_ACT_CELEX_BASE
-                    : section?.source.celex ?? rec.module.officialSource?.celex ?? null;
+                    : rec.module.slug === NANDO_SLUG
+                      ? section?.source.celex ?? null
+                      : section?.source.celex ?? rec.module.officialSource?.celex ?? null;
   const officialSource =
     machinerySource ??
     aiActSource ??
@@ -679,6 +683,7 @@ function hit(rec: IndexedRecord, score: number, tokens: string[], queryLower: st
     nis2Source ??
     esprSource ??
     dataActSource ??
+    nandoSource ??
     rohsPpwrSource ??
     section?.source ??
     rec.module.officialSource;

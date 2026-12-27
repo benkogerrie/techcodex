@@ -1,0 +1,281 @@
+{
+  "rss_checks": [
+    {
+      "id": "nando-rss-162400",
+      "legislation_id": 162400,
+      "url": "https://api.tech.ec.europa.eu/nando-prod/files?repo=nando&name=Regulation%202023%2F1230.xml&group=RSS",
+      "expected_http_status": 200,
+      "expected_content_type": "application/rss+xml",
+      "baseline_sha256": "4884d99eda505d4274f9304a1743a7b84f22c3fac35e6c80892d06e7063fe257",
+      "baseline_items": 10,
+      "baseline_newest_pubDate": "Mon, 21 Dec 2026 00:00:00 GMT",
+      "baseline_guids": [
+        "https://webgate.ec.europa.eu/single-market-compliance-space/#/notified-bodies/notifications/1028570",
+        "https://webgate.ec.europa.eu/single-market-compliance-space/#/notified-bodies/notifications/1029323",
+        "https://webgate.ec.europa.eu/single-market-compliance-space/#/notified-bodies/notifications/1029326",
+        "https://webgate.ec.europa.eu/single-market-compliance-space/#/notified-bodies/notifications/1029324",
+        "https://webgate.ec.europa.eu/single-market-compliance-space/#/notified-bodies/notifications/1029333",
+        "https://webgate.ec.europa.eu/single-market-compliance-space/#/notified-bodies/notifications/1029331",
+        "https://webgate.ec.europa.eu/single-market-compliance-space/#/notified-bodies/notifications/1029329",
+        "https://webgate.ec.europa.eu/single-market-compliance-space/#/notified-bodies/notifications/1029328",
+        "https://webgate.ec.europa.eu/single-market-compliance-space/#/notified-bodies/notifications/1029325",
+        "https://webgate.ec.europa.eu/single-market-compliance-space/#/notified-bodies/notifications/1029327"
+      ]
+    },
+    {
+      "id": "nando-rss-153841",
+      "legislation_id": 153841,
+      "url": "https://api.tech.ec.europa.eu/nando-prod/files?repo=nando&name=2014%2F68%2FEU.xml&group=RSS",
+      "expected_http_status": 200,
+      "expected_content_type": "application/rss+xml",
+      "baseline_sha256": "4769a43043d74a40e4cc8fb9ac21bec82bd4e8051e68876da3184b16e0c6563d",
+      "baseline_items": 10,
+      "baseline_newest_pubDate": "Wed, 23 Dec 2026 00:00:00 GMT",
+      "baseline_guids": [
+        "https://webgate.ec.europa.eu/single-market-compliance-space/#/notified-bodies/notifications/1029844",
+        "https://webgate.ec.europa.eu/single-market-compliance-space/#/notified-bodies/notifications/1029745",
+        "https://webgate.ec.europa.eu/single-market-compliance-space/#/notified-bodies/notifications/1029743",
+        "https://webgate.ec.europa.eu/single-market-compliance-space/#/notified-bodies/notifications/1029746",
+        "https://webgate.ec.europa.eu/single-market-compliance-space/#/notified-bodies/notifications/1029683",
+        "https://webgate.ec.europa.eu/single-market-compliance-space/#/notified-bodies/notifications/1029686",
+        "https://webgate.ec.europa.eu/single-market-compliance-space/#/notified-bodies/notifications/1028648",
+        "https://webgate.ec.europa.eu/single-market-compliance-space/#/notified-bodies/notifications/1028647",
+        "https://webgate.ec.europa.eu/single-market-compliance-space/#/notified-bodies/notifications/1008664",
+        "https://webgate.ec.europa.eu/single-market-compliance-space/#/notified-bodies/notifications/1029643"
+      ]
+    },
+    {
+      "id": "nando-rss-153101",
+      "legislation_id": 153101,
+      "url": "https://api.tech.ec.europa.eu/nando-prod/files?repo=nando&name=2014%2F34%2FEU.xml&group=RSS",
+      "expected_http_status": 200,
+      "expected_content_type": "application/rss+xml",
+      "baseline_sha256": "b4ef7ee12504cc6cabce5b98db97b0ca64356d874e21f124134882a7e7f80a5e",
+      "baseline_items": 10,
+      "baseline_newest_pubDate": "Wed, 16 Dec 2026 00:00:00 GMT",
+      "baseline_guids": [
+        "https://webgate.ec.europa.eu/single-market-compliance-space/#/notified-bodies/notifications/1029263",
+        "https://webgate.ec.europa.eu/single-market-compliance-space/#/notified-bodies/notifications/1029613",
+        "https://webgate.ec.europa.eu/single-market-compliance-space/#/notified-bodies/notifications/1028886",
+        "https://webgate.ec.europa.eu/single-market-compliance-space/#/notified-bodies/notifications/1028363",
+        "https://webgate.ec.europa.eu/single-market-compliance-space/#/notified-bodies/notifications/1028505",
+        "https://webgate.ec.europa.eu/single-market-compliance-space/#/notified-bodies/notifications/1028103",
+        "https://webgate.ec.europa.eu/single-market-compliance-space/#/notified-bodies/notifications/1027751",
+        "https://webgate.ec.europa.eu/single-market-compliance-space/#/notified-bodies/notifications/1027545",
+        "https://webgate.ec.europa.eu/single-market-compliance-space/#/notified-bodies/notifications/1027323",
+        "https://webgate.ec.europa.eu/single-market-compliance-space/#/notified-bodies/notifications/1027343"
+      ]
+    },
+    {
+      "id": "nando-rss-162960",
+      "legislation_id": 162960,
+      "url": "https://api.tech.ec.europa.eu/nando-prod/files?repo=nando&name=Regulation%202023%2F1542.xml&group=RSS",
+      "expected_http_status": 200,
+      "expected_content_type": "application/rss+xml",
+      "baseline_sha256": "11bc14f2879a467db31e40c8335d0af86babfcac5aa7c55f05abf35364c91c12",
+      "baseline_items": 10,
+      "baseline_newest_pubDate": "Tue, 22 Dec 2026 00:00:00 GMT",
+      "baseline_guids": [
+        "https://webgate.ec.europa.eu/single-market-compliance-space/#/notified-bodies/notifications/1029426",
+        "https://webgate.ec.europa.eu/single-market-compliance-space/#/notified-bodies/notifications/1027868",
+        "https://webgate.ec.europa.eu/single-market-compliance-space/#/notified-bodies/notifications/1027776",
+        "https://webgate.ec.europa.eu/single-market-compliance-space/#/notified-bodies/notifications/1028126",
+        "https://webgate.ec.europa.eu/single-market-compliance-space/#/notified-bodies/notifications/1028045",
+        "https://webgate.ec.europa.eu/single-market-compliance-space/#/notified-bodies/notifications/1026765",
+        "https://webgate.ec.europa.eu/single-market-compliance-space/#/notified-bodies/notifications/1026771",
+        "https://webgate.ec.europa.eu/single-market-compliance-space/#/notified-bodies/notifications/1026683",
+        "https://webgate.ec.europa.eu/single-market-compliance-space/#/notified-bodies/notifications/1023076",
+        "https://webgate.ec.europa.eu/single-market-compliance-space/#/notified-bodies/notifications/1019884"
+      ]
+    },
+    {
+      "id": "nando-rss-168380",
+      "legislation_id": 168380,
+      "url": "https://api.tech.ec.europa.eu/nando-prod/files?repo=nando&name=Regulation%20(EU)%202024%2F1689.xml&group=RSS",
+      "expected_http_status": 200,
+      "expected_content_type": "application/rss+xml",
+      "baseline_sha256": "f38fdcd5c5608139419c59b53e10b0f95f0c06e51b5d6419fe9fa2a344d0e30d",
+      "baseline_items": 0,
+      "baseline_newest_pubDate": null,
+      "baseline_guids": []
+    },
+    {
+      "id": "nando-rss-167953",
+      "legislation_id": 167953,
+      "url": "https://api.tech.ec.europa.eu/nando-prod/files?repo=nando&name=Regulation%20(EU)%202024%2F2847.xml&group=RSS",
+      "expected_http_status": 200,
+      "expected_content_type": "application/rss+xml",
+      "baseline_sha256": "6d5137d430bec22c46c8e9368dd0179a4ace459211aef5ccf0101e1203120e56",
+      "baseline_items": 0,
+      "baseline_newest_pubDate": null,
+      "baseline_guids": []
+    },
+    {
+      "id": "nando-rss-131881",
+      "legislation_id": 131881,
+      "url": "https://api.tech.ec.europa.eu/nando-prod/files?repo=nando&name=2006%2F42%2FEC.xml&group=RSS",
+      "expected_http_status": 200,
+      "expected_content_type": "application/rss+xml",
+      "baseline_sha256": "881a157b611532a6ca4fde4d18ea4df8c92ad0af5e476d308aa0f4c7f8e5536a",
+      "baseline_items": 10,
+      "baseline_newest_pubDate": "Mon, 21 Dec 2026 00:00:00 GMT",
+      "baseline_guids": [
+        "https://webgate.ec.europa.eu/single-market-compliance-space/#/notified-bodies/notifications/1029785",
+        "https://webgate.ec.europa.eu/single-market-compliance-space/#/notified-bodies/notifications/1029387",
+        "https://webgate.ec.europa.eu/single-market-compliance-space/#/notified-bodies/notifications/1029670",
+        "https://webgate.ec.europa.eu/single-market-compliance-space/#/notified-bodies/notifications/1029608",
+        "https://webgate.ec.europa.eu/single-market-compliance-space/#/notified-bodies/notifications/1027544",
+        "https://webgate.ec.europa.eu/single-market-compliance-space/#/notified-bodies/notifications/1029467",
+        "https://webgate.ec.europa.eu/single-market-compliance-space/#/notified-bodies/notifications/1028883",
+        "https://webgate.ec.europa.eu/single-market-compliance-space/#/notified-bodies/notifications/1028783",
+        "https://webgate.ec.europa.eu/single-market-compliance-space/#/notified-bodies/notifications/1028824",
+        "https://webgate.ec.europa.eu/single-market-compliance-space/#/notified-bodies/notifications/1028664"
+      ]
+    }
+  ],
+  "json_checks": [
+    {
+      "id": "nando-json-162400",
+      "legislation_id": 162400,
+      "url": "https://webgate.ec.europa.eu/es/search-api/rest/search",
+      "query": {
+        "csType": "nando_notification",
+        "notificationLegislationId": 162400
+      },
+      "sort": [
+        "notificationId ASC",
+        "csId ASC"
+      ],
+      "pageSize": 200,
+      "baseline_total_notification_records": 71,
+      "baseline_published_count": 60,
+      "baseline_by_body_type": {
+        "NB": 60
+      },
+      "baseline_fingerprint_sha256": "666400863ef49b949d95df7d527569cb1c74ef55816a5766cf92f2393ca47a1d"
+    },
+    {
+      "id": "nando-json-153841",
+      "legislation_id": 153841,
+      "url": "https://webgate.ec.europa.eu/es/search-api/rest/search",
+      "query": {
+        "csType": "nando_notification",
+        "notificationLegislationId": 153841
+      },
+      "sort": [
+        "notificationId ASC",
+        "csId ASC"
+      ],
+      "pageSize": 200,
+      "baseline_total_notification_records": 2313,
+      "baseline_published_count": 370,
+      "baseline_by_body_type": {
+        "NB": 225,
+        "UI": 11,
+        "RTPO": 134
+      },
+      "baseline_fingerprint_sha256": "3c43b3860a2abb56621a19ebb37a80f74bbad72c2fadb29310332a71af7b88a7"
+    },
+    {
+      "id": "nando-json-153101",
+      "legislation_id": 153101,
+      "url": "https://webgate.ec.europa.eu/es/search-api/rest/search",
+      "query": {
+        "csType": "nando_notification",
+        "notificationLegislationId": 153101
+      },
+      "sort": [
+        "notificationId ASC",
+        "csId ASC"
+      ],
+      "pageSize": 200,
+      "baseline_total_notification_records": 437,
+      "baseline_published_count": 81,
+      "baseline_by_body_type": {
+        "NB": 81
+      },
+      "baseline_fingerprint_sha256": "731175aba416bc80c34c10f30cf819501e739e415993c2ee33f76d1ab193ff1b"
+    },
+    {
+      "id": "nando-json-162960",
+      "legislation_id": 162960,
+      "url": "https://webgate.ec.europa.eu/es/search-api/rest/search",
+      "query": {
+        "csType": "nando_notification",
+        "notificationLegislationId": 162960
+      },
+      "sort": [
+        "notificationId ASC",
+        "csId ASC"
+      ],
+      "pageSize": 200,
+      "baseline_total_notification_records": 10,
+      "baseline_published_count": 6,
+      "baseline_by_body_type": {
+        "NB": 6
+      },
+      "baseline_fingerprint_sha256": "da8716e794fb42c5d4543c662dac60cd1bbb41d05ecb0b592bd25306b470f39e"
+    },
+    {
+      "id": "nando-json-168380",
+      "legislation_id": 168380,
+      "url": "https://webgate.ec.europa.eu/es/search-api/rest/search",
+      "query": {
+        "csType": "nando_notification",
+        "notificationLegislationId": 168380
+      },
+      "sort": [
+        "notificationId ASC",
+        "csId ASC"
+      ],
+      "pageSize": 200,
+      "baseline_total_notification_records": 0,
+      "baseline_published_count": 0,
+      "baseline_by_body_type": {},
+      "baseline_fingerprint_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+    },
+    {
+      "id": "nando-json-167953",
+      "legislation_id": 167953,
+      "url": "https://webgate.ec.europa.eu/es/search-api/rest/search",
+      "query": {
+        "csType": "nando_notification",
+        "notificationLegislationId": 167953
+      },
+      "sort": [
+        "notificationId ASC",
+        "csId ASC"
+      ],
+      "pageSize": 200,
+      "baseline_total_notification_records": 0,
+      "baseline_published_count": 0,
+      "baseline_by_body_type": {},
+      "baseline_fingerprint_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+    },
+    {
+      "id": "nando-json-131881",
+      "legislation_id": 131881,
+      "url": "https://webgate.ec.europa.eu/es/search-api/rest/search",
+      "query": {
+        "csType": "nando_notification",
+        "notificationLegislationId": 131881
+      },
+      "sort": [
+        "notificationId ASC",
+        "csId ASC"
+      ],
+      "pageSize": 200,
+      "baseline_total_notification_records": 1441,
+      "baseline_published_count": 151,
+      "baseline_by_body_type": {
+        "NB": 151
+      },
+      "baseline_fingerprint_sha256": "09ccbb600087a51d3da782d6d656893c004ee6c08e25bc2f4c2a801b50e0af68"
+    }
+  ],
+  "bundle": {
+    "url": "https://webgate.ec.europa.eu/single-market-compliance-space/chunk-7UUYA4JV.js",
+    "sha256": "5d81d82746094cc3c41ef14e3909e733729195efd169fdf0db248aa672430798"
+  },
+  "search_api": "POST https://webgate.ec.europa.eu/es/search-api/rest/search"
+}

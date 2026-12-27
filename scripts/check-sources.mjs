@@ -26,9 +26,13 @@
  *           consolidations_32023R2854, consolidation_versions_by_base_uri_32023R2854,
  *           consolidation_languages_by_uri_02023R2854, and
  *           consolidated_celex_incorporates_by_uri — and EUR-Lex HTML URLs omitted).
+ * Module 11: EU NANDO notified bodies (7 keyless RSS checks + SMCS JSON
+ *           published-set fingerprints). PDF_LIST is never hashed.
  */
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
 
 const SPARQL = "https://publications.europa.eu/webapi/rdf/sparql";
 const PREFIX = `PREFIX cdm: <http://publications.europa.eu/ontology/cdm#>
@@ -574,6 +578,19 @@ const M10_PINS = JSON.parse(
   readFileSync(new URL("./pins/m10-sparql.json", import.meta.url), "utf8"),
 );
 const M10_TIMEOUT_MS = 25000;
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
+const PIN_M11 = JSON.parse(readFileSync(join(ROOT, "scripts/pins/m11-nando.json"), "utf8"));
+const M11_BUNDLE_URL =
+  PIN_M11.bundle?.url ||
+  "https://webgate.ec.europa.eu/single-market-compliance-space/chunk-7UUYA4JV.js";
+const M11_SEARCH_API = "https://webgate.ec.europa.eu/es/search-api/rest/search";
+const M11_SORT = [
+  { field: "notificationId", order: "ASC" },
+  { field: "csId", order: "ASC" },
+];
+const M11_EMPTY_FP = "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b";
+const M11_TIMEOUT_MS = 60000;
 
 function fetchOpts(extra = {}) {
   return {
@@ -2474,11 +2491,320 @@ async function checkModule10(report) {
   report.observed.module10 = observed;
 }
 
+function m11TodayUtc() {
+  return new Date().toISOString().slice(0, 10);
+}
+
+function m11Sha256(buf) {
+  return createHash("sha256").update(buf).digest("hex");
+}
+
+function parseRssFeed(xml) {
+  const blocks = xml.match(/<item\b[\s\S]*?<\/item>/gi) || [];
+  const guids = [];
+  const pubDates = [];
+  for (const block of blocks) {
+    const guid = (block.match(/<guid[^>]*>([^<]*)<\/guid>/i) || [])[1];
+    const pub = (block.match(/<pubDate[^>]*>([^<]*)<\/pubDate>/i) || [])[1];
+    if (guid) guids.push(guid.trim());
+    if (pub) pubDates.push(pub.trim());
+  }
+  let newest = null;
+  let newestTs = Number.NEGATIVE_INFINITY;
+  for (const pub of pubDates) {
+    const ts = Date.parse(pub);
+    if (Number.isFinite(ts) && ts > newestTs) {
+      newestTs = ts;
+      newest = pub;
+    }
+  }
+  if (!newest && pubDates.length) newest = pubDates[0];
+  return { items: blocks.length, guids, newest };
+}
+
+function extractNandoApiKey(bundleJs) {
+  const m = bundleJs.match(/defaultCSApiKeys\s*:\s*\{[^}]*nando\s*:\s*"([^"]+)"/);
+  return m ? m[1] : null;
+}
+
+function parseJsonDoc(result) {
+  const raw = result?.metadata?.jsonDoc?.[0];
+  if (typeof raw !== "string") return null;
+  try {
+    return JSON.parse(raw);
+  } catch {
+    return null;
+  }
+}
+
+function isPublishedCurrent(doc, today) {
+  const flag = doc.notificationIfLatestVersion;
+  if (flag !== "Y" && flag !== "X") return false;
+  const end = doc.notificationEndDate;
+  if (!end) return true;
+  return String(end).slice(0, 10) >= today;
+}
+
+function publishedSet(docs, today) {
+  const current = docs.filter((d) => isPublishedCurrent(d, today));
+  const groups = new Map();
+  for (const d of current) {
+    const key = `${d.organizationRefeCd}|${d.bodyTypeAbbr}`;
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(d);
+  }
+  const published = [];
+  for (const list of groups.values()) {
+    const ys = list.filter((d) => d.notificationIfLatestVersion === "Y");
+    const xs = list.filter((d) => d.notificationIfLatestVersion === "X");
+    if (ys.length && xs.length) published.push(...ys);
+    else published.push(...list);
+  }
+  published.sort((a, b) => {
+    const idA = Number(a.notificationId);
+    const idB = Number(b.notificationId);
+    if (Number.isFinite(idA) && Number.isFinite(idB) && idA !== idB) return idA - idB;
+    const idCmp = String(a.notificationId).localeCompare(String(b.notificationId), "en");
+    if (idCmp) return idCmp;
+    return String(a.csId).localeCompare(String(b.csId), "en");
+  });
+  return published;
+}
+
+function fingerprintPublished(published) {
+  if (published.length === 0) return m11Sha256("\n");
+  const lines = published.map((d) => `${d.notificationId}\t${d.csId}\n`).join("");
+  return m11Sha256(lines);
+}
+
+async function smcsSearchPage(apiKey, legislationId, pageNumber) {
+  const query = {
+    bool: {
+      must: [
+        { term: { csType: "nando_notification" } },
+        { term: { notificationLegislationId: legislationId } },
+      ],
+    },
+  };
+  const fd = new FormData();
+  fd.append("text", "*");
+  fd.append("pageNumber", String(pageNumber));
+  fd.append("pageSize", "200");
+  fd.append("apiKey", apiKey);
+  fd.append("query", new Blob([JSON.stringify(query)], { type: "application/json" }));
+  fd.append("sort", new Blob([JSON.stringify(M11_SORT)], { type: "application/json" }));
+  const res = await fetch(M11_SEARCH_API, {
+    method: "POST",
+    headers: {
+      Accept: "application/json",
+      "User-Agent": UA,
+    },
+    body: fd,
+    signal: AbortSignal.timeout(M11_TIMEOUT_MS),
+  });
+  const text = await res.text();
+  let json = null;
+  try {
+    json = JSON.parse(text);
+  } catch {
+    json = null;
+  }
+  return { status: res.status, json };
+}
+
+async function smcsFetchAll(apiKey, legislationId) {
+  const first = await smcsSearchPage(apiKey, legislationId, 1);
+  if (first.status !== 200 || !first.json) {
+    throw new Error(
+      `SOURCE_UNREACHABLE: M11 SMCS ${legislationId} HTTP ${first.status}`,
+    );
+  }
+  const total = Number(first.json.totalResults ?? 0);
+  const pages = [first];
+  const docs = (first.json.results || []).map(parseJsonDoc).filter(Boolean);
+  let page = 2;
+  while (docs.length < total) {
+    const next = await smcsSearchPage(apiKey, legislationId, page);
+    if (next.status !== 200 || !next.json) {
+      throw new Error(
+        `SOURCE_UNREACHABLE: M11 SMCS ${legislationId} page ${page} HTTP ${next.status}`,
+      );
+    }
+    pages.push(next);
+    docs.push(...(next.json.results || []).map(parseJsonDoc).filter(Boolean));
+    page += 1;
+    if (page > 50) break;
+  }
+  const uniqueCs = new Set(docs.map((d) => d.csId));
+  return {
+    httpStatuses: pages.map((p) => p.status),
+    pages: pages.length,
+    totalResults: total,
+    fetched: docs.length,
+    uniqueCsId: uniqueCs.size,
+    docs,
+  };
+}
+
+async function checkModule11(report) {
+  const observed = { rss: {}, json: {}, bundle: {} };
+  const today = m11TodayUtc();
+
+  for (const pin of PIN_M11.rss_checks) {
+    const res = await fetch(pin.url, {
+      headers: { "User-Agent": UA, Accept: "application/rss+xml, application/xml, text/xml" },
+      signal: AbortSignal.timeout(M11_TIMEOUT_MS),
+    });
+    const buf = Buffer.from(await res.arrayBuffer());
+    const xml = buf.toString("utf8");
+    const ctype = res.headers.get("content-type") || "";
+    const sha = m11Sha256(buf);
+    const parsed = parseRssFeed(xml);
+    observed.rss[pin.id] = {
+      status: res.status,
+      contentType: ctype,
+      sha256: sha,
+      items: parsed.items,
+      newest_pubDate: parsed.newest,
+      guids: parsed.guids,
+    };
+    if (res.status !== (pin.expected_http_status ?? 200)) {
+      report.ok = false;
+      report.failures.push(`M11: ${pin.id} HTTP ${res.status}`);
+    }
+    if (!/application\/rss\+xml/i.test(ctype)) {
+      report.ok = false;
+      report.failures.push(`M11: ${pin.id} content-type ${ctype}`);
+    }
+    if (sha !== pin.baseline_sha256) {
+      report.ok = false;
+      report.failures.push(`M11: ${pin.id} SHA-256 ${sha} !== ${pin.baseline_sha256}`);
+    }
+    if (parsed.items !== pin.baseline_items) {
+      report.ok = false;
+      report.failures.push(
+        `M11: ${pin.id} item count ${parsed.items} !== ${pin.baseline_items}`,
+      );
+    }
+    const expectedNewest = pin.baseline_newest_pubDate ?? null;
+    if ((parsed.newest ?? null) !== expectedNewest) {
+      report.ok = false;
+      report.failures.push(
+        `M11: ${pin.id} newest pubDate ${parsed.newest} !== ${expectedNewest}`,
+      );
+    }
+    const expectedGuids = pin.baseline_guids || [];
+    if (JSON.stringify(parsed.guids) !== JSON.stringify(expectedGuids)) {
+      report.ok = false;
+      report.failures.push(`M11: ${pin.id} guid list changed`);
+    }
+  }
+
+  const bundleRes = await fetch(M11_BUNDLE_URL, {
+    headers: { "User-Agent": UA },
+    signal: AbortSignal.timeout(M11_TIMEOUT_MS),
+  });
+  if (!bundleRes.ok) {
+    throw new Error(`SOURCE_UNREACHABLE: M11 SMCS bundle HTTP ${bundleRes.status}`);
+  }
+  const bundleBuf = Buffer.from(await bundleRes.arrayBuffer());
+  const bundleSha = m11Sha256(bundleBuf);
+  const bundleJs = bundleBuf.toString("utf8");
+  observed.bundle = { status: bundleRes.status, sha256: bundleSha, url: M11_BUNDLE_URL };
+  if (PIN_M11.bundle?.sha256 && bundleSha !== PIN_M11.bundle.sha256) {
+    report.warnings.push(
+      `M11: SMCS bundle SHA-256 ${bundleSha} !== pin ${PIN_M11.bundle.sha256} (key still read at runtime)`,
+    );
+  }
+  const apiKey = extractNandoApiKey(bundleJs);
+  if (!apiKey) {
+    report.ok = false;
+    report.failures.push(
+      "M11: could not read defaultCSApiKeys.nando from SMCS bundle; RSS checks still apply",
+    );
+    report.observed.module11 = observed;
+    return;
+  }
+
+  for (const pin of PIN_M11.json_checks) {
+    const live = await smcsFetchAll(apiKey, pin.legislation_id);
+    const published = publishedSet(live.docs, today);
+    const byType = {};
+    for (const d of published) {
+      const t = d.bodyTypeAbbr || "unknown";
+      byType[t] = (byType[t] || 0) + 1;
+    }
+    const fp = fingerprintPublished(published);
+    observed.json[pin.id] = {
+      httpStatuses: live.httpStatuses,
+      pages: live.pages,
+      totalResults: live.totalResults,
+      fetched: live.fetched,
+      uniqueCsId: live.uniqueCsId,
+      published: published.length,
+      byType,
+      fingerprint: fp,
+    };
+    if (live.fetched !== live.uniqueCsId || live.uniqueCsId !== live.totalResults) {
+      report.ok = false;
+      report.failures.push(
+        `M11: ${pin.id} pagination fault fetched=${live.fetched} unique_csId=${live.uniqueCsId} totalResults=${live.totalResults}`,
+      );
+    }
+    if (live.totalResults !== pin.baseline_total_notification_records) {
+      report.ok = false;
+      report.failures.push(
+        `M11: ${pin.id} total records ${live.totalResults} !== ${pin.baseline_total_notification_records}`,
+      );
+    }
+    if (published.length !== pin.baseline_published_count) {
+      report.ok = false;
+      report.failures.push(
+        `M11: ${pin.id} published ${published.length} !== ${pin.baseline_published_count}`,
+      );
+    }
+    const expectedTypes = pin.baseline_by_body_type || {};
+    const typeKeys = new Set([...Object.keys(expectedTypes), ...Object.keys(byType)]);
+    for (const t of typeKeys) {
+      if ((byType[t] || 0) !== (expectedTypes[t] || 0)) {
+        report.ok = false;
+        report.failures.push(
+          `M11: ${pin.id} body type ${t} ${byType[t] || 0} !== ${expectedTypes[t] || 0}`,
+        );
+      }
+    }
+    if (fp !== pin.baseline_fingerprint_sha256) {
+      report.ok = false;
+      report.failures.push(
+        `M11: ${pin.id} fingerprint ${fp} !== ${pin.baseline_fingerprint_sha256}`,
+      );
+    }
+    if (
+      (pin.legislation_id === 168380 || pin.legislation_id === 167953) &&
+      published.length > 0
+    ) {
+      report.ok = false;
+      report.failures.push(
+        `M11: ${pin.id} first-notification event: published_count ${published.length} > 0`,
+      );
+    }
+    if (pin.baseline_published_count === 0 && fp !== M11_EMPTY_FP) {
+      report.ok = false;
+      report.failures.push(`M11: ${pin.id} empty-set fingerprint mismatch`);
+    }
+  }
+
+  report.warnings.push(
+    "M11 INFO: PDF_LIST is not hashed (Creation Date changes daily). RSS SHA-256 + SMCS published-set fingerprints are the change signals.",
+  );
+  report.observed.module11 = observed;
+}
+
 async function main() {
   const report = {
     checkedAt: new Date().toISOString(),
     endpoint: SPARQL,
-    pin: { module1: PIN_M1, module2: PIN_M2, module3: PIN_M3, module4: PIN_M4, module5: PIN_M5, module6: PIN_M6, module7: PIN_M7, module8: PIN_M8, module9: PIN_M9, module10: PIN_M10 },
+    pin: { module1: PIN_M1, module2: PIN_M2, module3: PIN_M3, module4: PIN_M4, module5: PIN_M5, module6: PIN_M6, module7: PIN_M7, module8: PIN_M8, module9: PIN_M9, module10: PIN_M10, module11: { rss: PIN_M11.rss_checks.map((c) => c.id), json: PIN_M11.json_checks.map((c) => c.id) } },
     observed: {},
     ok: true,
     warnings: [],
@@ -2506,6 +2832,8 @@ async function main() {
     await checkModule9(report);
     process.stderr.write("check-sources: module 10…\n");
     await checkModule10(report);
+    process.stderr.write("check-sources: module 11…\n");
+    await checkModule11(report);
     process.stderr.write("check-sources: done\n");
   } catch (err) {
     const msg = String(err);

@@ -96,7 +96,7 @@ async function runSuite(call, label) {
   expect(init.json?.result?.protocolVersion === "2025-03-26", `${label} initialize protocolVersion`);
   expect(init.json?.result?.capabilities?.tools, `${label} initialize tools capability`);
   expect(init.json?.result?.serverInfo?.name === "techcodex", `${label} initialize serverInfo`);
-  expect(init.json?.result?.serverInfo?.version === "0.4.0", `${label} initialize serverInfo.version`, init.json?.result?.serverInfo?.version);
+  expect(init.json?.result?.serverInfo?.version === "0.5.0", `${label} initialize serverInfo.version`, init.json?.result?.serverInfo?.version);
   console.log("initialize result:", JSON.stringify(init.json?.result, null, 2));
 
   const noted = await call({ jsonrpc: "2.0", method: "notifications/initialized", params: {} });
@@ -141,8 +141,8 @@ async function runSuite(call, label) {
   }));
   const moduleData = toolPayload(modules.json?.result);
   expect(!modules.json?.result?.isError, `${label} list_modules not isError`);
-  expect(moduleData?.count === 10, `${label} list_modules count`, moduleData?.count);
-  expect(moduleData?.techcodex?.version === "0.4.0", `${label} list_modules techcodex.version`, moduleData?.techcodex?.version);
+  expect(moduleData?.count === 11, `${label} list_modules count`, moduleData?.count);
+  expect(moduleData?.techcodex?.version === "0.5.0", `${label} list_modules techcodex.version`, moduleData?.techcodex?.version);
   const machinery = moduleData?.modules?.find((m) => m.slug === "eu-machinery-regulation-2023-1230");
   expect(machinery?.status === "live", `${label} list_modules machinery live`);
   expect(machinery?.celex === "32023R1230", `${label} list_modules CELEX`, machinery?.celex);
@@ -233,6 +233,10 @@ async function runSuite(call, label) {
     dataAct?.consolidationId,
   );
   expect(dataAct?.effectiveDate === "2024-01-11", `${label} list_modules data-act effectiveDate`);
+  const nando = moduleData?.modules?.find((m) => m.slug === "eu-nando-notified-bodies");
+  expect(nando?.status === "live", `${label} list_modules nando live`);
+  expect(nando?.id === "eu-nando-notified-bodies", `${label} list_modules nando id`);
+  expect(nando?.lastVerified === "2026-12-27", `${label} list_modules nando lastVerified`);
   console.log("list_modules:", JSON.stringify({
     count: moduleData?.count,
     modules: moduleData?.modules?.map((m) => ({
@@ -1687,6 +1691,84 @@ async function runSuite(call, label) {
   }));
   expect(toolPayload(m10SearchBlack.json?.result)?.count >= 1, `${label} search_codex Art. 13 blacklist`);
 
+  const m11Slug = "eu-nando-notified-bodies";
+  const m11Mod = await call(rpc("tools/call", {
+    name: "get_module",
+    arguments: { module: m11Slug },
+  }));
+  const m11ModData = toolPayload(m11Mod.json?.result);
+  expect(!m11Mod.json?.result?.isError, `${label} get_module nando not isError`);
+  expect(m11ModData?.module?.slug === m11Slug, `${label} get_module nando slug`);
+  expect(m11ModData?.module?.status === "live", `${label} get_module nando live`);
+  expect(m11ModData?.module?.nando?.notifications === 517, `${label} get_module nando 517 notifications`, m11ModData?.module?.nando);
+  expect(m11ModData?.module?.nando?.organisations === 412, `${label} get_module nando 412 organisations`);
+  expect(m11ModData?.module?.nando?.nbNumbers === 313, `${label} get_module nando 313 NB numbers`);
+  expect(m11ModData?.module?.nando?.machineryRegulation === 60, `${label} get_module nando 60 machinery`);
+  expect(m11ModData?.module?.nando?.ped === 370, `${label} get_module nando 370 PED`);
+  expect(m11ModData?.module?.nando?.atex === 81, `${label} get_module nando 81 ATEX`);
+  expect(m11ModData?.module?.nando?.batteries === 6, `${label} get_module nando 6 batteries`);
+  expect(m11ModData?.module?.nando?.aiAct === 0, `${label} get_module nando 0 AI Act`);
+  expect(m11ModData?.module?.nando?.cra === 0, `${label} get_module nando 0 CRA`);
+  expect(m11ModData?.module?.nando?.machineryDirective === 151, `${label} get_module nando 151 MD`);
+  expect(m11ModData?.module?.nando?.nlOrganisations === 21, `${label} get_module nando 21 NL orgs`);
+  expect(m11ModData?.module?.nando?.nlNotifications === 22, `${label} get_module nando 22 NL notifications`);
+  const m11Sections = (m11ModData?.module?.sections ?? []).map((s) => s.slug);
+  expect(
+    ["overview", "machinery-2023-1230", "ped-2014-68-eu", "atex-2014-34-eu", "batteries-2023-1542", "ai-act-2024-1689", "cra-2024-2847", "nl-notified-bodies"].every((s) => m11Sections.includes(s)),
+    `${label} get_module nando sections`,
+    m11Sections,
+  );
+
+  const m11Bat = await call(rpc("tools/call", {
+    name: "get_section",
+    arguments: { module: m11Slug, section: "batteries-2023-1542" },
+  }));
+  const m11BatData = toolPayload(m11Bat.json?.result);
+  expect(!m11Bat.json?.result?.isError, `${label} get_section batteries-2023-1542 not isError`);
+  expect((m11BatData?.items ?? []).length === 6, `${label} get_section batteries-2023-1542 6 items`, m11BatData?.items?.length);
+  const m11BatBlob = JSON.stringify(m11BatData);
+  expect(m11BatBlob.includes("0402"), `${label} get_section batteries includes NB 0402`);
+  expect(m11BatBlob.includes("RISE"), `${label} get_section batteries includes RISE`);
+
+  const m11Ai = await call(rpc("tools/call", {
+    name: "get_section",
+    arguments: { module: m11Slug, section: "ai-act-2024-1689" },
+  }));
+  const m11AiData = toolPayload(m11Ai.json?.result);
+  expect(!m11Ai.json?.result?.isError, `${label} get_section ai-act-2024-1689 not isError`);
+  expect((m11AiData?.items ?? []).length === 0, `${label} get_section ai-act-2024-1689 0 items`, m11AiData?.items?.length);
+  const m11AiBlob = JSON.stringify(m11AiData);
+  expect(m11AiBlob.includes("No entries found"), `${label} get_section ai-act live-tracking No entries found`);
+  expect(m11AiBlob.includes("first notification") || m11AiBlob.includes("Tracked explicitly"), `${label} get_section ai-act live-tracking note`);
+
+  for (const slug of ["overview", "machinery-2023-1230", "ped-2014-68-eu", "atex-2014-34-eu", "cra-2024-2847", "nl-notified-bodies"]) {
+    const sec = await call(rpc("tools/call", {
+      name: "get_section",
+      arguments: { module: m11Slug, section: slug },
+    }));
+    expect(!sec.json?.result?.isError, `${label} get_section ${slug} not isError`);
+  }
+
+  const m11Search0402 = await call(rpc("tools/call", {
+    name: "search_codex",
+    arguments: { query: "0402", limit: 20 },
+  }));
+  const m11Search0402Data = toolPayload(m11Search0402.json?.result);
+  expect(m11Search0402Data?.count >= 1, `${label} search_codex 0402`, m11Search0402Data?.count);
+  expect(m11Search0402Data?.hits?.some((h) => h.module?.slug === m11Slug), `${label} search_codex 0402 hits NANDO`);
+
+  const m11Search1339 = await call(rpc("tools/call", {
+    name: "search_codex",
+    arguments: { query: "1339", limit: 20 },
+  }));
+  const m11Search1339Data = toolPayload(m11Search1339.json?.result);
+  expect(m11Search1339Data?.count >= 1, `${label} search_codex 1339`, m11Search1339Data?.count);
+  expect(m11Search1339Data?.hits?.some((h) => h.module?.slug === m11Slug), `${label} search_codex 1339 hits NANDO`);
+  expect(
+    JSON.stringify(m11Search1339Data).includes("Schupfer") || JSON.stringify(m11Search1339Data).includes("1339"),
+    `${label} search_codex 1339 snippet`,
+  );
+
   const badJson = await call("{not-json");
   expect(badJson.json?.error?.code === -32700, `${label} malformed JSON -32700`, badJson.json?.error);
 
@@ -1757,7 +1839,7 @@ async function checkWellKnownAndJson404(base) {
   expect(wellJson?.transport === "streamable-http", "well-known transport");
   expect(wellJson?.protocol === "JSON-RPC 2.0" || wellJson?.protocolVersion, "well-known protocol");
   expect(wellJson?.auth === false, "well-known auth");
-  expect(wellJson?.version === "0.4.0", "well-known version 0.4.0", wellJson?.version);
+  expect(wellJson?.version === "0.5.0", "well-known version 0.5.0", wellJson?.version);
   const tools = wellJson?.tools ?? [];
   expect(
     ["list_modules", "get_module", "get_section", "search_codex", "get_article", "get_definition", "lookup_classification", "lookup_substance"].every((n) => tools.includes(n)),
@@ -1834,7 +1916,24 @@ async function main() {
     !pagesCode.includes("any digital representation of acts, facts or information and any compilation of such acts, facts or information, including in the form of sound, visual or audio-visual recording"),
     "Worker bundle must not inline Module 10 source.json (Data Act Art. 2(1))",
   );
+  expect(
+    !pagesCode.includes("Ridlerstraße 65"),
+    "Worker bundle must not inline Module 11 NANDO addresses",
+  );
+  expect(
+    !pagesCode.includes("03ade9e655a276482740268117c77589013dc174"),
+    "Worker bundle must not inline Module 11 NANDO csId blobs",
+  );
   expect(!/\bfrom\s*["']node:fs["']/.test(pagesCode), "Worker bundle has no node:fs");
+  expect(
+    !/\bnode:fs\b/.test(pagesCode),
+    "Worker bundle has zero node:fs",
+  );
+  expect(
+    sizes.pagesGzipBytes < 620 * 1024,
+    "Worker gzip well under 620 KiB",
+    `${gzipKiB} KiB`,
+  );
 
   const mod = await loadMcpHandler();
   const handler = mod.handleMcpRequest;
@@ -1857,7 +1956,7 @@ async function main() {
   expect(getJson.tools.includes("get_article") && getJson.tools.includes("get_definition"), "GET discovery deep-dive tools");
   expect(getJson.tools.includes("lookup_classification"), "GET discovery lookup_classification");
   expect(getJson.tools.includes("lookup_substance"), "GET discovery lookup_substance");
-  expect(getJson.version === "0.4.0", "GET discovery version 0.4.0", getJson.version);
+  expect(getJson.version === "0.5.0", "GET discovery version 0.5.0", getJson.version);
 
   const opt = await handler(new Request("https://techcodex.org/mcp", { method: "OPTIONS" }));
   expect(opt.status === 204, "OPTIONS /mcp 204");
