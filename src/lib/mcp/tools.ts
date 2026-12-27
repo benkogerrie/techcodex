@@ -43,6 +43,16 @@ import {
   findDefinition as findBatteryDefinition,
   definitionUrls as batteryDefinitionUrls,
 } from "../../data/battery/source";
+import {
+  NIS2_CONSOLIDATION_ID,
+  NIS2_EURLEX_CONSOLIDATED,
+  NIS2_SLUG,
+  nis2SourceRef,
+} from "../../data/nis2/meta";
+import {
+  findDefinition as findNis2Definition,
+  definitionUrls as nis2DefinitionUrls,
+} from "../../data/nis2/source";
 import { SITE } from "../../data/site";
 import { articleToJson, isLive, moduleToJson, plannedToJson, sectionToJson } from "../markdown";
 import type { ModuleDoc, PlannedModule, SectionDoc } from "../types";
@@ -509,11 +519,49 @@ function getDefinition(args: Record<string, unknown>): ToolOutcome {
       },
     };
   }
+  if (resolved.slug === NIS2_SLUG) {
+    const def = findNis2Definition(defKey);
+    if (!def) {
+      return {
+        ok: false,
+        error: {
+          code: "not_found",
+          message: `Unknown Article 6 definition: ${defKey}`,
+          data: { module: resolved.slug, definition: defKey },
+        },
+      };
+    }
+    const urls = nis2DefinitionUrls(def);
+    const source = nis2SourceRef();
+    return {
+      ok: true,
+      data: {
+        techcodex: { version: SITE.version, disclaimer: SITE.disclaimer },
+        module: { id: resolved.id, slug: resolved.slug, title: resolved.title },
+        definition: {
+          number: def.number,
+          label: def.label,
+          term: def.term,
+          citation: `Article 6, point ${def.label}`,
+          verbatim: def.text,
+          origin: def.origin,
+          slug: urls.fragment,
+        },
+        consolidationId: NIS2_CONSOLIDATION_ID,
+        officialSource: source,
+        eurlex: NIS2_EURLEX_CONSOLIDATED,
+        canonical: urls.canonical,
+        html: urls.html,
+        md: urls.md,
+        json: urls.json,
+      },
+    };
+  }
   return {
     ok: false,
     error: {
       code: "not_found",
-      message: `No Article 3 definitions are published for module: ${resolved.slug}`,
+      message: `No Article 3 or Article 6 definitions are published for module: ${resolved.slug}`,
       data: { module: resolved.slug },
     },
   };
@@ -758,7 +806,7 @@ export const TOOLS: McpTool[] = [
   {
     name: "search_codex",
     description:
-      "Keyword search across live modules, including the Machinery Regulation (59 articles, 38 Article 3 definitions, Annex I), the EU AI Act (70 Article 3 definitions, Art. 5, Annex I/III, GPAI Arts. 51–56, timeline), the EU Cyber Resilience Act (51 Article 3 definitions, Annex I/III/IV, Arts. 13/14/24, timeline), the EU Battery Regulation (68 Article 3(1) definitions, Annex I including hexavalent chromium, Art. 8, Art. 59–60, Annex XII, Digital Battery Passport Annex XIII, timeline), NACE Rev. 2.1 codes and correspondence, and REACH SVHC / EU OEL records (substance name, CAS, EC). Returns ranked hits with snippets and exact source references from the published datasets only. For CN/HS/CPA code lookup use lookup_classification. For exact CAS/EC substance lookup use lookup_substance.",
+      "Keyword search across live modules, including the Machinery Regulation (59 articles, 38 Article 3 definitions, Annex I), the EU AI Act (70 Article 3 definitions, Art. 5, Annex I/III, GPAI Arts. 51–56, timeline), the EU Cyber Resilience Act (51 Article 3 definitions, Annex I/III/IV, Arts. 13/14/24, timeline), the EU Battery Regulation (68 Article 3(1) definitions, Annex I including hexavalent chromium, Art. 8, Art. 59–60, Annex XII, Digital Battery Passport Annex XIII, timeline), the EU NIS2 Directive (41 Article 6 definitions, Annex I/II sectors, Art. 21/23/34, Implementing Regulation 32024R2690), NACE Rev. 2.1 codes and correspondence, and REACH SVHC / EU OEL records (substance name, CAS, EC). Returns ranked hits with snippets and exact source references from the published datasets only. For CN/HS/CPA code lookup use lookup_classification. For exact CAS/EC substance lookup use lookup_substance.",
     inputSchema: {
       type: "object",
       additionalProperties: false,
@@ -808,7 +856,7 @@ export const TOOLS: McpTool[] = [
   {
     name: "get_definition",
     description:
-      "Return one verified Article 3 definition by number, term, or slug from a live module that publishes definitions (Machinery Regulation 2023/1230: 38 definitions; EU AI Act 2024/1689: 70 definitions including (14a) SME and (14b) SMC; EU Cyber Resilience Act 2024/2847: 51 definitions; EU Battery Regulation 2023/1542: 68 Article 3(1) definitions). Includes exact definition text, citation, consolidation ID, official EUR-Lex link, and canonical TechCodex URLs.",
+      "Return one verified definition by number, term, or slug from a live module that publishes definitions (Machinery Regulation 2023/1230: 38 Article 3 definitions; EU AI Act 2024/1689: 70 Article 3 definitions including (14a) SME and (14b) SMC; EU Cyber Resilience Act 2024/2847: 51 Article 3 definitions; EU Battery Regulation 2023/1542: 68 Article 3(1) definitions; EU NIS2 Directive 2022/2555: 41 Article 6 definitions). Includes exact definition text, citation, consolidation ID, official EUR-Lex link, and canonical TechCodex URLs.",
     inputSchema: {
       type: "object",
       additionalProperties: false,

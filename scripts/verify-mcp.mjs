@@ -87,7 +87,7 @@ async function runSuite(call, label) {
   expect(init.json?.result?.protocolVersion === "2025-03-26", `${label} initialize protocolVersion`);
   expect(init.json?.result?.capabilities?.tools, `${label} initialize tools capability`);
   expect(init.json?.result?.serverInfo?.name === "techcodex", `${label} initialize serverInfo`);
-  expect(init.json?.result?.serverInfo?.version === "0.2.0", `${label} initialize serverInfo.version`, init.json?.result?.serverInfo?.version);
+  expect(init.json?.result?.serverInfo?.version === "0.2.1", `${label} initialize serverInfo.version`, init.json?.result?.serverInfo?.version);
   console.log("initialize result:", JSON.stringify(init.json?.result, null, 2));
 
   const noted = await call({ jsonrpc: "2.0", method: "notifications/initialized", params: {} });
@@ -128,8 +128,8 @@ async function runSuite(call, label) {
   }));
   const moduleData = toolPayload(modules.json?.result);
   expect(!modules.json?.result?.isError, `${label} list_modules not isError`);
-  expect(moduleData?.count === 6, `${label} list_modules count`, moduleData?.count);
-  expect(moduleData?.techcodex?.version === "0.2.0", `${label} list_modules techcodex.version`, moduleData?.techcodex?.version);
+  expect(moduleData?.count === 7, `${label} list_modules count`, moduleData?.count);
+  expect(moduleData?.techcodex?.version === "0.2.1", `${label} list_modules techcodex.version`, moduleData?.techcodex?.version);
   const machinery = moduleData?.modules?.find((m) => m.slug === "eu-machinery-regulation-2023-1230");
   expect(machinery?.status === "live", `${label} list_modules machinery live`);
   expect(machinery?.celex === "32023R1230", `${label} list_modules CELEX`, machinery?.celex);
@@ -180,6 +180,16 @@ async function runSuite(call, label) {
     battery?.consolidationId,
   );
   expect(battery?.effectiveDate === "2024-02-18", `${label} list_modules battery effectiveDate`);
+  const nis2 = moduleData?.modules?.find((m) => m.slug === "eu-nis2-directive-2022-2555");
+  expect(nis2?.status === "live", `${label} list_modules nis2 live`);
+  expect(nis2?.id === "eu-nis2-directive-2022-2555", `${label} list_modules nis2 id`);
+  expect(nis2?.celex === "32022L2555", `${label} list_modules nis2 celex`, nis2?.celex);
+  expect(
+    nis2?.consolidationId === "02022L2555-20221227",
+    `${label} list_modules nis2 consolidation`,
+    nis2?.consolidationId,
+  );
+  expect(nis2?.effectiveDate === "2024-10-18", `${label} list_modules nis2 effectiveDate`);
   console.log("list_modules:", JSON.stringify({
     count: moduleData?.count,
     modules: moduleData?.modules?.map((m) => ({
@@ -932,6 +942,133 @@ async function runSuite(call, label) {
   const batSearchDdData = toolPayload(batSearchDd.json?.result);
   expect(batSearchDdData?.count >= 1, `${label} search_codex 18 August 2027`, batSearchDdData?.count);
 
+  const nis2Mod = await call(rpc("tools/call", {
+    name: "get_module",
+    arguments: { module: "eu-nis2-directive-2022-2555" },
+  }));
+  const nis2ModData = toolPayload(nis2Mod.json?.result);
+  expect(!nis2Mod.json?.result?.isError, `${label} get_module nis2 not isError`);
+  expect(nis2ModData?.module?.slug === "eu-nis2-directive-2022-2555", `${label} get_module nis2 slug`);
+  expect(nis2ModData?.module?.status === "live", `${label} get_module nis2 live`);
+  expect(nis2ModData?.module?.nis2?.definitions === 41, `${label} get_module nis2 41 definitions`, nis2ModData?.module?.nis2);
+  expect(nis2ModData?.module?.nis2?.timelineEntries === 28, `${label} get_module nis2 28 timeline`);
+  expect(nis2ModData?.module?.nis2?.relativeDeadlines === 14, `${label} get_module nis2 14 relative deadlines`);
+  expect(nis2ModData?.module?.nis2?.annexISectors === 11, `${label} get_module nis2 Annex I 11 sectors`);
+  expect(nis2ModData?.module?.nis2?.annexIRows === 48, `${label} get_module nis2 Annex I 48 rows`);
+  expect(nis2ModData?.module?.nis2?.annexIEntityTypes === 53, `${label} get_module nis2 Annex I 53 entity types`);
+  expect(nis2ModData?.module?.nis2?.annexIISectors === 7, `${label} get_module nis2 Annex II 7 sectors`);
+  expect(nis2ModData?.module?.nis2?.annexIIRows === 14, `${label} get_module nis2 Annex II 14 rows`);
+  expect(nis2ModData?.module?.nis2?.annexIIEntityTypes === 14, `${label} get_module nis2 Annex II 14 entity types`);
+  expect(nis2ModData?.module?.nis2?.article21Measures === 10, `${label} get_module nis2 Art. 21 10 measures`);
+  expect(nis2ModData?.module?.nis2?.implementingRegulation === "32024R2690", `${label} get_module nis2 32024R2690`);
+  expect(nis2ModData?.module?.nis2?.amendingActs === 0, `${label} get_module nis2 0 amending acts`);
+  expect(nis2ModData?.module?.consolidationId === "02022L2555-20221227", `${label} get_module nis2 consolidationId`);
+  const nis2Sections = (nis2ModData?.module?.sections ?? []).map((s) => s.slug);
+  expect(
+    ["overview", "timeline", "scope-entities", "annex-i-sectors", "annex-ii-sectors", "definitions", "risk-management-reporting", "enforcement-fines"].every((s) => nis2Sections.includes(s)),
+    `${label} get_module nis2 sections`,
+    nis2Sections,
+  );
+
+  const nis2DefsSec = await call(rpc("tools/call", {
+    name: "get_section",
+    arguments: { module: "eu-nis2-directive-2022-2555", section: "definitions" },
+  }));
+  const nis2DefsSecData = toolPayload(nis2DefsSec.json?.result);
+  expect(!nis2DefsSec.json?.result?.isError, `${label} get_section nis2 definitions not isError`);
+  expect(nis2DefsSecData?.items?.length === 41, `${label} get_section nis2 41 definitions`, nis2DefsSecData?.items?.length);
+
+  const nis2TlSec = await call(rpc("tools/call", {
+    name: "get_section",
+    arguments: { module: "eu-nis2-directive-2022-2555", section: "timeline" },
+  }));
+  const nis2TlSecData = toolPayload(nis2TlSec.json?.result);
+  expect(nis2TlSecData?.items?.length === 28, `${label} get_section nis2 28 timeline`, nis2TlSecData?.items?.length);
+  const nis2TlBlob = JSON.stringify(nis2TlSecData);
+  expect(nis2TlBlob.includes("2024-10-18"), `${label} get_section nis2 timeline 2024-10-18`);
+
+  const nis2Ann1Sec = await call(rpc("tools/call", {
+    name: "get_section",
+    arguments: { module: "eu-nis2-directive-2022-2555", section: "annex-i-sectors" },
+  }));
+  const nis2Ann1Data = toolPayload(nis2Ann1Sec.json?.result);
+  expect(nis2Ann1Data?.items?.length === 53, `${label} get_section nis2 Annex I 53 entities`, nis2Ann1Data?.items?.length);
+
+  const nis2Ann2Sec = await call(rpc("tools/call", {
+    name: "get_section",
+    arguments: { module: "eu-nis2-directive-2022-2555", section: "annex-ii-sectors" },
+  }));
+  const nis2Ann2Data = toolPayload(nis2Ann2Sec.json?.result);
+  expect(nis2Ann2Data?.items?.length === 14, `${label} get_section nis2 Annex II 14 entities`, nis2Ann2Data?.items?.length);
+
+  const nis2RiskSec = await call(rpc("tools/call", {
+    name: "get_section",
+    arguments: { module: "eu-nis2-directive-2022-2555", section: "risk-management-reporting" },
+  }));
+  const nis2RiskData = toolPayload(nis2RiskSec.json?.result);
+  const nis2RiskBlob = JSON.stringify(nis2RiskData);
+  expect(nis2RiskBlob.includes("32024R2690"), `${label} get_section nis2 32024R2690`);
+  const nis2Art21 = (nis2RiskData?.items ?? []).filter((it) => it.part === "art-21");
+  expect(nis2Art21.length === 10, `${label} get_section nis2 Art. 21 10 measures`, nis2Art21.length);
+
+  const nis2FinesSec = await call(rpc("tools/call", {
+    name: "get_section",
+    arguments: { module: "eu-nis2-directive-2022-2555", section: "enforcement-fines" },
+  }));
+  const nis2FinesBlob = JSON.stringify(toolPayload(nis2FinesSec.json?.result));
+  expect(nis2FinesBlob.includes("EUR 10 000 000") && nis2FinesBlob.includes("2 %"), `${label} get_section nis2 Art. 34 essential fine`);
+  expect(nis2FinesBlob.includes("EUR 7 000 000") && nis2FinesBlob.includes("1,4 %"), `${label} get_section nis2 Art. 34 important fine`);
+
+  const nis2Def1 = await call(rpc("tools/call", {
+    name: "get_definition",
+    arguments: { module: "eu-nis2-directive-2022-2555", definition: "1" },
+  }));
+  const nis2Def1Data = toolPayload(nis2Def1.json?.result);
+  expect(!nis2Def1.json?.result?.isError, `${label} get_definition nis2 1 not isError`);
+  expect(nis2Def1Data?.definition?.term === "network and information system", `${label} get_definition nis2 1 term`);
+  expect(typeof nis2Def1Data?.definition?.verbatim === "string" && nis2Def1Data.definition.verbatim.includes("electronic communications network"), `${label} get_definition nis2 1 verbatim`);
+  expect(nis2Def1Data?.consolidationId === "02022L2555-20221227", `${label} get_definition nis2 1 consolidation`);
+  expect(String(nis2Def1Data?.officialSource?.url || "").includes("02022L2555-20221227"), `${label} get_definition nis2 1 EUR-Lex`);
+  expect(nis2Def1Data?.definition?.citation?.includes("Article 6"), `${label} get_definition nis2 1 citation Art. 6`);
+
+  const nis2DefDns = await call(rpc("tools/call", {
+    name: "get_definition",
+    arguments: { module: "eu-nis2-directive-2022-2555", definition: "DNS" },
+  }));
+  expect(toolPayload(nis2DefDns.json?.result)?.definition?.number === "19", `${label} get_definition nis2 DNS alias`);
+
+  const nis2DefMsp = await call(rpc("tools/call", {
+    name: "get_definition",
+    arguments: { module: "eu-nis2-directive-2022-2555", definition: "MSP" },
+  }));
+  expect(toolPayload(nis2DefMsp.json?.result)?.definition?.number === "39", `${label} get_definition nis2 MSP alias`);
+
+  const nis2Def41 = await call(rpc("tools/call", {
+    name: "get_definition",
+    arguments: { module: "eu-nis2-directive-2022-2555", definition: "41" },
+  }));
+  expect(toolPayload(nis2Def41.json?.result)?.definition?.term === "research organisation", `${label} get_definition nis2 41`);
+
+  const nis2Search = await call(rpc("tools/call", {
+    name: "search_codex",
+    arguments: { query: "32024R2690", module: "eu-nis2-directive-2022-2555", limit: 8 },
+  }));
+  const nis2SearchData = toolPayload(nis2Search.json?.result);
+  expect(nis2SearchData?.count >= 1, `${label} search_codex 32024R2690`, nis2SearchData?.count);
+  expect(nis2SearchData?.hits?.some((h) => h.module?.slug === "eu-nis2-directive-2022-2555"), `${label} search_codex hits Module 7`);
+
+  const nis2SearchFine = await call(rpc("tools/call", {
+    name: "search_codex",
+    arguments: { query: "EUR 10 000 000", module: "eu-nis2-directive-2022-2555", limit: 8 },
+  }));
+  expect(toolPayload(nis2SearchFine.json?.result)?.count >= 1, `${label} search_codex EUR 10 000 000`);
+
+  const nis2SearchDns = await call(rpc("tools/call", {
+    name: "search_codex",
+    arguments: { query: "DNS service provider", module: "eu-nis2-directive-2022-2555", limit: 8 },
+  }));
+  expect(toolPayload(nis2SearchDns.json?.result)?.count >= 1, `${label} search_codex DNS service provider`);
+
   const badJson = await call("{not-json");
   expect(badJson.json?.error?.code === -32700, `${label} malformed JSON -32700`, badJson.json?.error);
 
@@ -1002,7 +1139,7 @@ async function checkWellKnownAndJson404(base) {
   expect(wellJson?.transport === "streamable-http", "well-known transport");
   expect(wellJson?.protocol === "JSON-RPC 2.0" || wellJson?.protocolVersion, "well-known protocol");
   expect(wellJson?.auth === false, "well-known auth");
-  expect(wellJson?.version === "0.2.0", "well-known version 0.2.0", wellJson?.version);
+  expect(wellJson?.version === "0.2.1", "well-known version 0.2.1", wellJson?.version);
   const tools = wellJson?.tools ?? [];
   expect(
     ["list_modules", "get_module", "get_section", "search_codex", "get_article", "get_definition", "lookup_classification", "lookup_substance"].every((n) => tools.includes(n)),
@@ -1071,7 +1208,7 @@ async function main() {
   expect(getJson.tools.includes("get_article") && getJson.tools.includes("get_definition"), "GET discovery deep-dive tools");
   expect(getJson.tools.includes("lookup_classification"), "GET discovery lookup_classification");
   expect(getJson.tools.includes("lookup_substance"), "GET discovery lookup_substance");
-  expect(getJson.version === "0.2.0", "GET discovery version 0.2.0", getJson.version);
+  expect(getJson.version === "0.2.1", "GET discovery version 0.2.1", getJson.version);
 
   const opt = await handler(new Request("https://techcodex.org/mcp", { method: "OPTIONS" }));
   expect(opt.status === 204, "OPTIONS /mcp 204");

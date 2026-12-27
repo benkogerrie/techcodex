@@ -613,13 +613,13 @@ async function main() {
     fail("cra article-24.json missing open-source software steward");
   }
 
-  if (catalog.version !== "0.2.0") fail("catalog.json version is not 0.2.0", catalog.version);
+  if (catalog.version !== "0.2.1") fail("catalog.json version is not 0.2.1", catalog.version);
 
   const batterySlug = "eu-battery-regulation-2023-1542";
   const batteryMod = catalog.modules?.find((m) => m.slug === batterySlug);
   if (batteryMod?.status !== "live") fail("catalog battery module is not live", batteryMod?.status);
   const liveCount = (catalog.modules || []).filter((m) => m.status === "live").length;
-  expectCount("catalog live modules", liveCount, 6);
+  expectCount("catalog live modules", liveCount, 7);
 
   const batTl = await jsonAt(`/modules/${batterySlug}/timeline.json`);
   expectCount("battery timeline.json items", batTl?.items?.length, 93);
@@ -685,6 +685,96 @@ async function main() {
   if (!batOverText.includes("eu-cra-2024-2847")) fail("battery overview missing CRA cross-reference");
   for (const celex of ["32024R1781", "32025R1561", "32026R1738", "32026R1770"]) {
     if (!batOverText.includes(celex)) fail(`battery overview missing amending act ${celex}`);
+  }
+
+  const nis2Slug = "eu-nis2-directive-2022-2555";
+  const nis2Mod = catalog.modules?.find((m) => m.slug === nis2Slug);
+  if (nis2Mod?.status !== "live") fail("catalog nis2 module is not live", nis2Mod?.status);
+  if (nis2Mod?.id !== "eu-nis2-directive-2022-2555") fail("catalog nis2 id", nis2Mod?.id);
+
+  const nis2Tl = await jsonAt(`/modules/${nis2Slug}/timeline.json`);
+  expectCount("nis2 timeline.json items", nis2Tl?.items?.length, 28);
+  const nis2TlText = JSON.stringify(nis2Tl);
+  for (const d of ["2024-10-17", "2024-10-18", "2024-11-07", "2025-01-17", "2025-04-17"]) {
+    if (!nis2TlText.includes(d)) fail(`nis2 timeline.json missing ${d}`);
+  }
+  const nis2Over = await jsonAt(`/modules/${nis2Slug}/overview.json`);
+  const nis2OverText = JSON.stringify(nis2Over);
+  if (!nis2OverText.includes("relative")) fail("nis2 overview missing relative deadlines");
+  const nis2RelHits = (nis2TlText.match(/Art\. 23\(4\)/g) || []).length;
+  if (!nis2OverText.includes("14") && nis2RelHits < 1) {
+    fail("nis2 missing relative-deadline coverage");
+  }
+  const nis2HtmlTl = await get(`/modules/${nis2Slug}/timeline`);
+  if (nis2HtmlTl.status !== 200) fail("nis2 timeline HTML", nis2HtmlTl.status);
+  else {
+    const relCount = (nis2HtmlTl.body.match(/Art\. 23\(4\)/g) || []).length;
+    if (!nis2HtmlTl.body.includes("32024R2690 Art. 4") && !nis2HtmlTl.body.includes("twice within 6 months")) {
+      fail("nis2 timeline HTML missing 14th relative deadline 32024R2690 Art. 4");
+    }
+    if (relCount < 4) fail("nis2 timeline HTML missing Art. 23 relative deadlines", relCount);
+  }
+
+  const nis2Defs = await jsonAt(`/modules/${nis2Slug}/definitions.json`);
+  expectCount("nis2 definitions.json items", nis2Defs?.items?.length, 41);
+  const nis2DefIds = new Set((nis2Defs?.items ?? []).map((it) => it.id));
+  for (const id of ["art-6-1", "art-6-6", "art-6-20", "art-6-21", "art-6-39", "art-6-40", "art-6-41"]) {
+    if (!nis2DefIds.has(id)) fail(`nis2 definitions.json missing ${id}`);
+  }
+
+  const nis2Ann1 = await jsonAt(`/modules/${nis2Slug}/annex-i-sectors.json`);
+  expectCount("nis2 annex-i-sectors.json entity types", nis2Ann1?.items?.length, 53);
+  const nis2Ann1Text = JSON.stringify(nis2Ann1);
+  if (!nis2Ann1Text.includes("eu-nace-rev-2-1-hs-cn")) fail("nis2 annex I missing NACE link");
+  if (!nis2Ann1Text.includes("section C division 21 of NACE Rev. 2")) {
+    fail("nis2 annex I missing NACE Rev. 2 division 21");
+  }
+
+  const nis2Ann2 = await jsonAt(`/modules/${nis2Slug}/annex-ii-sectors.json`);
+  expectCount("nis2 annex-ii-sectors.json entity types", nis2Ann2?.items?.length, 14);
+  const nis2Ann2Text = JSON.stringify(nis2Ann2);
+  if (!nis2Ann2Text.includes("eu-nace-rev-2-1-hs-cn")) fail("nis2 annex II missing NACE link");
+  if (!nis2Ann2Text.includes("eu-reach-svhc-oel")) fail("nis2 annex II missing REACH link");
+  for (const div of ["26", "27", "28", "29", "30"]) {
+    if (!nis2Ann2Text.includes(`section C division ${div} of NACE Rev. 2`)) {
+      fail(`nis2 annex II missing NACE Rev. 2 division ${div}`);
+    }
+  }
+
+  const nis2Scope = await jsonAt(`/modules/${nis2Slug}/scope-entities.json`);
+  const essential = (nis2Scope?.items ?? []).filter((it) => it.part === "essential");
+  const important = (nis2Scope?.items ?? []).filter((it) => it.part === "important");
+  expectCount("nis2 essential entity classes", essential.length, 7);
+  expectCount("nis2 important entity class", important.length, 1);
+
+  const nis2Risk = await jsonAt(`/modules/${nis2Slug}/risk-management-reporting.json`);
+  const art21 = (nis2Risk?.items ?? []).filter((it) => it.part === "art-21");
+  expectCount("nis2 Art. 21 measures", art21.length, 10);
+  const nis2RiskText = JSON.stringify(nis2Risk);
+  if (!nis2RiskText.includes("32024R2690")) fail("nis2 risk-management missing 32024R2690");
+  if (!nis2RiskText.includes("EUR 500 000") && !nis2RiskText.includes("500 000")) {
+    fail("nis2 risk-management missing IR Art. 3 EUR 500 000 threshold");
+  }
+  if (!/24 hours/.test(nis2RiskText) || !/72 hours/.test(nis2RiskText)) {
+    fail("nis2 risk-management missing 24h/72h reporting");
+  }
+
+  const nis2Fines = await jsonAt(`/modules/${nis2Slug}/enforcement-fines.json`);
+  const nis2FinesText = JSON.stringify(nis2Fines);
+  if (!nis2FinesText.includes("EUR 10 000 000") || !nis2FinesText.includes("2 %")) {
+    fail("nis2 enforcement missing essential EUR 10 000 000 / 2 %");
+  }
+  if (!nis2FinesText.includes("EUR 7 000 000") || !nis2FinesText.includes("1,4 %")) {
+    fail("nis2 enforcement missing important EUR 7 000 000 / 1,4 %");
+  }
+
+  if (!nis2OverText.includes("eu-cra-2024-2847")) fail("nis2 overview missing CRA cross-reference");
+  if (!nis2OverText.includes("eu-nace-rev-2-1-hs-cn")) fail("nis2 overview missing NACE cross-reference");
+  if (!nis2OverText.includes("eu-reach-svhc-oel")) fail("nis2 overview missing REACH cross-reference");
+  if (!nis2OverText.includes("02022L2555-20221227")) fail("nis2 overview missing pinned consolidation");
+  if (!nis2OverText.includes("32024R2690")) fail("nis2 overview missing 32024R2690");
+  if (!nis2OverText.includes("Art. 3(43)") && !nis2OverText.includes("CRA Art. 3(43)")) {
+    fail("nis2 overview missing CRA Art. 3(43) cross-reference");
   }
 
   if (catalog.modules?.some((m) => m.status === "planned")) {
@@ -1007,16 +1097,19 @@ async function checkSeoAndDiscoverability(catalog) {
         }
       }
     }
-    if (spec.info?.version !== "0.2.0") fail("openapi.json info.version is not 0.2.0", spec.info?.version);
+    if (spec.info?.version !== "0.2.1") fail("openapi.json info.version is not 0.2.1", spec.info?.version);
     console.log("OK openapi.json schemas, descriptions, 404s");
   }
 
   const llms = await get("/llms.txt");
   if (llms.status !== 200) fail("/llms.txt", llms.status);
   else {
-    if (!llms.body.includes("Version: 0.2.0")) fail("/llms.txt missing Version: 0.2.0");
+    if (!llms.body.includes("Version: 0.2.1")) fail("/llms.txt missing Version: 0.2.1");
     if (!llms.body.includes("eu-battery-regulation-2023-1542")) {
       fail("/llms.txt missing Module 6 slug");
+    }
+    if (!llms.body.includes("eu-nis2-directive-2022-2555")) {
+      fail("/llms.txt missing Module 7 slug");
     }
     const disclaimerHits = llms.body.split("Do not rely on this site as legal advice").length - 1;
     if (disclaimerHits !== 1) {
