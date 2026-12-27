@@ -17,8 +17,11 @@
  *           (URI-based CELLAR consolidation queries; CELEX-literal consolidations are intermittent).
  * Module 7: Directive (EU) 2022/2555 (NIS 2) / 02022L2555-20221227 / Implementing Regulation 32024R2690
  *           (URI-based CELLAR queries from the Module 7 spec; 0 unconsolidated amending acts).
+ * Module 8: Regulation (EU) 2024/1781 (ESPR) / 02024R1781-20240628
+ *           (URI-based CELLAR queries from the Module 8 spec; 0 unconsolidated amending acts).
  */
 import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
 
 const SPARQL = "https://publications.europa.eu/webapi/rdf/sparql";
 const PREFIX = `PREFIX cdm: <http://publications.europa.eu/ontology/cdm#>
@@ -449,6 +452,91 @@ const M7_QUERIES = {
 
 const M7_TIMEOUT_MS = 25000;
 const M7_SHA_TIMEOUT_MS = 60000;
+
+/** Module 8 — URI-based CELLAR checks (spec §10). Pins 02024R1781-20240628. */
+const PIN_M8 = {
+  base_celex: "32024R1781",
+  latest_consolidation: "02024R1781-20240628",
+  pinned_cellar_uri: "http://publications.europa.eu/resource/cellar/78530460-7228-11f0-bf4e-01aa75ed71a1",
+  base_cellar_uri: "http://publications.europa.eu/resource/cellar/66b9f8da-34ea-11ef-b441-01aa75ed71a1",
+  document_date: "2024-06-13",
+  entry_into_force: "2024-07-18",
+  eli: "http://data.europa.eu/eli/reg/2024/1781/oj",
+  amending_acts: [],
+  corrigenda: [
+    "32024R1781R(01)",
+    "32024R1781R(02)",
+    "32024R1781R(03)",
+    "32024R1781R(04)",
+    "32024R1781R(05)",
+  ],
+  corrigenda_with_english: ["32024R1781R(01)", "32024R1781R(02)"],
+  consolidation_cellar_uris: [
+    "http://publications.europa.eu/resource/cellar/434a9dd5-123b-11f1-8870-01aa75ed71a1",
+    "http://publications.europa.eu/resource/cellar/7261420f-7228-11f0-bf4e-01aa75ed71a1",
+    "http://publications.europa.eu/resource/cellar/78530460-7228-11f0-bf4e-01aa75ed71a1",
+    "http://publications.europa.eu/resource/cellar/8bc2dfe0-db0c-11f0-8da2-01aa75ed71a1",
+  ],
+  incorporates: [
+    "32024R1781",
+    "32024R1781R(01)",
+    "32024R1781R(02)",
+    "32024R1781R(03)",
+    "32024R1781R(04)",
+  ],
+  based_on_or_completes: [
+    "32024D2779",
+    "32026R0002",
+    "32026R0296",
+    "32026R1778",
+    "52025DC0187",
+    "52025IP0242",
+    "52025SC0112",
+  ],
+  proposes_to_amend: ["52025PC0504", "52026PC0590", "52026PC1184"],
+  repeals: ["32009L0125"],
+  secondary: {
+    "32026R0002": {
+      document_date: "2026-02-09",
+      eif: ["2026-03-02", "2027-03-02"],
+      eli: "http://data.europa.eu/eli/reg_impl/2026/2/oj",
+    },
+    "32026R0296": {
+      document_date: "2026-02-09",
+      eif: ["2026-05-12", "2026-07-19"],
+      eli: "http://data.europa.eu/eli/reg_del/2026/296/oj",
+    },
+    "32026R1778": {
+      document_date: "2026-07-16",
+      eif: ["2026-08-06"],
+      eli: "http://data.europa.eu/eli/reg_impl/2026/1778/oj",
+    },
+    "32026D1736": {
+      document_date: "2026-07-14",
+      eif: ["2026-07-15"],
+      eli: "http://data.europa.eu/eli/dec_impl/2026/1736/oj",
+    },
+    "32024D2779": {
+      document_date: "2024-10-24",
+      eif: ["2024-11-18"],
+      eli: "http://data.europa.eu/eli/dec/2024/2779/oj",
+    },
+  },
+  secondary_corrigenda: {
+    "32026R0002": [{ celex: "32026R0002R(01)", langs: ["DEU"] }],
+    "32026R0296": [{ celex: "32026R0296R(01)", langs: ["DEU"] }],
+  },
+  pinned_sha256: "6ee45f7ee9c3274cf84c6e557df7ae9209d04d5727db1a9e4ed7271cb504dbd5",
+  cellar_celex_url: "http://publications.europa.eu/resource/celex/02024R1781-20240628",
+};
+
+const M8_QUERIES = Object.fromEntries(
+  Object.entries(
+    JSON.parse(readFileSync(new URL("./pins/m8-sparql.json", import.meta.url), "utf8")),
+  ).map(([key, value]) => [key, typeof value === "string" ? value : value.sparql]),
+);
+const M8_TIMEOUT_MS = 25000;
+const M8_SHA_TIMEOUT_MS = 60000;
 
 function fetchOpts(extra = {}) {
   return {
@@ -1805,11 +1893,370 @@ async function checkModule7(report) {
   }
 }
 
+async function checkModule8(report) {
+  const observed = {
+    base_metadata: null,
+    consolidations: [],
+    consolidation_english: [],
+    versions: [],
+    pinned_ids: [],
+    incorporates: [],
+    english_expression: [],
+    amended_by: [],
+    corrected: [],
+    based_on: [],
+    proposes: [],
+    repeals: [],
+    secondary: {},
+    secondary_corrigenda: {},
+    pinned_sha256: null,
+  };
+
+  let baseMeta;
+  let consolidations;
+  let consolidationEnglish;
+  let versionsByUri;
+  let pinnedIds;
+  let pinnedIncorporates;
+  let englishExpr;
+  let amendedBy;
+  let corrected;
+  let basedOnOrCompletes;
+  let proposesToAmend;
+  let repeals;
+  let meta0002;
+  let meta0296;
+  let meta1778;
+  let meta1736;
+  let meta2779;
+  let corr0002;
+  let corr0296;
+  try {
+    [
+      baseMeta,
+      consolidations,
+      consolidationEnglish,
+      versionsByUri,
+      pinnedIds,
+      pinnedIncorporates,
+      englishExpr,
+      amendedBy,
+      corrected,
+      basedOnOrCompletes,
+      proposesToAmend,
+      repeals,
+      meta0002,
+      meta0296,
+      meta1778,
+      meta1736,
+      meta2779,
+      corr0002,
+      corr0296,
+    ] = await Promise.all([
+      sparqlRaw(M8_QUERIES.base_metadata_32024R1781, { timeoutMs: M8_TIMEOUT_MS }),
+      sparqlRaw(M8_QUERIES.consolidations_32024R1781, { timeoutMs: M8_TIMEOUT_MS }),
+      sparqlRaw(M8_QUERIES.consolidation_english_32024R1781, { timeoutMs: M8_TIMEOUT_MS }),
+      sparqlRaw(M8_QUERIES.consolidation_versions_by_base_uri_32024R1781, { timeoutMs: M8_TIMEOUT_MS }),
+      sparqlRaw(M8_QUERIES.pinned_consolidation_identifiers_by_uri, { timeoutMs: M8_TIMEOUT_MS }),
+      sparqlRaw(M8_QUERIES.pinned_consolidation_incorporates, { timeoutMs: M8_TIMEOUT_MS }),
+      sparqlRaw(M8_QUERIES.pinned_consolidation_english_expression, { timeoutMs: M8_TIMEOUT_MS }),
+      sparqlRaw(M8_QUERIES.amended_by_32024R1781, { timeoutMs: M8_TIMEOUT_MS }),
+      sparqlRaw(M8_QUERIES.corrected_by_with_languages_32024R1781, { timeoutMs: M8_TIMEOUT_MS }),
+      sparqlRaw(M8_QUERIES.based_on_or_completes_32024R1781, { timeoutMs: M8_TIMEOUT_MS }),
+      sparqlRaw(M8_QUERIES.proposes_to_amend_32024R1781, { timeoutMs: M8_TIMEOUT_MS }),
+      sparqlRaw(M8_QUERIES.repeals_32024R1781, { timeoutMs: M8_TIMEOUT_MS }),
+      sparqlRaw(M8_QUERIES.base_metadata_32026R0002, { timeoutMs: M8_TIMEOUT_MS }),
+      sparqlRaw(M8_QUERIES.base_metadata_32026R0296, { timeoutMs: M8_TIMEOUT_MS }),
+      sparqlRaw(M8_QUERIES.base_metadata_32026R1778, { timeoutMs: M8_TIMEOUT_MS }),
+      sparqlRaw(M8_QUERIES.base_metadata_32026D1736, { timeoutMs: M8_TIMEOUT_MS }),
+      sparqlRaw(M8_QUERIES.base_metadata_32024D2779, { timeoutMs: M8_TIMEOUT_MS }),
+      sparqlRaw(M8_QUERIES.corrected_by_with_languages_32026R0002, { timeoutMs: M8_TIMEOUT_MS }),
+      sparqlRaw(M8_QUERIES.corrected_by_with_languages_32026R0296, { timeoutMs: M8_TIMEOUT_MS }),
+    ]);
+  } catch (err) {
+    throw new Error(`SOURCE_UNREACHABLE: Module 8 SPARQL failed: ${String(err)}`);
+  }
+
+  const base = baseMeta[0] || {};
+  observed.base_metadata = base;
+  if (base.celex !== PIN_M8.base_celex) {
+    report.ok = false;
+    report.failures.push(`M8: 32024R1781 CELEX ${base.celex} !== ${PIN_M8.base_celex}`);
+  }
+  if (datePrefix(base.date) !== PIN_M8.document_date) {
+    report.ok = false;
+    report.failures.push(`M8: 32024R1781 document date ${datePrefix(base.date)} !== ${PIN_M8.document_date}`);
+  }
+  if (datePrefix(base.eif) !== PIN_M8.entry_into_force) {
+    report.ok = false;
+    report.failures.push(`M8: 32024R1781 EIF ${datePrefix(base.eif)} !== ${PIN_M8.entry_into_force}`);
+  }
+  if (base.eli !== PIN_M8.eli) {
+    report.ok = false;
+    report.failures.push(`M8: 32024R1781 ELI ${base.eli} !== ${PIN_M8.eli}`);
+  }
+
+  const consUris = [...new Set(consolidations.map((r) => r.c).filter(Boolean))];
+  const consIds = consolidations.map((r) => r.celex).filter(Boolean);
+  observed.consolidations = consolidations;
+  const extraConsUris = consUris.filter((u) => !PIN_M8.consolidation_cellar_uris.includes(u));
+  const missingConsUris = PIN_M8.consolidation_cellar_uris.filter((u) => !consUris.includes(u));
+  if (extraConsUris.length) {
+    report.ok = false;
+    report.failures.push(`M8: consolidations of 32024R1781 not in pin: ${extraConsUris.join(", ")}`);
+  }
+  if (missingConsUris.length) {
+    report.ok = false;
+    report.failures.push(`M8: pinned consolidation URIs missing: ${missingConsUris.join(", ")}`);
+  }
+  if (!consUris.includes(PIN_M8.pinned_cellar_uri)) {
+    report.ok = false;
+    report.failures.push("M8: pinned cellar URI missing from consolidations_32024R1781");
+  }
+  const newerCons = consIds.filter(
+    (id) => /^02024R1781-\d{8}$/.test(id) && id > PIN_M8.latest_consolidation,
+  );
+  if (newerCons.length) {
+    report.ok = false;
+    report.failures.push(
+      `M8: CELEX consolidations newer than ${PIN_M8.latest_consolidation}: ${newerCons.join(", ")}`,
+    );
+  }
+  if (!consIds.includes(PIN_M8.latest_consolidation)) {
+    report.ok = false;
+    report.failures.push(`M8: consolidations missing ${PIN_M8.latest_consolidation}`);
+  }
+
+  const engIds = consolidationEnglish.map((r) => r.celex).filter(Boolean);
+  observed.consolidation_english = consolidationEnglish;
+  if (!engIds.includes(PIN_M8.latest_consolidation)) {
+    report.ok = false;
+    report.failures.push("M8: consolidation_english_32024R1781 missing 02024R1781-20240628 ENG");
+  }
+  const extraEng = engIds.filter((id) => id !== PIN_M8.latest_consolidation);
+  if (extraEng.length) {
+    report.ok = false;
+    report.failures.push(`M8: unexpected English consolidations of 32024R1781: ${extraEng.join(", ")}`);
+  }
+
+  observed.versions = versionsByUri;
+  const versionUris = [...new Set(versionsByUri.map((r) => r.c).filter(Boolean))];
+  if (!versionUris.includes(PIN_M8.pinned_cellar_uri)) {
+    report.ok = false;
+    report.failures.push("M8: consolidation_versions_by_base_uri missing pinned cellar URI");
+  }
+  const extraVersionUris = versionUris.filter((u) => !PIN_M8.consolidation_cellar_uris.includes(u));
+  if (extraVersionUris.length) {
+    report.ok = false;
+    report.failures.push(`M8: extra consolidation version URIs: ${extraVersionUris.join(", ")}`);
+  }
+
+  observed.pinned_ids = pinnedIds.map((r) => r.o);
+  for (const id of [
+    "http://publications.europa.eu/resource/celex/02024R1781-20240628",
+    "http://publications.europa.eu/resource/eli/reg/2024/1781/2024-06-28",
+  ]) {
+    if (!observed.pinned_ids.includes(id)) {
+      report.ok = false;
+      report.failures.push(`M8: pinned identifiers missing ${id}`);
+    }
+  }
+
+  const incIds = pinnedIncorporates.map((r) => r.celex).filter(Boolean);
+  observed.incorporates = incIds;
+  for (const id of PIN_M8.incorporates) {
+    if (!incIds.includes(id)) {
+      report.ok = false;
+      report.failures.push(`M8: pinned consolidation does not incorporate ${id}`);
+    }
+  }
+  const extraInc = incIds.filter((id) => !PIN_M8.incorporates.includes(id));
+  if (extraInc.length) {
+    report.ok = false;
+    report.failures.push(`M8: pinned consolidation incorporates extra: ${extraInc.join(", ")}`);
+  }
+
+  observed.english_expression = englishExpr.map((r) => r.lang);
+  if (!observed.english_expression.includes("ENG")) {
+    report.ok = false;
+    report.failures.push("M8: pinned consolidation missing ENG expression");
+  }
+
+  const amendingIds = amendedBy.map((r) => r.celex).filter(Boolean);
+  observed.amended_by = amendingIds;
+  if (amendingIds.length) {
+    report.ok = false;
+    report.failures.push(`M8: unpinned amending acts of 32024R1781: ${amendingIds.join(", ")}`);
+  }
+
+  const corrByCelex = new Map();
+  for (const row of corrected) {
+    const celex = row.celex;
+    if (!celex) continue;
+    if (!corrByCelex.has(celex)) corrByCelex.set(celex, new Set());
+    if (row.lang) corrByCelex.get(celex).add(row.lang);
+  }
+  observed.corrected = [...corrByCelex.entries()].map(([celex, langs]) => ({
+    celex,
+    langs: [...langs].sort(),
+  }));
+  for (const [celex, langs] of corrByCelex) {
+    const known = PIN_M8.corrigenda.includes(celex);
+    const hasEng = langs.has("ENG");
+    if (!known && hasEng) {
+      report.ok = false;
+      report.failures.push(`M8: new English corrigendum of 32024R1781: ${celex}`);
+    } else if (!known) {
+      report.warnings.push(
+        `M8 INFO: new non-English corrigendum of 32024R1781: ${celex} (${[...langs].join(", ") || "no lang"})`,
+      );
+    }
+  }
+  for (const id of PIN_M8.corrigenda_with_english) {
+    if (!corrByCelex.has(id) || !corrByCelex.get(id).has("ENG")) {
+      report.ok = false;
+      report.failures.push(`M8: expected English corrigendum missing: ${id}`);
+    }
+  }
+
+  const basedIds = [...new Set(basedOnOrCompletes.map((r) => r.celex).filter(Boolean))];
+  observed.based_on = basedOnOrCompletes;
+  const extraBased = basedIds.filter((id) => !PIN_M8.based_on_or_completes.includes(id));
+  const missingBased = PIN_M8.based_on_or_completes.filter((id) => !basedIds.includes(id));
+  if (extraBased.length) {
+    report.ok = false;
+    report.failures.push(`M8: extra based_on/completes of 32024R1781: ${extraBased.join(", ")}`);
+  }
+  if (missingBased.length) {
+    report.ok = false;
+    report.failures.push(`M8: missing based_on/completes of 32024R1781: ${missingBased.join(", ")}`);
+  }
+
+  const proposeIds = proposesToAmend.map((r) => r.celex).filter(Boolean);
+  observed.proposes = proposeIds;
+  const extraPropose = proposeIds.filter((id) => !PIN_M8.proposes_to_amend.includes(id));
+  const missingPropose = PIN_M8.proposes_to_amend.filter((id) => !proposeIds.includes(id));
+  if (extraPropose.length) {
+    report.ok = false;
+    report.failures.push(`M8: extra proposals to amend 32024R1781: ${extraPropose.join(", ")}`);
+  }
+  if (missingPropose.length) {
+    report.ok = false;
+    report.failures.push(`M8: missing proposals to amend 32024R1781: ${missingPropose.join(", ")}`);
+  }
+
+  const repealIds = repeals.map((r) => r.celex).filter(Boolean);
+  observed.repeals = repealIds;
+  if (!repealIds.includes("32009L0125")) {
+    report.ok = false;
+    report.failures.push("M8: repeals_32024R1781 missing 32009L0125");
+  }
+  const extraRepeals = repealIds.filter((id) => !PIN_M8.repeals.includes(id));
+  if (extraRepeals.length) {
+    report.ok = false;
+    report.failures.push(`M8: extra repeals of 32024R1781: ${extraRepeals.join(", ")}`);
+  }
+
+  function checkSecondaryMeta(celex, rows) {
+    const pin = PIN_M8.secondary[celex];
+    observed.secondary[celex] = rows;
+    if (!rows.length) {
+      report.ok = false;
+      report.failures.push(`M8: missing base metadata for ${celex}`);
+      return;
+    }
+    const dates = [...new Set(rows.map((r) => datePrefix(r.date)))];
+    const eifs = [...new Set(rows.map((r) => datePrefix(r.eif)))];
+    const elis = [...new Set(rows.map((r) => r.eli).filter(Boolean))];
+    if (!dates.includes(pin.document_date)) {
+      report.ok = false;
+      report.failures.push(`M8: ${celex} document date ${dates.join(",")} !== ${pin.document_date}`);
+    }
+    for (const eif of pin.eif) {
+      if (!eifs.includes(eif)) {
+        report.ok = false;
+        report.failures.push(`M8: ${celex} missing EIF ${eif} (have ${eifs.join(",")})`);
+      }
+    }
+    if (!elis.includes(pin.eli)) {
+      report.ok = false;
+      report.failures.push(`M8: ${celex} ELI ${elis.join(",")} !== ${pin.eli}`);
+    }
+  }
+  checkSecondaryMeta("32026R0002", meta0002);
+  checkSecondaryMeta("32026R0296", meta0296);
+  checkSecondaryMeta("32026R1778", meta1778);
+  checkSecondaryMeta("32026D1736", meta1736);
+  checkSecondaryMeta("32024D2779", meta2779);
+
+  function checkSecondaryCorr(celex, rows) {
+    const pin = PIN_M8.secondary_corrigenda[celex] || [];
+    observed.secondary_corrigenda[celex] = rows;
+    const byCelex = new Map();
+    for (const row of rows) {
+      if (!row.celex) continue;
+      if (!byCelex.has(row.celex)) byCelex.set(row.celex, new Set());
+      if (row.lang) byCelex.get(row.celex).add(row.lang);
+    }
+    for (const expected of pin) {
+      const langs = byCelex.get(expected.celex);
+      if (!langs) {
+        report.ok = false;
+        report.failures.push(`M8: missing corrigendum ${expected.celex}`);
+        continue;
+      }
+      for (const lang of expected.langs) {
+        if (!langs.has(lang)) {
+          report.ok = false;
+          report.failures.push(`M8: ${expected.celex} missing language ${lang}`);
+        }
+      }
+    }
+    for (const [id, langs] of byCelex) {
+      const known = pin.some((p) => p.celex === id);
+      if (!known && langs.has("ENG")) {
+        report.ok = false;
+        report.failures.push(`M8: new English corrigendum of ${celex}: ${id}`);
+      }
+    }
+  }
+  checkSecondaryCorr("32026R0002", corr0002);
+  checkSecondaryCorr("32026R0296", corr0296);
+
+  try {
+    const res = await fetch(PIN_M8.cellar_celex_url, {
+      headers: {
+        Accept: "application/xhtml+xml",
+        "Accept-Language": "eng",
+        "User-Agent": UA,
+      },
+      signal: AbortSignal.timeout(M8_SHA_TIMEOUT_MS),
+      redirect: "follow",
+    });
+    if (!res.ok) {
+      throw new Error(`CELLAR CELEX HTTP ${res.status}`);
+    }
+    const buf = Buffer.from(await res.arrayBuffer());
+    const hash = createHash("sha256").update(buf).digest("hex");
+    observed.pinned_sha256 = hash;
+    if (hash !== PIN_M8.pinned_sha256) {
+      report.ok = false;
+      report.failures.push(
+        `M8: CELLAR CELEX 02024R1781-20240628 SHA-256 ${hash} !== pin ${PIN_M8.pinned_sha256}`,
+      );
+    }
+  } catch (err) {
+    throw new Error(`SOURCE_UNREACHABLE: Module 8 CELLAR XHTML SHA-256 failed: ${String(err)}`);
+  }
+
+  report.observed.module8 = observed;
+}
+
 async function main() {
   const report = {
     checkedAt: new Date().toISOString(),
     endpoint: SPARQL,
-    pin: { module1: PIN_M1, module2: PIN_M2, module3: PIN_M3, module4: PIN_M4, module5: PIN_M5, module6: PIN_M6, module7: PIN_M7 },
+    pin: { module1: PIN_M1, module2: PIN_M2, module3: PIN_M3, module4: PIN_M4, module5: PIN_M5, module6: PIN_M6, module7: PIN_M7, module8: PIN_M8 },
     observed: {},
     ok: true,
     warnings: [],
@@ -1831,6 +2278,8 @@ async function main() {
     await checkModule6(report);
     process.stderr.write("check-sources: module 7…\n");
     await checkModule7(report);
+    process.stderr.write("check-sources: module 8…\n");
+    await checkModule8(report);
     process.stderr.write("check-sources: done\n");
   } catch (err) {
     const msg = String(err);

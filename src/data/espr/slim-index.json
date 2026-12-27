@@ -1,0 +1,1037 @@
+{
+  "definitions": [
+    {
+      "number": "1",
+      "label": "(1)",
+      "term": "product",
+      "aliases": []
+    },
+    {
+      "number": "2",
+      "label": "(2)",
+      "term": "component",
+      "aliases": []
+    },
+    {
+      "number": "3",
+      "label": "(3)",
+      "term": "intermediate product",
+      "aliases": []
+    },
+    {
+      "number": "4",
+      "label": "(4)",
+      "term": "energy-related product",
+      "aliases": [
+        "energy related product",
+        "ErP"
+      ]
+    },
+    {
+      "number": "5",
+      "label": "(5)",
+      "term": "product group",
+      "aliases": []
+    },
+    {
+      "number": "6",
+      "label": "(6)",
+      "term": "ecodesign",
+      "aliases": [
+        "eco-design",
+        "eco design"
+      ]
+    },
+    {
+      "number": "7",
+      "label": "(7)",
+      "term": "ecodesign requirement",
+      "aliases": []
+    },
+    {
+      "number": "8",
+      "label": "(8)",
+      "term": "performance requirement",
+      "aliases": []
+    },
+    {
+      "number": "9",
+      "label": "(9)",
+      "term": "information requirement",
+      "aliases": []
+    },
+    {
+      "number": "10",
+      "label": "(10)",
+      "term": "supply chain",
+      "aliases": []
+    },
+    {
+      "number": "11",
+      "label": "(11)",
+      "term": "value chain",
+      "aliases": []
+    },
+    {
+      "number": "12",
+      "label": "(12)",
+      "term": "life cycle",
+      "aliases": []
+    },
+    {
+      "number": "13",
+      "label": "(13)",
+      "term": "end-of-life",
+      "aliases": []
+    },
+    {
+      "number": "14",
+      "label": "(14)",
+      "term": "environmental impact",
+      "aliases": []
+    },
+    {
+      "number": "15",
+      "label": "(15)",
+      "term": "class of performance",
+      "aliases": []
+    },
+    {
+      "number": "16",
+      "label": "(16)",
+      "term": "remanufacturing",
+      "aliases": []
+    },
+    {
+      "number": "17",
+      "label": "(17)",
+      "term": "upgrading",
+      "aliases": []
+    },
+    {
+      "number": "18",
+      "label": "(18)",
+      "term": "refurbishment",
+      "aliases": []
+    },
+    {
+      "number": "19",
+      "label": "(19)",
+      "term": "maintenance",
+      "aliases": []
+    },
+    {
+      "number": "20",
+      "label": "(20)",
+      "term": "repair",
+      "aliases": []
+    },
+    {
+      "number": "21",
+      "label": "(21)",
+      "term": "premature obsolescence",
+      "aliases": []
+    },
+    {
+      "number": "22",
+      "label": "(22)",
+      "term": "durability",
+      "aliases": []
+    },
+    {
+      "number": "23",
+      "label": "(23)",
+      "term": "reliability",
+      "aliases": []
+    },
+    {
+      "number": "24",
+      "label": "(24)",
+      "term": "environmental footprint",
+      "aliases": []
+    },
+    {
+      "number": "25",
+      "label": "(25)",
+      "term": "carbon footprint",
+      "aliases": []
+    },
+    {
+      "number": "26",
+      "label": "(26)",
+      "term": "material footprint",
+      "aliases": []
+    },
+    {
+      "number": "27",
+      "label": "(27)",
+      "term": "substance of concern",
+      "aliases": [
+        "SVHC",
+        "substance of concern",
+        "substances of concern"
+      ]
+    },
+    {
+      "number": "28",
+      "label": "(28)",
+      "term": "digital product passport",
+      "aliases": [
+        "DPP",
+        "digital product passport",
+        "product passport"
+      ]
+    },
+    {
+      "number": "29",
+      "label": "(29)",
+      "term": "data carrier",
+      "aliases": [
+        "QR code",
+        "barcode",
+        "data carrier"
+      ]
+    },
+    {
+      "number": "30",
+      "label": "(30)",
+      "term": "unique product identifier",
+      "aliases": [
+        "UPI",
+        "unique identifier"
+      ]
+    },
+    {
+      "number": "31",
+      "label": "(31)",
+      "term": "unique operator identifier",
+      "aliases": []
+    },
+    {
+      "number": "32",
+      "label": "(32)",
+      "term": "digital product passport service provider",
+      "aliases": []
+    },
+    {
+      "number": "33",
+      "label": "(33)",
+      "term": "unique facility identifier",
+      "aliases": []
+    },
+    {
+      "number": "34",
+      "label": "(34)",
+      "term": "destruction",
+      "aliases": [
+        "destroy",
+        "discarding"
+      ]
+    },
+    {
+      "number": "35",
+      "label": "(35)",
+      "term": "customer",
+      "aliases": []
+    },
+    {
+      "number": "36",
+      "label": "(36)",
+      "term": "consumer product",
+      "aliases": []
+    },
+    {
+      "number": "37",
+      "label": "(37)",
+      "term": "unsold consumer product",
+      "aliases": [
+        "unsold goods",
+        "deadstock",
+        "surplus stock"
+      ]
+    },
+    {
+      "number": "38",
+      "label": "(38)",
+      "term": "self-regulation measure",
+      "aliases": []
+    },
+    {
+      "number": "39",
+      "label": "(39)",
+      "term": "making available on the market",
+      "aliases": []
+    },
+    {
+      "number": "40",
+      "label": "(40)",
+      "term": "placing on the market",
+      "aliases": []
+    },
+    {
+      "number": "41",
+      "label": "(41)",
+      "term": "putting into service",
+      "aliases": []
+    },
+    {
+      "number": "42",
+      "label": "(42)",
+      "term": "manufacturer",
+      "aliases": []
+    },
+    {
+      "number": "43",
+      "label": "(43)",
+      "term": "authorised representative",
+      "aliases": []
+    },
+    {
+      "number": "44",
+      "label": "(44)",
+      "term": "importer",
+      "aliases": []
+    },
+    {
+      "number": "45",
+      "label": "(45)",
+      "term": "distributor",
+      "aliases": []
+    },
+    {
+      "number": "46",
+      "label": "(46)",
+      "term": "economic operator",
+      "aliases": [
+        "economic operators"
+      ]
+    },
+    {
+      "number": "47",
+      "label": "(47)",
+      "term": "independent operator",
+      "aliases": []
+    },
+    {
+      "number": "48",
+      "label": "(48)",
+      "term": "professional repairer",
+      "aliases": []
+    },
+    {
+      "number": "49",
+      "label": "(49)",
+      "term": "technical specification",
+      "aliases": []
+    },
+    {
+      "number": "50",
+      "label": "(50)",
+      "term": "CE marking",
+      "aliases": [
+        "CE mark",
+        "CE-marking"
+      ]
+    },
+    {
+      "number": "51",
+      "label": "(51)",
+      "term": "conformity assessment",
+      "aliases": []
+    },
+    {
+      "number": "52",
+      "label": "(52)",
+      "term": "conformity assessment body",
+      "aliases": []
+    },
+    {
+      "number": "53",
+      "label": "(53)",
+      "term": "notified body",
+      "aliases": []
+    },
+    {
+      "number": "54",
+      "label": "(54)",
+      "term": "provider of an online marketplace",
+      "aliases": []
+    },
+    {
+      "number": "55",
+      "label": "(55)",
+      "term": "dealer",
+      "aliases": []
+    },
+    {
+      "number": "56",
+      "label": "(56)",
+      "term": "distance selling",
+      "aliases": []
+    },
+    {
+      "number": "57",
+      "label": "(57)",
+      "term": "product presenting a risk",
+      "aliases": []
+    },
+    {
+      "number": "58",
+      "label": "(58)",
+      "term": "product presenting a serious risk",
+      "aliases": []
+    }
+  ],
+  "timeline": [
+    {
+      "date": "2024-06-13",
+      "provision": "32024R1781",
+      "event": "Document date (signature) of Regulation (EU) 2024/1781",
+      "kind": "metadata"
+    },
+    {
+      "date": "2024-06-28",
+      "provision": "OJ L, 2024/1781",
+      "event": "Publication in the Official Journal",
+      "kind": "metadata"
+    },
+    {
+      "date": "2024-07-18",
+      "provision": "Art. 80",
+      "event": "Entry into force (twentieth day following publication on 28 June 2024)",
+      "kind": "entry_into_force"
+    },
+    {
+      "date": "2024-07-18",
+      "provision": "Art. 79(1)",
+      "event": "Directive 2009/125/EC repealed with effect from 18 July 2024, subject to the transitional exceptions in Art. 79(1)(a) and (b)",
+      "kind": "repeal"
+    },
+    {
+      "date": "2024-07-18",
+      "provision": "Art. 72(2)",
+      "event": "Start of the five-year period of delegation (\"for a period of five years from 18 July 2024\")",
+      "kind": "delegation"
+    },
+    {
+      "date": "2024-08-07",
+      "provision": "32024R1781R(01)",
+      "event": "Corrigendum C1 published (all 24 languages, incl. EN): Arts. 77 and 78 \"2024/1726\" -> \"2024/1781\"",
+      "kind": "corrigendum"
+    },
+    {
+      "date": "2024-11-18",
+      "provision": "32024D2779",
+      "event": "Commission Decision (EU) 2024/2779 (Ecodesign Forum) enters into force",
+      "kind": "secondary_act"
+    },
+    {
+      "date": "2025-04-16",
+      "provision": "52025DC0187",
+      "event": "Commission Communication COM(2025) 187 final: Ecodesign for Sustainable Products and Energy Labelling Working Plan 2025-2030 (document date)",
+      "kind": "working_plan"
+    },
+    {
+      "date": "2025-04-19",
+      "provision": "Art. 18(5)",
+      "event": "Deadline: first working plan shall be adopted by 19 April 2025",
+      "kind": "deadline"
+    },
+    {
+      "date": "2025-04-28",
+      "provision": "32024R1781R(02)",
+      "event": "Corrigendum C2 published (all 24 languages, incl. EN): Art. 10(1)(d), Art. 20, Art. 41(4), Art. 65(3), Art. 69(5)",
+      "kind": "corrigendum"
+    },
+    {
+      "date": "2025-07-19",
+      "provision": "Art. 4(7)",
+      "event": "The first delegated act to be adopted under Art. 4 shall not enter into force before 19 July 2025",
+      "kind": "deadline"
+    },
+    {
+      "date": "2025-07-19",
+      "provision": "Art. 24(3)",
+      "event": "Deadline: first implementing act on details and format for disclosure of discarded unsold consumer products shall be adopted by 19 July 2025 (adopted: 32026R0002)",
+      "kind": "deadline"
+    },
+    {
+      "date": "2025-07-19",
+      "provision": "Art. 25(5)",
+      "event": "Deadline: first delegated act on derogations from the destruction prohibition shall be adopted by 19 July 2025 (adopted: 32026R0296)",
+      "kind": "deadline"
+    },
+    {
+      "date": "2025-11-27",
+      "provision": "32024R1781R(03)",
+      "event": "Corrigendum published (DEU only; no EN impact)",
+      "kind": "corrigendum"
+    },
+    {
+      "date": "2026-02-04",
+      "provision": "32024R1781R(04)",
+      "event": "Corrigendum published (CES only; no EN impact)",
+      "kind": "corrigendum"
+    },
+    {
+      "date": "2026-02-09",
+      "provision": "32026R0002; 32026R0296",
+      "event": "Adoption of Implementing Regulation (EU) 2026/2 (disclosure) and Delegated Regulation (EU) 2026/296 (derogations)",
+      "kind": "secondary_act"
+    },
+    {
+      "date": "2026-03-02",
+      "provision": "32026R0002 Art. 7",
+      "event": "Implementing Regulation (EU) 2026/2 enters into force",
+      "kind": "secondary_act"
+    },
+    {
+      "date": "2026-05-12",
+      "provision": "32026R0296 Art. 6",
+      "event": "Delegated Regulation (EU) 2026/296 enters into force",
+      "kind": "secondary_act"
+    },
+    {
+      "date": "2026-07-15",
+      "provision": "32026D1736",
+      "event": "Implementing Decision (EU) 2026/1736 publishes references of six DPP harmonised standards EN 18216-18223:2026; enters into force on publication",
+      "kind": "secondary_act"
+    },
+    {
+      "date": "2026-07-19",
+      "provision": "Art. 13(1)",
+      "event": "Deadline: by 19 July 2026 the Commission shall set up the digital product passport registry",
+      "kind": "dpp_registry"
+    },
+    {
+      "date": "2026-07-19",
+      "provision": "Art. 25(1)",
+      "event": "From 19 July 2026, destruction of unsold consumer products listed in Annex VII prohibited; does not apply to micro and small enterprises; applies to medium-sized enterprises from 19 July 2030",
+      "kind": "destruction_ban"
+    },
+    {
+      "date": "2026-07-19",
+      "provision": "32026R0296 Art. 6",
+      "event": "Delegated Regulation (EU) 2026/296 (derogations) applies from 19 July 2026",
+      "kind": "destruction_ban"
+    },
+    {
+      "date": "2026-08-06",
+      "provision": "32026R1778 Art. 24",
+      "event": "Implementing Regulation (EU) 2026/1778 (DPP registry arrangements) enters into force",
+      "kind": "secondary_act"
+    },
+    {
+      "date": "2026-11-19",
+      "provision": "32024R1781R(05)",
+      "event": "Corrigendum published (DAN, ITA only; no EN impact; not incorporated in the pinned consolidation work)",
+      "kind": "corrigendum"
+    },
+    {
+      "date": "2026-12-31",
+      "provision": "Art. 79(1)(a)(i)",
+      "event": "End of continued application of listed provisions of Directive 2009/125/EC for photovoltaic panels, space and combination heaters, water heaters, solid fuel local space heaters, air conditioners including air-to-air heat pumps and comfort fans, solid fuel boilers, air heating and cooling products, ventilation units, vacuum cleaners, cooking appliances, water pumps, industrial fans, circulators, external power supplies, computers, servers and data storage products, power transformers, professional refrigeration equipment and imaging equipment",
+      "kind": "transition"
+    },
+    {
+      "date": "2027-03-02",
+      "provision": "32026R0002 Art. 7",
+      "event": "Implementing Regulation (EU) 2026/2 (disclosure format) applies from 2 March 2027",
+      "kind": "disclosure"
+    },
+    {
+      "date": "2027-07-19",
+      "provision": "Art. 26",
+      "event": "By 19 July 2027 and every 36 months thereafter, Commission publishes consolidated information on destruction of unsold consumer products",
+      "kind": "reporting"
+    },
+    {
+      "date": "2028-07-19",
+      "provision": "Art. 67(3)",
+      "event": "First Commission market surveillance report published by 19 July 2028 (thereafter every four years, by 30 June)",
+      "kind": "reporting"
+    },
+    {
+      "date": "2028-07-19",
+      "provision": "Art. 75(4)",
+      "event": "By 19 July 2028, Commission evaluates potential benefits of including social sustainability requirements",
+      "kind": "review"
+    },
+    {
+      "date": "2028-12-31",
+      "provision": "Art. 18(6)",
+      "event": "Cement: ecodesign requirements in a delegated act not earlier than 31 December 2028 (conditional on absence of adequate requirements under the construction products Regulation)",
+      "kind": "conditional"
+    },
+    {
+      "date": "2030-01-01",
+      "provision": "Art. 18(6)",
+      "event": "Cement: ecodesign requirements not later than 1 January 2030 (same condition)",
+      "kind": "conditional"
+    },
+    {
+      "date": "2030-07-19",
+      "provision": "Art. 24(1); Art. 25(1)",
+      "event": "Disclosure obligation (Art. 24(1)) and destruction prohibition (Art. 25(1)) apply to medium-sized enterprises from 19 July 2030",
+      "kind": "destruction_ban"
+    },
+    {
+      "date": "2030-07-19",
+      "provision": "Art. 75(2)",
+      "event": "By 19 July 2030 and every six years thereafter, Commission evaluation of the Regulation",
+      "kind": "review"
+    },
+    {
+      "date": "2030-12-31",
+      "provision": "Art. 79(1)(a)(ii)",
+      "event": "End of continued application of listed provisions of Directive 2009/125/EC for products regulated by implementing measures under Art. 15 of that Directive, only insofar as amendments are necessary to address technical issues",
+      "kind": "transition"
+    },
+    {
+      "date": "2031-03-02",
+      "provision": "32026R0002 Art. 6",
+      "event": "Review of Implementing Regulation (EU) 2026/2 no later than 2 March 2031",
+      "kind": "review"
+    },
+    {
+      "date": "2031-05-12",
+      "provision": "32026R0296 Art. 5",
+      "event": "Review of Delegated Regulation (EU) 2026/296 no later than 12 May 2031",
+      "kind": "review"
+    }
+  ],
+  "relative_deadlines": [
+    {
+      "provision": "Art. 4(4)",
+      "rule": "Date of application of a delegated act shall not be earlier than 18 months from its entry into force, except in duly justified cases or partial repeal/amendment of delegated acts."
+    },
+    {
+      "provision": "Art. 15(1)-(3)",
+      "rule": "Customs unique registration identifier obligation applies from the moment the registry is operational; automatic verification applies from the moment the interconnection is operational; interconnection with EU CSW-CERTEX operational within four years of entry into force of the implementing act referred to in Art. 13(5)."
+    },
+    {
+      "provision": "Art. 24(1)",
+      "rule": "First disclosure covers unsold consumer products discarded during the first full financial year during which this Regulation is in force; does not apply to micro and small enterprises."
+    },
+    {
+      "provision": "Art. 24(2)",
+      "rule": "Information and documentation provided within 30 days of receipt of the request."
+    },
+    {
+      "provision": "Art. 27(3), 28(2)(a), 29(7)",
+      "rule": "Technical documentation and EU declaration of conformity kept for 10 years after placing on the market or putting into service, unless a different period is specified in the delegated act."
+    },
+    {
+      "provision": "Art. 67(2)",
+      "rule": "Commission report every four years, by 30 June."
+    },
+    {
+      "provision": "Art. 72(2)",
+      "rule": "Delegation conferred for five years from 18 July 2024, tacitly extended for periods of an identical duration (Art. 72(2))."
+    },
+    {
+      "provision": "Art. 79(4)",
+      "rule": "For products placed on the market under Directive 2009/125/EC before application of a delegated act under Art. 4 covering the same products, manufacturer keeps electronic conformity documentation available for 10 years from the date the last of those products was manufactured; available within 10 days of request."
+    },
+    {
+      "provision": "32026R0002 Art. 1",
+      "rule": "Applies to products discarded in each financial year as from the first full financial year after the date of application of that Regulation; disclosure within 12 months after the end of that financial year."
+    },
+    {
+      "provision": "32026R0296 Art. 3",
+      "rule": "Documentation for derogations kept for five years after destruction; provided within 30 days of request."
+    }
+  ],
+  "product_aspects": [
+    "durability",
+    "reliability",
+    "reusability",
+    "upgradability",
+    "repairability",
+    "the possibility of maintenance and refurbishment",
+    "the presence of substances of concern",
+    "energy use and energy efficiency",
+    "water use and water efficiency",
+    "resource use and resource efficiency",
+    "recycled content",
+    "the possibility of remanufacturing",
+    "recyclability",
+    "the possibility of the recovery of materials",
+    "environmental impacts, including carbon footprint and environmental footprint",
+    "expected generation of waste"
+  ],
+  "annex_I": [
+    {
+      "point": "a",
+      "title": "durability and reliability of the product or its components"
+    },
+    {
+      "point": "b",
+      "title": "ease of repair and maintenance,"
+    },
+    {
+      "point": "c",
+      "title": "ease of upgrading, reuse, remanufacturing and refurbishment"
+    },
+    {
+      "point": "d",
+      "title": "design for recycling, ease and quality of recycling"
+    },
+    {
+      "point": "e",
+      "title": "avoidance of technical solutions detrimental to reuse, upgrading, repair, maintenance, refurbishment, remanufacturing and recycling of products and components"
+    },
+    {
+      "point": "f",
+      "title": "use of substances, and in particular the use of substances of concern, on their own, as constituents of substances or in mixtures, during the production process of products, or leading to their presence in products, including once those products become waste, and their impacts on human health and the environment"
+    },
+    {
+      "point": "g",
+      "title": "use or consumption of energy, water and other resources in one or more life cycle stages of the product, including the effect of physical factors or software and firmware updates on product efficiency and including the impact on deforestation"
+    },
+    {
+      "point": "h",
+      "title": "use or content of recycled materials and recovery of materials, including critical raw materials"
+    },
+    {
+      "point": "i",
+      "title": "use or content of sustainable renewable materials"
+    },
+    {
+      "point": "j",
+      "title": "weight and volume of the product and its packaging, and the product-to-packaging ratio"
+    },
+    {
+      "point": "k",
+      "title": "incorporation of used components"
+    },
+    {
+      "point": "l",
+      "title": "quantity, characteristics and availability of consumables needed for proper use and maintenance"
+    },
+    {
+      "point": "m",
+      "title": "the environmental footprint of the product, expressed as a quantification, in accordance with the applicable delegated act, of a product’s life cycle environmental impacts, whether in relation to one or more environmental impact categories or an aggregated set of impact categories"
+    },
+    {
+      "point": "n",
+      "title": "the carbon footprint of the product"
+    },
+    {
+      "point": "o",
+      "title": "the material footprint of the product"
+    },
+    {
+      "point": "p",
+      "title": "microplastic and nanoplastic release"
+    },
+    {
+      "point": "q",
+      "title": "emissions to air, water or soil released in one or more lifecycle stages of the product"
+    },
+    {
+      "point": "r",
+      "title": "amounts of waste generated, including plastic waste and packaging waste and their ease of reuse, and amounts of hazardous waste generated"
+    },
+    {
+      "point": "s",
+      "title": "functional performance and conditions for use, including"
+    },
+    {
+      "point": "t",
+      "title": "lightweight design"
+    }
+  ],
+  "annex_III": [
+    {
+      "point": "a",
+      "title": "information required under Article 7(2), point (b), and Article 7(5) or by other Union law applicable to the relevant product group"
+    },
+    {
+      "point": "b",
+      "title": "the unique product identifier at the level indicated in the applicable delegated act adopted pursuant to Article 4"
+    },
+    {
+      "point": "c",
+      "title": "the Global Trade Identification Number as provided for in International Organization for Standardisation/International Electrotechnical Commission standard ISO/IEC 15459-6 or equivalent of products or their parts"
+    },
+    {
+      "point": "d",
+      "title": "relevant commodity codes, such as a TARIC code as defined in Regulation (EEC) No 2658/87"
+    },
+    {
+      "point": "e",
+      "title": "compliance documentation and information required under this Regulation or other Union law applicable to the product, such as the declaration of conformity, technical documentation or conformity certificates"
+    },
+    {
+      "point": "f",
+      "title": "user manuals, instructions, warnings or safety information, as required by other Union law applicable to the product"
+    },
+    {
+      "point": "g",
+      "title": "information related to the manufacturer, such as its unique operator identifier and the information referred to in Article 27(7)"
+    },
+    {
+      "point": "h",
+      "title": "unique operator identifiers other than that of the manufacturer"
+    },
+    {
+      "point": "i",
+      "title": "unique facility identifiers"
+    },
+    {
+      "point": "j",
+      "title": "information related to the importer, including the information referred to in Article 29(3) and its Economic Operators Registration and Identification (EORI) number"
+    },
+    {
+      "point": "k",
+      "title": "the name, contact details and unique operator identifier of the economic operator established in the Union responsible for carrying out the tasks set out in Article 4 of Regulation (EU) 2019/1020 or Article 15 of Regulation (EU) 2023/988, or similar tasks pursuant to other Union law applicable to the product"
+    },
+    {
+      "point": "l",
+      "title": "the reference of the digital product passport service provider hosting the back-up copy of the digital product passport."
+    }
+  ],
+  "annex_VII": [
+    {
+      "commodity_code": "4203",
+      "description": "Articles of apparel and clothing accessories, of leather or composition leather",
+      "group": 1,
+      "group_name": "Apparel and clothing accessories"
+    },
+    {
+      "commodity_code": "61",
+      "description": "Articles of apparel and clothing accessories, knitted or crocheted",
+      "group": 1,
+      "group_name": "Apparel and clothing accessories"
+    },
+    {
+      "commodity_code": "62",
+      "description": "Articles of apparel and clothing accessories, not knitted or crocheted",
+      "group": 1,
+      "group_name": "Apparel and clothing accessories"
+    },
+    {
+      "commodity_code": "6504",
+      "description": "Hats and other headgear, plaited or made by assembling strips of any material, whether or not lined or trimmed",
+      "group": 1,
+      "group_name": "Apparel and clothing accessories"
+    },
+    {
+      "commodity_code": "6505",
+      "description": "Hats and other headgear, knitted or crocheted, or made up from lace, felt or other textile fabric, in the piece (but not in strips), whether or not lined or trimmed; hairnets of any material, whether or not lined or trimmed",
+      "group": 1,
+      "group_name": "Apparel and clothing accessories"
+    },
+    {
+      "commodity_code": "6401",
+      "description": "Waterproof footwear with outer soles and uppers of rubber or of plastics, the uppers of which are neither fixed to the sole nor assembled by stitching, riveting, nailing, screwing, plugging or similar processes",
+      "group": 2,
+      "group_name": "Footwear"
+    },
+    {
+      "commodity_code": "6402",
+      "description": "Other footwear with outer soles and uppers of rubber or plastics",
+      "group": 2,
+      "group_name": "Footwear"
+    },
+    {
+      "commodity_code": "6403",
+      "description": "Footwear with outer soles of rubber, plastics, leather or composition leather and uppers of leather",
+      "group": 2,
+      "group_name": "Footwear"
+    },
+    {
+      "commodity_code": "6404",
+      "description": "Footwear with outer soles of rubber, plastics, leather or composition leather and uppers of textile materials",
+      "group": 2,
+      "group_name": "Footwear"
+    },
+    {
+      "commodity_code": "6405",
+      "description": "Other footwear",
+      "group": 2,
+      "group_name": "Footwear"
+    }
+  ],
+  "dpp_standards": [
+    "EN 18216:2026 Digital product passport – Data exchange protocols",
+    "EN 18219:2026 Digital product passport – Unique identifiers",
+    "EN 18220:2026 Digital product passport – Data carriers",
+    "EN 18221:2026 Digital product passport – Data storage, archiving, and persistence",
+    "EN 18222:2026 Digital Product Passport – Application Programming Interfaces (APIs) for product passport lifecycle management and searchability",
+    "EN 18223:2026 Digital Product Passport – System interoperability"
+  ],
+  "chapters": [
+    {
+      "chapter": "CHAPTER I",
+      "title": "GENERAL PROVISIONS",
+      "first_article": 1,
+      "last_article": 3
+    },
+    {
+      "chapter": "CHAPTER II",
+      "title": "ECODESIGN REQUIREMENTS",
+      "first_article": 4,
+      "last_article": 8
+    },
+    {
+      "chapter": "CHAPTER III",
+      "title": "DIGITAL PRODUCT PASSPORT",
+      "first_article": 9,
+      "last_article": 15
+    },
+    {
+      "chapter": "CHAPTER IV",
+      "title": "LABELS",
+      "first_article": 16,
+      "last_article": 17
+    },
+    {
+      "chapter": "CHAPTER V",
+      "title": "PRIORITISATION, PLANNING AND CONSULTATION",
+      "first_article": 18,
+      "last_article": 22
+    },
+    {
+      "chapter": "CHAPTER VI",
+      "title": "DESTRUCTION OF UNSOLD CONSUMER PRODUCTS",
+      "first_article": 23,
+      "last_article": 26
+    },
+    {
+      "chapter": "CHAPTER VII",
+      "title": "OBLIGATIONS OF ECONOMIC OPERATORS",
+      "first_article": 27,
+      "last_article": 38
+    },
+    {
+      "chapter": "CHAPTER VIII",
+      "title": "CONFORMITY OF PRODUCTS",
+      "first_article": 39,
+      "last_article": 47
+    },
+    {
+      "chapter": "CHAPTER IX",
+      "title": "NOTIFICATION OF CONFORMITY ASSESSMENT BODIES",
+      "first_article": 48,
+      "last_article": 63
+    },
+    {
+      "chapter": "CHAPTER X",
+      "title": "INCENTIVES",
+      "first_article": 64,
+      "last_article": 65
+    },
+    {
+      "chapter": "CHAPTER XI",
+      "title": "MARKET SURVEILLANCE",
+      "first_article": 66,
+      "last_article": 68
+    },
+    {
+      "chapter": "CHAPTER XII",
+      "title": "SAFEGUARD PROCEDURES",
+      "first_article": 69,
+      "last_article": 71
+    },
+    {
+      "chapter": "CHAPTER XIII",
+      "title": "DELEGATED POWERS AND COMMITTEE PROCEDURE",
+      "first_article": 72,
+      "last_article": 73
+    },
+    {
+      "chapter": "CHAPTER XIV",
+      "title": "FINAL PROVISIONS",
+      "first_article": 74,
+      "last_article": 80
+    }
+  ],
+  "annexes_index": [
+    {
+      "annex": "I",
+      "title": "Product parameters"
+    },
+    {
+      "annex": "II",
+      "title": "Procedure for defining performance requirements"
+    },
+    {
+      "annex": "III",
+      "title": "Digital product Passport"
+    },
+    {
+      "annex": "IV",
+      "title": "Internal production control"
+    },
+    {
+      "annex": "V",
+      "title": "EU declaration of conformity"
+    },
+    {
+      "annex": "VI",
+      "title": "Criteria for self-regulation measures"
+    },
+    {
+      "annex": "VII",
+      "title": "Consumer products of which the destruction by economic operators is prohibited"
+    },
+    {
+      "annex": "VIII",
+      "title": "Correlation table"
+    }
+  ],
+  "working_plan": {
+    "celex": "52025DC0187",
+    "document": "COM(2025) 187 final",
+    "date": "2025-04-16",
+    "title": "COMMUNICATION FROM THE COMMISSION Ecodesign for Sustainable Products and Energy Labelling Working Plan 2025-2030",
+    "status": "Adopted as a Commission Communication (COM document), not as a delegated or implementing act and not published as an OJ L act. CELLAR links it to 32024R1781 via cdm:resource_legal_based_on_resource_legal. It states that for this first working plan the priorities were set in Article 18 of the Regulation.",
+    "cellar_format": "CELLAR EN XHTML request returned HTTP 404; CELLAR EN HTML returned HTTP 200.",
+    "sha256_en_html": "c0cedc5cdda50b3f6c3c24018472ebf72a790dd7894244df2fa6b64544648c55",
+    "accompanying": "52025SC0112 - SWD(2025) 112, Implementation of the Ecodesign and Energy Labelling Working Plan 2022-2024 (based_on 32024R1781)."
+  },
+  "secondary_acts": [
+    {
+      "celex": "32024D2779",
+      "type": "Commission Decision",
+      "title": "Commission Decision (EU) 2024/2779 of 24 October 2024 setting up the group of experts on ecodesign for sustainable products and energy labelling (the Ecodesign Forum)",
+      "document_date": "2024-10-24",
+      "entry_into_force": "2024-11-18",
+      "eli": "http://data.europa.eu/eli/dec/2024/2779/oj"
+    },
+    {
+      "celex": "32026R0002",
+      "type": "Commission Implementing Regulation",
+      "title": "Commission Implementing Regulation (EU) 2026/2 of 9 February 2026 laying down rules for the application of Regulation (EU) 2024/1781 of the European Parliament and of the Council as regards the details and format for the disclosure of information on discarded unsold consumer products",
+      "document_date": "2026-02-09",
+      "entry_into_force": "2026-03-02 (twentieth day after publication)",
+      "eli": "http://data.europa.eu/eli/reg_impl/2026/2/oj"
+    },
+    {
+      "celex": "32026R0296",
+      "type": "Commission Delegated Regulation",
+      "title": "Commission Delegated Regulation (EU) 2026/296 of 9 February 2026 supplementing Regulation (EU) 2024/1781 of the European Parliament and of the Council by setting out derogations from the prohibition of destruction of unsold consumer products",
+      "document_date": "2026-02-09",
+      "entry_into_force": "2026-05-12 (twentieth day after publication)",
+      "eli": "http://data.europa.eu/eli/reg_del/2026/296/oj"
+    },
+    {
+      "celex": "32026R1778",
+      "type": "Commission Implementing Regulation",
+      "title": "Commission Implementing Regulation (EU) 2026/1778 of 16 July 2026 laying down the implementation arrangements for the digital product passport registry set up under Regulation (EU) 2024/1781 of the European Parliament and of the Council",
+      "document_date": "2026-07-16",
+      "entry_into_force": "2026-08-06",
+      "eli": "http://data.europa.eu/eli/reg_impl/2026/1778/oj"
+    },
+    {
+      "celex": "32026D1736",
+      "type": "Commission Implementing Decision (harmonised standards; based on Regulation (EU) No 1025/2012, Art. 10(6))",
+      "title": "Commission Implementing Decision (EU) 2026/1736 of 14 July 2026 on harmonised standards for digital product passports drafted in support of Regulation (EU) 2024/1781 of the European Parliament and of the Council",
+      "document_date": "2026-07-14",
+      "entry_into_force": "2026-07-15 (day of publication)",
+      "eli": "http://data.europa.eu/eli/dec_impl/2026/1736/oj"
+    }
+  ]
+}
