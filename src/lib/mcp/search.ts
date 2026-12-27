@@ -11,6 +11,19 @@ import {
   formattedDefinitionText,
 } from "../../data/ai-act/source";
 import {
+  CRA_CONSOLIDATION_ID,
+  CRA_SLUG,
+  craSourceRef,
+} from "../../data/cra/meta";
+import {
+  ARTICLE_13,
+  ARTICLE_14,
+  ARTICLE_24,
+  DEFINITIONS as CRA_DEFINITIONS,
+  definitionUrls as craDefinitionUrls,
+  formattedDefinitionText as craFormattedDefinitionText,
+} from "../../data/cra/source";
+import {
   CONSOLIDATION_ID,
   MACHINERY_ANNEX_I,
   MACHINERY_ARTICLES,
@@ -248,6 +261,46 @@ function buildIndex(): IndexedRecord[] {
         );
       }
     }
+    if (mod.slug === CRA_SLUG) {
+      const definitionsSection = mod.sections.find((s) => s.slug === "definitions") ?? null;
+      for (const d of CRA_DEFINITIONS) {
+        const loc = craDefinitionUrls(d);
+        out.push(
+          record({
+            kind: "definition",
+            id: `art-3-${d.number}`,
+            slug: `art-3-${d.number}`,
+            title: d.term,
+            citation: `Article 3, point ${d.label}`,
+            text: craFormattedDefinitionText(d),
+            module: mod,
+            section: definitionsSection,
+            item: null,
+            loc: { html: loc.html, md: loc.md, json: loc.json },
+          }),
+        );
+      }
+      for (const a of [
+        { bundle: ARTICLE_13, sectionSlug: "article-13" },
+        { bundle: ARTICLE_14, sectionSlug: "article-14" },
+        { bundle: ARTICLE_24, sectionSlug: "article-24" },
+      ]) {
+        const section = mod.sections.find((s) => s.slug === a.sectionSlug) ?? null;
+        out.push(
+          record({
+            kind: "article",
+            id: a.bundle.content.id,
+            slug: a.sectionSlug,
+            title: `${a.bundle.content.number} — ${a.bundle.content.title}`,
+            citation: a.bundle.content.number,
+            text: [a.bundle.content.verbatim, ...(a.bundle.summary ?? [])].join("\n"),
+            module: mod,
+            section,
+            item: null,
+          }),
+        );
+      }
+    }
     if (mod.slug === MACHINERY_SLUG) {
       const articlesSection = mod.sections.find((s) => s.slug === "articles") ?? null;
       const annexSection = mod.sections.find((s) => s.slug === "annex-i") ?? null;
@@ -406,14 +459,17 @@ function hit(rec: IndexedRecord, score: number, tokens: string[], queryLower: st
   const loc = urls(rec.module, section ?? undefined, rec.loc);
   const machinerySource = rec.module.slug === MACHINERY_SLUG ? machinerySourceRef() : null;
   const aiActSource = rec.module.slug === AI_ACT_SLUG ? aiActSourceRef() : null;
+  const craSource = rec.module.slug === CRA_SLUG ? craSourceRef() : null;
   const consolidationId =
     rec.module.slug === MACHINERY_SLUG
       ? CONSOLIDATION_ID
       : rec.module.slug === AI_ACT_SLUG
         ? AI_ACT_CONSOLIDATION_ID
-        : section?.source.celex ?? rec.module.officialSource?.celex ?? null;
+        : rec.module.slug === CRA_SLUG
+          ? CRA_CONSOLIDATION_ID
+          : section?.source.celex ?? rec.module.officialSource?.celex ?? null;
   const officialSource =
-    machinerySource ?? aiActSource ?? section?.source ?? rec.module.officialSource;
+    machinerySource ?? aiActSource ?? craSource ?? section?.source ?? rec.module.officialSource;
   return {
     kind: rec.kind,
     score,

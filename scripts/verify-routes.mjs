@@ -569,6 +569,50 @@ async function main() {
   expectCount("ai-act gpai.json items", aiGpai?.items?.length, 6);
   if (!/10\^25/.test(JSON.stringify(aiGpai))) fail("ai-act gpai.json missing 10^25 threshold");
 
+  const craSlug = "eu-cra-2024-2847";
+  const craMod = catalog.modules?.find((m) => m.slug === craSlug);
+  if (craMod?.status !== "live") fail("catalog cra module is not live", craMod?.status);
+  const craTl = await jsonAt(`/modules/${craSlug}/timeline.json`);
+  expectCount("cra timeline.json items", craTl?.items?.length, 21);
+  const craTlText = JSON.stringify(craTl);
+  for (const d of ["2026-09-11", "2027-12-11", "2026-06-11"]) {
+    if (!craTlText.includes(d)) fail(`cra timeline.json missing ${d}`);
+  }
+  const craDefs = await jsonAt(`/modules/${craSlug}/definitions.json`);
+  expectCount("cra definitions.json items", craDefs?.items?.length, 51);
+  const craDefIds = new Set((craDefs?.items ?? []).map((it) => it.id));
+  for (const id of ["art-3-1", "art-3-14", "art-3-20", "art-3-30", "art-3-39", "art-3-42", "art-3-51"]) {
+    if (!craDefIds.has(id)) fail(`cra definitions.json missing ${id}`);
+  }
+  const craAnn3 = await jsonAt(`/modules/${craSlug}/annex-iii.json`);
+  const craClassI = (craAnn3?.items ?? []).filter((it) => it.part === "Class I");
+  const craClassII = (craAnn3?.items ?? []).filter((it) => it.part === "Class II");
+  expectCount("cra annex-iii.json Class I", craClassI.length, 19);
+  expectCount("cra annex-iii.json Class II", craClassII.length, 4);
+  const craAnn4 = await jsonAt(`/modules/${craSlug}/annex-iv.json`);
+  expectCount("cra annex-iv.json items", craAnn4?.items?.length, 3);
+  const craAnn1 = await jsonAt(`/modules/${craSlug}/annex-i.json`);
+  const craPartI = (craAnn1?.items ?? []).filter((it) => it.part === "Part I");
+  const craPartI2 = (craAnn1?.items ?? []).filter((it) => it.part === "Part I point (2)");
+  const craPartII = (craAnn1?.items ?? []).filter((it) => it.part === "Part II");
+  expectCount("cra annex-i.json Part I", craPartI.length, 2);
+  expectCount("cra annex-i.json Part I (2)", craPartI2.length, 13);
+  expectCount("cra annex-i.json Part II", craPartII.length, 8);
+  const craArt13 = await jsonAt(`/modules/${craSlug}/article-13.json`);
+  const craArt13Text = JSON.stringify(craArt13);
+  if (!craArt13Text.includes("32025R0327") || !craArt13Text.includes("Article 104")) {
+    fail("cra article-13.json missing EHDS 32025R0327 Art. 104");
+  }
+  if (!/32\(5a\)/.test(craArt13Text)) fail("cra article-13.json missing Art. 32(5a)");
+  const craArt14 = await jsonAt(`/modules/${craSlug}/article-14.json`);
+  if (!/11 September 2026/.test(JSON.stringify(craArt14))) {
+    fail("cra article-14.json missing 11 September 2026");
+  }
+  const craArt24 = await jsonAt(`/modules/${craSlug}/article-24.json`);
+  if (!/open-source software steward/i.test(JSON.stringify(craArt24))) {
+    fail("cra article-24.json missing open-source software steward");
+  }
+
   if (catalog.modules?.some((m) => m.status === "planned")) {
     fail("catalog still lists planned modules", catalog.modules.filter((m) => m.status === "planned").map((m) => m.slug));
   }

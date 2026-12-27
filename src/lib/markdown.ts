@@ -9,6 +9,8 @@ import {
 import { MACHINERY_SLUG } from "../data/machinery/meta";
 import { AI_ACT_CONSOLIDATION_ID, AI_ACT_SLUG } from "../data/ai-act/meta";
 import { COUNTS as AI_ACT_COUNTS } from "../data/ai-act/source";
+import { CRA_CONSOLIDATION_ID, CRA_SLUG } from "../data/cra/meta";
+import { COUNTS as CRA_COUNTS } from "../data/cra/source";
 import naceManifest from "../data/nace/generated/manifest.json";
 import { NACE_SLUG } from "../data/nace/meta";
 import reachManifest from "../data/reach/generated/manifest.json";
@@ -261,6 +263,21 @@ export function moduleToJson(mod: ModuleDoc) {
               annexIiiSubitems: AI_ACT_COUNTS.annex_III_lettered_subitems,
               annexIActs: AI_ACT_COUNTS.annex_I_listed_acts,
               gpaiArticles: ["51", "52", "53", "54", "55", "56"],
+            },
+          }
+        : {}),
+      ...(mod.slug === CRA_SLUG
+        ? {
+            consolidationId: CRA_CONSOLIDATION_ID,
+            cra: {
+              timelineEntries: CRA_COUNTS.timeline_entries,
+              definitions: CRA_COUNTS.definitions,
+              annexIiiClassI: CRA_COUNTS.annex_III_class_I_items,
+              annexIiiClassII: CRA_COUNTS.annex_III_class_II_items,
+              annexIvItems: CRA_COUNTS.annex_IV_items,
+              annexIPartIPoints: CRA_COUNTS.annex_I_part_I_points,
+              annexIPartIPoint2Requirements: CRA_COUNTS.annex_I_part_I_point_2_lettered_requirements,
+              annexIPartIIPoints: CRA_COUNTS.annex_I_part_II_points,
             },
           }
         : {}),
