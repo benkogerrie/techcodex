@@ -55,7 +55,7 @@ export const GET: APIRoute = () => {
           tags: ["mcp"],
           summary: "MCP Streamable HTTP (JSON-RPC 2.0)",
           description:
-            "Public read-only MCP server. Methods: initialize, notifications/initialized, ping, tools/list, tools/call. Tools: list_modules, get_module, get_section, search_codex. No authentication.",
+            "Public read-only MCP server. Methods: initialize, notifications/initialized, ping, tools/list, tools/call. Tools: list_modules, get_module, get_section, search_codex, get_article, get_definition. No authentication.",
           operationId: "postMcp",
           requestBody: {
             required: true,
@@ -197,6 +197,7 @@ export const GET: APIRoute = () => {
                 type: "string",
                 enum: [
                   "overview",
+                  "articles",
                   "scope",
                   "timeline",
                   "definitions",
@@ -214,6 +215,45 @@ export const GET: APIRoute = () => {
               content: {
                 "application/json": {
                   schema: { $ref: "#/components/schemas/Section" },
+                },
+              },
+            },
+          },
+        },
+      },
+      "/modules/{slug}/articles/{article}.json": {
+        get: {
+          tags: ["sections"],
+          summary: "One Machinery Regulation article (verbatim consolidated text)",
+          operationId: "getArticle",
+          parameters: [
+            {
+              name: "slug",
+              in: "path",
+              required: true,
+              schema: { type: "string" },
+              examples: {
+                machinery: { value: "eu-machinery-regulation-2023-1230" },
+              },
+            },
+            {
+              name: "article",
+              in: "path",
+              required: true,
+              schema: { type: "string" },
+              examples: {
+                art3: { value: "article-3" },
+                art25a: { value: "article-25a" },
+                art54: { value: "article-54" },
+              },
+            },
+          ],
+          responses: {
+            "200": {
+              description: "Article JSON with verbatim text, consolidation ID and EUR-Lex source",
+              content: {
+                "application/json": {
+                  schema: { $ref: "#/components/schemas/Article" },
                 },
               },
             },
@@ -282,6 +322,14 @@ export const GET: APIRoute = () => {
             section: { type: "object" },
             blocks: { type: "array" },
             items: { type: "array" },
+          },
+        },
+        Article: {
+          type: "object",
+          properties: {
+            article: { type: "object" },
+            consolidationId: { type: "string" },
+            officialSource: { type: "object" },
           },
         },
       },

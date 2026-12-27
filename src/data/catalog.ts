@@ -1,5 +1,6 @@
 import type { ModuleDoc, PlannedModule } from "../lib/types";
 import { overview } from "./machinery/overview";
+import { articles } from "./machinery/articles";
 import { scope } from "./machinery/scope";
 import { timeline } from "./machinery/timeline";
 import { definitions } from "./machinery/definitions";
@@ -28,6 +29,7 @@ export const machineryModule: ModuleDoc = {
     "Health and safety requirements for the design and construction of machinery, related products and partly completed machinery. Repeals Directive 2006/42/EC with effect from 20 January 2027. Dataset follows the consolidated text 02023R1230-20260727 (C1, M1, M2).",
   sections: [
     overview,
+    articles,
     scope,
     timeline,
     definitions,

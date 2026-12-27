@@ -1,5 +1,13 @@
-import type { SectionDoc } from "../../lib/types";
+import type { CatalogItem, SectionDoc } from "../../lib/types";
+import { ARTICLE_54, ARTICLE_54_DATES } from "./deepdive";
 import { MACHINERY_SOURCE } from "./meta";
+
+const art54Items: CatalogItem[] = ARTICLE_54_DATES.map((d) => ({
+  id: d.id,
+  citation: d.citation,
+  title: d.date,
+  text: d.verbatim,
+}));
 
 export const timeline: SectionDoc = {
   id: "timeline",
@@ -9,11 +17,33 @@ export const timeline: SectionDoc = {
     "Corrected dates under Article 54, the repeal of Directive 2006/42/EC, and the transitional rules in Article 52. C1 shifted several dates from the 13th/14th to the 19th/20th of the relevant month.",
   citations: ["Article 51", "Article 52", "Article 53", "Article 54", "Corrigendum C1"],
   source: MACHINERY_SOURCE,
+  items: art54Items,
   blocks: [
     {
       type: "note",
       title: "C1 dates",
       text: "The dates in this table are those after Corrigendum OJ L 169, 4.7.2023, p. 35 (C1). The original OJ L 165 text used 13/14 January–July dates; C1 replaced them with 19/20. Do not use the uncorrected dates.",
+    },
+    {
+      type: "h2",
+      id: "article-54-dates",
+      text: "Article 54 dates (consolidated text)",
+    },
+    {
+      type: "excerpt",
+      citation: "Article 54",
+      text: ARTICLE_54.verbatim_text,
+    },
+    {
+      type: "table",
+      caption: "Every date named in Article 54 of 02023R1230-20260727, plus the entry-into-force rule in the first paragraph.",
+      columns: ["Date", "Verbatim clause", "Citation", "C1"],
+      rows: ARTICLE_54_DATES.map((d) => [
+        d.date,
+        d.verbatim,
+        d.citation,
+        d.c1Corrected ? "C1" : "—",
+      ]),
     },
     {
       type: "h2",

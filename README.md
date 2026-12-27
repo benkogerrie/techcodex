@@ -14,7 +14,7 @@ Maintained by [Robbie Höll](https://robbie.es) — AI Architect. [LinkedIn](htt
 
 ## Live in v0.1
 
-- **EU Machinery Regulation (EU) 2023/1230** — consolidated text `02023R1230-20260727` (C1, M1, M2). Fully applicable **20 January 2027**.
+- **EU Machinery Regulation (EU) 2023/1230** — consolidated text `02023R1230-20260727` (C1, M1, M2). Fully applicable **20 January 2027**. Deep dive: all **59 articles** (1–54 plus 25a–25e), all **38 Article 3 definitions**, full Annex I Parts A and B, and all Article 54 dates.
 
 ## Planned
 
@@ -33,9 +33,9 @@ Maintained by [Robbie Höll](https://robbie.es) — AI Architect. [LinkedIn](htt
 | `/sitemap.xml` | URL list |
 | `/robots.txt` | Allows search and AI crawlers |
 
-Every live section also exists at `{path}.md` and `{path}.json`.
+Every live section also exists at `{path}.md` and `{path}.json`. Per-article lookup: `/modules/eu-machinery-regulation-2023-1230/articles/article-{n}` (HTML, `.md`, `.json`).
 
-MCP tools: `list_modules`, `get_module`, `get_section`, `search_codex`.
+MCP tools: `list_modules`, `get_module`, `get_section`, `search_codex`, `get_article`, `get_definition`.
 
 ```bash
 curl -s https://techcodex.org/mcp \
