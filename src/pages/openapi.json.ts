@@ -90,7 +90,7 @@ export const GET: APIRoute = () => {
           tags: ["mcp"],
           summary: "MCP Streamable HTTP (JSON-RPC 2.0)",
           description:
-            "Public read-only MCP server. Methods: initialize, notifications/initialized, ping, tools/list, tools/call. Tools: list_modules, get_module, get_section, search_codex, get_article, get_definition. No authentication.",
+            "Public read-only MCP server. Methods: initialize, notifications/initialized, ping, tools/list, tools/call. Tools: list_modules, get_module, get_section, search_codex, get_article, get_definition, lookup_classification. No authentication.",
           operationId: "postMcp",
           requestBody: {
             required: true,
@@ -195,7 +195,7 @@ export const GET: APIRoute = () => {
           tags: ["modules"],
           summary: "Module metadata (live or planned)",
           description:
-            "Full module JSON: status, official source, lastVerified, section list, and (for the Machinery Regulation) the 59-article index. Planned modules have empty sections and no dataset records.",
+            "Full module JSON: status, official source, lastVerified, section list, the Machinery Regulation 59-article index, and (for NACE Rev. 2.1) classification counts plus derivedCrosswalk: true. Planned modules have empty sections and no dataset records.",
           operationId: "getModule",
           parameters: [
             {
@@ -205,6 +205,7 @@ export const GET: APIRoute = () => {
               schema: { type: "string" },
               examples: {
                 machinery: { value: "eu-machinery-regulation-2023-1230" },
+                nace: { value: "eu-nace-rev-2-1-hs-cn" },
               },
             },
           ],
@@ -226,7 +227,7 @@ export const GET: APIRoute = () => {
           tags: ["sections"],
           summary: "Section body, citations and structured items",
           description:
-            "One live section: summary, EUR-Lex source, citations, rendered blocks, and structured items (articles, definitions, annex rows, dates).",
+            "One live section: summary, official source, citations, rendered blocks, and structured items (articles, definitions, annex rows, NACE codes, correspondence rows, derived CN/HS fallbacks).",
           operationId: "getSection",
           parameters: [
             {
@@ -251,6 +252,9 @@ export const GET: APIRoute = () => {
                   "economic-operators",
                   "conformity-assessment",
                   "annex-iii",
+                  "nace-rev-2-1",
+                  "nace-correspondence",
+                  "cn-hs-crosswalk",
                 ],
               },
             },
@@ -447,6 +451,8 @@ export const GET: APIRoute = () => {
               type: "array",
               items: { $ref: "#/components/schemas/ArticleListItem" },
             },
+            classifications: { type: "object" },
+            derivedCrosswalk: { type: "boolean" },
           },
         },
         Module: {

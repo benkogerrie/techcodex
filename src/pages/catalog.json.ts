@@ -36,6 +36,7 @@ export const GET: APIRoute = () => {
         "search_codex",
         "get_article",
         "get_definition",
+        "lookup_classification",
       ],
     },
     modules: allModules.map((m) => ({

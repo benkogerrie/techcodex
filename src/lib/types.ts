@@ -53,6 +53,8 @@ export type SectionDoc = {
   source: SourceRef;
   blocks: Block[];
   items?: CatalogItem[];
+  /** How HTML renders items. JSON/Markdown always include the full list. */
+  itemsLayout?: "cards" | "table" | "hidden";
 };
 
 export type ModuleDoc = {

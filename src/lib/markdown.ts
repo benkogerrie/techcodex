@@ -7,6 +7,8 @@ import {
   machinerySourceRef,
 } from "../data/machinery/deepdive";
 import { MACHINERY_SLUG } from "../data/machinery/meta";
+import naceManifest from "../data/nace/generated/manifest.json";
+import { NACE_SLUG } from "../data/nace/meta";
 import { SITE } from "../data/site";
 import type { Block, ModuleDoc, PlannedModule, SectionDoc } from "./types";
 
@@ -219,6 +221,12 @@ export function moduleToJson(mod: ModuleDoc) {
                 json: urls.json,
               };
             }),
+          }
+        : {}),
+      ...(mod.slug === NACE_SLUG
+        ? {
+            classifications: naceManifest.counts,
+            derivedCrosswalk: true,
           }
         : {}),
     },
