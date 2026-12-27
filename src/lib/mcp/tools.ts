@@ -1,6 +1,8 @@
 import { allModules, findLiveModule, findModule, liveModules } from "../../data/catalog";
 import { lookupClassification } from "../../data/nace/lookup";
 import { NACE_SLUG } from "../../data/nace/meta";
+import { lookupSubstance } from "../../data/reach/lookup";
+import { REACH_SLUG } from "../../data/reach/meta";
 import {
   CONSOLIDATION_ID,
   EURLEX_CONSOLIDATED_URL,
@@ -467,6 +469,62 @@ function lookupClassificationTool(args: Record<string, unknown>): ToolOutcome {
   };
 }
 
+function lookupSubstanceTool(args: Record<string, unknown>): ToolOutcome {
+  const cas = asString(args.cas) ?? asString(args.casNumber);
+  const ec = asString(args.ec) ?? asString(args.ecNumber);
+  const name = asString(args.name) ?? asString(args.substance);
+  const query = asString(args.query) ?? asString(args.q) ?? asString(args.code);
+  if (!cas && !ec && !name && !query) {
+    return {
+      ok: false,
+      error: {
+        code: "invalid_params",
+        message: "Missing required parameter: cas, ec, name, or query.",
+      },
+    };
+  }
+  let limit: number | undefined;
+  if (args.limit !== undefined) {
+    if (typeof args.limit !== "number" || !Number.isFinite(args.limit)) {
+      return {
+        ok: false,
+        error: {
+          code: "invalid_params",
+          message: "limit must be a number.",
+          data: { limit: args.limit },
+        },
+      };
+    }
+    limit = args.limit;
+  }
+  const { hits, note } = lookupSubstance({ cas, ec, name, query, limit });
+  const exact = Boolean(cas || ec);
+  if (exact && hits.length === 0) {
+    return {
+      ok: false,
+      error: {
+        code: "not_found",
+        message: `No SVHC or EU OEL record for ${cas ? `CAS ${cas}` : `EC ${ec}`}.`,
+        data: { cas: cas ?? null, ec: ec ?? null },
+      },
+    };
+  }
+  return {
+    ok: true,
+    data: {
+      techcodex: { version: SITE.version, disclaimer: SITE.disclaimer },
+      module: { id: "eu-reach-svhc-oel", slug: REACH_SLUG },
+      cas: cas ?? null,
+      ec: ec ?? null,
+      name: name ?? null,
+      query: query ?? null,
+      count: hits.length,
+      provenance: note,
+      hits,
+    },
+  };
+}
+
 export const TOOLS: McpTool[] = [
   {
     name: "list_modules",
@@ -533,7 +591,7 @@ export const TOOLS: McpTool[] = [
   {
     name: "search_codex",
     description:
-      "Keyword search across live modules, including the Machinery Regulation (59 articles, 38 Article 3 definitions, Annex I) and NACE Rev. 2.1 codes and correspondence. Returns ranked hits with snippets and exact source references from the published datasets only. For CN/HS/CPA code lookup use lookup_classification.",
+      "Keyword search across live modules, including the Machinery Regulation (59 articles, 38 Article 3 definitions, Annex I), NACE Rev. 2.1 codes and correspondence, and REACH SVHC / EU OEL records (substance name, CAS, EC). Returns ranked hits with snippets and exact source references from the published datasets only. For CN/HS/CPA code lookup use lookup_classification. For exact CAS/EC substance lookup use lookup_substance.",
     inputSchema: {
       type: "object",
       additionalProperties: false,
@@ -637,6 +695,46 @@ export const TOOLS: McpTool[] = [
     },
     annotations: READ_ONLY_ANNOTATIONS,
     handler: lookupClassificationTool,
+  },
+  {
+    name: "lookup_substance",
+    description:
+      "Look up a REACH SVHC Candidate List entry or EU occupational exposure limit by CAS number, EC number, or substance name. Returns published TechCodex records only (253 SVHC entries from the 2026-05-09 ECHA snapshot; CAD / CMRD / IOELV / Directive (EU) 2026/2450 annex rows).",
+    inputSchema: {
+      type: "object",
+      additionalProperties: false,
+      properties: {
+        cas: {
+          type: "string",
+          description: 'CAS number, e.g. "110-54-3".',
+        },
+        casNumber: { type: "string", description: "Alias of cas." },
+        ec: {
+          type: "string",
+          description: 'EC number, e.g. "203-777-6".',
+        },
+        ecNumber: { type: "string", description: "Alias of ec." },
+        name: {
+          type: "string",
+          description: "Substance name substring, e.g. n-hexane.",
+        },
+        substance: { type: "string", description: "Alias of name." },
+        query: {
+          type: "string",
+          description: "CAS, EC, or name when the identifier type is not specified.",
+        },
+        q: { type: "string", description: "Alias of query." },
+        code: { type: "string", description: "Alias of query." },
+        limit: {
+          type: "integer",
+          minimum: 1,
+          maximum: 50,
+          description: "Max hits (default 10).",
+        },
+      },
+    },
+    annotations: READ_ONLY_ANNOTATIONS,
+    handler: lookupSubstanceTool,
   },
 ];
 

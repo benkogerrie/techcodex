@@ -7,6 +7,7 @@
  * Exit 1 on network / parse failure.
  *
  * Module 1: Regulation (EU) 2023/1230.
+ * Module 2: REACH / CAD / CMRD / IOELV / Directive (EU) 2026/2450 (§4 of the Module 2 spec).
  * Module 3: NACE Rev. 2.1 / CPA 2.2 / CN / ShowVoc TSVs (§4 of the Module 3 spec).
  */
 import { createHash } from "node:crypto";
@@ -16,8 +17,9 @@ const PREFIX = `PREFIX cdm: <http://publications.europa.eu/ontology/cdm#>
 PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
 `;
 const UA = "TechCodex-source-check/0.1 (+https://techcodex.org)";
-const TIMEOUT_MS = 20000;
+const TIMEOUT_MS = 60000;
 const SPARQL_RETRIES = 4;
+const SPARQL_CONCURRENCY = 2;
 const SHOWVOC_DL =
   "https://showvoc.op.europa.eu/semanticturkey/it.uniroma2.art.semanticturkey/st-core-services/Download";
 
@@ -25,6 +27,56 @@ const PIN_M1 = {
   celexBase: "32023R1230",
   consolidatedCelex: "02023R1230-20260727",
   amendments: ["32024R2748", "32026R1744"],
+};
+
+const PIN_M2 = {
+  reach: {
+    base: "32006R1907",
+    consolidatedPrefix: "02006R1907-",
+    latestConsolidation: "02006R1907-20260622",
+    knownAmendmentsAfterConsolidation: ["32026R2382", "32026R2501", "32026R2530", "32026R2593", "32026R2754"],
+  },
+  cad: {
+    base: "31998L0024",
+    consolidatedPrefix: "01998L0024-",
+    latestConsolidation: "01998L0024-20240408",
+    amendments: ["32007L0030", "32009L0148", "32014L0027", "32019R1243", "32024L0869"],
+    ioelvDirectives: ["31991L0322", "32000L0039", "32006L0015", "32009L0161", "32017L0164", "32019L1831"],
+    ioelvConsolidations: {
+      "31991L0322": "01991L0322-20180821",
+      "32000L0039": "02000L0039-20210520",
+      "32006L0015": null,
+      "32009L0161": "02009L0161-20180821",
+      "32017L0164": null,
+      "32019L1831": "02019L1831-20191031",
+    },
+    ioelvAmendments: {
+      "31991L0322": ["32006L0015", "32017L0164"],
+      "32000L0039": ["32006L0015", "32009L0161", "32017L0164", "32019L1831"],
+      "32006L0015": [],
+      "32009L0161": ["32017L0164"],
+      "32017L0164": [],
+      "32019L1831": [],
+    },
+    ioelvCorrigenda: {
+      "31991L0322": [],
+      "32000L0039": ["32000L0039R(01)"],
+      "32006L0015": [],
+      "32009L0161": [],
+      "32017L0164": [],
+      "32019L1831": ["32019L1831R(01)"],
+    },
+  },
+  cmrd: {
+    base: "32004L0037",
+    consolidatedPrefix: "02004L0037-",
+    latestConsolidation: "02004L0037-20240408",
+    amendments: ["32014L0027", "32017L2398", "32019L0130", "32019L0983", "32019R1243", "32022L0431", "32024L0869", "32026L2450"],
+  },
+  svhc: {
+    archivedEntryCount: 253,
+    latestInclusionDate: "2026-02-04",
+  },
 };
 
 const PROJECTS = {
@@ -115,31 +167,53 @@ function sleep(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
-async function sparql(query, { retries = SPARQL_RETRIES, timeoutMs = TIMEOUT_MS } = {}) {
-  const url = new URL(SPARQL);
-  url.searchParams.set("query", PREFIX + query);
-  let lastErr;
-  for (let attempt = 1; attempt <= retries; attempt++) {
-    try {
-      const res = await fetch(url, {
-        headers: { Accept: "application/sparql-results+json", "User-Agent": UA },
-        signal: AbortSignal.timeout(timeoutMs),
-      });
-      if (!res.ok) throw new Error(`SPARQL HTTP ${res.status}`);
-      const json = await res.json();
-      return json.results.bindings.map((row) => {
-        const out = {};
-        for (const [k, v] of Object.entries(row)) out[k] = v.value;
-        return out;
-      });
-    } catch (err) {
-      lastErr = err;
-      const msg = String(err);
-      if (!/timeout|abort/i.test(msg) || attempt === retries) throw err;
-      await sleep(1000 * attempt);
-    }
+let sparqlInFlight = 0;
+const sparqlWaiters = [];
+
+function acquireSparqlSlot() {
+  if (sparqlInFlight < SPARQL_CONCURRENCY) {
+    sparqlInFlight += 1;
+    return Promise.resolve();
   }
-  throw lastErr;
+  return new Promise((resolve) => sparqlWaiters.push(resolve));
+}
+
+function releaseSparqlSlot() {
+  const next = sparqlWaiters.shift();
+  if (next) next();
+  else sparqlInFlight -= 1;
+}
+
+async function sparql(query, { retries = SPARQL_RETRIES, timeoutMs = TIMEOUT_MS } = {}) {
+  await acquireSparqlSlot();
+  try {
+    const url = new URL(SPARQL);
+    url.searchParams.set("query", PREFIX + query);
+    let lastErr;
+    for (let attempt = 1; attempt <= retries; attempt++) {
+      try {
+        const res = await fetch(url, {
+          headers: { Accept: "application/sparql-results+json", "User-Agent": UA },
+          signal: AbortSignal.timeout(timeoutMs),
+        });
+        if (!res.ok) throw new Error(`SPARQL HTTP ${res.status}`);
+        const json = await res.json();
+        return json.results.bindings.map((row) => {
+          const out = {};
+          for (const [k, v] of Object.entries(row)) out[k] = v.value;
+          return out;
+        });
+      } catch (err) {
+        lastErr = err;
+        const msg = String(err);
+        if (!/timeout|abort/i.test(msg) || attempt === retries) throw err;
+        await sleep(1000 * attempt);
+      }
+    }
+    throw lastErr;
+  } finally {
+    releaseSparqlSlot();
+  }
 }
 
 function latestByPrefix(ids, prefix) {
@@ -419,11 +493,184 @@ async function checkModule3(report) {
   }
 }
 
+async function checkModule2(report) {
+  const observed = { consolidations: {}, amendments: {}, corrigenda: {}, ioelv: {}, echa: {} };
+  report.observed.module2 = observed;
+
+  const [
+    reachCons, cadCons, cmrdCons,
+    ioelv91, ioelv00, ioelv06, ioelv09, ioelv17, ioelv19,
+  ] = await Promise.all([
+    latestConsolidation(PIN_M2.reach.consolidatedPrefix),
+    latestConsolidation(PIN_M2.cad.consolidatedPrefix),
+    latestConsolidation(PIN_M2.cmrd.consolidatedPrefix),
+    latestConsolidation("01991L0322-"),
+    latestConsolidation("02000L0039-"),
+    latestConsolidation("02006L0015-"),
+    latestConsolidation("02009L0161-"),
+    latestConsolidation("02017L0164-"),
+    latestConsolidation("02019L1831-"),
+  ]);
+  const consolidations = {
+    reach: reachCons,
+    cad: cadCons,
+    cmrd: cmrdCons,
+    ioelv: {
+      "31991L0322": ioelv91,
+      "32000L0039": ioelv00,
+      "32006L0015": ioelv06,
+      "32009L0161": ioelv09,
+      "32017L0164": ioelv17,
+      "32019L1831": ioelv19,
+    },
+  };
+  observed.consolidations = consolidations;
+
+  if (consolidations.reach !== PIN_M2.reach.latestConsolidation) {
+    report.ok = false;
+    report.failures.push(
+      `M2: REACH consolidation ${consolidations.reach} !== ${PIN_M2.reach.latestConsolidation}`,
+    );
+  }
+  if (consolidations.cad !== PIN_M2.cad.latestConsolidation) {
+    report.ok = false;
+    report.failures.push(
+      `M2: CAD consolidation ${consolidations.cad} !== ${PIN_M2.cad.latestConsolidation}`,
+    );
+  }
+  if (consolidations.cmrd !== PIN_M2.cmrd.latestConsolidation) {
+    report.ok = false;
+    report.failures.push(
+      `M2: CMRD consolidation ${consolidations.cmrd} !== ${PIN_M2.cmrd.latestConsolidation}`,
+    );
+  }
+
+  for (const [base, pin] of Object.entries(PIN_M2.cad.ioelvConsolidations)) {
+    const latest = consolidations.ioelv[base];
+    if (pin && latest !== pin) {
+      report.ok = false;
+      report.failures.push(`M2: IOELV ${base} consolidation ${latest} !== ${pin}`);
+    }
+    if (!pin && latest) {
+      report.ok = false;
+      report.failures.push(`M2: IOELV ${base} now has consolidation ${latest} (pin was OJ act)`);
+    }
+  }
+
+  const [reachAmend, cadAmend, cmrdAmend] = await Promise.all([
+    relatedActs(PIN_M2.reach.base, "cdm:resource_legal_amends_resource_legal"),
+    relatedActs(PIN_M2.cad.base, "cdm:resource_legal_amends_resource_legal"),
+    relatedActs(PIN_M2.cmrd.base, "cdm:resource_legal_amends_resource_legal"),
+  ]);
+  observed.amendments = { reach: reachAmend, cad: cadAmend, cmrd: cmrdAmend };
+
+  const afterPin = new Set(PIN_M2.reach.knownAmendmentsAfterConsolidation);
+  const reachNew = reachAmend.filter((id) => !afterPin.has(id) && /^32026R(2|3)/.test(id));
+  if (reachNew.length) {
+    report.ok = false;
+    report.failures.push(`M2: unpinned REACH 2026 amendments after consolidation: ${reachNew.join(", ")}`);
+  }
+  for (const id of PIN_M2.reach.knownAmendmentsAfterConsolidation) {
+    if (!reachAmend.includes(id)) {
+      report.ok = false;
+      report.failures.push(`M2: pinned REACH post-consolidation amendment missing: ${id}`);
+    }
+  }
+
+  pinCompare(report, "M2 CAD amendments", cadAmend, PIN_M2.cad.amendments);
+  pinCompare(report, "M2 CMRD amendments", cmrdAmend, PIN_M2.cmrd.amendments);
+
+  const ioelvBasedOn = await sparql(`
+    SELECT DISTINCT ?celex ?title WHERE {
+      ?x cdm:resource_legal_based_on_resource_legal ?t .
+      ?t cdm:resource_legal_id_celex "31998L0024"^^xsd:string .
+      ?x cdm:resource_legal_id_celex ?celex
+      OPTIONAL { ?x cdm:resource_legal_title ?title }
+    } LIMIT 300`);
+  const ioelvCelex = [...new Set(ioelvBasedOn.map((r) => r.celex).filter((id) => /^3/.test(id)))].sort();
+  observed.ioelv.basedOnCad = ioelvCelex;
+  const ioelvKnown = new Set(PIN_M2.cad.ioelvDirectives);
+  const titlesByCelex = new Map();
+  for (const row of ioelvBasedOn) {
+    if (!row.celex) continue;
+    const blob = titlesByCelex.get(row.celex) || "";
+    titlesByCelex.set(row.celex, `${blob} ${row.title || ""}`.toLowerCase());
+  }
+  const extraIoelv = ioelvCelex.filter((id) => {
+    if (ioelvKnown.has(id) || !/^3\d{4}L/.test(id)) return false;
+    return /indicative occupational exposure limit/.test(titlesByCelex.get(id) || "");
+  });
+  if (extraIoelv.length) {
+    report.ok = false;
+    report.failures.push(`M2: new IOELV directive based on CAD: ${extraIoelv.join(", ")}`);
+  }
+
+  const ioelvRel = await Promise.all(
+    PIN_M2.cad.ioelvDirectives.flatMap((id) => [
+      relatedActs(id, "cdm:resource_legal_amends_resource_legal").then((am) => [id, "amendments", am]),
+      relatedActs(id, "cdm:resource_legal_corrects_resource_legal").then((corr) => [id, "corrigenda", corr]),
+    ]),
+  );
+  for (const [id, kind, ids] of ioelvRel) {
+    observed.ioelv[id] = observed.ioelv[id] || {};
+    observed.ioelv[id][kind] = ids;
+  }
+  for (const id of PIN_M2.cad.ioelvDirectives) {
+    pinCompare(report, `M2 IOELV ${id} amendments`, observed.ioelv[id]?.amendments ?? [], PIN_M2.cad.ioelvAmendments[id] ?? []);
+    pinCompare(report, `M2 IOELV ${id} corrigenda`, observed.ioelv[id]?.corrigenda ?? [], PIN_M2.cad.ioelvCorrigenda[id] ?? []);
+  }
+
+  const corrTargets = [PIN_M2.reach.base, PIN_M2.cad.base, PIN_M2.cmrd.base, "32026L2450", "32024L0869"];
+  const corrLists = await Promise.all(
+    corrTargets.map(async (id) => [id, await relatedActs(id, "cdm:resource_legal_corrects_resource_legal")]),
+  );
+  for (const [id, corr] of corrLists) {
+    observed.corrigenda[id] = corr;
+    if (corr.length) {
+      report.warnings.push(`M2: corrigenda of ${id}: ${corr.join(", ")}`);
+    }
+  }
+
+  try {
+    const exportUrl =
+      "https://echa.europa.eu/candidate-list-table?p_p_id=disslists_WAR_disslistsportlet&p_p_lifecycle=2&p_p_state=normal&p_p_mode=view&p_p_resource_id=exportResults&p_p_cacheability=cacheLevelPage";
+    const res = await fetch(exportUrl, {
+      method: "POST",
+      headers: {
+        "User-Agent": UA,
+        "Content-Type": "application/x-www-form-urlencoded",
+      },
+      body: "_disslists_WAR_disslistsportlet_exportType=csv&_disslists_WAR_disslistsportlet_exportColumns=name,ecNumber,casNumber,haz_detailed_concern,dte_inclusion,doc_cat_decision&_disslists_WAR_disslistsportlet_total=253",
+      signal: AbortSignal.timeout(TIMEOUT_MS),
+    });
+    const type = res.headers.get("content-type") || "";
+    observed.echa = { status: res.status, contentType: type };
+    if (res.status === 403 || res.status >= 500) {
+      report.warnings.push(
+        `ECHA_BLOCKED: Candidate List export HTTP ${res.status}; SVHC not re-checked live. Pinned snapshot ${PIN_M2.svhc.archivedEntryCount} entries, latest inclusion ${PIN_M2.svhc.latestInclusionDate}.`,
+      );
+    } else if (res.ok && /csv|spreadsheet|excel/i.test(type)) {
+      const text = await res.text();
+      const lines = text.split(/\r?\n/).filter((l) => l.trim());
+      const rows = Math.max(0, lines.length - 1);
+      if (rows !== PIN_M2.svhc.archivedEntryCount) {
+        report.ok = false;
+        report.failures.push(`M2: live SVHC export rows ${rows} !== pin ${PIN_M2.svhc.archivedEntryCount}`);
+      }
+    } else {
+      report.warnings.push(`ECHA_BLOCKED: unexpected Candidate List export HTTP ${res.status} ${type}`);
+    }
+  } catch (err) {
+    report.warnings.push(`ECHA_BLOCKED: ${String(err)}`);
+    observed.echa = { error: String(err) };
+  }
+}
+
 async function main() {
   const report = {
     checkedAt: new Date().toISOString(),
     endpoint: SPARQL,
-    pin: { module1: PIN_M1, module3: PIN_M3 },
+    pin: { module1: PIN_M1, module2: PIN_M2, module3: PIN_M3 },
     observed: {},
     ok: true,
     warnings: [],
@@ -431,8 +678,13 @@ async function main() {
   };
 
   try {
+    process.stderr.write("check-sources: module 1…\n");
     await checkModule1(report);
+    process.stderr.write("check-sources: module 2…\n");
+    await checkModule2(report);
+    process.stderr.write("check-sources: module 3…\n");
     await checkModule3(report);
+    process.stderr.write("check-sources: done\n");
   } catch (err) {
     report.failures.push(String(err));
     console.error(JSON.stringify(report, null, 2));

@@ -10,6 +10,7 @@ import { conformity } from "./machinery/conformity";
 import { annexIII } from "./machinery/annex-iii";
 import { MACHINERY_SLUG, MACHINERY_BASE_SOURCE } from "./machinery/meta";
 import { naceModule } from "./nace/module";
+import { reachModule } from "./reach/module";
 import { SOURCE_PIN } from "./site";
 
 export const machineryModule: ModuleDoc = {
@@ -41,27 +42,9 @@ export const machineryModule: ModuleDoc = {
   ],
 };
 
-export const plannedModules: PlannedModule[] = [
-  {
-    id: "eu-reach-svhc-oel",
-    slug: "eu-reach-svhc-oel",
-    title: "EU REACH SVHC & Occupational Exposure Limits (OEL)",
-    status: "planned",
-    version: null,
-    officialCitation: null,
-    officialSource: {
-      name: "ECHA — Candidate List of substances of very high concern",
-      url: "https://echa.europa.eu/candidate-list-table",
-    },
-    effectiveDate: null,
-    lastVerified: null,
-    publishedDate: null,
-    summary:
-      "Planned structured dataset of REACH substances of very high concern and occupational exposure limit values. No records are published in this version.",
-  },
-];
+export const plannedModules: PlannedModule[] = [];
 
-export const liveModules: ModuleDoc[] = [machineryModule, naceModule];
+export const liveModules: ModuleDoc[] = [machineryModule, naceModule, reachModule];
 
 export const allModules: Array<ModuleDoc | PlannedModule> = [
   ...liveModules,

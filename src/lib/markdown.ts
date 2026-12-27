@@ -9,6 +9,8 @@ import {
 import { MACHINERY_SLUG } from "../data/machinery/meta";
 import naceManifest from "../data/nace/generated/manifest.json";
 import { NACE_SLUG } from "../data/nace/meta";
+import reachManifest from "../data/reach/generated/manifest.json";
+import { REACH_SLUG, SVHC_PROVENANCE } from "../data/reach/meta";
 import { SITE } from "../data/site";
 import type { Block, ModuleDoc, PlannedModule, SectionDoc } from "./types";
 
@@ -227,6 +229,22 @@ export function moduleToJson(mod: ModuleDoc) {
         ? {
             classifications: naceManifest.counts,
             derivedCrosswalk: true,
+          }
+        : {}),
+      ...(mod.slug === REACH_SLUG
+        ? {
+            svhc: {
+              entries: reachManifest.counts.svhc,
+              latestInclusionDate: reachManifest.counts.latestInclusionDate,
+              latestDecision: reachManifest.counts.latestDecision,
+              snapshot: SVHC_PROVENANCE.snapshotDate,
+              provenance: reachManifest.provenance.svhc,
+            },
+            oel: {
+              annexRows: reachManifest.counts.oel,
+              byList: reachManifest.counts.oelByList,
+              provenance: reachManifest.provenance.oel,
+            },
           }
         : {}),
     },

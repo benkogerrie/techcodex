@@ -99,7 +99,7 @@ async function runSuite(call, label) {
   const names = tools.map((t) => t.name).sort();
   expect(listed.status === 200, `${label} tools/list HTTP 200`);
   expect(
-    names.join(",") === "get_article,get_definition,get_module,get_section,list_modules,lookup_classification,search_codex",
+    names.join(",") === "get_article,get_definition,get_module,get_section,list_modules,lookup_classification,lookup_substance,search_codex",
     `${label} tools/list names`,
     names,
   );
@@ -139,7 +139,12 @@ async function runSuite(call, label) {
   expect(typeof machinery?.html === "string" && machinery.html.endsWith("/modules/eu-machinery-regulation-2023-1230"), `${label} list_modules html`);
   expect(machinery?.md?.endsWith(".md") && machinery?.json?.endsWith(".json"), `${label} list_modules md/json`);
   const planned = moduleData?.modules?.filter((m) => m.status === "planned") ?? [];
-  expect(planned.length === 1, `${label} list_modules planned count`, planned.length);
+  expect(planned.length === 0, `${label} list_modules planned count`, planned.length);
+  const reach = moduleData?.modules?.find((m) => m.slug === "eu-reach-svhc-oel");
+  expect(reach?.status === "live", `${label} list_modules reach live`);
+  expect(reach?.id === "eu-reach-svhc-oel", `${label} list_modules reach id`);
+  expect(reach?.celex === "32006R1907", `${label} list_modules reach celex`, reach?.celex);
+  expect(reach?.consolidationId === "02006R1907-20260622", `${label} list_modules reach consolidation`, reach?.consolidationId);
   const nace = moduleData?.modules?.find((m) => m.slug === "eu-nace-rev-2-1-hs-cn");
   expect(nace?.status === "live", `${label} list_modules nace live`);
   expect(nace?.id === "eu-nace-hs-cn", `${label} list_modules nace id`);
@@ -415,6 +420,80 @@ async function runSuite(call, label) {
   }));
   expect(unknownLookup.json?.result?.isError === true, `${label} lookup unknown code isError`);
 
+  const reachMod = await call(rpc("tools/call", {
+    name: "get_module",
+    arguments: { module: "eu-reach-svhc-oel" },
+  }));
+  const reachModData = toolPayload(reachMod.json?.result);
+  expect(reachModData?.module?.status === "live", `${label} get_module reach live`);
+  expect(reachModData?.module?.svhc?.entries === 253, `${label} get_module reach 253 SVHC`, reachModData?.module?.svhc);
+  expect(reachModData?.module?.svhc?.latestInclusionDate === "2026-02-04", `${label} get_module reach latest inclusion`);
+  expect(reachModData?.module?.svhc?.latestDecision === "D(2025)7771-DC", `${label} get_module reach decision`);
+  const reachSections = (reachModData?.module?.sections ?? []).map((s) => s.slug);
+  expect(
+    ["overview", "svhc-candidate-list", "occupational-exposure-limits"].every((s) => reachSections.includes(s)),
+    `${label} get_module reach sections`,
+    reachSections,
+  );
+
+  const reachSvhc = await call(rpc("tools/call", {
+    name: "get_section",
+    arguments: { module: "eu-reach-svhc-oel", section: "svhc-candidate-list" },
+  }));
+  const reachSvhcData = toolPayload(reachSvhc.json?.result);
+  expect(reachSvhcData?.items?.length === 253, `${label} get_section SVHC 253`, reachSvhcData?.items?.length);
+  expect(reachSvhcData?.section?.source?.url?.includes("CELEX:02006R1907-20260622"), `${label} get_section SVHC EUR-Lex`);
+
+  const reachOel = await call(rpc("tools/call", {
+    name: "get_section",
+    arguments: { module: "eu-reach-svhc-oel", section: "occupational-exposure-limits" },
+  }));
+  const reachOelData = toolPayload(reachOel.json?.result);
+  expect(reachOelData?.items?.length === 202, `${label} get_section OEL 202`, reachOelData?.items?.length);
+
+  const hexSearch = await call(rpc("tools/call", {
+    name: "search_codex",
+    arguments: { query: "n-hexane", module: "eu-reach-svhc-oel", limit: 8 },
+  }));
+  const hexSearchData = toolPayload(hexSearch.json?.result);
+  expect(hexSearchData?.count >= 1, `${label} search_codex n-hexane`, hexSearchData?.count);
+  expect(hexSearchData?.hits?.some((h) => /n-hexane/i.test(h.title || "") || /110-54-3/.test(h.title || h.snippet || "")), `${label} search_codex n-hexane hit`);
+
+  const lookHex = await call(rpc("tools/call", {
+    name: "lookup_substance",
+    arguments: { cas: "110-54-3" },
+  }));
+  const lookHexData = toolPayload(lookHex.json?.result);
+  expect(!lookHex.json?.result?.isError, `${label} lookup_substance n-hexane not isError`);
+  expect(lookHexData?.hits?.some((h) => h.kind === "svhc" && (h.casNumber === "110-54-3" || h.record?.casNumber === "110-54-3")), `${label} lookup_substance CAS 110-54-3`, JSON.stringify(lookHexData?.hits?.[0])?.slice(0, 300));
+  expect(/D\(2025\)7771-DC/.test(JSON.stringify(lookHexData)), `${label} lookup_substance decision`);
+
+  const lookEc = await call(rpc("tools/call", {
+    name: "lookup_substance",
+    arguments: { ec: "203-777-6" },
+  }));
+  const lookEcData = toolPayload(lookEc.json?.result);
+  expect(lookEcData?.count >= 1, `${label} lookup_substance EC 203-777-6`, lookEcData?.count);
+
+  const lookCobalt = await call(rpc("tools/call", {
+    name: "lookup_substance",
+    arguments: { query: "cobalt" },
+  }));
+  const lookCobaltData = toolPayload(lookCobalt.json?.result);
+  expect(lookCobaltData?.hits?.some((h) => h.kind === "oel"), `${label} lookup_substance cobalt OEL`);
+
+  const missingSub = await call(rpc("tools/call", {
+    name: "lookup_substance",
+    arguments: {},
+  }));
+  expect(missingSub.json?.error?.code === -32602, `${label} lookup_substance missing -32602`);
+
+  const unknownSub = await call(rpc("tools/call", {
+    name: "lookup_substance",
+    arguments: { cas: "000-00-0" },
+  }));
+  expect(unknownSub.json?.result?.isError === true, `${label} lookup_substance unknown CAS isError`);
+
   const badJson = await call("{not-json");
   expect(badJson.json?.error?.code === -32700, `${label} malformed JSON -32700`, badJson.json?.error);
 
@@ -487,7 +566,7 @@ async function checkWellKnownAndJson404(base) {
   expect(wellJson?.auth === false, "well-known auth");
   const tools = wellJson?.tools ?? [];
   expect(
-    ["list_modules", "get_module", "get_section", "search_codex", "get_article", "get_definition", "lookup_classification"].every((n) => tools.includes(n)),
+    ["list_modules", "get_module", "get_section", "search_codex", "get_article", "get_definition", "lookup_classification", "lookup_substance"].every((n) => tools.includes(n)),
     "well-known tools",
     tools,
   );
@@ -552,6 +631,7 @@ async function main() {
   expect(Array.isArray(getJson.tools) && getJson.tools.includes("search_codex"), "GET discovery tools");
   expect(getJson.tools.includes("get_article") && getJson.tools.includes("get_definition"), "GET discovery deep-dive tools");
   expect(getJson.tools.includes("lookup_classification"), "GET discovery lookup_classification");
+  expect(getJson.tools.includes("lookup_substance"), "GET discovery lookup_substance");
 
   const opt = await handler(new Request("https://techcodex.org/mcp", { method: "OPTIONS" }));
   expect(opt.status === 204, "OPTIONS /mcp 204");

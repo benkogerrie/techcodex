@@ -385,7 +385,7 @@ async function main() {
           }));
         }
         const tools = Array.isArray(doc.tools) ? doc.tools : [];
-        for (const name of ["list_modules", "get_module", "get_section", "search_codex", "get_article", "get_definition", "lookup_classification"]) {
+        for (const name of ["list_modules", "get_module", "get_section", "search_codex", "get_article", "get_definition", "lookup_classification", "lookup_substance"]) {
           if (!tools.includes(name)) fail(`/.well-known/mcp.json missing tool ${name}`);
         }
       } catch {
@@ -512,6 +512,28 @@ async function main() {
   }
   const naceMod = catalog.modules?.find((m) => m.slug === naceSlug);
   if (naceMod?.status !== "live") fail("catalog nace module is not live", naceMod?.status);
+
+  const reachSlug = "eu-reach-svhc-oel";
+  const reachSvhc = await jsonAt(`/modules/${reachSlug}/svhc-candidate-list.json`);
+  expectCount("svhc-candidate-list.json items", reachSvhc?.items?.length, 253);
+  const reachOel = await jsonAt(`/modules/${reachSlug}/occupational-exposure-limits.json`);
+  expectCount("occupational-exposure-limits.json items", reachOel?.items?.length, 202);
+  const svhcText = JSON.stringify(reachSvhc);
+  if (!svhcText.includes("110-54-3") || !svhcText.includes("D(2025)7771-DC")) {
+    fail("svhc-candidate-list.json missing n-hexane CAS / D(2025)7771-DC");
+  }
+  if (!svhcText.includes("2026-05-09") || !svhcText.includes("June 2027")) {
+    fail("svhc-candidate-list.json missing snapshot provenance");
+  }
+  const oelText = JSON.stringify(reachOel);
+  if (!oelText.includes("32026L2450") || !oelText.includes("78-79-5")) {
+    fail("occupational-exposure-limits.json missing 32026L2450 / isoprene CAS");
+  }
+  const reachMod = catalog.modules?.find((m) => m.slug === reachSlug);
+  if (reachMod?.status !== "live") fail("catalog reach module is not live", reachMod?.status);
+  if (catalog.modules?.some((m) => m.status === "planned")) {
+    fail("catalog still lists planned modules", catalog.modules.filter((m) => m.status === "planned").map((m) => m.slug));
+  }
 
   await checkJsonNotFoundPages();
   await checkSeoAndDiscoverability(catalog);

@@ -90,7 +90,7 @@ export const GET: APIRoute = () => {
           tags: ["mcp"],
           summary: "MCP Streamable HTTP (JSON-RPC 2.0)",
           description:
-            "Public read-only MCP server. Methods: initialize, notifications/initialized, ping, tools/list, tools/call. Tools: list_modules, get_module, get_section, search_codex, get_article, get_definition, lookup_classification. No authentication.",
+            "Public read-only MCP server. Methods: initialize, notifications/initialized, ping, tools/list, tools/call. Tools: list_modules, get_module, get_section, search_codex, get_article, get_definition, lookup_classification, lookup_substance. No authentication.",
           operationId: "postMcp",
           requestBody: {
             required: true,
@@ -121,6 +121,17 @@ export const GET: APIRoute = () => {
                       params: {
                         name: "search_codex",
                         arguments: { query: "self-evolving", limit: 8 },
+                      },
+                    },
+                  },
+                  lookupSubstance: {
+                    value: {
+                      jsonrpc: "2.0",
+                      id: 4,
+                      method: "tools/call",
+                      params: {
+                        name: "lookup_substance",
+                        arguments: { cas: "110-54-3" },
                       },
                     },
                   },

@@ -10,6 +10,7 @@
     "preview": "node scripts/serve.mjs",
     "preview:astro": "astro preview --host 127.0.0.1 --port 4321",
     "build:nace": "node scripts/build-nace-crosswalk.mjs",
+    "build:reach": "node scripts/build-reach-oel.mjs",
     "check:sources": "node scripts/check-sources.mjs",
     "verify": "node scripts/verify-routes.mjs",
     "verify:mcp": "node scripts/verify-mcp.mjs"

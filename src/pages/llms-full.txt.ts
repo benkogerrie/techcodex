@@ -20,7 +20,7 @@ export const GET: APIRoute = () => {
     "",
     `Public read-only MCP at [${SITE.url}/mcp](${SITE.url}/mcp) (Streamable HTTP / JSON-RPC 2.0, no auth).`,
     `Discovery: [${SITE.url}/.well-known/mcp.json](${SITE.url}/.well-known/mcp.json)`,
-    "Tools: list_modules, get_module, get_section, search_codex, get_article, get_definition, lookup_classification.",
+    "Tools: list_modules, get_module, get_section, search_codex, get_article, get_definition, lookup_classification, lookup_substance.",
     `Example: \`curl -s ${SITE.url}/mcp -H 'Content-Type: application/json' -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'\``,
     "",
   ];
@@ -66,7 +66,12 @@ export const GET: APIRoute = () => {
 
   lines.push("## Planned modules");
   lines.push("");
-  for (const m of allModules.filter((x) => x.status === "planned")) {
+  const planned = allModules.filter((x) => x.status === "planned");
+  if (!planned.length) {
+    lines.push("None.");
+    lines.push("");
+  }
+  for (const m of planned) {
     lines.push(`### ${m.title}`);
     lines.push("");
     lines.push("Status: planned. No dataset published.");
