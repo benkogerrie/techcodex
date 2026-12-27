@@ -28,6 +28,18 @@ export const nando = referenceModule(
   ],
 );
 
+export const dutch = referenceModule(
+  "nl-bbl-bal-eu-crosswalk", "NL Bbl & Bal EU-Crosswalk",
+  "Explicit CELEX links in Bbl and Bal (2026-12-18/0). This is neither a transposition table nor an exhaustive index of EU references.",
+  { name: "BWB-XML · BWBR0041297 and BWBR0041330", url: "https://repository.officiele-overheidspublicaties.nl" },
+  [
+    ["overview", "Bbl and Bal", 2, "Pinned BWB instruments. Many references use Dutch short names without CELEX links. Both source URLs and the coverage audit are in JSON."],
+    ["eu-crosswalk", "Explicit EU citations", 92, "16 Bbl and 76 Bal citations. Five malformed references retain the original value alongside the normalized CELEX."],
+    ["celex-summary", "Distinct EU acts", 55, "Citation counts per instrument. The section JSON includes locations and TechCodex links."],
+  ],
+);
+
 export const referenceModules = [
   nando,
+  dutch,
 ];

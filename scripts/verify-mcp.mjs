@@ -141,10 +141,11 @@ async function runSuite(call, label) {
   }));
   const moduleData = toolPayload(modules.json?.result);
   expect(!modules.json?.result?.isError, `${label} list_modules not isError`);
-  expect(moduleData?.count === 11, `${label} list_modules count`, moduleData?.count);
+  expect(moduleData?.count === 12, `${label} list_modules count`, moduleData?.count);
   expect(moduleData?.techcodex?.version === "0.4.0", `${label} list_modules techcodex.version`, moduleData?.techcodex?.version);
   for (const [slug, section, key, count] of [
     ["eu-nando-notified-bodies", "notified-bodies", "notified_bodies", 517],
+    ["nl-bbl-bal-eu-crosswalk", "eu-crosswalk", "eu_crosswalk", 92],
   ]) {
     const response = await call(rpc("tools/call", {
       name: "get_section", arguments: { module: slug, section },

@@ -1,6 +1,7 @@
 // Astro build only. Preserve original structured records alongside readable items.
 import type { CatalogItem, ModuleDoc } from "../../lib/types";
-import { nando } from "./index";
+import decrees from "../../../specs/v0.5/module-12-nl-bbl-bal.json";
+import { dutch, nando } from "./index";
 import notifications from "../../../specs/v0.5/module-11-nando.json";
 
 type Content = { dataset: unknown; items: CatalogItem[] };
@@ -46,6 +47,35 @@ const nandoContent = publish(nando, {
   },
 });
 
+const { eu_crosswalk, celex_summary, techcodex_module_links, ...dutchOverview } = decrees;
+const dutchContent = publish(dutch, {
+  overview: {
+    dataset: dutchOverview,
+    items: decrees.instruments.map(row => ({
+      id: row.bwb_id, citation: row.instrument, title: row.official_title,
+      href: decrees.metadata.primary_sources.find(ref => ref.bwb_id === row.bwb_id)?.bwb_xml_url,
+      text: row.intitule,
+    })),
+  },
+  "eu-crosswalk": {
+    dataset: { eu_crosswalk },
+    items: eu_crosswalk.map(row => ({
+      id: row.instrument + "-" + row.citation_index,
+      citation: [row.instrument, row.article_number, row.celex_raw].join(" · "),
+      title: row.celex_normalized + " · " + row.celex_act_title_en,
+      text: row.verbatim_context, href: row.eurlex_url,
+    })),
+  },
+  "celex-summary": {
+    dataset: { celex_summary, techcodex_module_links },
+    items: celex_summary.map(row => ({
+      id: row.celex_normalized, citation: row.celex_normalized, title: row.act_title_en,
+      text: "Bbl: " + row.citations_bbl + " · Bal: " + row.citations_bal, href: row.eurlex_url,
+    })),
+  },
+});
+
 export const referenceContent = [
   nandoContent,
+  dutchContent,
 ];
