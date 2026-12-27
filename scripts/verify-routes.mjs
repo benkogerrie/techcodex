@@ -1164,6 +1164,12 @@ function hasLink(html, { rel, type, href, hrefIncludes }) {
   });
 }
 
+const registrySources = {
+  "eu-nando-notified-bodies": "https://webgate.ec.europa.eu/es/search-api/rest/search",
+  "nl-bbl-bal-eu-crosswalk": "https://repository.officiele-overheidspublicaties.nl",
+  "eu-accreditation-ea-rva": "https://european-accreditation.org/ea-members/directory-of-ea-members-and-mla-signatories/",
+};
+
 function assertContentJsonLd(path, html, { types, requireBasedOn, requireDateModified, requireCitation }) {
   const nodes = jsonLdNodes(extractJsonLd(html));
   if (!nodes.length) {
@@ -1182,7 +1188,10 @@ function assertContentJsonLd(path, html, { types, requireBasedOn, requireDateMod
       fail(`${path} JSON-LD missing Dataset/TechArticle for isBasedOn`);
     } else {
       const url = basedOnUrl(primary);
-      if (!url.includes("eur-lex.europa.eu") && !url.includes("CELEX")) {
+      const expected = registrySources[path.split("/")[2]];
+      if (expected) {
+        if (url !== expected) fail(`${path} JSON-LD expected ${expected}`, url);
+      } else if (!url.includes("eur-lex.europa.eu") && !url.includes("CELEX")) {
         fail(`${path} JSON-LD isBasedOn missing EUR-Lex/CELEX URL`, url || JSON.stringify(primary.isBasedOn));
       }
     }
