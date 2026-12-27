@@ -13,10 +13,10 @@ export const GET: APIRoute = () => {
     "",
     SITE.disclaimer,
     "",
-    `Canonical: ${SITE.url}`,
+    `Canonical: [${SITE.url}](${SITE.url})`,
     `Version: ${SITE.version}`,
     `Last verified: ${SITE.lastVerified}`,
-    `Maintainer: ${SITE.maintainer.name} — ${SITE.maintainer.role} (${SITE.maintainer.url})`,
+    `Maintainer: [${SITE.maintainer.name}](${SITE.maintainer.url}) — ${SITE.maintainer.role}`,
     "",
     "## Indexes",
     "",
@@ -30,8 +30,8 @@ export const GET: APIRoute = () => {
     "",
     "## MCP",
     "",
-    `POST ${SITE.url}/mcp`,
-    `Discovery: ${SITE.url}/.well-known/mcp.json`,
+    `POST [\`/mcp\`](${SITE.url}/mcp)`,
+    `Discovery: [\`/.well-known/mcp.json\`](${SITE.url}/.well-known/mcp.json)`,
     "Content-Type: application/json",
     "",
     "No login. CORS `Access-Control-Allow-Origin: *`. Tools are read-only and return published TechCodex records only.",
@@ -56,20 +56,24 @@ export const GET: APIRoute = () => {
 
   for (const m of allModules) {
     const status = m.status === "live" ? "Live" : "Planned";
+    const html = `${SITE.url}/modules/${m.slug}`;
+    const md = `${html}.md`;
+    const json = `${html}.json`;
     lines.push(
-      `- [${m.title}](${SITE.url}/modules/${m.slug}): ${status}. ${m.summary}`,
+      `- [${m.title}](${html}): ${status}. ${m.summary}`,
     );
     lines.push(
-      `  HTML ${SITE.url}/modules/${m.slug} · MD ${SITE.url}/modules/${m.slug}.md · JSON ${SITE.url}/modules/${m.slug}.json`,
+      `  [HTML](${html}) · [Markdown](${md}) · [JSON](${json})`,
     );
     if (m.status === "live") {
       for (const s of m.sections) {
+        const sHtml = `${SITE.url}/modules/${m.slug}/${s.slug}`;
         lines.push(
-          `  - [${s.title}](${SITE.url}/modules/${m.slug}/${s.slug}) · ${SITE.url}/modules/${m.slug}/${s.slug}.md · ${SITE.url}/modules/${m.slug}/${s.slug}.json`,
+          `  - [${s.title}](${sHtml}) · [Markdown](${sHtml}.md) · [JSON](${sHtml}.json)`,
         );
         if (s.slug === "articles") {
           lines.push(
-            `    Per-article lookup: ${SITE.url}/modules/${m.slug}/articles/article-{n} (HTML, .md, .json) for all 59 articles including 25a–25e.`,
+            `    Per-article lookup: [\`/modules/${m.slug}/articles/article-{n}\`](${sHtml}/article-1) (HTML, [Markdown](${sHtml}/article-1.md), [JSON](${sHtml}/article-1.json)) for all 59 articles including 25a–25e.`,
           );
         }
       }
@@ -81,7 +85,9 @@ export const GET: APIRoute = () => {
   lines.push("");
   for (const m of liveModules) {
     if (m.officialSource) {
-      lines.push(`- Official source for ${m.shortTitle}: ${m.officialSource.url}`);
+      lines.push(
+        `- Official source for ${m.shortTitle}: [${m.officialSource.name}](${m.officialSource.url})`,
+      );
     }
   }
   lines.push("");

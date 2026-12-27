@@ -13,61 +13,65 @@ export const GET: APIRoute = () => {
     "",
     SITE.disclaimer,
     "",
-    `Canonical: ${SITE.url}`,
+    `Canonical: [${SITE.url}](${SITE.url})`,
     `Last verified: ${SITE.lastVerified}`,
     "",
     "## MCP",
     "",
-    `Public read-only MCP at ${SITE.url}/mcp (Streamable HTTP / JSON-RPC 2.0, no auth).`,
-    `Discovery: ${SITE.url}/.well-known/mcp.json`,
+    `Public read-only MCP at [${SITE.url}/mcp](${SITE.url}/mcp) (Streamable HTTP / JSON-RPC 2.0, no auth).`,
+    `Discovery: [${SITE.url}/.well-known/mcp.json](${SITE.url}/.well-known/mcp.json)`,
     "Tools: list_modules, get_module, get_section, search_codex, get_article, get_definition.",
-    `Example: curl -s ${SITE.url}/mcp -H 'Content-Type: application/json' -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'`,
+    `Example: \`curl -s ${SITE.url}/mcp -H 'Content-Type: application/json' -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'\``,
     "",
   ];
 
   for (const m of liveModules) {
-    lines.push(`# ${m.title}`);
+    lines.push(`## ${m.title}`);
     lines.push("");
     lines.push(`Status: live`);
     lines.push(`Version: ${m.version}`);
     lines.push(`Effective: ${m.effectiveDate}`);
-    lines.push(`Official: ${m.officialSource?.url}`);
+    if (m.officialSource) {
+      lines.push(`Official: [${m.officialSource.name}](${m.officialSource.url})`);
+    }
     lines.push("");
     lines.push(m.summary);
     lines.push("");
     for (const s of m.sections) {
-      lines.push(`## ${s.title}`);
+      lines.push(`### ${s.title}`);
       lines.push("");
       lines.push(s.summary);
       lines.push("");
       lines.push(`Citations: ${s.citations.join("; ")}`);
-      lines.push(`HTML: ${SITE.url}/modules/${m.slug}/${s.slug}`);
-      lines.push(`Markdown: ${SITE.url}/modules/${m.slug}/${s.slug}.md`);
-      lines.push(`JSON: ${SITE.url}/modules/${m.slug}/${s.slug}.json`);
+      lines.push(`HTML: [${SITE.url}/modules/${m.slug}/${s.slug}](${SITE.url}/modules/${m.slug}/${s.slug})`);
+      lines.push(`Markdown: [${SITE.url}/modules/${m.slug}/${s.slug}.md](${SITE.url}/modules/${m.slug}/${s.slug}.md)`);
+      lines.push(`JSON: [${SITE.url}/modules/${m.slug}/${s.slug}.json](${SITE.url}/modules/${m.slug}/${s.slug}.json)`);
       if (s.items?.length) {
         lines.push(`Items: ${s.items.length} structured records in the JSON.`);
       }
       lines.push("");
       if (m.slug === MACHINERY_SLUG && s.slug === "articles") {
-        lines.push("### Per-article routes");
+        lines.push("#### Per-article routes");
         lines.push("");
         for (const a of MACHINERY_ARTICLES) {
           const urls = articleUrls(a.article_number);
-          lines.push(`- ${a.article} — ${a.title}: ${urls.canonical} · ${urls.md} · ${urls.json}`);
+          lines.push(
+            `- ${a.article} — ${a.title}: [HTML](${urls.canonical}) · [Markdown](${urls.md}) · [JSON](${urls.json})`,
+          );
         }
         lines.push("");
       }
     }
   }
 
-  lines.push("# Planned modules");
+  lines.push("## Planned modules");
   lines.push("");
   for (const m of allModules.filter((x) => x.status === "planned")) {
-    lines.push(`## ${m.title}`);
+    lines.push(`### ${m.title}`);
     lines.push("");
     lines.push("Status: planned. No dataset published.");
     lines.push(m.summary);
-    lines.push(`Placeholder: ${SITE.url}/modules/${m.slug}`);
+    lines.push(`Placeholder: [${SITE.url}/modules/${m.slug}](${SITE.url}/modules/${m.slug})`);
     lines.push("");
   }
 

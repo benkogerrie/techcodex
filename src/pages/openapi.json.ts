@@ -1,6 +1,17 @@
 import type { APIRoute } from "astro";
 import { SITE } from "../data/site";
 import { jsonResponse } from "../lib/markdown";
+import { JSON_NOT_FOUND } from "../lib/mcp/not-found";
+
+const notFoundResponse = {
+  description: 'JSON not-found payload `{"error":"Not found","status":404}`',
+  content: {
+    "application/json": {
+      schema: { $ref: "#/components/schemas/NotFound" },
+      example: JSON_NOT_FOUND,
+    },
+  },
+};
 
 export const GET: APIRoute = () => {
   return jsonResponse({
@@ -43,6 +54,7 @@ export const GET: APIRoute = () => {
                 },
               },
             },
+            "404": notFoundResponse,
           },
         },
       },
@@ -50,6 +62,8 @@ export const GET: APIRoute = () => {
         get: {
           tags: ["mcp"],
           summary: "MCP endpoint descriptor",
+          description:
+            "JSON descriptor for the public MCP endpoint: Streamable HTTP URL, transport, auth=false, and the read-only tool names.",
           operationId: "getMcpDescriptor",
           responses: {
             "200": {
@@ -65,6 +79,8 @@ export const GET: APIRoute = () => {
         options: {
           tags: ["mcp"],
           summary: "CORS preflight",
+          description:
+            "CORS preflight for POST /mcp. Allows any origin and the JSON-RPC methods used by Streamable HTTP clients.",
           operationId: "optionsMcp",
           responses: {
             "204": { description: "Access-Control-Allow-Origin: *" },
@@ -129,6 +145,8 @@ export const GET: APIRoute = () => {
         get: {
           tags: ["catalog"],
           summary: "Catalog metadata",
+          description:
+            "Site-level catalog: maintainer, lastVerified, machine endpoints, and every module (live and planned) with HTML / Markdown / JSON URLs.",
           operationId: "getCatalog",
           responses: {
             "200": {
@@ -146,6 +164,8 @@ export const GET: APIRoute = () => {
         get: {
           tags: ["catalog"],
           summary: "llms.txt index",
+          description:
+            "Concise plain-text index of TechCodex modules, MCP tools, and machine-readable formats for LLM crawlers.",
           operationId: "getLlmsTxt",
           responses: {
             "200": {
@@ -159,6 +179,8 @@ export const GET: APIRoute = () => {
         get: {
           tags: ["catalog"],
           summary: "Expanded llms.txt with section summaries",
+          description:
+            "Expanded plain-text index with live module summaries, section citations, and per-article URLs.",
           operationId: "getLlmsFullTxt",
           responses: {
             "200": {
@@ -172,6 +194,8 @@ export const GET: APIRoute = () => {
         get: {
           tags: ["modules"],
           summary: "Module metadata (live or planned)",
+          description:
+            "Full module JSON: status, official source, lastVerified, section list, and (for the Machinery Regulation) the 59-article index. Planned modules have empty sections and no dataset records.",
           operationId: "getModule",
           parameters: [
             {
@@ -193,6 +217,7 @@ export const GET: APIRoute = () => {
                 },
               },
             },
+            "404": notFoundResponse,
           },
         },
       },
@@ -200,6 +225,8 @@ export const GET: APIRoute = () => {
         get: {
           tags: ["sections"],
           summary: "Section body, citations and structured items",
+          description:
+            "One live section: summary, EUR-Lex source, citations, rendered blocks, and structured items (articles, definitions, annex rows, dates).",
           operationId: "getSection",
           parameters: [
             {
@@ -237,6 +264,7 @@ export const GET: APIRoute = () => {
                 },
               },
             },
+            "404": notFoundResponse,
           },
         },
       },
@@ -244,6 +272,8 @@ export const GET: APIRoute = () => {
         get: {
           tags: ["sections"],
           summary: "One Machinery Regulation article (verbatim consolidated text)",
+          description:
+            "One verified article of Regulation (EU) 2023/1230: verbatim consolidated text, citations, consolidation ID, official EUR-Lex URL, and canonical TechCodex HTML / Markdown / JSON URLs.",
           operationId: "getArticle",
           parameters: [
             {
@@ -276,12 +306,40 @@ export const GET: APIRoute = () => {
                 },
               },
             },
+            "404": notFoundResponse,
           },
         },
       },
     },
     components: {
       schemas: {
+        NotFound: {
+          type: "object",
+          required: ["error", "status"],
+          properties: {
+            error: { type: "string", enum: ["Not found"] },
+            status: { type: "integer", enum: [404] },
+          },
+          example: JSON_NOT_FOUND,
+        },
+        TechCodexMeta: {
+          type: "object",
+          required: ["version", "generated", "disclaimer"],
+          properties: {
+            version: { type: "string" },
+            generated: { type: "string", format: "date" },
+            disclaimer: { type: "string" },
+          },
+        },
+        SourceRef: {
+          type: "object",
+          required: ["name", "url"],
+          properties: {
+            name: { type: "string" },
+            url: { type: "string", format: "uri" },
+            celex: { type: "string" },
+          },
+        },
         McpDescriptor: {
           type: "object",
           properties: {
@@ -301,7 +359,15 @@ export const GET: APIRoute = () => {
             params: { type: "object" },
           },
         },
-        JsonRpcResponse: { type: "object" },
+        JsonRpcResponse: {
+          type: "object",
+          properties: {
+            jsonrpc: { type: "string", enum: ["2.0"] },
+            id: { type: ["string", "number", "null"] },
+            result: {},
+            error: { type: "object" },
+          },
+        },
         Catalog: {
           type: "object",
           required: ["name", "modules"],
@@ -309,7 +375,7 @@ export const GET: APIRoute = () => {
             name: { type: "string" },
             url: { type: "string", format: "uri" },
             version: { type: "string" },
-            lastVerified: { type: "string" },
+            lastVerified: { type: "string", format: "date" },
             disclaimer: { type: "string" },
             modules: {
               type: "array",
@@ -326,29 +392,225 @@ export const GET: APIRoute = () => {
             title: { type: "string" },
             status: { type: "string", enum: ["live", "planned"] },
             version: { type: ["string", "null"] },
-            officialSource: { type: ["object", "null"] },
-            effectiveDate: { type: ["string", "null"] },
-            lastVerified: { type: ["string", "null"] },
+            officialSource: {
+              oneOf: [{ $ref: "#/components/schemas/SourceRef" }, { type: "null" }],
+            },
+            effectiveDate: { type: ["string", "null"], format: "date" },
+            lastVerified: { type: ["string", "null"], format: "date" },
             html: { type: "string", format: "uri" },
             md: { type: "string", format: "uri" },
             json: { type: "string", format: "uri" },
           },
         },
-        Module: { type: "object" },
+        SectionListItem: {
+          type: "object",
+          required: ["id", "slug", "title", "html", "md", "json"],
+          properties: {
+            id: { type: "string" },
+            slug: { type: "string" },
+            title: { type: "string" },
+            summary: { type: "string" },
+            citations: { type: "array", items: { type: "string" } },
+            html: { type: "string", format: "uri" },
+            md: { type: "string", format: "uri" },
+            json: { type: "string", format: "uri" },
+            itemCount: { type: "integer" },
+          },
+        },
+        ModuleRecord: {
+          type: "object",
+          required: ["id", "slug", "title", "status", "html", "md", "json"],
+          properties: {
+            id: { type: "string" },
+            slug: { type: "string" },
+            title: { type: "string" },
+            shortTitle: { type: "string" },
+            status: { type: "string", enum: ["live", "planned"] },
+            version: { type: ["string", "null"] },
+            officialCitation: { type: ["string", "null"] },
+            officialSource: {
+              oneOf: [{ $ref: "#/components/schemas/SourceRef" }, { type: "null" }],
+            },
+            effectiveDate: { type: ["string", "null"], format: "date" },
+            lastVerified: { type: ["string", "null"], format: "date" },
+            publishedDate: { type: ["string", "null"], format: "date" },
+            summary: { type: "string" },
+            canonical: { type: "string", format: "uri" },
+            html: { type: "string", format: "uri" },
+            md: { type: "string", format: "uri" },
+            json: { type: "string", format: "uri" },
+            sections: {
+              type: "array",
+              items: { $ref: "#/components/schemas/SectionListItem" },
+            },
+            articles: {
+              type: "array",
+              items: { $ref: "#/components/schemas/ArticleListItem" },
+            },
+          },
+        },
+        Module: {
+          type: "object",
+          required: ["techcodex", "module"],
+          properties: {
+            techcodex: { $ref: "#/components/schemas/TechCodexMeta" },
+            module: { $ref: "#/components/schemas/ModuleRecord" },
+          },
+        },
+        CatalogItem: {
+          type: "object",
+          required: ["id", "citation", "title", "text"],
+          properties: {
+            id: { type: "string" },
+            citation: { type: "string" },
+            title: { type: "string" },
+            text: { type: "string" },
+            part: { type: "string" },
+            href: { type: "string" },
+            html: { type: "string", format: "uri" },
+            md: { type: "string", format: "uri" },
+            json: { type: "string", format: "uri" },
+          },
+        },
+        SectionRecord: {
+          type: "object",
+          required: ["id", "slug", "title", "summary", "citations", "source"],
+          properties: {
+            id: { type: "string" },
+            slug: { type: "string" },
+            title: { type: "string" },
+            summary: { type: "string" },
+            citations: { type: "array", items: { type: "string" } },
+            source: { $ref: "#/components/schemas/SourceRef" },
+            canonical: { type: "string", format: "uri" },
+            html: { type: "string", format: "uri" },
+            md: { type: "string", format: "uri" },
+            json: { type: "string", format: "uri" },
+          },
+        },
         Section: {
           type: "object",
+          required: ["techcodex", "module", "section"],
           properties: {
-            section: { type: "object" },
-            blocks: { type: "array" },
-            items: { type: "array" },
+            techcodex: { $ref: "#/components/schemas/TechCodexMeta" },
+            module: {
+              type: "object",
+              properties: {
+                id: { type: "string" },
+                slug: { type: "string" },
+                title: { type: "string" },
+                status: { type: "string", enum: ["live", "planned"] },
+                version: { type: ["string", "null"] },
+              },
+            },
+            section: { $ref: "#/components/schemas/SectionRecord" },
+            blocks: { type: "array", items: { type: "object" } },
+            items: {
+              type: "array",
+              items: { $ref: "#/components/schemas/CatalogItem" },
+            },
+          },
+        },
+        ArticleListItem: {
+          type: "object",
+          properties: {
+            number: { type: "string" },
+            citation: { type: "string" },
+            title: { type: "string" },
+            chapter: { type: "string" },
+            html: { type: "string", format: "uri" },
+            md: { type: "string", format: "uri" },
+            json: { type: "string", format: "uri" },
+          },
+        },
+        ArticleCrossReferences: {
+          type: "object",
+          properties: {
+            articles_of_this_regulation: { type: "array", items: { type: "string" } },
+            annexes: { type: "array", items: { type: "string" } },
+            chapters: { type: "array", items: { type: "string" } },
+            external_provisions_and_eu_acts: { type: "array", items: { type: "string" } },
+          },
+        },
+        ArticleRecord: {
+          type: "object",
+          required: ["article", "article_number", "title", "verbatim_text"],
+          properties: {
+            id: { type: "string" },
+            article: { type: "string" },
+            article_number: { type: "string" },
+            title: { type: "string" },
+            chapter: { type: "string" },
+            chapter_title: { type: "string" },
+            section: { type: ["string", "null"] },
+            inserted_by: { type: ["string", "null"] },
+            amendment_markers_in_text: { type: "array", items: { type: "string" } },
+            c1_corrected_dates_in_article: { type: "array", items: { type: "string" } },
+            core_obligation_or_scope: { type: "string" },
+            exemptions_or_carve_outs: { type: "string" },
+            cross_references: { $ref: "#/components/schemas/ArticleCrossReferences" },
+            dates_mentioned_in_article: { type: "array", items: { type: "string" } },
+            transition_application_review_dates: { type: "string" },
+            verbatim_text: { type: "string" },
+            verbatim_text_with_consolidation_markers: { type: "string" },
+            citation: { type: "string" },
+            consolidationId: { type: "string" },
+            officialSource: { $ref: "#/components/schemas/SourceRef" },
+            canonical: { type: "string", format: "uri" },
+            html: { type: "string", format: "uri" },
+            md: { type: "string", format: "uri" },
+            json: { type: "string", format: "uri" },
           },
         },
         Article: {
           type: "object",
+          required: ["techcodex", "module", "article"],
           properties: {
-            article: { type: "object" },
+            techcodex: { $ref: "#/components/schemas/TechCodexMeta" },
+            module: {
+              type: "object",
+              properties: {
+                id: { type: "string" },
+                slug: { type: "string" },
+                title: { type: "string" },
+                status: { type: "string" },
+                version: { type: ["string", "null"] },
+              },
+            },
+            article: { $ref: "#/components/schemas/ArticleRecord" },
             consolidationId: { type: "string" },
-            officialSource: { type: "object" },
+            officialSource: { $ref: "#/components/schemas/SourceRef" },
+            canonical: { type: "string", format: "uri" },
+            html: { type: "string", format: "uri" },
+            md: { type: "string", format: "uri" },
+            json: { type: "string", format: "uri" },
+          },
+        },
+        Definition: {
+          type: "object",
+          required: ["number", "term", "verbatim_text"],
+          properties: {
+            number: { type: "integer" },
+            label: { type: "string" },
+            term: { type: "string" },
+            citation: { type: "string" },
+            verbatim_text: { type: "string" },
+            verbatim: { type: "string" },
+            subpoints: {
+              type: "array",
+              items: {
+                type: "object",
+                properties: {
+                  label: { type: "string" },
+                  text: { type: "string" },
+                },
+              },
+            },
+            inserted_by: { type: ["string", "null"] },
+            slug: { type: "string" },
+            html: { type: "string", format: "uri" },
+            md: { type: "string", format: "uri" },
+            json: { type: "string", format: "uri" },
           },
         },
       },
