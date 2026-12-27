@@ -27,6 +27,25 @@ export const GET: APIRoute = () => {
       { name: "sections", description: "Query sections of a live module" },
     ],
     paths: {
+      "/.well-known/mcp.json": {
+        get: {
+          tags: ["mcp"],
+          summary: "MCP discovery document",
+          description:
+            "Standard well-known MCP server metadata. Points at https://techcodex.org/mcp (Streamable HTTP / JSON-RPC 2.0, no auth) and lists the read-only tools.",
+          operationId: "getMcpWellKnown",
+          responses: {
+            "200": {
+              description: "MCP discovery metadata",
+              content: {
+                "application/json": {
+                  schema: { $ref: "#/components/schemas/McpDescriptor" },
+                },
+              },
+            },
+          },
+        },
+      },
       "/mcp": {
         get: {
           tags: ["mcp"],

@@ -17,6 +17,7 @@ export const GET: APIRoute = () => {
     "## MCP",
     "",
     `Public read-only MCP at ${SITE.url}/mcp (Streamable HTTP / JSON-RPC 2.0, no auth).`,
+    `Discovery: ${SITE.url}/.well-known/mcp.json`,
     "Tools: list_modules, get_module, get_section, search_codex.",
     `Example: curl -s ${SITE.url}/mcp -H 'Content-Type: application/json' -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'`,
     "",

@@ -24,7 +24,7 @@ jobs:
             sleep 1
           done
           node scripts/verify-routes.mjs http://127.0.0.1:4321
-          node scripts/verify-mcp.mjs
+          node scripts/verify-mcp.mjs http://127.0.0.1:4321
 
   sources:
     runs-on: ubuntu-latest
