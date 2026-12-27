@@ -25,6 +25,7 @@ Maintained by [Robbie Höll](https://robbie.es) — AI Architect. [LinkedIn](htt
 
 | Path | Purpose |
 | --- | --- |
+| `/mcp` | Public read-only MCP server (Streamable HTTP / JSON-RPC 2.0, no auth) |
 | `/llms.txt` | Concise structured index |
 | `/llms-full.txt` | Expanded section summaries |
 | `/catalog.json` | Catalog metadata |
@@ -33,6 +34,14 @@ Maintained by [Robbie Höll](https://robbie.es) — AI Architect. [LinkedIn](htt
 | `/robots.txt` | Allows search and AI crawlers |
 
 Every live section also exists at `{path}.md` and `{path}.json`.
+
+MCP tools: `list_modules`, `get_module`, `get_section`, `search_codex`.
+
+```bash
+curl -s https://techcodex.org/mcp \
+  -H 'Content-Type: application/json' \
+  -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-03-26","capabilities":{},"clientInfo":{"name":"example","version":"1.0"}}}'
+```
 
 ## Develop
 
@@ -45,6 +54,7 @@ npm run dev
 npm run build
 npm run preview
 node scripts/verify-routes.mjs http://127.0.0.1:4321
+node scripts/verify-mcp.mjs
 ```
 
 Check EUR-Lex for newer consolidations or amendments:

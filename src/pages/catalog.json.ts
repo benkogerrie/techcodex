@@ -14,12 +14,20 @@ export const GET: APIRoute = () => {
     disclaimer: SITE.disclaimer,
     maintainer: SITE.maintainer,
     endpoints: {
+      mcp: `${SITE.url}/mcp`,
       llms: `${SITE.url}/llms.txt`,
       llmsFull: `${SITE.url}/llms-full.txt`,
       catalog: `${SITE.url}/catalog.json`,
       openapi: `${SITE.url}/openapi.json`,
       sitemap: `${SITE.url}/sitemap.xml`,
       robots: `${SITE.url}/robots.txt`,
+    },
+    mcp: {
+      url: `${SITE.url}/mcp`,
+      transport: "streamable-http",
+      protocol: "JSON-RPC 2.0",
+      auth: false,
+      tools: ["list_modules", "get_module", "get_section", "search_codex"],
     },
     modules: allModules.map((m) => ({
       id: m.id,

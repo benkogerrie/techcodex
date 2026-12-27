@@ -1,0 +1,312 @@
+import { liveModules } from "../../data/catalog";
+import { SITE } from "../../data/site";
+import type { Block, CatalogItem, ModuleDoc, SectionDoc } from "../types";
+
+export type SearchKind = "module" | "section" | "definition" | "annex" | "item";
+
+export type SearchHit = {
+  kind: SearchKind;
+  score: number;
+  title: string;
+  snippet: string;
+  module: { id: string; slug: string; title: string };
+  section: { id: string; slug: string; title: string } | null;
+  itemId: string | null;
+  citation: string | null;
+  consolidationId: string | null;
+  officialSource: { name: string; url: string; celex?: string } | null;
+  html: string;
+  md: string;
+  json: string;
+};
+
+type IndexedRecord = {
+  kind: SearchKind;
+  id: string;
+  slug: string;
+  title: string;
+  citation: string;
+  text: string;
+  haystack: string;
+  module: ModuleDoc;
+  section: SectionDoc | null;
+  item: CatalogItem | null;
+};
+
+const TOKEN_RE = /[^a-z0-9]+/g;
+
+function tokenize(value: string): string[] {
+  return value
+    .toLowerCase()
+    .replace(/['’]/g, "")
+    .split(TOKEN_RE)
+    .filter((t) => t.length >= 2 || /^\d+[a-z]?$/.test(t));
+}
+
+function blockText(block: Block): string {
+  switch (block.type) {
+    case "p":
+    case "h2":
+    case "h3":
+      return block.text;
+    case "excerpt":
+      return `${block.text}\n${block.citation}`;
+    case "note":
+      return `${block.title ?? ""}\n${block.text}`;
+    case "ul":
+    case "ol":
+      return block.items.join("\n");
+    case "table":
+      return [block.caption ?? "", ...block.columns, ...block.rows.flat()].join("\n");
+    case "deflist":
+      return block.items
+        .map((item) => `${item.term}\n${item.citation}\n${item.definition}`)
+        .join("\n");
+    case "meta":
+      return block.fields.map((f) => `${f.label}: ${f.value}`).join("\n");
+  }
+}
+
+function itemKind(section: SectionDoc): SearchKind {
+  if (section.slug === "definitions") return "definition";
+  if (section.slug.startsWith("annex-") || /^annex\b/i.test(section.title)) return "annex";
+  return "item";
+}
+
+function urls(mod: ModuleDoc, section?: SectionDoc): { html: string; md: string; json: string } {
+  const path = section
+    ? `/modules/${mod.slug}/${section.slug}`
+    : `/modules/${mod.slug}`;
+  return {
+    html: `${SITE.url}${path}`,
+    md: `${SITE.url}${path}.md`,
+    json: `${SITE.url}${path}.json`,
+  };
+}
+
+function record(
+  partial: Omit<IndexedRecord, "haystack">,
+): IndexedRecord {
+  const haystack = [
+    partial.id,
+    partial.slug,
+    partial.title,
+    partial.citation,
+    partial.text,
+  ]
+    .join("\n")
+    .toLowerCase();
+  return { ...partial, haystack };
+}
+
+function buildIndex(): IndexedRecord[] {
+  const out: IndexedRecord[] = [];
+  for (const mod of liveModules) {
+    const moduleText = [
+      mod.title,
+      mod.shortTitle,
+      mod.summary,
+      mod.officialCitation ?? "",
+      mod.version ?? "",
+      mod.officialSource?.celex ?? "",
+      ...mod.sections.map((s) => s.title),
+    ].join("\n");
+    out.push(
+      record({
+        kind: "module",
+        id: mod.id,
+        slug: mod.slug,
+        title: mod.title,
+        citation: mod.officialCitation ?? "",
+        text: moduleText,
+        module: mod,
+        section: null,
+        item: null,
+      }),
+    );
+    for (const section of mod.sections) {
+      const sectionText = [
+        section.summary,
+        section.citations.join("\n"),
+        ...section.blocks.map(blockText),
+      ].join("\n");
+      out.push(
+        record({
+          kind: "section",
+          id: section.id,
+          slug: section.slug,
+          title: section.title,
+          citation: section.citations.join("; "),
+          text: `${section.title}\n${sectionText}`,
+          module: mod,
+          section,
+          item: null,
+        }),
+      );
+      for (const block of section.blocks) {
+        if (block.type !== "deflist") continue;
+        for (const def of block.items) {
+          out.push(
+            record({
+              kind: "definition",
+              id: def.term,
+              slug: section.slug,
+              title: def.term,
+              citation: def.citation,
+              text: def.definition,
+              module: mod,
+              section,
+              item: null,
+            }),
+          );
+        }
+      }
+      for (const item of section.items ?? []) {
+        out.push(
+          record({
+            kind: itemKind(section),
+            id: item.id,
+            slug: item.id,
+            title: item.title,
+            citation: item.citation,
+            text: item.text,
+            module: mod,
+            section,
+            item,
+          }),
+        );
+      }
+    }
+  }
+  return out;
+}
+
+const INDEX = buildIndex();
+
+function countOcc(haystack: string, token: string): number {
+  if (!token) return 0;
+  let n = 0;
+  let from = 0;
+  while (from <= haystack.length - token.length) {
+    const i = haystack.indexOf(token, from);
+    if (i === -1) break;
+    n++;
+    from = i + token.length;
+  }
+  return n;
+}
+
+function scoreRecord(rec: IndexedRecord, tokens: string[], queryLower: string): number {
+  if (tokens.length === 0) return 0;
+  let score = 0;
+  const titleL = rec.title.toLowerCase();
+  const idL = rec.id.toLowerCase();
+  const slugL = rec.slug.toLowerCase();
+  const citationL = rec.citation.toLowerCase();
+
+  if (idL === queryLower || slugL === queryLower) score += 110;
+  if (titleL === queryLower) score += 100;
+  if (queryLower.length >= 3 && titleL.includes(queryLower)) score += 55;
+  if (queryLower.length >= 3 && citationL.includes(queryLower)) score += 40;
+
+  let titleHits = 0;
+  let fieldHits = 0;
+  let bodyHits = 0;
+  for (const token of tokens) {
+    const titleParts = titleL.split(TOKEN_RE);
+    if (titleParts.includes(token)) {
+      score += 28;
+      titleHits++;
+    } else if (titleL.includes(token)) {
+      score += 14;
+      titleHits++;
+    }
+    if (idL === token || slugL === token) {
+      score += 36;
+      fieldHits++;
+    } else if (idL.includes(token) || slugL.includes(token)) {
+      score += 18;
+      fieldHits++;
+    }
+    if (citationL.includes(token)) {
+      score += 16;
+      fieldHits++;
+    }
+    const bodyCount = countOcc(rec.haystack, token);
+    if (bodyCount) {
+      score += Math.min(14, 3 + bodyCount);
+      bodyHits++;
+    }
+  }
+  if (titleHits === tokens.length) score += 24;
+  if (fieldHits === tokens.length && tokens.length > 1) score += 12;
+  if (bodyHits === tokens.length && tokens.length > 1) score += 8;
+  if (titleHits === 0 && fieldHits === 0 && bodyHits < tokens.length) return 0;
+  return score;
+}
+
+function snippet(text: string, tokens: string[], queryLower: string): string {
+  const compact = text.replace(/\s+/g, " ").trim();
+  const lower = compact.toLowerCase();
+  let idx = queryLower.length >= 3 ? lower.indexOf(queryLower) : -1;
+  if (idx < 0) {
+    for (const token of tokens) {
+      idx = lower.indexOf(token);
+      if (idx >= 0) break;
+    }
+  }
+  if (idx < 0) idx = 0;
+  const start = Math.max(0, idx - 50);
+  const end = Math.min(compact.length, start + 220);
+  let out = compact.slice(start, end).trim();
+  if (start > 0) out = `…${out}`;
+  if (end < compact.length) out = `${out}…`;
+  return out;
+}
+
+function hit(rec: IndexedRecord, score: number, tokens: string[], queryLower: string): SearchHit {
+  const section = rec.section;
+  const loc = urls(rec.module, section ?? undefined);
+  const consolidationId = section?.source.celex ?? rec.module.officialSource?.celex ?? null;
+  const officialSource = section?.source ?? rec.module.officialSource;
+  return {
+    kind: rec.kind,
+    score,
+    title: rec.title,
+    snippet: snippet(rec.text, tokens, queryLower),
+    module: { id: rec.module.id, slug: rec.module.slug, title: rec.module.title },
+    section: section ? { id: section.id, slug: section.slug, title: section.title } : null,
+    itemId: rec.item?.id ?? null,
+    citation: rec.citation || rec.item?.citation || section?.citations[0] || rec.module.officialCitation,
+    consolidationId,
+    officialSource: officialSource
+      ? { name: officialSource.name, url: officialSource.url, celex: officialSource.celex }
+      : null,
+    ...loc,
+  };
+}
+
+export function searchCodex(query: string, opts: { limit?: number; module?: string } = {}): SearchHit[] {
+  const q = query.trim();
+  if (!q) return [];
+  const queryLower = q.toLowerCase();
+  const tokens = tokenize(q);
+  const limit = Math.min(Math.max(opts.limit ?? 10, 1), 50);
+  const moduleFilter = opts.module?.trim();
+
+  const ranked: SearchHit[] = [];
+  for (const rec of INDEX) {
+    if (moduleFilter && rec.module.slug !== moduleFilter && rec.module.id !== moduleFilter) {
+      continue;
+    }
+    const score = scoreRecord(rec, tokens, queryLower);
+    if (score <= 0) continue;
+    ranked.push(hit(rec, score, tokens, queryLower));
+  }
+  ranked.sort((a, b) => b.score - a.score || a.title.localeCompare(b.title));
+  return ranked.slice(0, limit);
+}
+
+export function searchIndexSize(): number {
+  return INDEX.length;
+}
