@@ -1,13 +1,10 @@
 /*
   Access-Control-Allow-Origin: *
 
+# One Content-Type rule per extension. Cloudflare Pages applies every matching
+# block and comma-joins duplicate names, so nested copies of these rules
+# (for example /modules/*.md) would emit two Content-Type values.
 /*.md
-  Content-Type: text/markdown; charset=utf-8
-
-/modules/*.md
-  Content-Type: text/markdown; charset=utf-8
-
-/modules/*/*.md
   Content-Type: text/markdown; charset=utf-8
 
 /*.txt
@@ -16,8 +13,5 @@
 /*.json
   Content-Type: application/json; charset=utf-8
 
-/modules/*.json
-  Content-Type: application/json; charset=utf-8
-
-/modules/*/*.json
-  Content-Type: application/json; charset=utf-8
+/*.xml
+  Content-Type: application/xml; charset=utf-8
