@@ -1,0 +1,48 @@
+{
+  "generated": "2026-12-27T18:11:41.499Z",
+  "lastVerified": "2026-12-27",
+  "provenance": {
+    "svhc": "Official ECHA Candidate List snapshot (2026-05-09), latest inclusion 2026-02-04 (D(2025)7771-DC), 253 entries, ECHA confirmed no new 2026 SVHC proposals and next expected update June 2027 (live ECHA endpoints currently return HTTP 403 via Azure WAF).",
+    "oel": "EUR-Lex CELLAR annexes of CAD 01998L0024-20240408, IOELV lists, CMRD 02004L0037-20240408, and Directive (EU) 2026/2450 (32026L2450)."
+  },
+  "counts": {
+    "svhc": 253,
+    "svhcBySource": {
+      "snapshot": 50,
+      "extract200": 200,
+      "waybackCur5": 50,
+      "archive2011Last3": 3
+    },
+    "latestInclusionDate": "2026-02-04",
+    "latestDecision": "D(2025)7771-DC",
+    "oel": 202,
+    "oelByList": {
+      "01991L0322-20180821": 6,
+      "01998L0024-20240408": 1,
+      "02000L0039-20210520": 59,
+      "32006L0015": 33,
+      "02009L0161-20180821": 18,
+      "32017L0164": 31,
+      "02019L1831-20191031": 10,
+      "02004L0037-20240408": 41,
+      "32026L2450_added": 3,
+      "32026L2450_replaced": 2,
+      "cmrdAfter2450": 44
+    }
+  },
+  "pins": {
+    "svhc": 253,
+    "latestInclusion": "2026-02-04",
+    "latestDecision": "D(2025)7771-DC",
+    "oel": {
+      "01991L0322-20180821": 6,
+      "01998L0024-20240408": 1,
+      "02000L0039-20210520": 59,
+      "32006L0015": 33,
+      "02009L0161-20180821": 18,
+      "32017L0164": 31,
+      "02019L1831-20191031": 10,
+      "02004L0037-20240408": 41
+    }
+  }
+}

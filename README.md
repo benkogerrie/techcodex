@@ -16,10 +16,11 @@ Maintained by [Robbie Höll](https://robbie.es) — AI Architect. [LinkedIn](htt
 
 - **EU Machinery Regulation (EU) 2023/1230** — consolidated text `02023R1230-20260727` (C1, M1, M2). Fully applicable **20 January 2027**. Deep dive: all **59 articles** (1–54 plus 25a–25e), all **38 Article 3 definitions**, full Annex I Parts A and B, and all Article 54 dates.
 - **EU NACE Rev. 2.1 & HS/CN Classification Crosswalk** — official NACE Rev. 2.1 hierarchy (1,047 codes), NACE Rev. 2 correspondence (1,598 rows), and a **derived** CN 2026 / CN 2027 / HS 2022 → CPA 2.2 → NACE Rev. 2.1 crosswalk from Eurostat ShowVoc TSVs. There is no official NACE ↔ CN/HS table.
+- **EU REACH SVHC & Occupational Exposure Limits (OEL)** — 253 REACH Candidate List entries (ECHA snapshot 2026-05-09, latest inclusion 2026-02-04, `D(2025)7771-DC`) and EU OELs from CAD, CMRD, six IOELV directives, and Directive (EU) 2026/2450. Live ECHA endpoints currently return HTTP 403 (Azure WAF); the next Candidate List update is expected June 2027.
 
 ## Planned
 
-- EU REACH SVHC & Occupational Exposure Limits (OEL)
+- (none in this version)
 
 ## Machine endpoints
 
@@ -36,7 +37,7 @@ Maintained by [Robbie Höll](https://robbie.es) — AI Architect. [LinkedIn](htt
 
 Every live section also exists at `{path}.md` and `{path}.json`. Per-article lookup: `/modules/eu-machinery-regulation-2023-1230/articles/article-{n}` (HTML, `.md`, `.json`).
 
-MCP tools: `list_modules`, `get_module`, `get_section`, `search_codex`, `get_article`, `get_definition`, `lookup_classification`.
+MCP tools: `list_modules`, `get_module`, `get_section`, `search_codex`, `get_article`, `get_definition`, `lookup_classification`, `lookup_substance`.
 
 ```bash
 curl -s https://techcodex.org/mcp \
@@ -62,6 +63,12 @@ Rebuild the NACE / CPA / CN / HS artifacts from official ShowVoc TSVs (SHA-256 p
 
 ```bash
 npm run build:nace
+```
+
+Rebuild REACH SVHC / EU OEL artifacts from EUR-Lex annexes and the pinned ECHA snapshot:
+
+```bash
+npm run build:reach
 ```
 
 Check EUR-Lex for newer consolidations or amendments:
