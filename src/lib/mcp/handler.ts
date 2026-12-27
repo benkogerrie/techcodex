@@ -16,7 +16,7 @@ import {
   type JsonRpcRequest,
   type JsonRpcResponse,
 } from "./protocol";
-import { findTool, listToolDescriptors, TOOL_NAMES } from "./tools";
+import { findTool, listToolDescriptors, TOOL_NAMES, type ToolContext } from "./tools";
 
 function isObject(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
@@ -71,7 +71,10 @@ function toolCallResult(data: unknown, isError = false) {
   };
 }
 
-function handleRequest(msg: JsonRpcRequest): JsonRpcResponse | null {
+async function handleRequest(
+  msg: JsonRpcRequest,
+  ctx: ToolContext,
+): Promise<JsonRpcResponse | null> {
   const id = msg.id ?? null;
   const isNote = !Object.prototype.hasOwnProperty.call(msg, "id");
   const rawParams = paramsObject(msg.params);
@@ -116,7 +119,7 @@ function handleRequest(msg: JsonRpcRequest): JsonRpcResponse | null {
       if (rawParams.arguments !== undefined && !isObject(rawParams.arguments)) {
         return rpcError(id, JSONRPC_INVALID_PARAMS, "arguments must be an object");
       }
-      const outcome = tool.handler(args);
+      const outcome = await tool.handler(args, ctx);
       if (!outcome.ok) {
         if (outcome.error.code === "invalid_params") {
           return rpcError(id, JSONRPC_INVALID_PARAMS, outcome.error.message, outcome.error.data);
@@ -143,7 +146,7 @@ function protocolHeader(request: Request): Record<string, string> {
   };
 }
 
-async function handlePost(request: Request): Promise<Response> {
+async function handlePost(request: Request, ctx: ToolContext): Promise<Response> {
   const extra = protocolHeader(request);
   const text = await request.text();
   if (!text.trim()) {
@@ -181,7 +184,7 @@ async function handlePost(request: Request): Promise<Response> {
       responses.push(msg);
       continue;
     }
-    const result = handleRequest(msg);
+    const result = await handleRequest(msg, ctx);
     if (result) responses.push(result);
   }
 
@@ -191,7 +194,10 @@ async function handlePost(request: Request): Promise<Response> {
   return jsonResponse(batch ? responses : responses[0], 200, extra);
 }
 
-export async function handleMcpRequest(request: Request): Promise<Response> {
+export async function handleMcpRequest(
+  request: Request,
+  env?: ToolContext["env"],
+): Promise<Response> {
   const method = request.method.toUpperCase();
   if (method === "OPTIONS") {
     return emptyResponse(204);
@@ -221,7 +227,7 @@ export async function handleMcpRequest(request: Request): Promise<Response> {
     return jsonResponse(body, 200, { Allow: "POST, OPTIONS, GET" });
   }
   if (method === "POST") {
-    return handlePost(request);
+    return handlePost(request, { request, env });
   }
   return new Response(JSON.stringify({ error: "Method Not Allowed" }) + "\n", {
     status: 405,

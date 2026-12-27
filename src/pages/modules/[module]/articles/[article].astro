@@ -2,37 +2,37 @@
 import Base from "../../../../layouts/Base.astro";
 import FormatLinks from "../../../../components/FormatLinks.astro";
 import SourceBox from "../../../../components/SourceBox.astro";
-import { findLiveModule } from "../../../../data/catalog";
-import { articleJsonLd } from "../../../../lib/jsonld";
+import { articleStaticPaths } from "../../../../data/articles-full";
 import {
-  MACHINERY_ARTICLES,
-  articleRouteSlug,
+  articleModuleMeta,
   articleSitePath,
-  machinerySourceRef,
-} from "../../../../data/machinery/deepdive";
-import { MACHINERY_SLUG } from "../../../../data/machinery/meta";
-import type { DeepDiveArticle } from "../../../../data/machinery/deepdive";
+  articlesIndexPath,
+  type CodexArticle,
+  type UnconsolidatedAmendment,
+} from "../../../../lib/articles";
+import { articleJsonLd } from "../../../../lib/jsonld";
 
 export function getStaticPaths() {
-  const mod = findLiveModule(MACHINERY_SLUG);
-  if (!mod) return [];
-  return MACHINERY_ARTICLES.map((article) => ({
-    params: { module: MACHINERY_SLUG, article: articleRouteSlug(article.article_number) },
-    props: { mod, article },
-  }));
+  return articleStaticPaths();
 }
 
 interface Props {
   mod: import("../../../../lib/types").ModuleDoc;
-  article: DeepDiveArticle;
+  article: CodexArticle;
 }
 
 const { mod, article } = Astro.props;
-const path = articleSitePath(article.article_number);
-const source = machinerySourceRef();
+const meta = articleModuleMeta(mod.slug)!;
+const path = articleSitePath(mod.slug, article.article_number);
+const source = meta.source;
 const refs = article.cross_references;
 const showMarkers =
   article.verbatim_text_with_consolidation_markers !== article.verbatim_text;
+const ua = article.unconsolidated_amendment as UnconsolidatedAmendment | null | undefined;
+const amended = Array.isArray(article.amended_by) ? article.amended_by : [];
+const corrected = Array.isArray(article.corrected_by) ? article.corrected_by : [];
+const appDates = article.application_dates;
+const keyPoints = article.key_points ?? [];
 ---
 
 <Base
@@ -46,7 +46,7 @@ const showMarkers =
     <p class="kicker">
       <a href={`/modules/${mod.slug}`}>{mod.shortTitle}</a>
       {" · "}
-      <a href={`/modules/${mod.slug}/articles`}>Articles</a>
+      <a href={articlesIndexPath(mod.slug)}>Articles</a>
     </p>
     <h1>{article.article} — {article.title}</h1>
     <p class="lede">{article.chapter} — {article.chapter_title}</p>
@@ -54,26 +54,70 @@ const showMarkers =
       <span class="badge live">Live</span>
       <span>{article.article}</span>
       {article.inserted_by ? <span>Inserted by {article.inserted_by}</span> : null}
-      {article.amendment_markers_in_text.map((m) => <span>{m}</span>)}
+      {article.amendment_markers_in_text?.map((m) => <span>{m}</span>)}
+      {ua ? <span>Unconsolidated {ua.amending_act_celex}</span> : null}
     </p>
     <FormatLinks html={path} md={`${path}.md`} json={`${path}.json`} />
+
+    {
+      article.title_note ? (
+        <div class="note">
+          <strong>Title note.</strong> {article.title_note}
+        </div>
+      ) : null
+    }
 
     <table>
       <tbody>
         <tr><th>Chapter</th><td>{article.chapter} — {article.chapter_title}</td></tr>
+        {article.section ? (
+          <tr>
+            <th>Section</th>
+            <td>
+              {article.section}
+              {article.section_title ? ` — ${article.section_title}` : ""}
+            </td>
+          </tr>
+        ) : null}
         {article.inserted_by ? (
           <tr><th>Inserted by</th><td>{article.inserted_by}</td></tr>
         ) : null}
-        {article.amendment_markers_in_text.length ? (
+        {amended.length ? (
+          <tr>
+            <th>Amended by</th>
+            <td>
+              {amended
+                .map((a) =>
+                  [a.marker, a.celex, a.change].filter(Boolean).join(" — "),
+                )
+                .join("; ")}
+            </td>
+          </tr>
+        ) : null}
+        {article.amendment_markers_in_text?.length ? (
           <tr>
             <th>Amendment markers</th>
             <td>{article.amendment_markers_in_text.join(", ")}</td>
           </tr>
         ) : null}
-        {article.c1_corrected_dates_in_article.length ? (
+        {corrected.length ? (
+          <tr>
+            <th>Corrected by</th>
+            <td>
+              {corrected.map((c) => `${c.marker} (${c.celex})`).join("; ")}
+            </td>
+          </tr>
+        ) : null}
+        {article.c1_corrected_dates_in_article?.length ? (
           <tr>
             <th>C1-corrected dates</th>
             <td>{article.c1_corrected_dates_in_article.join("; ")}</td>
+          </tr>
+        ) : null}
+        {article.preceding_consolidation_marker ? (
+          <tr>
+            <th>Preceding consolidation marker</th>
+            <td>{article.preceding_consolidation_marker}</td>
           </tr>
         ) : null}
       </tbody>
@@ -82,20 +126,36 @@ const showMarkers =
     <h2 id="core-obligation">Core obligation / scope</h2>
     <p>{article.core_obligation_or_scope}</p>
 
+    {
+      keyPoints.length ? (
+        <>
+          <h2 id="key-points">Key points</h2>
+          <ol>
+            {keyPoints.map((p) => (
+              <li>
+                {p.paragraph != null ? <strong>Paragraph {p.paragraph}. </strong> : null}
+                {p.text}
+              </li>
+            ))}
+          </ol>
+        </>
+      ) : null
+    }
+
     <h2 id="exemptions">Exemptions / carve-outs</h2>
     <p>{article.exemptions_or_carve_outs}</p>
 
     <h2 id="cross-references">Cross-references</h2>
     <ul>
-      <li>Articles of this Regulation: {refs.articles_of_this_regulation.join("; ") || "none"}</li>
-      <li>Annexes: {refs.annexes.join("; ") || "none"}</li>
-      <li>Chapters: {refs.chapters.join("; ") || "none"}</li>
-      <li>External provisions / other EU acts: {refs.external_provisions_and_eu_acts.join("; ") || "none"}</li>
+      <li>Articles of this Regulation: {refs?.articles_of_this_regulation?.join("; ") || "none"}</li>
+      <li>Annexes: {refs?.annexes?.join("; ") || "none"}</li>
+      <li>Chapters: {refs?.chapters?.join("; ") || "none"}</li>
+      <li>External provisions / other EU acts: {refs?.external_provisions_and_eu_acts?.join("; ") || "none"}</li>
     </ul>
 
     <h2 id="dates">Dates mentioned in article</h2>
     {
-      article.dates_mentioned_in_article.length ? (
+      article.dates_mentioned_in_article?.length ? (
         <ul>
           {article.dates_mentioned_in_article.map((d) => <li>{d}</li>)}
         </ul>
@@ -103,7 +163,38 @@ const showMarkers =
         <p>None.</p>
       )
     }
-    <p>{article.transition_application_review_dates}</p>
+    {article.transition_application_review_dates ? <p>{article.transition_application_review_dates}</p> : null}
+
+    {
+      appDates ? (
+        <>
+          <h2 id="application-dates">Application dates</h2>
+          <table>
+            <tbody>
+              {appDates.applies_from ? (
+                <tr><th>Applies from</th><td>{appDates.applies_from}</td></tr>
+              ) : null}
+              {appDates.general_application_date ? (
+                <tr><th>General application</th><td>{appDates.general_application_date}</td></tr>
+              ) : null}
+              {appDates.source ? (
+                <tr><th>Source</th><td>{appDates.source}</td></tr>
+              ) : null}
+              {appDates.basis ? (
+                <tr><th>Basis</th><td>{appDates.basis}</td></tr>
+              ) : null}
+            </tbody>
+          </table>
+          {
+            appDates.exceptions?.length ? (
+              <ul>
+                {appDates.exceptions.map((e) => <li>{e}</li>)}
+              </ul>
+            ) : null
+          }
+        </>
+      ) : null
+    }
 
     <h2 id="verbatim">Verbatim text</h2>
     <blockquote class="excerpt">
@@ -119,6 +210,71 @@ const showMarkers =
             <div set:text={article.verbatim_text_with_consolidation_markers} />
             <footer>{article.article} · {source.celex}</footer>
           </blockquote>
+        </>
+      ) : null
+    }
+
+    {
+      ua ? (
+        <>
+          <h2 id="unconsolidated-amendment">
+            Unconsolidated amendment — {ua.amending_act} {ua.amending_provision}
+          </h2>
+          <div class="note">
+            <strong>Not in the pinned consolidation.</strong> {ua.status}
+          </div>
+          <table>
+            <tbody>
+              <tr><th>Amending act</th><td>{ua.amending_act} ({ua.amending_act_celex})</td></tr>
+              <tr><th>Provision</th><td>{ua.amending_provision} point {ua.point}</td></tr>
+              <tr><th>Effect</th><td>{ua.effect}</td></tr>
+              {ua.amending_act_entry_into_force ? (
+                <tr><th>EHDS entry into force</th><td>{ua.amending_act_entry_into_force}</td></tr>
+              ) : null}
+              {ua.amending_act_application ? (
+                <tr><th>Application / interpretation</th><td>{ua.amending_act_application}</td></tr>
+              ) : null}
+              {ua.source_sha256_32025R0327_EN_xhtml ? (
+                <tr>
+                  <th>SHA-256 (EN XHTML 32025R0327)</th>
+                  <td class="mono">{ua.source_sha256_32025R0327_EN_xhtml}</td>
+                </tr>
+              ) : null}
+            </tbody>
+          </table>
+          {
+            ua.replacement_text_verbatim ? (
+              <>
+                <h3 id="ehds-replacement">Replacement text (not in pinned consolidation)</h3>
+                <blockquote class="excerpt">
+                  <div set:text={ua.replacement_text_verbatim} />
+                  <footer>{ua.amending_act_celex} {ua.amending_provision}({ua.point}) · replacement</footer>
+                </blockquote>
+              </>
+            ) : null
+          }
+          {
+            ua.inserted_text_verbatim ? (
+              <>
+                <h3 id="ehds-insertion">Inserted text (not in pinned consolidation)</h3>
+                <blockquote class="excerpt">
+                  <div set:text={ua.inserted_text_verbatim} />
+                  <footer>{ua.amending_act_celex} {ua.amending_provision}({ua.point}) · insertion</footer>
+                </blockquote>
+              </>
+            ) : null
+          }
+          {
+            ua.article_104_verbatim ? (
+              <>
+                <h3 id="ehds-article-104">Regulation (EU) 2025/327, Article 104 — verbatim</h3>
+                <blockquote class="excerpt">
+                  <div set:text={ua.article_104_verbatim} />
+                  <footer>Regulation (EU) 2025/327, Article 104</footer>
+                </blockquote>
+              </>
+            ) : null
+          }
         </>
       ) : null
     }

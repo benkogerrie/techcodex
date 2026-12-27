@@ -1,5 +1,8 @@
-import type { DeepDiveArticle } from "../data/machinery/deepdive";
-import { articleSitePath, articlesIndexPath } from "../data/machinery/deepdive";
+import {
+  articleSitePath,
+  articlesIndexPath,
+  type CodexArticle,
+} from "./articles";
 import { SITE } from "../data/site";
 import type { ModuleDoc, SectionDoc, SourceRef } from "./types";
 
@@ -131,10 +134,10 @@ export function sectionJsonLd(mod: ModuleDoc, section: SectionDoc): JsonLd[] {
 
 export function articleJsonLd(
   mod: ModuleDoc,
-  article: DeepDiveArticle,
+  article: CodexArticle,
   source: SourceRef,
 ): JsonLd[] {
-  const path = articleSitePath(article.article_number);
+  const path = articleSitePath(mod.slug, article.article_number);
   const techArticle: JsonLd = {
     "@context": "https://schema.org",
     "@type": "TechArticle",
@@ -154,7 +157,7 @@ export function articleJsonLd(
     breadcrumbJsonLd([
       { name: SITE.name, path: "/" },
       { name: mod.shortTitle, path: `/modules/${mod.slug}` },
-      { name: "Articles", path: articlesIndexPath() },
+      { name: "Articles", path: articlesIndexPath(mod.slug) },
       { name: `${article.article} — ${article.title}`, path },
     ]),
   ];

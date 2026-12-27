@@ -1,7 +1,8 @@
 /**
  * Cloudflare Pages Function for POST/GET/OPTIONS /mcp.
- * Bundled at deploy time from src/lib/mcp + the TypeScript datasets.
- * No Node filesystem APIs — data is imported and inlined by esbuild.
+ * Bundled at deploy time from src/lib/mcp + slim TypeScript datasets.
+ * No Node filesystem APIs. Full article verbatim texts are NOT inlined;
+ * get_article loads /modules/<slug>/articles/article-{n}.json via env.ASSETS.fetch.
  *
  * Optional Analytics Engine binding `MCP_METRICS` records anonymous, non-PII
  * edge telemetry. Absent bindings (local, tests, CI, preview) are a no-op.
@@ -23,6 +24,9 @@ export type AnalyticsEngineDataset = {
 
 export type Env = {
   MCP_METRICS?: AnalyticsEngineDataset;
+  ASSETS?: {
+    fetch: (request: Request) => Promise<Response>;
+  };
 };
 
 export type PagesContext = {
@@ -142,7 +146,7 @@ export async function onRequest(context: PagesContext): Promise<Response> {
   }
 
   const clientName = clientNameFor(rpcMethod, clientInfoName, request);
-  const response = await handleMcpRequest(request);
+  const response = await handleMcpRequest(request, context.env);
   const outcome = await classifyOutcome(httpMethod, response);
   const latencyMs = finiteNonNeg(Date.now() - startMs);
 

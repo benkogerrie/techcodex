@@ -5,9 +5,17 @@
  * plus over HTTP. Pass a base URL to also hit a live/preview host:
  *   node scripts/verify-mcp.mjs [baseUrl]
  */
+import { readFileSync } from "node:fs";
 import http from "node:http";
-import { loadMcpHandler, loadPagesMcp } from "./mcp-bundle.mjs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { createDistAssets } from "./assets-fetch.mjs";
+import { bundleMcp, loadMcpHandler, loadPagesMcp } from "./mcp-bundle.mjs";
 import { runMetricsSuite } from "./verify-mcp-metrics.mjs";
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
+const ASSETS = createDistAssets(join(ROOT, "dist"));
+const MCP_ENV = { ASSETS };
 
 const LIVE = process.argv[2] ? process.argv[2].replace(/\/$/, "") : "";
 
@@ -34,6 +42,7 @@ async function postHandler(handler, payload, headers = {}) {
       headers: { "Content-Type": "application/json", ...headers },
       body: typeof payload === "string" ? payload : JSON.stringify(payload),
     }),
+    MCP_ENV,
   );
   const text = await res.text();
   let json = null;
@@ -87,7 +96,7 @@ async function runSuite(call, label) {
   expect(init.json?.result?.protocolVersion === "2025-03-26", `${label} initialize protocolVersion`);
   expect(init.json?.result?.capabilities?.tools, `${label} initialize tools capability`);
   expect(init.json?.result?.serverInfo?.name === "techcodex", `${label} initialize serverInfo`);
-  expect(init.json?.result?.serverInfo?.version === "0.2.1", `${label} initialize serverInfo.version`, init.json?.result?.serverInfo?.version);
+  expect(init.json?.result?.serverInfo?.version === "0.2.2", `${label} initialize serverInfo.version`, init.json?.result?.serverInfo?.version);
   console.log("initialize result:", JSON.stringify(init.json?.result, null, 2));
 
   const noted = await call({ jsonrpc: "2.0", method: "notifications/initialized", params: {} });
@@ -116,6 +125,10 @@ async function runSuite(call, label) {
       a,
     );
   }
+  const getArticleTool = tools.find((t) => t.name === "get_article");
+  expect(/249/.test(getArticleTool?.description || ""), `${label} get_article description 249 articles`);
+  expect(/4a/.test(getArticleTool?.description || ""), `${label} get_article description AI Act 4a`);
+  expect(/32025R0327/.test(getArticleTool?.description || ""), `${label} get_article description EHDS 32025R0327`);
   console.log("tools/list:", JSON.stringify(tools.map((t) => ({
     name: t.name,
     description: t.description,
@@ -129,7 +142,7 @@ async function runSuite(call, label) {
   const moduleData = toolPayload(modules.json?.result);
   expect(!modules.json?.result?.isError, `${label} list_modules not isError`);
   expect(moduleData?.count === 7, `${label} list_modules count`, moduleData?.count);
-  expect(moduleData?.techcodex?.version === "0.2.1", `${label} list_modules techcodex.version`, moduleData?.techcodex?.version);
+  expect(moduleData?.techcodex?.version === "0.2.2", `${label} list_modules techcodex.version`, moduleData?.techcodex?.version);
   const machinery = moduleData?.modules?.find((m) => m.slug === "eu-machinery-regulation-2023-1230");
   expect(machinery?.status === "live", `${label} list_modules machinery live`);
   expect(machinery?.celex === "32023R1230", `${label} list_modules CELEX`, machinery?.celex);
@@ -345,6 +358,129 @@ async function runSuite(call, label) {
   expect(article54Data?.article?.article_number === "54", `${label} get_article 54`);
   expect(String(article54Data?.article?.verbatim_text || "").includes("20 January 2027"), `${label} get_article 54 date`);
 
+  const article4a = await call(rpc("tools/call", {
+    name: "get_article",
+    arguments: { module: "eu-ai-act-2024-1689", article: "4a" },
+  }));
+  const article4aData = toolPayload(article4a.json?.result);
+  expect(!article4a.json?.result?.isError, `${label} get_article AI Act 4a not isError`, article4a.json?.result);
+  expect(article4aData?.article?.article_number === "4a", `${label} get_article AI Act 4a number`);
+  expect(
+    String(article4aData?.article?.inserted_by || "").includes("32026R1744") ||
+      /32026R1744/.test(JSON.stringify(article4aData?.article?.amended_by ?? [])),
+    `${label} get_article AI Act 4a Digital Omnibus 32026R1744`,
+    article4aData?.article?.inserted_by,
+  );
+  expect(
+    article4aData?.article?.preceding_consolidation_marker === "M1" ||
+      /M1/.test(JSON.stringify(article4aData?.article ?? {})),
+    `${label} get_article AI Act 4a M1 marker`,
+  );
+  expect(
+    String(article4aData?.article?.verbatim_text || "").includes("bias detection"),
+    `${label} get_article AI Act 4a verbatim`,
+  );
+  expect(
+    article4aData?.consolidationId === "02024R1689-20260727" ||
+      article4aData?.article?.consolidationId === "02024R1689-20260727",
+    `${label} get_article AI Act 4a consolidation`,
+  );
+
+  const article4aAlias = await call(rpc("tools/call", {
+    name: "get_article",
+    arguments: { module: "eu-ai-act-2024-1689", article: "Article 4a" },
+  }));
+  expect(
+    toolPayload(article4aAlias.json?.result)?.article?.article_number === "4a",
+    `${label} get_article AI Act "Article 4a" alias`,
+  );
+
+  const article75a = await call(rpc("tools/call", {
+    name: "get_article",
+    arguments: { module: "eu-ai-act-2024-1689", article: "75a" },
+  }));
+  const article75aData = toolPayload(article75a.json?.result);
+  expect(article75aData?.article?.article_number === "75a", `${label} get_article AI Act 75a`);
+  expect(
+    String(article75aData?.article?.inserted_by || "").includes("32026R1744") ||
+      /32026R1744/.test(JSON.stringify(article75aData?.article?.amended_by ?? [])),
+    `${label} get_article AI Act 75a 32026R1744`,
+  );
+  expect(
+    String(article75aData?.article?.verbatim_text || "").includes("AI Office"),
+    `${label} get_article AI Act 75a verbatim`,
+  );
+
+  const articleAi5 = await call(rpc("tools/call", {
+    name: "get_article",
+    arguments: { module: "eu-ai-act-2024-1689", article: "5" },
+  }));
+  const articleAi5Data = toolPayload(articleAi5.json?.result);
+  expect(articleAi5Data?.article?.article_number === "5", `${label} get_article AI Act 5`);
+  expect(
+    /32026R1744/.test(JSON.stringify(articleAi5Data?.article ?? {})),
+    `${label} get_article AI Act 5 Digital Omnibus markers`,
+  );
+  expect(
+    String(articleAi5Data?.article?.verbatim_text || "").includes("prohibited"),
+    `${label} get_article AI Act 5 verbatim`,
+  );
+  const art5App = JSON.stringify(articleAi5Data?.article?.application_dates ?? {});
+  expect(/2026-12-02/.test(art5App) || /ba/.test(art5App), `${label} get_article AI Act 5 application exceptions`);
+
+  const cra13 = await call(rpc("tools/call", {
+    name: "get_article",
+    arguments: { module: "eu-cra-2024-2847", article: "13" },
+  }));
+  const cra13Data = toolPayload(cra13.json?.result);
+  expect(!cra13.json?.result?.isError, `${label} get_article CRA 13 not isError`);
+  expect(cra13Data?.article?.article_number === "13", `${label} get_article CRA 13 number`);
+  const cra13Ua = cra13Data?.article?.unconsolidated_amendment;
+  expect(cra13Ua?.amending_act_celex === "32025R0327", `${label} get_article CRA 13 EHDS celex`, cra13Ua);
+  expect(/104/.test(String(cra13Ua?.amending_provision || "")), `${label} get_article CRA 13 Art. 104`);
+  expect(/13\(4\)/.test(String(cra13Ua?.effect || "")), `${label} get_article CRA 13 replaces 13(4)`);
+  expect(
+    typeof cra13Ua?.replacement_text_verbatim === "string" && cra13Ua.replacement_text_verbatim.length > 20,
+    `${label} get_article CRA 13 replacement_text_verbatim`,
+  );
+  expect(
+    typeof cra13Data?.article?.verbatim_text === "string" &&
+      cra13Data.article.verbatim_text !== cra13Ua?.replacement_text_verbatim,
+    `${label} get_article CRA 13 pinned verbatim distinct from EHDS replacement`,
+  );
+  expect(/interpretation/i.test(String(cra13Ua?.amending_act_application || "")), `${label} get_article CRA 13 interpretation note`);
+  expect(
+    cra13Data?.consolidationId === "02024R2847-20241120" ||
+      cra13Data?.article?.consolidationId === "02024R2847-20241120",
+    `${label} get_article CRA 13 consolidation`,
+  );
+
+  const cra31 = await call(rpc("tools/call", {
+    name: "get_article",
+    arguments: { module: "eu-cra-2024-2847", article: "31" },
+  }));
+  const cra31Data = toolPayload(cra31.json?.result);
+  const cra31Ua = cra31Data?.article?.unconsolidated_amendment;
+  expect(cra31Data?.article?.article_number === "31", `${label} get_article CRA 31`);
+  expect(cra31Ua?.amending_act_celex === "32025R0327", `${label} get_article CRA 31 EHDS celex`);
+  expect(/31\(3\)/.test(String(cra31Ua?.effect || "")), `${label} get_article CRA 31 replaces 31(3)`);
+  expect(typeof cra31Ua?.replacement_text_verbatim === "string", `${label} get_article CRA 31 replacement_text_verbatim`);
+
+  const cra32 = await call(rpc("tools/call", {
+    name: "get_article",
+    arguments: { module: "eu-cra-2024-2847", article: "32" },
+  }));
+  const cra32Data = toolPayload(cra32.json?.result);
+  const cra32Ua = cra32Data?.article?.unconsolidated_amendment;
+  expect(cra32Data?.article?.article_number === "32", `${label} get_article CRA 32`);
+  expect(cra32Ua?.amending_act_celex === "32025R0327", `${label} get_article CRA 32 EHDS celex`);
+  expect(/32\(5a\)/.test(String(cra32Ua?.effect || "")), `${label} get_article CRA 32 inserts 32(5a)`);
+  expect(
+    typeof cra32Ua?.inserted_text_verbatim === "string" && /5a/.test(cra32Ua.inserted_text_verbatim),
+    `${label} get_article CRA 32 inserted_text_verbatim`,
+  );
+  expect(/interpretation/i.test(String(cra32Ua?.amending_act_application || "")), `${label} get_article CRA 32 interpretation note`);
+
   const def1 = await call(rpc("tools/call", {
     name: "get_definition",
     arguments: { module: "eu-machinery-regulation-2023-1230", definition: "1" },
@@ -550,10 +686,12 @@ async function runSuite(call, label) {
   expect(aiActModData?.module?.aiAct?.annexIActs === 20, `${label} get_module ai-act 20 Annex I acts`);
   const aiActSections = (aiActModData?.module?.sections ?? []).map((s) => s.slug);
   expect(
-    ["overview", "timeline", "definitions", "article-5", "annex-iii", "annex-i", "gpai"].every((s) => aiActSections.includes(s)),
+    ["overview", "articles", "timeline", "definitions", "article-5", "annex-iii", "annex-i", "gpai"].every((s) => aiActSections.includes(s)),
     `${label} get_module ai-act sections`,
     aiActSections,
   );
+  expect(Array.isArray(aiActModData?.module?.articles) && aiActModData.module.articles.length === 119, `${label} get_module ai-act 119 articles`, aiActModData?.module?.articles?.length);
+  expect(aiActModData?.module?.aiAct?.articles === 119, `${label} get_module ai-act article count object`);
 
   const aiDefs = await call(rpc("tools/call", {
     name: "get_section",
@@ -668,6 +806,15 @@ async function runSuite(call, label) {
   const aiSearchAnnData = toolPayload(aiSearchAnn.json?.result);
   expect(aiSearchAnnData?.hits?.some((h) => /annex/i.test(h.kind + h.title + (h.citation || "")) && /2023\/1230/.test(h.title + h.snippet + (h.citation || ""))), `${label} search_codex Annex I Machinery`);
 
+  const aiSearch4a = await call(rpc("tools/call", {
+    name: "search_codex",
+    arguments: { query: "4a", module: "eu-ai-act-2024-1689", limit: 10 },
+  }));
+  const aiSearch4aData = toolPayload(aiSearch4a.json?.result);
+  const art4aHit = aiSearch4aData?.hits?.find((h) => h.kind === "article" && /4a/i.test(h.title + h.citation + (h.html || "")));
+  expect(Boolean(art4aHit), `${label} search_codex finds AI Act Article 4a`, aiSearch4aData?.hits?.slice(0, 3));
+  expect(art4aHit?.html?.includes("/articles/article-4a"), `${label} search_codex AI Act 4a URL`);
+
   const craMod = await call(rpc("tools/call", {
     name: "get_module",
     arguments: { module: "eu-cra-2024-2847" },
@@ -684,10 +831,12 @@ async function runSuite(call, label) {
   expect(craModData?.module?.cra?.annexIPartIIPoints === 8, `${label} get_module cra Annex I Part II`);
   const craSections = (craModData?.module?.sections ?? []).map((s) => s.slug);
   expect(
-    ["overview", "timeline", "definitions", "annex-iii", "annex-iv", "annex-i", "article-13", "article-14", "article-24"].every((s) => craSections.includes(s)),
+    ["overview", "articles", "timeline", "definitions", "annex-iii", "annex-iv", "annex-i", "article-13", "article-14", "article-24"].every((s) => craSections.includes(s)),
     `${label} get_module cra sections`,
     craSections,
   );
+  expect(Array.isArray(craModData?.module?.articles) && craModData.module.articles.length === 71, `${label} get_module cra 71 articles`, craModData?.module?.articles?.length);
+  expect(craModData?.module?.cra?.articles === 71, `${label} get_module cra article count object`);
 
   const craDefs = await call(rpc("tools/call", {
     name: "get_section",
@@ -810,10 +959,17 @@ async function runSuite(call, label) {
 
   const craSearchEhds = await call(rpc("tools/call", {
     name: "search_codex",
-    arguments: { query: "32025R0327", module: "eu-cra-2024-2847", limit: 8 },
+    arguments: { query: "32025R0327", module: "eu-cra-2024-2847", limit: 20 },
   }));
   const craSearchEhdsData = toolPayload(craSearchEhds.json?.result);
   expect(craSearchEhdsData?.count >= 1, `${label} search_codex EHDS 32025R0327`, craSearchEhdsData?.count);
+  expect(
+    craSearchEhdsData?.hits?.some(
+      (h) => h.kind === "article" && /article-(13|31|32)/.test(String(h.html || h.slug || "")),
+    ),
+    `${label} search_codex EHDS hits CRA articles 13/31/32`,
+    craSearchEhdsData?.hits?.slice(0, 8).map((h) => ({ kind: h.kind, title: h.title, html: h.html })),
+  );
 
   const craSearchAnn4 = await call(rpc("tools/call", {
     name: "search_codex",
@@ -1139,7 +1295,7 @@ async function checkWellKnownAndJson404(base) {
   expect(wellJson?.transport === "streamable-http", "well-known transport");
   expect(wellJson?.protocol === "JSON-RPC 2.0" || wellJson?.protocolVersion, "well-known protocol");
   expect(wellJson?.auth === false, "well-known auth");
-  expect(wellJson?.version === "0.2.1", "well-known version 0.2.1", wellJson?.version);
+  expect(wellJson?.version === "0.2.2", "well-known version 0.2.2", wellJson?.version);
   const tools = wellJson?.tools ?? [];
   expect(
     ["list_modules", "get_module", "get_section", "search_codex", "get_article", "get_definition", "lookup_classification", "lookup_substance"].every((n) => tools.includes(n)),
@@ -1177,7 +1333,7 @@ async function startLocalServer(handler) {
       headers,
       body: body.length && req.method !== "GET" && req.method !== "HEAD" ? body : undefined,
     });
-    const response = await handler(request);
+    const response = await handler(request, MCP_ENV);
     res.writeHead(response.status, Object.fromEntries(response.headers.entries()));
     res.end(Buffer.from(await response.arrayBuffer()));
   });
@@ -1188,6 +1344,20 @@ async function startLocalServer(handler) {
 
 async function main() {
   console.log("Bundling MCP handler (platform:neutral)…");
+  const sizes = await bundleMcp({ pagesFunction: true });
+  const gzipKiB = (sizes.pagesGzipBytes / 1024).toFixed(1);
+  console.log(`Worker bundle: ${sizes.pagesBytes} bytes uncompressed, ${gzipKiB} KiB gzip`);
+  const pagesCode = readFileSync(sizes.pagesOut, "utf8");
+  expect(
+    !pagesCode.includes("the bias detection and correction cannot be effectively fulfilled by processing other data, including synthetic or anonymised data"),
+    "Worker bundle must not inline AI Act Art. 4a verbatim",
+  );
+  expect(
+    !pagesCode.includes("Where a market surveillance authority has reason to suspect non-compliance with this Regulation by a provider or a deployer of an AI system referred to in Artic"),
+    "Worker bundle must not inline AI Act Art. 75a verbatim",
+  );
+  expect(!/\bfrom\s*["']node:fs["']/.test(pagesCode), "Worker bundle has no node:fs");
+
   const mod = await loadMcpHandler();
   const handler = mod.handleMcpRequest;
   if (typeof handler !== "function") {
@@ -1195,6 +1365,7 @@ async function main() {
     process.exit(1);
   }
   ok("Pages Function + handler bundle (no Node fs)");
+  ok(`Worker gzip ${gzipKiB} KiB (${sizes.pagesBytes} bytes uncompressed)`);
 
   const get = await handler(new Request("https://techcodex.org/mcp", { method: "GET" }));
   const getJson = await get.json();
@@ -1208,7 +1379,7 @@ async function main() {
   expect(getJson.tools.includes("get_article") && getJson.tools.includes("get_definition"), "GET discovery deep-dive tools");
   expect(getJson.tools.includes("lookup_classification"), "GET discovery lookup_classification");
   expect(getJson.tools.includes("lookup_substance"), "GET discovery lookup_substance");
-  expect(getJson.version === "0.2.1", "GET discovery version 0.2.1", getJson.version);
+  expect(getJson.version === "0.2.2", "GET discovery version 0.2.2", getJson.version);
 
   const opt = await handler(new Request("https://techcodex.org/mcp", { method: "OPTIONS" }));
   expect(opt.status === 204, "OPTIONS /mcp 204");

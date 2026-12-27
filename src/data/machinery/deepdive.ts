@@ -1,10 +1,18 @@
 /**
  * Module 1 deep-dive dataset — Regulation (EU) 2023/1230.
- * Single source of truth imported by Astro routes and the /mcp Pages Function.
- * Legal text is copied verbatim from the verified primary-source JSON
- * (consolidation 02023R1230-20260727). Do not paraphrase that text here.
+ * Definitions, Annex I, and source metadata imported by Astro routes and /mcp.
+ * Per-article verbatim texts live in articles.json and are not imported here
+ * (the Worker loads them via env.ASSETS.fetch).
  */
 import { SITE } from "../site";
+import {
+  articleRouteSlug as sharedArticleRouteSlug,
+  articleSitePath as sharedArticleSitePath,
+  articleUrls as sharedArticleUrls,
+  articlesIndexPath as sharedArticlesIndexPath,
+  articlesIndexUrls as sharedArticlesIndexUrls,
+  type CanonicalUrls,
+} from "../../lib/articles";
 import { MACHINERY_SLUG, MACHINERY_SOURCE } from "./meta";
 import raw from "./deepdive.json";
 
@@ -104,79 +112,44 @@ export type DeepDiveDataset = {
     annex_i_part_b_subitems: number;
   };
   notes: string[];
-  articles: DeepDiveArticle[];
   article_3_definitions: DeepDiveDefinition[];
   annex_i: DeepDiveAnnexI;
 };
 
-export type Art54Date = {
-  id: string;
-  date: string;
-  event: string;
-  citation: string;
-  verbatim: string;
-  c1Corrected: boolean;
-};
-
-export type CanonicalUrls = {
-  html: string;
-  md: string;
-  json: string;
-  canonical: string;
-};
+export type { CanonicalUrls };
 
 export const DEEPDIVE = raw as DeepDiveDataset;
 
 export const DEEPDIVE_SOURCE = DEEPDIVE.source;
 export const DEEPDIVE_COUNTS = DEEPDIVE.counts;
-export const MACHINERY_ARTICLES: DeepDiveArticle[] = DEEPDIVE.articles;
 export const MACHINERY_DEFINITIONS: DeepDiveDefinition[] = DEEPDIVE.article_3_definitions;
 export const MACHINERY_ANNEX_I: DeepDiveAnnexI = DEEPDIVE.annex_i;
 
 export const CONSOLIDATION_ID = DEEPDIVE_SOURCE.consolidation_celex;
 export const EURLEX_CONSOLIDATED_URL = DEEPDIVE_SOURCE.eurlex_url;
 
-if (MACHINERY_ARTICLES.length !== DEEPDIVE_COUNTS.articles_total) {
-  throw new Error("Deep-dive article count does not match counts.articles_total");
-}
 if (MACHINERY_DEFINITIONS.length !== DEEPDIVE_COUNTS.article_3_definitions) {
   throw new Error("Deep-dive definition count does not match counts.article_3_definitions");
 }
 
-const ARTICLE_BY_NUMBER = new Map(
-  MACHINERY_ARTICLES.map((a) => [a.article_number.toLowerCase(), a]),
-);
-
 export function articleRouteSlug(articleNumber: string): string {
-  return `article-${articleNumber}`;
+  return sharedArticleRouteSlug(articleNumber);
 }
 
 export function articleSitePath(articleNumber: string): string {
-  return `/modules/${MACHINERY_SLUG}/articles/${articleRouteSlug(articleNumber)}`;
+  return sharedArticleSitePath(MACHINERY_SLUG, articleNumber);
 }
 
 export function articleUrls(articleNumber: string): CanonicalUrls {
-  const path = articleSitePath(articleNumber);
-  return {
-    html: `${SITE.url}${path}`,
-    md: `${SITE.url}${path}.md`,
-    json: `${SITE.url}${path}.json`,
-    canonical: `${SITE.url}${path}`,
-  };
+  return sharedArticleUrls(MACHINERY_SLUG, articleNumber);
 }
 
 export function articlesIndexPath(): string {
-  return `/modules/${MACHINERY_SLUG}/articles`;
+  return sharedArticlesIndexPath(MACHINERY_SLUG);
 }
 
 export function articlesIndexUrls(): CanonicalUrls {
-  const path = articlesIndexPath();
-  return {
-    html: `${SITE.url}${path}`,
-    md: `${SITE.url}${path}.md`,
-    json: `${SITE.url}${path}.json`,
-    canonical: `${SITE.url}${path}`,
-  };
+  return sharedArticlesIndexUrls(MACHINERY_SLUG);
 }
 
 export function definitionsSitePath(): string {
@@ -205,28 +178,6 @@ export function definitionUrls(def: DeepDiveDefinition): CanonicalUrls & { fragm
     canonical: `${SITE.url}${path}#${fragment}`,
     fragment,
   };
-}
-
-function normalizeArticleKey(rawQuery: string): string {
-  return rawQuery
-    .trim()
-    .toLowerCase()
-    .replace(/^article-/, "")
-    .replace(/[_./]/g, " ")
-    .replace(/\s+/g, " ")
-    .replace(/^(articles?|art)\s+/, "")
-    .replace(/^\(/, "")
-    .replace(/\)$/, "")
-    .trim();
-}
-
-export function findArticle(query: string): DeepDiveArticle | undefined {
-  const key = normalizeArticleKey(query);
-  if (!key) return undefined;
-  return (
-    ARTICLE_BY_NUMBER.get(key) ??
-    MACHINERY_ARTICLES.find((a) => a.id.toLowerCase() === key || a.id.toLowerCase() === `art_${key}`)
-  );
 }
 
 export function findDefinition(query: string): DeepDiveDefinition | undefined {
@@ -261,50 +212,6 @@ export function findDefinition(query: string): DeepDiveDefinition | undefined {
 export function annexPart(letter: "A" | "B"): DeepDiveAnnexPart | undefined {
   return MACHINERY_ANNEX_I.parts.find((p) => p.part === `PART ${letter}`);
 }
-
-export const ARTICLE_54 = findArticle("54")!;
-
-function art54CitationForLine(line: string): string {
-  const point = line.trim().match(/^\(([a-d])\)/);
-  if (point) return `Article 54, third paragraph, point (${point[1]})`;
-  if (line.includes("shall apply from") && !line.startsWith("(")) {
-    return "Article 54, second paragraph";
-  }
-  return "Article 54";
-}
-
-function verbatimLineForDate(article: DeepDiveArticle, date: string): string {
-  const lines = article.verbatim_text.split("\n");
-  return lines.find((line) => line.includes(date)) ?? article.verbatim_text;
-}
-
-export const ARTICLE_54_DATES: Art54Date[] = (() => {
-  const art = ARTICLE_54;
-  const c1 = new Set(art.c1_corrected_dates_in_article);
-  const entryLine = art.verbatim_text.split("\n")[0] ?? art.verbatim_text;
-  const rows: Art54Date[] = [
-    {
-      id: "art-54-entry-into-force",
-      date: "twentieth day following publication in the Official Journal of the European Union",
-      event: entryLine,
-      citation: "Article 54, first paragraph",
-      verbatim: entryLine,
-      c1Corrected: false,
-    },
-  ];
-  for (const date of art.dates_mentioned_in_article) {
-    const verbatim = verbatimLineForDate(art, date);
-    rows.push({
-      id: `art-54-${date.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`,
-      date,
-      event: verbatim,
-      citation: art54CitationForLine(verbatim),
-      verbatim,
-      c1Corrected: c1.has(date),
-    });
-  }
-  return rows;
-})();
 
 export function machinerySourceRef() {
   return {

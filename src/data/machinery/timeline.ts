@@ -1,5 +1,5 @@
 import type { CatalogItem, SectionDoc } from "../../lib/types";
-import { ARTICLE_54, ARTICLE_54_DATES } from "./deepdive";
+import { ARTICLE_54_DATES, ARTICLE_54_VERBATIM } from "./art54";
 import { MACHINERY_SOURCE } from "./meta";
 
 const art54Items: CatalogItem[] = ARTICLE_54_DATES.map((d) => ({
@@ -32,7 +32,7 @@ export const timeline: SectionDoc = {
     {
       type: "excerpt",
       citation: "Article 54",
-      text: ARTICLE_54.verbatim_text,
+      text: ARTICLE_54_VERBATIM,
     },
     {
       type: "table",

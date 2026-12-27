@@ -1,7 +1,6 @@
 import type { APIRoute } from "astro";
 import { allModules, liveModules } from "../data/catalog";
-import { MACHINERY_ARTICLES, articleUrls } from "../data/machinery/deepdive";
-import { MACHINERY_SLUG } from "../data/machinery/meta";
+import { ARTICLE_MODULES, ARTICLE_TOTAL, articleUrls } from "../lib/articles";
 import { SITE } from "../data/site";
 import { textResponse } from "../lib/markdown";
 
@@ -20,7 +19,7 @@ export const GET: APIRoute = () => {
     "",
     `Public read-only MCP at [${SITE.url}/mcp](${SITE.url}/mcp) (Streamable HTTP / JSON-RPC 2.0, no auth).`,
     `Discovery: [${SITE.url}/.well-known/mcp.json](${SITE.url}/.well-known/mcp.json)`,
-    "Tools: list_modules, get_module, get_section, search_codex, get_article, get_definition, lookup_classification, lookup_substance.",
+    `Tools: list_modules, get_module, get_section, search_codex, get_article, get_definition, lookup_classification, lookup_substance. get_article covers ${ARTICLE_TOTAL} full articles (Module 1: 59; Module 4: 119; Module 5: 71).`,
     `Example: \`curl -s ${SITE.url}/mcp -H 'Content-Type: application/json' -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'\``,
     "",
   ];
@@ -50,11 +49,12 @@ export const GET: APIRoute = () => {
         lines.push(`Items: ${s.items.length} structured records in the JSON.`);
       }
       lines.push("");
-      if (m.slug === MACHINERY_SLUG && s.slug === "articles") {
+      if (s.slug === "articles" && ARTICLE_MODULES[m.slug as keyof typeof ARTICLE_MODULES]) {
+        const bundle = ARTICLE_MODULES[m.slug as keyof typeof ARTICLE_MODULES];
         lines.push("#### Per-article routes");
         lines.push("");
-        for (const a of MACHINERY_ARTICLES) {
-          const urls = articleUrls(a.article_number);
+        for (const a of bundle.articles) {
+          const urls = articleUrls(m.slug, a.article_number);
           lines.push(
             `- ${a.article} — ${a.title}: [HTML](${urls.canonical}) · [Markdown](${urls.md}) · [JSON](${urls.json})`,
           );

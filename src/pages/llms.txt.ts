@@ -38,6 +38,8 @@ export const GET: APIRoute = () => {
     "",
     "Tools: `list_modules`, `get_module`, `get_section`, `search_codex`, `get_article`, `get_definition`, `lookup_classification`, `lookup_substance`.",
     "",
+    "`get_article` returns one of **249** full articles: Module 1 EU Machinery Regulation (59), Module 4 EU AI Act (119, including `4a`, `60a`, `75a`–`75d`), Module 5 EU Cyber Resilience Act (71, with unconsolidated EHDS `32025R0327` Art. 104 on Articles 13, 31 and 32).",
+    "",
     "```",
     `curl -s ${SITE.url}/mcp \\`,
     "  -H 'Content-Type: application/json' \\",
@@ -72,8 +74,9 @@ export const GET: APIRoute = () => {
           `  - [${s.title}](${sHtml}) · [Markdown](${sHtml}.md) · [JSON](${sHtml}.json)`,
         );
         if (s.slug === "articles") {
+          const count = s.items?.length ?? 0;
           lines.push(
-            `    Per-article lookup: [\`/modules/${m.slug}/articles/article-{n}\`](${sHtml}/article-1) (HTML, [Markdown](${sHtml}/article-1.md), [JSON](${sHtml}/article-1.json)) for all 59 articles including 25a–25e.`,
+            `    Per-article lookup: [\`/modules/${m.slug}/articles/article-{n}\`](${sHtml}/article-1) (HTML, [Markdown](${sHtml}/article-1.md), [JSON](${sHtml}/article-1.json)) for all ${count} articles.`,
           );
         }
       }

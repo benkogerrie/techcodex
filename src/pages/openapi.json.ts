@@ -90,7 +90,7 @@ export const GET: APIRoute = () => {
           tags: ["mcp"],
           summary: "MCP Streamable HTTP (JSON-RPC 2.0)",
           description:
-            "Public read-only MCP server. Methods: initialize, notifications/initialized, ping, tools/list, tools/call. Tools: list_modules, get_module, get_section, search_codex, get_article, get_definition, lookup_classification, lookup_substance. No authentication.",
+            "Public read-only MCP server. Methods: initialize, notifications/initialized, ping, tools/list, tools/call. Tools: list_modules, get_module, get_section, search_codex, get_article (249 full articles: Machinery 59, AI Act 119 including 4a/60a/75a–75d, CRA 71 with unconsolidated EHDS 32025R0327 Art. 104 on Arts. 13/31/32), get_definition, lookup_classification, lookup_substance. No authentication.",
           operationId: "postMcp",
           requestBody: {
             required: true,
@@ -206,7 +206,7 @@ export const GET: APIRoute = () => {
           tags: ["modules"],
           summary: "Module metadata (live or planned)",
           description:
-            "Full module JSON: status, official source, lastVerified, section list, the Machinery Regulation 59-article index, AI Act / CRA / Battery / NIS2 count objects, and (for NACE Rev. 2.1) classification counts plus derivedCrosswalk: true. Planned modules have empty sections and no dataset records.",
+            "Full module JSON: status, official source, lastVerified, section list, per-article indexes for Machinery (59), AI Act (119) and CRA (71) — 249 full articles total — plus AI Act / CRA / Battery / NIS2 count objects, and (for NACE Rev. 2.1) classification counts plus derivedCrosswalk: true. Planned modules have empty sections and no dataset records.",
           operationId: "getModule",
           parameters: [
             {
@@ -304,9 +304,9 @@ export const GET: APIRoute = () => {
       "/modules/{slug}/articles/{article}.json": {
         get: {
           tags: ["sections"],
-          summary: "One Machinery Regulation article (verbatim consolidated text)",
+          summary: "One verified article (verbatim consolidated text)",
           description:
-            "One verified article of Regulation (EU) 2023/1230: verbatim consolidated text, citations, consolidation ID, official EUR-Lex URL, and canonical TechCodex HTML / Markdown / JSON URLs.",
+            "One verified article from a module that publishes a per-article dataset: EU Machinery Regulation 2023/1230 (59 articles), EU AI Act 2024/1689 (119 articles including 4a, 60a, 75a–75d), or EU Cyber Resilience Act 2024/2847 (71 articles; unconsolidated EHDS 32025R0327 Art. 104 on Articles 13, 31 and 32). 249 full articles total. Includes verbatim consolidated text, citations, consolidation ID, official EUR-Lex URL, and canonical TechCodex HTML / Markdown / JSON URLs.",
           operationId: "getArticle",
           parameters: [
             {
@@ -316,6 +316,8 @@ export const GET: APIRoute = () => {
               schema: { type: "string" },
               examples: {
                 machinery: { value: "eu-machinery-regulation-2023-1230" },
+                aiAct: { value: "eu-ai-act-2024-1689" },
+                cra: { value: "eu-cra-2024-2847" },
               },
             },
             {
@@ -327,6 +329,9 @@ export const GET: APIRoute = () => {
                 art3: { value: "article-3" },
                 art25a: { value: "article-25a" },
                 art54: { value: "article-54" },
+                art4a: { value: "article-4a" },
+                art75a: { value: "article-75a" },
+                art13: { value: "article-13" },
               },
             },
           ],
@@ -579,8 +584,15 @@ export const GET: APIRoute = () => {
             chapter_title: { type: "string" },
             section: { type: ["string", "null"] },
             inserted_by: { type: ["string", "null"] },
+            amended_by: { type: "array", items: { type: "object" } },
             amendment_markers_in_text: { type: "array", items: { type: "string" } },
+            preceding_consolidation_marker: { type: ["string", "null"] },
+            title_note: { type: ["string", "null"] },
+            corrected_by: { type: "array", items: { type: "object" } },
             c1_corrected_dates_in_article: { type: "array", items: { type: "string" } },
+            application_dates: { type: ["object", "null"] },
+            key_points: { type: "array", items: { type: "object" } },
+            unconsolidated_amendment: { type: ["object", "null"] },
             core_obligation_or_scope: { type: "string" },
             exemptions_or_carve_outs: { type: "string" },
             cross_references: { $ref: "#/components/schemas/ArticleCrossReferences" },

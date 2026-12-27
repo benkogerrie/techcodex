@@ -1,0 +1,56 @@
+{
+  "article_number": "54",
+  "article": "Article 54",
+  "title": "Entry into force and application",
+  "verbatim_text": "This Regulation shall enter into force on the twentieth day following that of its publication in the Official Journal of the European Union.\nIt shall apply from 20 January 2027 .\nHowever, the following Articles shall apply from the following dates:\n(a) Articles 26 to 42 from 20 January 2024 ;\n(b) Article 50(1) from 20 October 2026 ;\n(c) Article 6(7) and Articles 48 and 52 from 19 July 2023 ;\n(d) Article 6(2) to (6), (8) and (11) and Articles 47 and 53(3) from 20 July 2024 .",
+  "dates": [
+    {
+      "id": "art-54-entry-into-force",
+      "date": "twentieth day following publication in the Official Journal of the European Union",
+      "event": "This Regulation shall enter into force on the twentieth day following that of its publication in the Official Journal of the European Union.",
+      "citation": "Article 54, first paragraph",
+      "verbatim": "This Regulation shall enter into force on the twentieth day following that of its publication in the Official Journal of the European Union.",
+      "c1Corrected": false
+    },
+    {
+      "id": "art-54-20-january-2027",
+      "date": "20 January 2027",
+      "event": "It shall apply from 20 January 2027 .",
+      "citation": "Article 54, second paragraph",
+      "verbatim": "It shall apply from 20 January 2027 .",
+      "c1Corrected": true
+    },
+    {
+      "id": "art-54-20-january-2024",
+      "date": "20 January 2024",
+      "event": "(a) Articles 26 to 42 from 20 January 2024 ;",
+      "citation": "Article 54, third paragraph, point (a)",
+      "verbatim": "(a) Articles 26 to 42 from 20 January 2024 ;",
+      "c1Corrected": true
+    },
+    {
+      "id": "art-54-20-october-2026",
+      "date": "20 October 2026",
+      "event": "(b) Article 50(1) from 20 October 2026 ;",
+      "citation": "Article 54, third paragraph, point (b)",
+      "verbatim": "(b) Article 50(1) from 20 October 2026 ;",
+      "c1Corrected": true
+    },
+    {
+      "id": "art-54-19-july-2023",
+      "date": "19 July 2023",
+      "event": "(c) Article 6(7) and Articles 48 and 52 from 19 July 2023 ;",
+      "citation": "Article 54, third paragraph, point (c)",
+      "verbatim": "(c) Article 6(7) and Articles 48 and 52 from 19 July 2023 ;",
+      "c1Corrected": true
+    },
+    {
+      "id": "art-54-20-july-2024",
+      "date": "20 July 2024",
+      "event": "(d) Article 6(2) to (6), (8) and (11) and Articles 47 and 53(3) from 20 July 2024 .",
+      "citation": "Article 54, third paragraph, point (d)",
+      "verbatim": "(d) Article 6(2) to (6), (8) and (11) and Articles 47 and 53(3) from 20 July 2024 .",
+      "c1Corrected": true
+    }
+  ]
+}

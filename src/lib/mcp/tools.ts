@@ -6,11 +6,16 @@ import { REACH_SLUG } from "../../data/reach/meta";
 import {
   CONSOLIDATION_ID,
   EURLEX_CONSOLIDATED_URL,
-  findArticle,
   findDefinition,
   definitionUrls,
   machinerySourceRef,
 } from "../../data/machinery/deepdive";
+import {
+  ARTICLE_TOTAL,
+  articleAssetPath,
+  findArticleMeta,
+  isArticleModuleSlug,
+} from "../articles";
 import { MACHINERY_SLUG } from "../../data/machinery/meta";
 import {
   AI_ACT_CONSOLIDATION_ID,
@@ -54,7 +59,7 @@ import {
   definitionUrls as nis2DefinitionUrls,
 } from "../../data/nis2/source";
 import { SITE } from "../../data/site";
-import { articleToJson, isLive, moduleToJson, plannedToJson, sectionToJson } from "../markdown";
+import { isLive, moduleToJson, plannedToJson, sectionToJson } from "../markdown";
 import type { ModuleDoc, PlannedModule, SectionDoc } from "../types";
 import { READ_ONLY_ANNOTATIONS } from "./protocol";
 import { searchCodex } from "./search";
@@ -65,6 +70,15 @@ export type ToolOk = { ok: true; data: unknown };
 export type ToolFail = { ok: false; error: ToolError };
 export type ToolOutcome = ToolOk | ToolFail;
 
+export type ToolContext = {
+  request: Request;
+  env?: {
+    ASSETS?: {
+      fetch: (request: Request) => Promise<Response>;
+    };
+  };
+};
+
 type JsonSchema = Record<string, unknown>;
 
 export type McpTool = {
@@ -72,7 +86,7 @@ export type McpTool = {
   description: string;
   inputSchema: JsonSchema;
   annotations: typeof READ_ONLY_ANNOTATIONS;
-  handler: (args: Record<string, unknown>) => ToolOutcome;
+  handler: (args: Record<string, unknown>, ctx: ToolContext) => ToolOutcome | Promise<ToolOutcome>;
 };
 
 function asString(value: unknown): string | undefined {
@@ -283,15 +297,15 @@ function getSection(args: Record<string, unknown>): ToolOutcome {
   };
 }
 
-function resolveMachineryModule(raw: Record<string, unknown>): ModuleDoc | ToolFail {
+function resolveArticleModule(raw: Record<string, unknown>): ModuleDoc | ToolFail {
   const resolved = resolveModule(raw);
   if (isFail(resolved)) return resolved;
-  if (!isLive(resolved) || resolved.slug !== MACHINERY_SLUG) {
+  if (!isLive(resolved) || !isArticleModuleSlug(resolved.slug)) {
     return {
       ok: false,
       error: {
         code: "not_found",
-        message: `No article/definition deep-dive is published for module: ${resolved.slug}`,
+        message: `No per-article dataset is published for module: ${resolved.slug}`,
         data: { module: resolved.slug },
       },
     };
@@ -299,8 +313,8 @@ function resolveMachineryModule(raw: Record<string, unknown>): ModuleDoc | ToolF
   return resolved;
 }
 
-function getArticle(args: Record<string, unknown>): ToolOutcome {
-  const resolved = resolveMachineryModule(args);
+async function getArticle(args: Record<string, unknown>, ctx: ToolContext): Promise<ToolOutcome> {
+  const resolved = resolveArticleModule(args);
   if (isFail(resolved)) return resolved;
   const articleKey =
     asString(args.article) ?? asString(args.number) ?? asString(args.id);
@@ -309,12 +323,12 @@ function getArticle(args: Record<string, unknown>): ToolOutcome {
       ok: false,
       error: {
         code: "invalid_params",
-        message: 'Missing required parameter: article (e.g. "3", "25a", "54").',
+        message: 'Missing required parameter: article (e.g. "3", "4a", "Article 4a", "25a", "54").',
       },
     };
   }
-  const article = findArticle(articleKey);
-  if (!article) {
+  const meta = findArticleMeta(resolved.slug, articleKey);
+  if (!meta) {
     return {
       ok: false,
       error: {
@@ -324,17 +338,43 @@ function getArticle(args: Record<string, unknown>): ToolOutcome {
       },
     };
   }
-  const payload = articleToJson(resolved, article);
-  const source = machinerySourceRef();
-  return {
-    ok: true,
-    data: {
-      ...payload,
-      consolidationId: CONSOLIDATION_ID,
-      officialSource: source,
-      eurlex: EURLEX_CONSOLIDATED_URL,
-    },
-  };
+  const assets = ctx.env?.ASSETS;
+  if (!assets?.fetch) {
+    return {
+      ok: false,
+      error: {
+        code: "not_found",
+        message: "Article assets are not available in this runtime (missing env.ASSETS.fetch).",
+        data: { module: resolved.slug, article: meta.article_number },
+      },
+    };
+  }
+  const assetPath = articleAssetPath(resolved.slug, meta.article_number);
+  const response = await assets.fetch(new Request(new URL(assetPath, ctx.request.url)));
+  if (!response.ok) {
+    return {
+      ok: false,
+      error: {
+        code: "not_found",
+        message: `Unknown article: ${articleKey}`,
+        data: { module: resolved.slug, article: articleKey, status: response.status },
+      },
+    };
+  }
+  let payload: unknown;
+  try {
+    payload = await response.json();
+  } catch {
+    return {
+      ok: false,
+      error: {
+        code: "not_found",
+        message: `Article asset was not valid JSON: ${assetPath}`,
+        data: { module: resolved.slug, article: meta.article_number },
+      },
+    };
+  }
+  return { ok: true, data: payload };
 }
 
 function getDefinition(args: Record<string, unknown>): ToolOutcome {
@@ -806,7 +846,7 @@ export const TOOLS: McpTool[] = [
   {
     name: "search_codex",
     description:
-      "Keyword search across live modules, including the Machinery Regulation (59 articles, 38 Article 3 definitions, Annex I), the EU AI Act (70 Article 3 definitions, Art. 5, Annex I/III, GPAI Arts. 51–56, timeline), the EU Cyber Resilience Act (51 Article 3 definitions, Annex I/III/IV, Arts. 13/14/24, timeline), the EU Battery Regulation (68 Article 3(1) definitions, Annex I including hexavalent chromium, Art. 8, Art. 59–60, Annex XII, Digital Battery Passport Annex XIII, timeline), the EU NIS2 Directive (41 Article 6 definitions, Annex I/II sectors, Art. 21/23/34, Implementing Regulation 32024R2690), NACE Rev. 2.1 codes and correspondence, and REACH SVHC / EU OEL records (substance name, CAS, EC). Returns ranked hits with snippets and exact source references from the published datasets only. For CN/HS/CPA code lookup use lookup_classification. For exact CAS/EC substance lookup use lookup_substance.",
+      "Keyword search across live modules, including the Machinery Regulation (59 articles, 38 Article 3 definitions, Annex I), the EU AI Act (119 articles including 4a/60a/75a–75d, 70 Article 3 definitions, Art. 5, Annex I/III, GPAI Arts. 51–56, timeline), the EU Cyber Resilience Act (71 articles including unconsolidated EHDS 32025R0327 Art. 104 on Arts. 13/31/32, 51 Article 3 definitions, Annex I/III/IV, Arts. 13/14/24, timeline), the EU Battery Regulation (68 Article 3(1) definitions, Annex I including hexavalent chromium, Art. 8, Art. 59–60, Annex XII, Digital Battery Passport Annex XIII, timeline), the EU NIS2 Directive (41 Article 6 definitions, Annex I/II sectors, Art. 21/23/34, Implementing Regulation 32024R2690), NACE Rev. 2.1 codes and correspondence, and REACH SVHC / EU OEL records (substance name, CAS, EC). Returns ranked hits with snippets and exact source references from the published datasets only. For CN/HS/CPA code lookup use lookup_classification. For exact CAS/EC substance lookup use lookup_substance. For full article verbatim text use get_article.",
     inputSchema: {
       type: "object",
       additionalProperties: false,
@@ -832,7 +872,7 @@ export const TOOLS: McpTool[] = [
   {
     name: "get_article",
     description:
-      "Return one verified article of a live module (e.g. article \"3\", \"25a\", or \"54\"), including verbatim consolidated text, citations, consolidation ID 02023R1230-20260727, official EUR-Lex link, and canonical TechCodex HTML / Markdown / JSON URLs.",
+      `Return one verified article of a live module that publishes a per-article dataset: EU Machinery Regulation 2023/1230 (59 articles), EU AI Act 2024/1689 (119 articles including 4a, 60a, 75a–75d), and EU Cyber Resilience Act 2024/2847 (71 articles, with unconsolidated EHDS 32025R0327 Art. 104 on Articles 13, 31 and 32). ${ARTICLE_TOTAL} full articles total. Accepts numbers such as "3", "4a", "Article 4a", "75a", "25a", or "article-54". Includes verbatim consolidated text, citations, consolidation ID, official EUR-Lex link, and canonical TechCodex HTML / Markdown / JSON URLs.`,
     inputSchema: {
       type: "object",
       additionalProperties: false,
@@ -840,11 +880,12 @@ export const TOOLS: McpTool[] = [
       properties: {
         module: {
           type: "string",
-          description: "Module slug or id, e.g. eu-machinery-regulation-2023-1230.",
+          description:
+            "Module slug or id, e.g. eu-machinery-regulation-2023-1230, eu-ai-act-2024-1689, or eu-cra-2024-2847.",
         },
         article: {
           type: "string",
-          description: 'Article number, e.g. "3", "25a", "54", or "article-25a".',
+          description: 'Article number, e.g. "3", "4a", "Article 4a", "75a", "25a", "54", or "article-25a".',
         },
         number: { type: "string", description: "Alias of article." },
         slug: { type: "string", description: "Alias of module." },

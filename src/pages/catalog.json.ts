@@ -39,6 +39,15 @@ export const GET: APIRoute = () => {
         "lookup_classification",
         "lookup_substance",
       ],
+      get_article: {
+        modules: [
+          "eu-machinery-regulation-2023-1230",
+          "eu-ai-act-2024-1689",
+          "eu-cra-2024-2847",
+        ],
+        articles: 249,
+        breakdown: { machinery: 59, aiAct: 119, cra: 71 },
+      },
     },
     modules: allModules.map((m) => ({
       id: m.id,
