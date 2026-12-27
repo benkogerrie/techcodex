@@ -11,6 +11,8 @@ import { AI_ACT_CONSOLIDATION_ID, AI_ACT_SLUG } from "../data/ai-act/meta";
 import { COUNTS as AI_ACT_COUNTS } from "../data/ai-act/source";
 import { CRA_CONSOLIDATION_ID, CRA_SLUG } from "../data/cra/meta";
 import { COUNTS as CRA_COUNTS } from "../data/cra/source";
+import { BATTERY_CONSOLIDATION_ID, BATTERY_SLUG } from "../data/battery/meta";
+import { COUNTS as BATTERY_COUNTS } from "../data/battery/source";
 import naceManifest from "../data/nace/generated/manifest.json";
 import { NACE_SLUG } from "../data/nace/meta";
 import reachManifest from "../data/reach/generated/manifest.json";
@@ -278,6 +280,19 @@ export function moduleToJson(mod: ModuleDoc) {
               annexIPartIPoints: CRA_COUNTS.annex_I_part_I_points,
               annexIPartIPoint2Requirements: CRA_COUNTS.annex_I_part_I_point_2_lettered_requirements,
               annexIPartIIPoints: CRA_COUNTS.annex_I_part_II_points,
+            },
+          }
+        : {}),
+      ...(mod.slug === BATTERY_SLUG
+        ? {
+            consolidationId: BATTERY_CONSOLIDATION_ID,
+            battery: {
+              timelineEntries: BATTERY_COUNTS.timeline_entries,
+              definitions: BATTERY_COUNTS.article_3_1_definitions,
+              art32Groups: BATTERY_COUNTS.article_3_2_cross_referenced_groups,
+              annexISubstances: BATTERY_COUNTS.annex_I_substance_entries,
+              annexXiiiItems: BATTERY_COUNTS.annex_XIII_items,
+              amendingActs: BATTERY_COUNTS.amending_acts,
             },
           }
         : {}),

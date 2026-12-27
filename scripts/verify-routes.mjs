@@ -613,6 +613,80 @@ async function main() {
     fail("cra article-24.json missing open-source software steward");
   }
 
+  if (catalog.version !== "0.2.0") fail("catalog.json version is not 0.2.0", catalog.version);
+
+  const batterySlug = "eu-battery-regulation-2023-1542";
+  const batteryMod = catalog.modules?.find((m) => m.slug === batterySlug);
+  if (batteryMod?.status !== "live") fail("catalog battery module is not live", batteryMod?.status);
+  const liveCount = (catalog.modules || []).filter((m) => m.status === "live").length;
+  expectCount("catalog live modules", liveCount, 6);
+
+  const batTl = await jsonAt(`/modules/${batterySlug}/timeline.json`);
+  expectCount("battery timeline.json items", batTl?.items?.length, 93);
+  const batTlText = JSON.stringify(batTl);
+  for (const d of ["2027-02-18", "2027-08-18", "2026-08-13", "2026-11-11", "2025-1561"]) {
+    if (!batTlText.includes(d) && d !== "2025-1561") fail(`battery timeline.json missing ${d}`);
+  }
+  if (!batTlText.includes("32025R1561") && !batTlText.includes("18 August 2027")) {
+    fail("battery timeline.json missing due diligence deferral 32025R1561 / 18 August 2027");
+  }
+
+  const batDefs = await jsonAt(`/modules/${batterySlug}/definitions.json`);
+  const batArt31 = (batDefs?.items ?? []).filter((it) => it.part === "art-3-1");
+  const batArt32 = (batDefs?.items ?? []).filter((it) => it.part === "art-3-2");
+  expectCount("battery definitions.json Art. 3(1)", batArt31.length, 68);
+  expectCount("battery definitions.json Art. 3(2) groups", batArt32.length, 3);
+  const batDefIds = new Set((batDefs?.items ?? []).map((it) => it.id));
+  for (const id of ["art-3-1", "art-3-11", "art-3-12", "art-3-14", "art-3-42", "art-3-68"]) {
+    if (!batDefIds.has(id)) fail(`battery definitions.json missing ${id}`);
+  }
+
+  const batSub = await jsonAt(`/modules/${batterySlug}/substances-recycled-content.json`);
+  const annexIItems = (batSub?.items ?? []).filter((it) => it.part === "annex-i");
+  expectCount("battery Annex I substances", annexIItems.length, 4);
+  const batSubText = JSON.stringify(batSub);
+  if (!/hexavalent chromium/i.test(batSubText)) fail("battery substances missing hexavalent chromium");
+  if (!batSubText.includes("32026R1738")) fail("battery substances missing 32026R1738");
+  if (!batSubText.includes("16 %") || !batSubText.includes("26 %")) {
+    fail("battery Art. 8 recycled-content targets missing 16 % / 26 %");
+  }
+
+  const batCol = await jsonAt(`/modules/${batterySlug}/collection-recycling.json`);
+  const colItems = (batCol?.items ?? []).filter((it) => it.part === "collection");
+  const annexXiiB = (batCol?.items ?? []).filter((it) => it.part === "annex-xii-b");
+  const annexXiiC = (batCol?.items ?? []).filter((it) => it.part === "annex-xii-c");
+  expectCount("battery Art. 59–60 collection targets", colItems.length, 5);
+  expectCount("battery Annex XII Part B", annexXiiB.length, 6);
+  expectCount("battery Annex XII Part C", annexXiiC.length, 10);
+
+  const batPass = await jsonAt(`/modules/${batterySlug}/battery-passport.json`);
+  expectCount("battery Annex XIII items", batPass?.items?.length, 28);
+  const batPassText = JSON.stringify(batPass);
+  if (!batPassText.includes("2027-02-18") && !/18 February 2027/.test(batPassText)) {
+    fail("battery passport missing 18 February 2027");
+  }
+  if (!batPassText.includes("32024R1781") && !/Art\. 77\(10\)/.test(batPassText)) {
+    fail("battery passport missing M1 Art. 77(10)");
+  }
+
+  const batConf = await jsonAt(`/modules/${batterySlug}/conformity-operators.json`);
+  const confArts = (batConf?.items ?? []).filter((it) => it.part === "conformity");
+  const ch6 = (batConf?.items ?? []).filter((it) => it.part === "chapter-vi");
+  expectCount("battery Art. 17–20", confArts.length, 4);
+  expectCount("battery Chapter VI articles", ch6.length, 9);
+  const batScope = await jsonAt(`/modules/${batterySlug}/scope-categories.json`);
+  expectCount("battery categories", batScope?.items?.length, 5);
+  if (!JSON.stringify(batScope).includes("32026R1770")) fail("battery scope-categories missing 32026R1770");
+
+  const batOver = await jsonAt(`/modules/${batterySlug}/overview.json`);
+  const batOverText = JSON.stringify(batOver);
+  if (!batOverText.includes("eu-reach-svhc-oel")) fail("battery overview missing REACH cross-reference");
+  if (!batOverText.includes("eu-machinery-regulation-2023-1230")) fail("battery overview missing Machinery cross-reference");
+  if (!batOverText.includes("eu-cra-2024-2847")) fail("battery overview missing CRA cross-reference");
+  for (const celex of ["32024R1781", "32025R1561", "32026R1738", "32026R1770"]) {
+    if (!batOverText.includes(celex)) fail(`battery overview missing amending act ${celex}`);
+  }
+
   if (catalog.modules?.some((m) => m.status === "planned")) {
     fail("catalog still lists planned modules", catalog.modules.filter((m) => m.status === "planned").map((m) => m.slug));
   }
@@ -933,12 +1007,17 @@ async function checkSeoAndDiscoverability(catalog) {
         }
       }
     }
+    if (spec.info?.version !== "0.2.0") fail("openapi.json info.version is not 0.2.0", spec.info?.version);
     console.log("OK openapi.json schemas, descriptions, 404s");
   }
 
   const llms = await get("/llms.txt");
   if (llms.status !== 200) fail("/llms.txt", llms.status);
   else {
+    if (!llms.body.includes("Version: 0.2.0")) fail("/llms.txt missing Version: 0.2.0");
+    if (!llms.body.includes("eu-battery-regulation-2023-1542")) {
+      fail("/llms.txt missing Module 6 slug");
+    }
     const disclaimerHits = llms.body.split("Do not rely on this site as legal advice").length - 1;
     if (disclaimerHits !== 1) {
       fail("/llms.txt must contain the disclaimer exactly once", disclaimerHits);
