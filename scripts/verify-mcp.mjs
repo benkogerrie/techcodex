@@ -126,7 +126,7 @@ async function runSuite(call, label) {
   }));
   const moduleData = toolPayload(modules.json?.result);
   expect(!modules.json?.result?.isError, `${label} list_modules not isError`);
-  expect(moduleData?.count >= 4, `${label} list_modules count`, moduleData?.count);
+  expect(moduleData?.count >= 5, `${label} list_modules count`, moduleData?.count);
   const machinery = moduleData?.modules?.find((m) => m.slug === "eu-machinery-regulation-2023-1230");
   expect(machinery?.status === "live", `${label} list_modules machinery live`);
   expect(machinery?.celex === "32023R1230", `${label} list_modules CELEX`, machinery?.celex);
@@ -157,6 +157,16 @@ async function runSuite(call, label) {
     `${label} list_modules ai-act consolidation`,
     aiAct?.consolidationId,
   );
+  const cra = moduleData?.modules?.find((m) => m.slug === "eu-cra-2024-2847");
+  expect(cra?.status === "live", `${label} list_modules cra live`);
+  expect(cra?.id === "eu-cra-2024-2847", `${label} list_modules cra id`);
+  expect(cra?.celex === "32024R2847", `${label} list_modules cra celex`, cra?.celex);
+  expect(
+    cra?.consolidationId === "02024R2847-20241120",
+    `${label} list_modules cra consolidation`,
+    cra?.consolidationId,
+  );
+  expect(cra?.effectiveDate === "2027-12-11", `${label} list_modules cra effectiveDate`);
   console.log("list_modules:", JSON.stringify({
     count: moduleData?.count,
     modules: moduleData?.modules?.map((m) => ({
@@ -634,6 +644,160 @@ async function runSuite(call, label) {
   }));
   const aiSearchAnnData = toolPayload(aiSearchAnn.json?.result);
   expect(aiSearchAnnData?.hits?.some((h) => /annex/i.test(h.kind + h.title + (h.citation || "")) && /2023\/1230/.test(h.title + h.snippet + (h.citation || ""))), `${label} search_codex Annex I Machinery`);
+
+  const craMod = await call(rpc("tools/call", {
+    name: "get_module",
+    arguments: { module: "eu-cra-2024-2847" },
+  }));
+  const craModData = toolPayload(craMod.json?.result);
+  expect(craModData?.module?.status === "live", `${label} get_module cra live`);
+  expect(craModData?.module?.cra?.definitions === 51, `${label} get_module cra 51 definitions`, craModData?.module?.cra);
+  expect(craModData?.module?.cra?.timelineEntries === 21, `${label} get_module cra 21 timeline`);
+  expect(craModData?.module?.cra?.annexIiiClassI === 19, `${label} get_module cra 19 Annex III Class I`);
+  expect(craModData?.module?.cra?.annexIiiClassII === 4, `${label} get_module cra 4 Annex III Class II`);
+  expect(craModData?.module?.cra?.annexIvItems === 3, `${label} get_module cra 3 Annex IV`);
+  expect(craModData?.module?.cra?.annexIPartIPoints === 2, `${label} get_module cra Annex I Part I`);
+  expect(craModData?.module?.cra?.annexIPartIPoint2Requirements === 13, `${label} get_module cra Annex I (2)(a)-(m)`);
+  expect(craModData?.module?.cra?.annexIPartIIPoints === 8, `${label} get_module cra Annex I Part II`);
+  const craSections = (craModData?.module?.sections ?? []).map((s) => s.slug);
+  expect(
+    ["overview", "timeline", "definitions", "annex-iii", "annex-iv", "annex-i", "article-13", "article-14", "article-24"].every((s) => craSections.includes(s)),
+    `${label} get_module cra sections`,
+    craSections,
+  );
+
+  const craDefs = await call(rpc("tools/call", {
+    name: "get_section",
+    arguments: { module: "eu-cra-2024-2847", section: "definitions" },
+  }));
+  const craDefsData = toolPayload(craDefs.json?.result);
+  expect(craDefsData?.items?.length === 51, `${label} get_section cra 51 definitions`, craDefsData?.items?.length);
+  expect(craDefsData?.section?.consolidationId === "02024R2847-20241120", `${label} get_section cra definitions consolidation`);
+  expect(craDefsData?.section?.officialSource?.url?.includes("CELEX:02024R2847-20241120"), `${label} get_section cra EUR-Lex`);
+
+  const craTl = await call(rpc("tools/call", {
+    name: "get_section",
+    arguments: { module: "eu-cra-2024-2847", section: "timeline" },
+  }));
+  const craTlData = toolPayload(craTl.json?.result);
+  expect(craTlData?.items?.length === 21, `${label} get_section cra timeline 21`, craTlData?.items?.length);
+  const craTlText = JSON.stringify(craTlData);
+  expect(craTlText.includes("2026-09-11"), `${label} get_section cra timeline 2026-09-11`);
+  expect(craTlText.includes("2027-12-11"), `${label} get_section cra timeline 2027-12-11`);
+
+  const craAnn3 = await call(rpc("tools/call", {
+    name: "get_section",
+    arguments: { module: "eu-cra-2024-2847", section: "annex-iii" },
+  }));
+  const craAnn3Data = toolPayload(craAnn3.json?.result);
+  const craClassI = (craAnn3Data?.items ?? []).filter((it) => it.part === "Class I");
+  const craClassII = (craAnn3Data?.items ?? []).filter((it) => it.part === "Class II");
+  expect(craClassI.length === 19, `${label} get_section Annex III 19 Class I`, craClassI.length);
+  expect(craClassII.length === 4, `${label} get_section Annex III 4 Class II`, craClassII.length);
+
+  const craAnn4 = await call(rpc("tools/call", {
+    name: "get_section",
+    arguments: { module: "eu-cra-2024-2847", section: "annex-iv" },
+  }));
+  const craAnn4Data = toolPayload(craAnn4.json?.result);
+  expect(craAnn4Data?.items?.length === 3, `${label} get_section Annex IV 3`, craAnn4Data?.items?.length);
+
+  const craAnn1 = await call(rpc("tools/call", {
+    name: "get_section",
+    arguments: { module: "eu-cra-2024-2847", section: "annex-i" },
+  }));
+  const craAnn1Data = toolPayload(craAnn1.json?.result);
+  const partI = (craAnn1Data?.items ?? []).filter((it) => it.part === "Part I");
+  const partI2 = (craAnn1Data?.items ?? []).filter((it) => it.part === "Part I point (2)");
+  const partII = (craAnn1Data?.items ?? []).filter((it) => it.part === "Part II");
+  expect(partI.length === 2, `${label} get_section Annex I Part I 2`, partI.length);
+  expect(partI2.length === 13, `${label} get_section Annex I Part I (2) 13`, partI2.length);
+  expect(partII.length === 8, `${label} get_section Annex I Part II 8`, partII.length);
+
+  const craArt13 = await call(rpc("tools/call", {
+    name: "get_section",
+    arguments: { module: "eu-cra-2024-2847", section: "article-13" },
+  }));
+  const craArt13Data = toolPayload(craArt13.json?.result);
+  const art13Text = JSON.stringify(craArt13Data);
+  expect(/32025R0327/.test(art13Text), `${label} get_section Art. 13 EHDS 32025R0327`);
+  expect(/Article 104/.test(art13Text), `${label} get_section Art. 13 EHDS Art. 104`);
+  expect(/Article 32\(5a\)/.test(art13Text) || /32\(5a\)/.test(art13Text), `${label} get_section Art. 13 Art. 32(5a)`);
+  expect(/not reflected|not yet reflected|unconsolidated|does not incorporate/i.test(art13Text), `${label} get_section Art. 13 unconsolidated flag`);
+
+  const craArt14 = await call(rpc("tools/call", {
+    name: "get_section",
+    arguments: { module: "eu-cra-2024-2847", section: "article-14" },
+  }));
+  const craArt14Data = toolPayload(craArt14.json?.result);
+  expect(/actively exploited vulnerability/i.test(JSON.stringify(craArt14Data)), `${label} get_section Art. 14 actively exploited`);
+  expect(/11 September 2026/.test(JSON.stringify(craArt14Data)), `${label} get_section Art. 14 11 September 2026`);
+
+  const craArt24 = await call(rpc("tools/call", {
+    name: "get_section",
+    arguments: { module: "eu-cra-2024-2847", section: "article-24" },
+  }));
+  const craArt24Data = toolPayload(craArt24.json?.result);
+  expect(/open-source software steward/i.test(JSON.stringify(craArt24Data)), `${label} get_section Art. 24 steward`);
+
+  const craDef1 = await call(rpc("tools/call", {
+    name: "get_definition",
+    arguments: { module: "eu-cra-2024-2847", definition: "1" },
+  }));
+  const craDef1Data = toolPayload(craDef1.json?.result);
+  expect(!craDef1.json?.result?.isError, `${label} get_definition CRA 1 not isError`);
+  expect(craDef1Data?.definition?.term === "product with digital elements", `${label} get_definition CRA 1 term`);
+  expect(typeof craDef1Data?.definition?.verbatim === "string" && craDef1Data.definition.verbatim.includes("remote data processing"), `${label} get_definition CRA 1 verbatim`);
+  expect(craDef1Data?.consolidationId === "02024R2847-20241120", `${label} get_definition CRA 1 consolidation`);
+  expect(String(craDef1Data?.officialSource?.url || "").includes("02024R2847-20241120"), `${label} get_definition CRA 1 EUR-Lex`);
+
+  const craDef14 = await call(rpc("tools/call", {
+    name: "get_definition",
+    arguments: { module: "eu-cra-2024-2847", definition: "open-source software steward" },
+  }));
+  expect(toolPayload(craDef14.json?.result)?.definition?.number === "14", `${label} get_definition CRA steward by term`);
+
+  const craDefSbom = await call(rpc("tools/call", {
+    name: "get_definition",
+    arguments: { module: "eu-cra-2024-2847", definition: "SBOM" },
+  }));
+  expect(toolPayload(craDefSbom.json?.result)?.definition?.number === "39", `${label} get_definition CRA SBOM alias`);
+
+  const craDef42 = await call(rpc("tools/call", {
+    name: "get_definition",
+    arguments: { module: "eu-cra-2024-2847", definition: "42" },
+  }));
+  expect(toolPayload(craDef42.json?.result)?.definition?.term === "actively exploited vulnerability", `${label} get_definition CRA 42`);
+
+  const craSearch = await call(rpc("tools/call", {
+    name: "search_codex",
+    arguments: { query: "open-source software steward", module: "eu-cra-2024-2847", limit: 8 },
+  }));
+  const craSearchData = toolPayload(craSearch.json?.result);
+  expect(craSearchData?.count >= 1, `${label} search_codex CRA steward`, craSearchData?.count);
+  expect(craSearchData?.hits?.some((h) => h.module?.slug === "eu-cra-2024-2847"), `${label} search_codex hits Module 5`);
+  expect(craSearchData?.hits?.some((h) => h.kind === "definition" && /open-source software steward/i.test(h.title)), `${label} search_codex CRA steward definition`);
+
+  const craSearchTl = await call(rpc("tools/call", {
+    name: "search_codex",
+    arguments: { query: "11 September 2026", module: "eu-cra-2024-2847", limit: 8 },
+  }));
+  const craSearchTlData = toolPayload(craSearchTl.json?.result);
+  expect(craSearchTlData?.count >= 1, `${label} search_codex 11 September 2026`, craSearchTlData?.count);
+
+  const craSearchEhds = await call(rpc("tools/call", {
+    name: "search_codex",
+    arguments: { query: "32025R0327", module: "eu-cra-2024-2847", limit: 8 },
+  }));
+  const craSearchEhdsData = toolPayload(craSearchEhds.json?.result);
+  expect(craSearchEhdsData?.count >= 1, `${label} search_codex EHDS 32025R0327`, craSearchEhdsData?.count);
+
+  const craSearchAnn4 = await call(rpc("tools/call", {
+    name: "search_codex",
+    arguments: { query: "Hardware Devices with Security Boxes", module: "eu-cra-2024-2847", limit: 8 },
+  }));
+  const craSearchAnn4Data = toolPayload(craSearchAnn4.json?.result);
+  expect(craSearchAnn4Data?.hits?.some((h) => /Hardware Devices with Security Boxes/i.test(h.title + h.snippet)), `${label} search_codex Annex IV`);
 
   const badJson = await call("{not-json");
   expect(badJson.json?.error?.code === -32700, `${label} malformed JSON -32700`, badJson.json?.error);

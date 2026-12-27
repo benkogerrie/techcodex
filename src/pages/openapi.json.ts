@@ -206,7 +206,7 @@ export const GET: APIRoute = () => {
           tags: ["modules"],
           summary: "Module metadata (live or planned)",
           description:
-            "Full module JSON: status, official source, lastVerified, section list, the Machinery Regulation 59-article index, and (for NACE Rev. 2.1) classification counts plus derivedCrosswalk: true. Planned modules have empty sections and no dataset records.",
+            "Full module JSON: status, official source, lastVerified, section list, the Machinery Regulation 59-article index, AI Act / CRA count objects, and (for NACE Rev. 2.1) classification counts plus derivedCrosswalk: true. Planned modules have empty sections and no dataset records.",
           operationId: "getModule",
           parameters: [
             {
@@ -263,9 +263,17 @@ export const GET: APIRoute = () => {
                   "economic-operators",
                   "conformity-assessment",
                   "annex-iii",
+                  "annex-iv",
                   "nace-rev-2-1",
                   "nace-correspondence",
                   "cn-hs-crosswalk",
+                  "svhc-candidate-list",
+                  "occupational-exposure-limits",
+                  "article-5",
+                  "gpai",
+                  "article-13",
+                  "article-14",
+                  "article-24",
                 ],
               },
             },
