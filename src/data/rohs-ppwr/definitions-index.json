@@ -1,0 +1,1391 @@
+[
+  {
+    "instrument": "rohs",
+    "number": "1",
+    "label": "(1)",
+    "term": "electrical and electronic equipment",
+    "aliases": [
+      "rohs-1",
+      "rohs:1",
+      "rohs 1",
+      "rohs-electrical-and-electronic-equipment",
+      "art-3-rohs-1",
+      "EEE",
+      "electrical and electronic equipment or EEE"
+    ],
+    "section": "rohs-definitions"
+  },
+  {
+    "instrument": "rohs",
+    "number": "2",
+    "label": "(2)",
+    "term": "dependent",
+    "aliases": [
+      "rohs-2",
+      "rohs:2",
+      "rohs 2",
+      "rohs-dependent",
+      "art-3-rohs-2"
+    ],
+    "section": "rohs-definitions"
+  },
+  {
+    "instrument": "rohs",
+    "number": "3",
+    "label": "(3)",
+    "term": "large-scale stationary industrial tools",
+    "aliases": [
+      "rohs-3",
+      "rohs:3",
+      "rohs 3",
+      "rohs-large-scale-stationary-industrial-tools",
+      "art-3-rohs-3"
+    ],
+    "section": "rohs-definitions"
+  },
+  {
+    "instrument": "rohs",
+    "number": "4",
+    "label": "(4)",
+    "term": "large-scale fixed installation",
+    "aliases": [
+      "rohs-4",
+      "rohs:4",
+      "rohs 4",
+      "rohs-large-scale-fixed-installation",
+      "art-3-rohs-4"
+    ],
+    "section": "rohs-definitions"
+  },
+  {
+    "instrument": "rohs",
+    "number": "5",
+    "label": "(5)",
+    "term": "cables",
+    "aliases": [
+      "rohs-5",
+      "rohs:5",
+      "rohs 5",
+      "rohs-cables",
+      "art-3-rohs-5"
+    ],
+    "section": "rohs-definitions"
+  },
+  {
+    "instrument": "rohs",
+    "number": "6",
+    "label": "(6)",
+    "term": "manufacturer",
+    "aliases": [
+      "rohs-6",
+      "rohs:6",
+      "rohs 6",
+      "rohs-manufacturer",
+      "art-3-rohs-6"
+    ],
+    "section": "rohs-definitions"
+  },
+  {
+    "instrument": "rohs",
+    "number": "7",
+    "label": "(7)",
+    "term": "authorised representative",
+    "aliases": [
+      "rohs-7",
+      "rohs:7",
+      "rohs 7",
+      "rohs-authorised-representative",
+      "art-3-rohs-7"
+    ],
+    "section": "rohs-definitions"
+  },
+  {
+    "instrument": "rohs",
+    "number": "8",
+    "label": "(8)",
+    "term": "distributor",
+    "aliases": [
+      "rohs-8",
+      "rohs:8",
+      "rohs 8",
+      "rohs-distributor",
+      "art-3-rohs-8"
+    ],
+    "section": "rohs-definitions"
+  },
+  {
+    "instrument": "rohs",
+    "number": "9",
+    "label": "(9)",
+    "term": "importer",
+    "aliases": [
+      "rohs-9",
+      "rohs:9",
+      "rohs 9",
+      "rohs-importer",
+      "art-3-rohs-9"
+    ],
+    "section": "rohs-definitions"
+  },
+  {
+    "instrument": "rohs",
+    "number": "10",
+    "label": "(10)",
+    "term": "economic operators",
+    "aliases": [
+      "rohs-10",
+      "rohs:10",
+      "rohs 10",
+      "rohs-economic-operators",
+      "art-3-rohs-10"
+    ],
+    "section": "rohs-definitions"
+  },
+  {
+    "instrument": "rohs",
+    "number": "11",
+    "label": "(11)",
+    "term": "making available on the market",
+    "aliases": [
+      "rohs-11",
+      "rohs:11",
+      "rohs 11",
+      "rohs-making-available-on-the-market",
+      "art-3-rohs-11"
+    ],
+    "section": "rohs-definitions"
+  },
+  {
+    "instrument": "rohs",
+    "number": "12",
+    "label": "(12)",
+    "term": "placing on the market",
+    "aliases": [
+      "rohs-12",
+      "rohs:12",
+      "rohs 12",
+      "rohs-placing-on-the-market",
+      "art-3-rohs-12"
+    ],
+    "section": "rohs-definitions"
+  },
+  {
+    "instrument": "rohs",
+    "number": "13",
+    "label": "(13)",
+    "term": "harmonised standard",
+    "aliases": [
+      "rohs-13",
+      "rohs:13",
+      "rohs 13",
+      "rohs-harmonised-standard",
+      "art-3-rohs-13"
+    ],
+    "section": "rohs-definitions"
+  },
+  {
+    "instrument": "rohs",
+    "number": "14",
+    "label": "(14)",
+    "term": "technical specification",
+    "aliases": [
+      "rohs-14",
+      "rohs:14",
+      "rohs 14",
+      "rohs-technical-specification",
+      "art-3-rohs-14"
+    ],
+    "section": "rohs-definitions"
+  },
+  {
+    "instrument": "rohs",
+    "number": "15",
+    "label": "(15)",
+    "term": "CE marking",
+    "aliases": [
+      "rohs-15",
+      "rohs:15",
+      "rohs 15",
+      "rohs-ce-marking",
+      "art-3-rohs-15"
+    ],
+    "section": "rohs-definitions"
+  },
+  {
+    "instrument": "rohs",
+    "number": "16",
+    "label": "(16)",
+    "term": "conformity assessment",
+    "aliases": [
+      "rohs-16",
+      "rohs:16",
+      "rohs 16",
+      "rohs-conformity-assessment",
+      "art-3-rohs-16"
+    ],
+    "section": "rohs-definitions"
+  },
+  {
+    "instrument": "rohs",
+    "number": "17",
+    "label": "(17)",
+    "term": "market surveillance",
+    "aliases": [
+      "rohs-17",
+      "rohs:17",
+      "rohs 17",
+      "rohs-market-surveillance",
+      "art-3-rohs-17"
+    ],
+    "section": "rohs-definitions"
+  },
+  {
+    "instrument": "rohs",
+    "number": "18",
+    "label": "(18)",
+    "term": "recall",
+    "aliases": [
+      "rohs-18",
+      "rohs:18",
+      "rohs 18",
+      "rohs-recall",
+      "art-3-rohs-18"
+    ],
+    "section": "rohs-definitions"
+  },
+  {
+    "instrument": "rohs",
+    "number": "19",
+    "label": "(19)",
+    "term": "withdrawal",
+    "aliases": [
+      "rohs-19",
+      "rohs:19",
+      "rohs 19",
+      "rohs-withdrawal",
+      "art-3-rohs-19"
+    ],
+    "section": "rohs-definitions"
+  },
+  {
+    "instrument": "rohs",
+    "number": "20",
+    "label": "(20)",
+    "term": "homogeneous material",
+    "aliases": [
+      "rohs-20",
+      "rohs:20",
+      "rohs 20",
+      "rohs-homogeneous-material",
+      "art-3-rohs-20"
+    ],
+    "section": "rohs-definitions"
+  },
+  {
+    "instrument": "rohs",
+    "number": "21",
+    "label": "(21)",
+    "term": "medical device",
+    "aliases": [
+      "rohs-21",
+      "rohs:21",
+      "rohs 21",
+      "rohs-medical-device",
+      "art-3-rohs-21"
+    ],
+    "section": "rohs-definitions"
+  },
+  {
+    "instrument": "rohs",
+    "number": "22",
+    "label": "(22)",
+    "term": "in vitro diagnostic medical device",
+    "aliases": [
+      "rohs-22",
+      "rohs:22",
+      "rohs 22",
+      "rohs-in-vitro-diagnostic-medical-device",
+      "art-3-rohs-22"
+    ],
+    "section": "rohs-definitions"
+  },
+  {
+    "instrument": "rohs",
+    "number": "23",
+    "label": "(23)",
+    "term": "active implantable medical device",
+    "aliases": [
+      "rohs-23",
+      "rohs:23",
+      "rohs 23",
+      "rohs-active-implantable-medical-device",
+      "art-3-rohs-23"
+    ],
+    "section": "rohs-definitions"
+  },
+  {
+    "instrument": "rohs",
+    "number": "24",
+    "label": "(24)",
+    "term": "industrial monitoring and control instruments",
+    "aliases": [
+      "rohs-24",
+      "rohs:24",
+      "rohs 24",
+      "rohs-industrial-monitoring-and-control-instruments",
+      "art-3-rohs-24"
+    ],
+    "section": "rohs-definitions"
+  },
+  {
+    "instrument": "rohs",
+    "number": "25",
+    "label": "(25)",
+    "term": "availability of a substitute",
+    "aliases": [
+      "rohs-25",
+      "rohs:25",
+      "rohs 25",
+      "rohs-availability-of-a-substitute",
+      "art-3-rohs-25"
+    ],
+    "section": "rohs-definitions"
+  },
+  {
+    "instrument": "rohs",
+    "number": "26",
+    "label": "(26)",
+    "term": "reliability of a substitute",
+    "aliases": [
+      "rohs-26",
+      "rohs:26",
+      "rohs 26",
+      "rohs-reliability-of-a-substitute",
+      "art-3-rohs-26"
+    ],
+    "section": "rohs-definitions"
+  },
+  {
+    "instrument": "rohs",
+    "number": "27",
+    "label": "(27)",
+    "term": "spare part",
+    "aliases": [
+      "rohs-27",
+      "rohs:27",
+      "rohs 27",
+      "rohs-spare-part",
+      "art-3-rohs-27"
+    ],
+    "section": "rohs-definitions"
+  },
+  {
+    "instrument": "rohs",
+    "number": "28",
+    "label": "(28)",
+    "term": "non-road mobile machinery made available exclusively for professional use",
+    "aliases": [
+      "rohs-28",
+      "rohs:28",
+      "rohs 28",
+      "rohs-non-road-mobile-machinery-made-available-exclusively-for-professional-use",
+      "art-3-rohs-28"
+    ],
+    "section": "rohs-definitions"
+  },
+  {
+    "instrument": "ppwr",
+    "number": "1",
+    "label": "(1)",
+    "term": "packaging",
+    "aliases": [
+      "ppwr-1",
+      "ppwr:1",
+      "ppwr 1",
+      "ppwr-packaging",
+      "art-3-ppwr-1",
+      "packaging item"
+    ],
+    "section": "ppwr-definitions"
+  },
+  {
+    "instrument": "ppwr",
+    "number": "2",
+    "label": "(2)",
+    "term": "waste",
+    "aliases": [
+      "ppwr-2",
+      "ppwr:2",
+      "ppwr 2",
+      "ppwr-waste",
+      "art-3-ppwr-2"
+    ],
+    "section": "ppwr-definitions"
+  },
+  {
+    "instrument": "ppwr",
+    "number": "3",
+    "label": "(3)",
+    "term": "take-away packaging",
+    "aliases": [
+      "ppwr-3",
+      "ppwr:3",
+      "ppwr 3",
+      "ppwr-take-away-packaging",
+      "art-3-ppwr-3"
+    ],
+    "section": "ppwr-definitions"
+  },
+  {
+    "instrument": "ppwr",
+    "number": "4",
+    "label": "(4)",
+    "term": "primary production packaging",
+    "aliases": [
+      "ppwr-4",
+      "ppwr:4",
+      "ppwr 4",
+      "ppwr-primary-production-packaging",
+      "art-3-ppwr-4"
+    ],
+    "section": "ppwr-definitions"
+  },
+  {
+    "instrument": "ppwr",
+    "number": "5",
+    "label": "(5)",
+    "term": "sales packaging",
+    "aliases": [
+      "ppwr-5",
+      "ppwr:5",
+      "ppwr 5",
+      "ppwr-sales-packaging",
+      "art-3-ppwr-5"
+    ],
+    "section": "ppwr-definitions"
+  },
+  {
+    "instrument": "ppwr",
+    "number": "6",
+    "label": "(6)",
+    "term": "grouped packaging",
+    "aliases": [
+      "ppwr-6",
+      "ppwr:6",
+      "ppwr 6",
+      "ppwr-grouped-packaging",
+      "art-3-ppwr-6"
+    ],
+    "section": "ppwr-definitions"
+  },
+  {
+    "instrument": "ppwr",
+    "number": "7",
+    "label": "(7)",
+    "term": "transport packaging",
+    "aliases": [
+      "ppwr-7",
+      "ppwr:7",
+      "ppwr 7",
+      "ppwr-transport-packaging",
+      "art-3-ppwr-7"
+    ],
+    "section": "ppwr-definitions"
+  },
+  {
+    "instrument": "ppwr",
+    "number": "8",
+    "label": "(8)",
+    "term": "e-commerce packaging",
+    "aliases": [
+      "ppwr-8",
+      "ppwr:8",
+      "ppwr 8",
+      "ppwr-e-commerce-packaging",
+      "art-3-ppwr-8"
+    ],
+    "section": "ppwr-definitions"
+  },
+  {
+    "instrument": "ppwr",
+    "number": "9",
+    "label": "(9)",
+    "term": "making available on the market",
+    "aliases": [
+      "ppwr-9",
+      "ppwr:9",
+      "ppwr 9",
+      "ppwr-making-available-on-the-market",
+      "art-3-ppwr-9"
+    ],
+    "section": "ppwr-definitions"
+  },
+  {
+    "instrument": "ppwr",
+    "number": "10",
+    "label": "(10)",
+    "term": "placing on the market",
+    "aliases": [
+      "ppwr-10",
+      "ppwr:10",
+      "ppwr 10",
+      "ppwr-placing-on-the-market",
+      "art-3-ppwr-10"
+    ],
+    "section": "ppwr-definitions"
+  },
+  {
+    "instrument": "ppwr",
+    "number": "11",
+    "label": "(11)",
+    "term": "making available on the territory of the Member State",
+    "aliases": [
+      "ppwr-11",
+      "ppwr:11",
+      "ppwr 11",
+      "ppwr-making-available-on-the-territory-of-the-member-state",
+      "art-3-ppwr-11"
+    ],
+    "section": "ppwr-definitions"
+  },
+  {
+    "instrument": "ppwr",
+    "number": "12",
+    "label": "(12)",
+    "term": "economic operator",
+    "aliases": [
+      "ppwr-12",
+      "ppwr:12",
+      "ppwr 12",
+      "ppwr-economic-operator",
+      "art-3-ppwr-12"
+    ],
+    "section": "ppwr-definitions"
+  },
+  {
+    "instrument": "ppwr",
+    "number": "13",
+    "label": "(13)",
+    "term": "manufacturer",
+    "aliases": [
+      "ppwr-13",
+      "ppwr:13",
+      "ppwr 13",
+      "ppwr-manufacturer",
+      "art-3-ppwr-13"
+    ],
+    "section": "ppwr-definitions"
+  },
+  {
+    "instrument": "ppwr",
+    "number": "14",
+    "label": "(14)",
+    "term": "distance contract",
+    "aliases": [
+      "ppwr-14",
+      "ppwr:14",
+      "ppwr 14",
+      "ppwr-distance-contract",
+      "art-3-ppwr-14"
+    ],
+    "section": "ppwr-definitions"
+  },
+  {
+    "instrument": "ppwr",
+    "number": "15",
+    "label": "(15)",
+    "term": "producer",
+    "aliases": [
+      "ppwr-15",
+      "ppwr:15",
+      "ppwr 15",
+      "ppwr-producer",
+      "art-3-ppwr-15"
+    ],
+    "section": "ppwr-definitions"
+  },
+  {
+    "instrument": "ppwr",
+    "number": "16",
+    "label": "(16)",
+    "term": "supplier",
+    "aliases": [
+      "ppwr-16",
+      "ppwr:16",
+      "ppwr 16",
+      "ppwr-supplier",
+      "art-3-ppwr-16"
+    ],
+    "section": "ppwr-definitions"
+  },
+  {
+    "instrument": "ppwr",
+    "number": "17",
+    "label": "(17)",
+    "term": "importer",
+    "aliases": [
+      "ppwr-17",
+      "ppwr:17",
+      "ppwr 17",
+      "ppwr-importer",
+      "art-3-ppwr-17"
+    ],
+    "section": "ppwr-definitions"
+  },
+  {
+    "instrument": "ppwr",
+    "number": "18",
+    "label": "(18)",
+    "term": "distributor",
+    "aliases": [
+      "ppwr-18",
+      "ppwr:18",
+      "ppwr 18",
+      "ppwr-distributor",
+      "art-3-ppwr-18"
+    ],
+    "section": "ppwr-definitions"
+  },
+  {
+    "instrument": "ppwr",
+    "number": "19",
+    "label": "(19)",
+    "term": "authorised representative",
+    "aliases": [
+      "ppwr-19",
+      "ppwr:19",
+      "ppwr 19",
+      "ppwr-authorised-representative",
+      "art-3-ppwr-19"
+    ],
+    "section": "ppwr-definitions"
+  },
+  {
+    "instrument": "ppwr",
+    "number": "20",
+    "label": "(20)",
+    "term": "authorised representative for the extended producer responsibility",
+    "aliases": [
+      "ppwr-20",
+      "ppwr:20",
+      "ppwr 20",
+      "ppwr-authorised-representative-for-the-extended-producer-responsibility",
+      "art-3-ppwr-20"
+    ],
+    "section": "ppwr-definitions"
+  },
+  {
+    "instrument": "ppwr",
+    "number": "21",
+    "label": "(21)",
+    "term": "final distributor",
+    "aliases": [
+      "ppwr-21",
+      "ppwr:21",
+      "ppwr 21",
+      "ppwr-final-distributor",
+      "art-3-ppwr-21"
+    ],
+    "section": "ppwr-definitions"
+  },
+  {
+    "instrument": "ppwr",
+    "number": "22",
+    "label": "(22)",
+    "term": "consumer",
+    "aliases": [
+      "ppwr-22",
+      "ppwr:22",
+      "ppwr 22",
+      "ppwr-consumer",
+      "art-3-ppwr-22"
+    ],
+    "section": "ppwr-definitions"
+  },
+  {
+    "instrument": "ppwr",
+    "number": "23",
+    "label": "(23)",
+    "term": "end user",
+    "aliases": [
+      "ppwr-23",
+      "ppwr:23",
+      "ppwr 23",
+      "ppwr-end-user",
+      "art-3-ppwr-23"
+    ],
+    "section": "ppwr-definitions"
+  },
+  {
+    "instrument": "ppwr",
+    "number": "24",
+    "label": "(24)",
+    "term": "composite packaging",
+    "aliases": [
+      "ppwr-24",
+      "ppwr:24",
+      "ppwr 24",
+      "ppwr-composite-packaging",
+      "art-3-ppwr-24"
+    ],
+    "section": "ppwr-definitions"
+  },
+  {
+    "instrument": "ppwr",
+    "number": "25",
+    "label": "(25)",
+    "term": "packaging waste",
+    "aliases": [
+      "ppwr-25",
+      "ppwr:25",
+      "ppwr 25",
+      "ppwr-packaging-waste",
+      "art-3-ppwr-25"
+    ],
+    "section": "ppwr-definitions"
+  },
+  {
+    "instrument": "ppwr",
+    "number": "26",
+    "label": "(26)",
+    "term": "packaging waste prevention",
+    "aliases": [
+      "ppwr-26",
+      "ppwr:26",
+      "ppwr 26",
+      "ppwr-packaging-waste-prevention",
+      "art-3-ppwr-26"
+    ],
+    "section": "ppwr-definitions"
+  },
+  {
+    "instrument": "ppwr",
+    "number": "27",
+    "label": "(27)",
+    "term": "re-use",
+    "aliases": [
+      "ppwr-27",
+      "ppwr:27",
+      "ppwr 27",
+      "ppwr-re-use",
+      "art-3-ppwr-27"
+    ],
+    "section": "ppwr-definitions"
+  },
+  {
+    "instrument": "ppwr",
+    "number": "28",
+    "label": "(28)",
+    "term": "single-use packaging",
+    "aliases": [
+      "ppwr-28",
+      "ppwr:28",
+      "ppwr 28",
+      "ppwr-single-use-packaging",
+      "art-3-ppwr-28"
+    ],
+    "section": "ppwr-definitions"
+  },
+  {
+    "instrument": "ppwr",
+    "number": "29",
+    "label": "(29)",
+    "term": "rotation",
+    "aliases": [
+      "ppwr-29",
+      "ppwr:29",
+      "ppwr 29",
+      "ppwr-rotation",
+      "art-3-ppwr-29"
+    ],
+    "section": "ppwr-definitions"
+  },
+  {
+    "instrument": "ppwr",
+    "number": "30",
+    "label": "(30)",
+    "term": "trip",
+    "aliases": [
+      "ppwr-30",
+      "ppwr:30",
+      "ppwr 30",
+      "ppwr-trip",
+      "art-3-ppwr-30"
+    ],
+    "section": "ppwr-definitions"
+  },
+  {
+    "instrument": "ppwr",
+    "number": "31",
+    "label": "(31)",
+    "term": "re-use system",
+    "aliases": [
+      "ppwr-31",
+      "ppwr:31",
+      "ppwr 31",
+      "ppwr-re-use-system",
+      "art-3-ppwr-31"
+    ],
+    "section": "ppwr-definitions"
+  },
+  {
+    "instrument": "ppwr",
+    "number": "32",
+    "label": "(32)",
+    "term": "reconditioning",
+    "aliases": [
+      "ppwr-32",
+      "ppwr:32",
+      "ppwr 32",
+      "ppwr-reconditioning",
+      "art-3-ppwr-32"
+    ],
+    "section": "ppwr-definitions"
+  },
+  {
+    "instrument": "ppwr",
+    "number": "33",
+    "label": "(33)",
+    "term": "refill",
+    "aliases": [
+      "ppwr-33",
+      "ppwr:33",
+      "ppwr 33",
+      "ppwr-refill",
+      "art-3-ppwr-33"
+    ],
+    "section": "ppwr-definitions"
+  },
+  {
+    "instrument": "ppwr",
+    "number": "34",
+    "label": "(34)",
+    "term": "refill station",
+    "aliases": [
+      "ppwr-34",
+      "ppwr:34",
+      "ppwr 34",
+      "ppwr-refill-station",
+      "art-3-ppwr-34"
+    ],
+    "section": "ppwr-definitions"
+  },
+  {
+    "instrument": "ppwr",
+    "number": "35",
+    "label": "(35)",
+    "term": "HORECA sector",
+    "aliases": [
+      "ppwr-35",
+      "ppwr:35",
+      "ppwr 35",
+      "ppwr-horeca-sector",
+      "art-3-ppwr-35"
+    ],
+    "section": "ppwr-definitions"
+  },
+  {
+    "instrument": "ppwr",
+    "number": "36",
+    "label": "(36)",
+    "term": "sales area",
+    "aliases": [
+      "ppwr-36",
+      "ppwr:36",
+      "ppwr 36",
+      "ppwr-sales-area",
+      "art-3-ppwr-36"
+    ],
+    "section": "ppwr-definitions"
+  },
+  {
+    "instrument": "ppwr",
+    "number": "37",
+    "label": "(37)",
+    "term": "design for recycling",
+    "aliases": [
+      "ppwr-37",
+      "ppwr:37",
+      "ppwr 37",
+      "ppwr-design-for-recycling",
+      "art-3-ppwr-37"
+    ],
+    "section": "ppwr-definitions"
+  },
+  {
+    "instrument": "ppwr",
+    "number": "38",
+    "label": "(38)",
+    "term": "recyclability",
+    "aliases": [
+      "ppwr-38",
+      "ppwr:38",
+      "ppwr 38",
+      "ppwr-recyclability",
+      "art-3-ppwr-38"
+    ],
+    "section": "ppwr-definitions"
+  },
+  {
+    "instrument": "ppwr",
+    "number": "39",
+    "label": "(39)",
+    "term": "packaging waste recycled at scale",
+    "aliases": [
+      "ppwr-39",
+      "ppwr:39",
+      "ppwr 39",
+      "ppwr-packaging-waste-recycled-at-scale",
+      "art-3-ppwr-39"
+    ],
+    "section": "ppwr-definitions"
+  },
+  {
+    "instrument": "ppwr",
+    "number": "40",
+    "label": "(40)",
+    "term": "material recycling",
+    "aliases": [
+      "ppwr-40",
+      "ppwr:40",
+      "ppwr 40",
+      "ppwr-material-recycling",
+      "art-3-ppwr-40"
+    ],
+    "section": "ppwr-definitions"
+  },
+  {
+    "instrument": "ppwr",
+    "number": "41",
+    "label": "(41)",
+    "term": "high-quality recycling",
+    "aliases": [
+      "ppwr-41",
+      "ppwr:41",
+      "ppwr 41",
+      "ppwr-high-quality-recycling",
+      "art-3-ppwr-41"
+    ],
+    "section": "ppwr-definitions"
+  },
+  {
+    "instrument": "ppwr",
+    "number": "42",
+    "label": "(42)",
+    "term": "packaging category",
+    "aliases": [
+      "ppwr-42",
+      "ppwr:42",
+      "ppwr 42",
+      "ppwr-packaging-category",
+      "art-3-ppwr-42"
+    ],
+    "section": "ppwr-definitions"
+  },
+  {
+    "instrument": "ppwr",
+    "number": "43",
+    "label": "(43)",
+    "term": "integrated component",
+    "aliases": [
+      "ppwr-43",
+      "ppwr:43",
+      "ppwr 43",
+      "ppwr-integrated-component",
+      "art-3-ppwr-43"
+    ],
+    "section": "ppwr-definitions"
+  },
+  {
+    "instrument": "ppwr",
+    "number": "44",
+    "label": "(44)",
+    "term": "separate component",
+    "aliases": [
+      "ppwr-44",
+      "ppwr:44",
+      "ppwr 44",
+      "ppwr-separate-component",
+      "art-3-ppwr-44"
+    ],
+    "section": "ppwr-definitions"
+  },
+  {
+    "instrument": "ppwr",
+    "number": "45",
+    "label": "(45)",
+    "term": "unit of packaging",
+    "aliases": [
+      "ppwr-45",
+      "ppwr:45",
+      "ppwr 45",
+      "ppwr-unit-of-packaging",
+      "art-3-ppwr-45"
+    ],
+    "section": "ppwr-definitions"
+  },
+  {
+    "instrument": "ppwr",
+    "number": "46",
+    "label": "(46)",
+    "term": "innovative packaging",
+    "aliases": [
+      "ppwr-46",
+      "ppwr:46",
+      "ppwr 46",
+      "ppwr-innovative-packaging",
+      "art-3-ppwr-46"
+    ],
+    "section": "ppwr-definitions"
+  },
+  {
+    "instrument": "ppwr",
+    "number": "47",
+    "label": "(47)",
+    "term": "secondary raw materials",
+    "aliases": [
+      "ppwr-47",
+      "ppwr:47",
+      "ppwr 47",
+      "ppwr-secondary-raw-materials",
+      "art-3-ppwr-47"
+    ],
+    "section": "ppwr-definitions"
+  },
+  {
+    "instrument": "ppwr",
+    "number": "48",
+    "label": "(48)",
+    "term": "post-consumer plastic waste",
+    "aliases": [
+      "ppwr-48",
+      "ppwr:48",
+      "ppwr 48",
+      "ppwr-post-consumer-plastic-waste",
+      "art-3-ppwr-48"
+    ],
+    "section": "ppwr-definitions"
+  },
+  {
+    "instrument": "ppwr",
+    "number": "49",
+    "label": "(49)",
+    "term": "contact-sensitive packaging",
+    "aliases": [
+      "ppwr-49",
+      "ppwr:49",
+      "ppwr 49",
+      "ppwr-contact-sensitive-packaging",
+      "art-3-ppwr-49"
+    ],
+    "section": "ppwr-definitions"
+  },
+  {
+    "instrument": "ppwr",
+    "number": "50",
+    "label": "(50)",
+    "term": "compostable packaging",
+    "aliases": [
+      "ppwr-50",
+      "ppwr:50",
+      "ppwr 50",
+      "ppwr-compostable-packaging",
+      "art-3-ppwr-50"
+    ],
+    "section": "ppwr-definitions"
+  },
+  {
+    "instrument": "ppwr",
+    "number": "51",
+    "label": "(51)",
+    "term": "home compostable packaging",
+    "aliases": [
+      "ppwr-51",
+      "ppwr:51",
+      "ppwr 51",
+      "ppwr-home-compostable-packaging",
+      "art-3-ppwr-51"
+    ],
+    "section": "ppwr-definitions"
+  },
+  {
+    "instrument": "ppwr",
+    "number": "52",
+    "label": "(52)",
+    "term": "plastic",
+    "aliases": [
+      "ppwr-52",
+      "ppwr:52",
+      "ppwr 52",
+      "ppwr-plastic",
+      "art-3-ppwr-52"
+    ],
+    "section": "ppwr-definitions"
+  },
+  {
+    "instrument": "ppwr",
+    "number": "53",
+    "label": "(53)",
+    "term": "biobased plastics",
+    "aliases": [
+      "ppwr-53",
+      "ppwr:53",
+      "ppwr 53",
+      "ppwr-biobased-plastics",
+      "art-3-ppwr-53"
+    ],
+    "section": "ppwr-definitions"
+  },
+  {
+    "instrument": "ppwr",
+    "number": "54",
+    "label": "(54)",
+    "term": "single-use plastic beverage bottles",
+    "aliases": [
+      "ppwr-54",
+      "ppwr:54",
+      "ppwr 54",
+      "ppwr-single-use-plastic-beverage-bottles",
+      "art-3-ppwr-54"
+    ],
+    "section": "ppwr-definitions"
+  },
+  {
+    "instrument": "ppwr",
+    "number": "55",
+    "label": "(55)",
+    "term": "plastic carrier bags",
+    "aliases": [
+      "ppwr-55",
+      "ppwr:55",
+      "ppwr 55",
+      "ppwr-plastic-carrier-bags",
+      "art-3-ppwr-55"
+    ],
+    "section": "ppwr-definitions"
+  },
+  {
+    "instrument": "ppwr",
+    "number": "56",
+    "label": "(56)",
+    "term": "lightweight plastic carrier bags",
+    "aliases": [
+      "ppwr-56",
+      "ppwr:56",
+      "ppwr 56",
+      "ppwr-lightweight-plastic-carrier-bags",
+      "art-3-ppwr-56"
+    ],
+    "section": "ppwr-definitions"
+  },
+  {
+    "instrument": "ppwr",
+    "number": "57",
+    "label": "(57)",
+    "term": "very lightweight plastic carrier bags",
+    "aliases": [
+      "ppwr-57",
+      "ppwr:57",
+      "ppwr 57",
+      "ppwr-very-lightweight-plastic-carrier-bags",
+      "art-3-ppwr-57"
+    ],
+    "section": "ppwr-definitions"
+  },
+  {
+    "instrument": "ppwr",
+    "number": "58",
+    "label": "(58)",
+    "term": "thick plastic carrier bags",
+    "aliases": [
+      "ppwr-58",
+      "ppwr:58",
+      "ppwr 58",
+      "ppwr-thick-plastic-carrier-bags",
+      "art-3-ppwr-58"
+    ],
+    "section": "ppwr-definitions"
+  },
+  {
+    "instrument": "ppwr",
+    "number": "59",
+    "label": "(59)",
+    "term": "very thick plastic carrier bags",
+    "aliases": [
+      "ppwr-59",
+      "ppwr:59",
+      "ppwr 59",
+      "ppwr-very-thick-plastic-carrier-bags",
+      "art-3-ppwr-59"
+    ],
+    "section": "ppwr-definitions"
+  },
+  {
+    "instrument": "ppwr",
+    "number": "60",
+    "label": "(60)",
+    "term": "waste receptacles",
+    "aliases": [
+      "ppwr-60",
+      "ppwr:60",
+      "ppwr 60",
+      "ppwr-waste-receptacles",
+      "art-3-ppwr-60"
+    ],
+    "section": "ppwr-definitions"
+  },
+  {
+    "instrument": "ppwr",
+    "number": "61",
+    "label": "(61)",
+    "term": "deposit",
+    "aliases": [
+      "ppwr-61",
+      "ppwr:61",
+      "ppwr 61",
+      "ppwr-deposit",
+      "art-3-ppwr-61"
+    ],
+    "section": "ppwr-definitions"
+  },
+  {
+    "instrument": "ppwr",
+    "number": "62",
+    "label": "(62)",
+    "term": "deposit and return system",
+    "aliases": [
+      "ppwr-62",
+      "ppwr:62",
+      "ppwr 62",
+      "ppwr-deposit-and-return-system",
+      "art-3-ppwr-62"
+    ],
+    "section": "ppwr-definitions"
+  },
+  {
+    "instrument": "ppwr",
+    "number": "63",
+    "label": "(63)",
+    "term": "technical specification",
+    "aliases": [
+      "ppwr-63",
+      "ppwr:63",
+      "ppwr 63",
+      "ppwr-technical-specification",
+      "art-3-ppwr-63"
+    ],
+    "section": "ppwr-definitions"
+  },
+  {
+    "instrument": "ppwr",
+    "number": "64",
+    "label": "(64)",
+    "term": "harmonised standard",
+    "aliases": [
+      "ppwr-64",
+      "ppwr:64",
+      "ppwr 64",
+      "ppwr-harmonised-standard",
+      "art-3-ppwr-64"
+    ],
+    "section": "ppwr-definitions"
+  },
+  {
+    "instrument": "ppwr",
+    "number": "65",
+    "label": "(65)",
+    "term": "conformity assessment",
+    "aliases": [
+      "ppwr-65",
+      "ppwr:65",
+      "ppwr 65",
+      "ppwr-conformity-assessment",
+      "art-3-ppwr-65"
+    ],
+    "section": "ppwr-definitions"
+  },
+  {
+    "instrument": "ppwr",
+    "number": "66",
+    "label": "(66)",
+    "term": "producer responsibility organisation",
+    "aliases": [
+      "ppwr-66",
+      "ppwr:66",
+      "ppwr 66",
+      "ppwr-producer-responsibility-organisation",
+      "art-3-ppwr-66"
+    ],
+    "section": "ppwr-definitions"
+  },
+  {
+    "instrument": "ppwr",
+    "number": "67",
+    "label": "(67)",
+    "term": "life-cycle",
+    "aliases": [
+      "ppwr-67",
+      "ppwr:67",
+      "ppwr 67",
+      "ppwr-life-cycle",
+      "art-3-ppwr-67"
+    ],
+    "section": "ppwr-definitions"
+  },
+  {
+    "instrument": "ppwr",
+    "number": "68",
+    "label": "(68)",
+    "term": "packaging presenting a risk",
+    "aliases": [
+      "ppwr-68",
+      "ppwr:68",
+      "ppwr 68",
+      "ppwr-packaging-presenting-a-risk",
+      "art-3-ppwr-68"
+    ],
+    "section": "ppwr-definitions"
+  },
+  {
+    "instrument": "ppwr",
+    "number": "69",
+    "label": "(69)",
+    "term": "packaging presenting a serious risk",
+    "aliases": [
+      "ppwr-69",
+      "ppwr:69",
+      "ppwr 69",
+      "ppwr-packaging-presenting-a-serious-risk",
+      "art-3-ppwr-69"
+    ],
+    "section": "ppwr-definitions"
+  },
+  {
+    "instrument": "ppwr",
+    "number": "70",
+    "label": "(70)",
+    "term": "online platform",
+    "aliases": [
+      "ppwr-70",
+      "ppwr:70",
+      "ppwr 70",
+      "ppwr-online-platform",
+      "art-3-ppwr-70"
+    ],
+    "section": "ppwr-definitions"
+  },
+  {
+    "instrument": "ppwr",
+    "number": "71",
+    "label": "(71)",
+    "term": "public contracts",
+    "aliases": [
+      "ppwr-71",
+      "ppwr:71",
+      "ppwr 71",
+      "ppwr-public-contracts",
+      "art-3-ppwr-71"
+    ],
+    "section": "ppwr-definitions"
+  }
+]

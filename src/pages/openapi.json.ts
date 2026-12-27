@@ -90,7 +90,7 @@ export const GET: APIRoute = () => {
           tags: ["mcp"],
           summary: "MCP Streamable HTTP (JSON-RPC 2.0)",
           description:
-            "Public read-only MCP server. Methods: initialize, notifications/initialized, ping, tools/list, tools/call. Tools: list_modules, get_module, get_section, search_codex, get_article (249 full articles: Machinery 59, AI Act 119 including 4a/60a/75a–75d, CRA 71 with unconsolidated EHDS 32025R0327 Art. 104 on Arts. 13/31/32), get_definition, lookup_classification, lookup_substance. No authentication.",
+            "Public read-only MCP server. Methods: initialize, notifications/initialized, ping, tools/list, tools/call. Tools: list_modules, get_module, get_section, search_codex, get_article (249 full articles: Machinery 59, AI Act 119 including 4a/60a/75a–75d, CRA 71 with unconsolidated EHDS 32025R0327 Art. 104 on Arts. 13/31/32), get_definition (including RoHS 28 Art. 3 and PPWR 71 Art. 3 definitions), lookup_classification, lookup_substance. No authentication.",
           operationId: "postMcp",
           requestBody: {
             required: true,
@@ -206,7 +206,7 @@ export const GET: APIRoute = () => {
           tags: ["modules"],
           summary: "Module metadata (live or planned)",
           description:
-            "Full module JSON: status, official source, lastVerified, section list, per-article indexes for Machinery (59), AI Act (119) and CRA (71) — 249 full articles total — plus AI Act / CRA / Battery / NIS2 / ESPR count objects, and (for NACE Rev. 2.1) classification counts plus derivedCrosswalk: true. Planned modules have empty sections and no dataset records.",
+            "Full module JSON: status, official source, lastVerified, section list, per-article indexes for Machinery (59), AI Act (119) and CRA (71) — 249 full articles total — plus AI Act / CRA / Battery / NIS2 / ESPR / RoHS+PPWR count objects, and (for NACE Rev. 2.1) classification counts plus derivedCrosswalk: true. Planned modules have empty sections and no dataset records.",
           operationId: "getModule",
           parameters: [
             {

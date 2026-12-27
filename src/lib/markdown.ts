@@ -14,6 +14,11 @@ import { COUNTS as BATTERY_COUNTS } from "../data/battery/source";
 import { NIS2_CONSOLIDATION_ID, NIS2_SLUG } from "../data/nis2/meta";
 import { COUNTS as NIS2_COUNTS } from "../data/nis2/source";
 import { ESPR_CONSOLIDATION_ID, ESPR_COUNTS, ESPR_SLUG } from "../data/espr/meta";
+import {
+  ROHS_CONSOLIDATION_ID,
+  ROHS_PPWR_COUNTS,
+  ROHS_PPWR_SLUG,
+} from "../data/rohs-ppwr/meta";
 import naceManifest from "../data/nace/generated/manifest.json";
 import { NACE_SLUG } from "../data/nace/meta";
 import reachManifest from "../data/reach/generated/manifest.json";
@@ -341,6 +346,27 @@ export function moduleToJson(mod: ModuleDoc) {
               dppStandardsDecision: "32026D1736",
               workingPlan: "52025DC0187",
               amendingActs: ESPR_COUNTS.amending_acts,
+            },
+          }
+        : {}),
+      ...(mod.slug === ROHS_PPWR_SLUG
+        ? {
+            consolidationId: ROHS_CONSOLIDATION_ID,
+            rohsPpwr: {
+              rohsDefinitions: ROHS_PPWR_COUNTS.rohs_article_3_definitions,
+              ppwrDefinitions: ROHS_PPWR_COUNTS.ppwr_article_3_numbered_definitions,
+              annexICategories: ROHS_PPWR_COUNTS.rohs_annex_I_categories,
+              annexIISubstances: ROHS_PPWR_COUNTS.rohs_annex_II_substances,
+              annexIIISubstantive: ROHS_PPWR_COUNTS.rohs_annex_III_substantive_entries,
+              annexIIIRows: ROHS_PPWR_COUNTS.rohs_annex_III_table_rows_excluding_header,
+              annexIVEntries: ROHS_PPWR_COUNTS.rohs_annex_IV_numbered_entries,
+              rohsTimelineEntries: ROHS_PPWR_COUNTS.rohs_timeline_entries,
+              ppwrTimelineEntries: ROHS_PPWR_COUNTS.ppwr_timeline_entries,
+              ppwrArticles: ROHS_PPWR_COUNTS.ppwr_articles,
+              ppwrChapters: ROHS_PPWR_COUNTS.ppwr_chapters,
+              ppwrAnnexes: ROHS_PPWR_COUNTS.ppwr_annexes,
+              futureConsolidation: "02011L0065-20270813",
+              suspendingAct: "32026R2859",
             },
           }
         : {}),

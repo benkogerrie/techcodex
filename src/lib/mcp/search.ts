@@ -54,6 +54,17 @@ import {
   definitionUrls as esprDefinitionUrls,
 } from "../../data/espr/lookup";
 import {
+  PPWR_CELEX_BASE,
+  ROHS_CONSOLIDATION_ID,
+  ROHS_PPWR_SLUG,
+  ppwrSourceRef,
+  rohsSourceRef,
+} from "../../data/rohs-ppwr/meta";
+import {
+  DEFINITION_INDEX as ROHS_PPWR_DEFINITION_INDEX,
+  definitionUrls as rohsPpwrDefinitionUrls,
+} from "../../data/rohs-ppwr/lookup";
+import {
   CONSOLIDATION_ID,
   MACHINERY_ANNEX_I,
   MACHINERY_DEFINITIONS,
@@ -394,6 +405,36 @@ function buildIndex(): IndexedRecord[] {
         );
       }
     }
+    if (mod.slug === ROHS_PPWR_SLUG) {
+      for (const d of ROHS_PPWR_DEFINITION_INDEX) {
+        const loc = rohsPpwrDefinitionUrls(d);
+        const definitionsSection =
+          mod.sections.find((s) => s.slug === d.section) ?? null;
+        out.push(
+          record({
+            kind: "definition",
+            id: `${d.instrument}-art-3-${d.number}`,
+            slug: `${d.instrument}-art-3-${d.number}`,
+            title: d.term,
+            citation:
+              d.instrument === "ppwr"
+                ? `PPWR Article 3(1), point ${d.label}`
+                : `RoHS Article 3, point ${d.label}`,
+            text: [
+              d.instrument,
+              d.term,
+              d.label,
+              `${d.instrument}-${d.number}`,
+              ...d.aliases,
+            ].join("\n"),
+            module: mod,
+            section: definitionsSection,
+            item: null,
+            loc: { html: loc.html, md: loc.md, json: loc.json },
+          }),
+        );
+      }
+    }
     if (isArticleModuleSlug(mod.slug)) {
       const articlesSection = mod.sections.find((s) => s.slug === "articles") ?? null;
       const bundle = ARTICLE_MODULES[mod.slug];
@@ -571,6 +612,15 @@ function hit(rec: IndexedRecord, score: number, tokens: string[], queryLower: st
   const batterySource = rec.module.slug === BATTERY_SLUG ? batterySourceRef() : null;
   const nis2Source = rec.module.slug === NIS2_SLUG ? nis2SourceRef() : null;
   const esprSource = rec.module.slug === ESPR_SLUG ? esprSourceRef() : null;
+  const rohsPpwrIsPpwr =
+    rec.module.slug === ROHS_PPWR_SLUG &&
+    (section?.slug?.startsWith("ppwr") || rec.id?.startsWith("ppwr-"));
+  const rohsPpwrSource =
+    rec.module.slug === ROHS_PPWR_SLUG
+      ? rohsPpwrIsPpwr
+        ? ppwrSourceRef()
+        : rohsSourceRef()
+      : null;
   const consolidationId =
     rec.module.slug === MACHINERY_SLUG
       ? CONSOLIDATION_ID
@@ -584,9 +634,21 @@ function hit(rec: IndexedRecord, score: number, tokens: string[], queryLower: st
               ? NIS2_CONSOLIDATION_ID
               : rec.module.slug === ESPR_SLUG
                 ? ESPR_CONSOLIDATION_ID
+                : rec.module.slug === ROHS_PPWR_SLUG
+                  ? rohsPpwrIsPpwr
+                    ? PPWR_CELEX_BASE
+                    : ROHS_CONSOLIDATION_ID
                 : section?.source.celex ?? rec.module.officialSource?.celex ?? null;
   const officialSource =
-    machinerySource ?? aiActSource ?? craSource ?? batterySource ?? nis2Source ?? esprSource ?? section?.source ?? rec.module.officialSource;
+    machinerySource ??
+    aiActSource ??
+    craSource ??
+    batterySource ??
+    nis2Source ??
+    esprSource ??
+    rohsPpwrSource ??
+    section?.source ??
+    rec.module.officialSource;
   return {
     kind: rec.kind,
     score,

@@ -19,6 +19,8 @@
  *           (URI-based CELLAR queries from the Module 7 spec; 0 unconsolidated amending acts).
  * Module 8: Regulation (EU) 2024/1781 (ESPR) / 02024R1781-20240628
  *           (URI-based CELLAR queries from the Module 8 spec; 0 unconsolidated amending acts).
+ * Module 9: Directive 2011/65/EU (RoHS) / 02011L0065-20260701 and Regulation (EU) 2025/40 (PPWR)
+ *           (stable CELLAR SPARQL only; 5 flaky PPWR queries and EUR-Lex HTML URLs omitted).
  */
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
@@ -537,6 +539,21 @@ const M8_QUERIES = Object.fromEntries(
 );
 const M8_TIMEOUT_MS = 25000;
 const M8_SHA_TIMEOUT_MS = 60000;
+
+/** Module 9 — stable CELLAR SPARQL only (spec check_sources.use_as_pin_check). */
+const PIN_M9 = {
+  rohs_base: "32011L0065",
+  pinned_consolidation: "02011L0065-20260701",
+  future_consolidation: "02011L0065-20270813",
+  ppwr_base: "32025R0040",
+  suspending_cellar_uri:
+    "http://publications.europa.eu/resource/cellar/27104e16-fe73-11f1-b38b-01aa75ed71a1",
+  m89: "32025L2456",
+};
+const M9_PINS = JSON.parse(
+  readFileSync(new URL("./pins/m9-sparql.json", import.meta.url), "utf8"),
+);
+const M9_TIMEOUT_MS = 25000;
 
 function fetchOpts(extra = {}) {
   return {
@@ -2252,11 +2269,101 @@ async function checkModule8(report) {
   report.observed.module8 = observed;
 }
 
+function m9NormalizeCell(value) {
+  const s = String(value ?? "");
+  if (/^\d{4}-\d{2}-\d{2}/.test(s)) return s.slice(0, 10);
+  return s;
+}
+
+function m9RowKey(cells) {
+  return cells.map(m9NormalizeCell).join("\t");
+}
+
+async function checkModule9(report) {
+  const observed = {};
+  const names = Object.keys(M9_PINS);
+  let rowsByName;
+  try {
+    const results = await Promise.all(
+      names.map((name) => sparqlRaw(M9_PINS[name].sparql, { timeoutMs: M9_TIMEOUT_MS })),
+    );
+    rowsByName = Object.fromEntries(names.map((name, i) => [name, results[i]]));
+  } catch (err) {
+    throw new Error(`SOURCE_UNREACHABLE: Module 9 SPARQL failed: ${String(err)}`);
+  }
+
+  for (const name of names) {
+    const pin = M9_PINS[name];
+    const rows = rowsByName[name] || [];
+    observed[name] = rows;
+    const expectedKeys = new Set((pin.expected_rows || []).map((r) => m9RowKey(r)));
+    const observedKeys = new Set(
+      rows.map((row) => m9RowKey((pin.columns || []).map((col) => row[col] ?? ""))),
+    );
+    const extra = [...observedKeys].filter((k) => !expectedKeys.has(k));
+    const missing = [...expectedKeys].filter((k) => !observedKeys.has(k));
+    if (pin.expected_row_count !== undefined && observedKeys.size !== pin.expected_row_count) {
+      report.ok = false;
+      report.failures.push(
+        `M9: ${name} row count ${observedKeys.size} !== ${pin.expected_row_count}`,
+      );
+    }
+    if (extra.length) {
+      report.ok = false;
+      report.failures.push(`M9: ${name} extra rows: ${extra.slice(0, 8).join(" | ")}`);
+    }
+    if (missing.length) {
+      report.ok = false;
+      report.failures.push(`M9: ${name} missing rows: ${missing.slice(0, 8).join(" | ")}`);
+    }
+  }
+
+  const engPpwr = rowsByName.consolidation_english_32025R0040 || [];
+  if (engPpwr.length) {
+    report.ok = false;
+    report.failures.push(
+      `M9: consolidation_english_32025R0040 expected 0 English consolidations, got ${engPpwr.length}`,
+    );
+  }
+  const amendedPpwr = rowsByName.amended_by_32025R0040 || [];
+  if (amendedPpwr.length) {
+    report.ok = false;
+    report.failures.push(
+      `M9: amended_by_32025R0040 expected 0 amending acts, got ${amendedPpwr.map((r) => r.celex).join(", ")}`,
+    );
+  }
+  const consIds = (rowsByName.consolidations_32011L0065 || []).map((r) => r.celex).filter(Boolean);
+  if (!consIds.includes(PIN_M9.pinned_consolidation)) {
+    report.ok = false;
+    report.failures.push(`M9: consolidations_32011L0065 missing ${PIN_M9.pinned_consolidation}`);
+  }
+  if (!consIds.includes(PIN_M9.future_consolidation)) {
+    report.ok = false;
+    report.failures.push(
+      `M9: consolidations_32011L0065 missing future ${PIN_M9.future_consolidation}`,
+    );
+  }
+  const suspending = (rowsByName.suspending_acts_by_base_uri_32025R0040 || []).map((r) => r.a);
+  if (!suspending.includes(PIN_M9.suspending_cellar_uri)) {
+    report.ok = false;
+    report.failures.push(
+      `M9: suspending_acts_by_base_uri_32025R0040 missing ${PIN_M9.suspending_cellar_uri}`,
+    );
+  }
+  const amending = (rowsByName.amended_by_32011L0065 || []).map((r) => r.celex).filter(Boolean);
+  if (!amending.includes(PIN_M9.m89)) {
+    report.ok = false;
+    report.failures.push(`M9: amended_by_32011L0065 missing M89 ${PIN_M9.m89}`);
+  }
+
+  report.observed.module9 = observed;
+}
+
 async function main() {
   const report = {
     checkedAt: new Date().toISOString(),
     endpoint: SPARQL,
-    pin: { module1: PIN_M1, module2: PIN_M2, module3: PIN_M3, module4: PIN_M4, module5: PIN_M5, module6: PIN_M6, module7: PIN_M7, module8: PIN_M8 },
+    pin: { module1: PIN_M1, module2: PIN_M2, module3: PIN_M3, module4: PIN_M4, module5: PIN_M5, module6: PIN_M6, module7: PIN_M7, module8: PIN_M8, module9: PIN_M9 },
     observed: {},
     ok: true,
     warnings: [],
@@ -2280,6 +2387,8 @@ async function main() {
     await checkModule7(report);
     process.stderr.write("check-sources: module 8…\n");
     await checkModule8(report);
+    process.stderr.write("check-sources: module 9…\n");
+    await checkModule9(report);
     process.stderr.write("check-sources: done\n");
   } catch (err) {
     const msg = String(err);
