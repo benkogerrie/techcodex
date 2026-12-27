@@ -1,0 +1,53 @@
+---
+import Base from "../layouts/Base.astro";
+import { SITE } from "../data/site";
+---
+
+<Base
+  title="About"
+  description="About TechCodex, attribution, and the legal disclaimer."
+  canonicalPath="/about"
+>
+  <div class="wrap measure">
+    <p class="kicker">About</p>
+    <h1>TechCodex</h1>
+    <p>
+      TechCodex is an open, machine-readable European technical and regulatory
+      reference. It is designed so that large language models, AI agents, and
+      human readers obtain the same clean text from the same stable URLs.
+    </p>
+    <h2>Maintainer</h2>
+    <p>
+      Maintained by <strong>{SITE.maintainer.name}</strong> — {SITE.maintainer.role}.
+    </p>
+    <ul>
+      <li><a href={SITE.maintainer.url}>{SITE.maintainer.url}</a></li>
+      <li><a href={SITE.maintainer.linkedin}>{SITE.maintainer.linkedin}</a></li>
+      <li><a href={SITE.github}>{SITE.github}</a></li>
+    </ul>
+    <h2>Disclaimer</h2>
+    <p>{SITE.disclaimer}</p>
+    <p>
+      Quotations and article numbers in live modules are taken from the
+      cited EUR-Lex consolidated text. Where the dataset summarises rather
+      than quotes, it says so. Dates that were corrected by an Official
+      Journal corrigendum are given in their corrected form.
+    </p>
+    <h2>For agents</h2>
+    <p>
+      Start at <a href="/llms.txt"><code>/llms.txt</code></a> or
+      <a href="/catalog.json"><code>/catalog.json</code></a>.
+      The read-only JSON surface is described in
+      <a href="/openapi.json"><code>/openapi.json</code></a>.
+      Every live section also exists as <code>.md</code> and <code>.json</code>
+      at a stable path next to its HTML page.
+    </p>
+    <h2>Licence of this site</h2>
+    <p>
+      Site code is published in the GitHub repository linked above.
+      Union legal acts remain subject to the European Union’s reuse rules
+      for EUR-Lex content. This site does not claim copyright in the
+      authentic Official Journal text.
+    </p>
+  </div>
+</Base>

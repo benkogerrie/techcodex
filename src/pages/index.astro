@@ -1,0 +1,97 @@
+---
+import Base from "../layouts/Base.astro";
+import FormatLinks from "../components/FormatLinks.astro";
+import { SITE } from "../data/site";
+import { allModules } from "../data/catalog";
+
+function fmt(d: string | null): string {
+  return d ?? "—";
+}
+---
+
+<Base title={SITE.name} description={SITE.description} canonicalPath="/">
+  <div class="wrap">
+    <div class="hero">
+      <div>
+        <p class="kicker">European technical &amp; regulatory reference</p>
+        <h1>TechCodex catalog</h1>
+        <p class="lede">
+          Structured, citable datasets of Union instruments. Zero login.
+          Every live module is available as HTML, Markdown and JSON so
+          crawlers, <code>curl</code>, WebFetch and humans read the same text.
+        </p>
+        <p class="meta-row">
+          <span class="badge live">v{SITE.version}</span>
+          <span>Last verified {SITE.lastVerified}</span>
+          <span>Language: English</span>
+        </p>
+      </div>
+      <aside class="machine-panel">
+        <h2>Machine endpoints</h2>
+        <ul>
+          <li><a href="/llms.txt">/llms.txt</a></li>
+          <li><a href="/llms-full.txt">/llms-full.txt</a></li>
+          <li><a href="/catalog.json">/catalog.json</a></li>
+          <li><a href="/openapi.json">/openapi.json</a></li>
+          <li><a href="/sitemap.xml">/sitemap.xml</a></li>
+          <li><a href="/robots.txt">/robots.txt</a></li>
+        </ul>
+      </aside>
+    </div>
+
+    <h2>Modules</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Module</th>
+          <th>Status</th>
+          <th>Version</th>
+          <th>Official source</th>
+          <th>Effective</th>
+          <th>Last verified</th>
+          <th>Formats</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          allModules.map((m) => (
+            <tr>
+              <td>
+                <a href={`/modules/${m.slug}`}>{m.title}</a>
+                <div style="color:var(--muted);font-size:0.84rem;margin-top:0.2rem">
+                  {m.summary}
+                </div>
+              </td>
+              <td>
+                <span class:list={["badge", m.status]}>
+                  {m.status === "live" ? "Live" : "Planned"}
+                </span>
+              </td>
+              <td>{fmt(m.version)}</td>
+              <td>
+                {m.officialSource ? (
+                  <a href={m.officialSource.url}>{m.officialSource.name}</a>
+                ) : (
+                  "—"
+                )}
+              </td>
+              <td>{fmt(m.effectiveDate)}</td>
+              <td>{fmt(m.lastVerified)}</td>
+              <td>
+                <FormatLinks
+                  html={`/modules/${m.slug}`}
+                  md={`/modules/${m.slug}.md`}
+                  json={`/modules/${m.slug}.json`}
+                />
+              </td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+
+    <p class="note">
+      <strong>Legal status.</strong> {SITE.disclaimer}
+    </p>
+  </div>
+</Base>

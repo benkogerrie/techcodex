@@ -1,0 +1,76 @@
+---
+import "../styles/global.css";
+import { SITE } from "../data/site";
+
+interface Props {
+  title: string;
+  description?: string;
+  canonicalPath: string;
+}
+
+const { title, description = SITE.description, canonicalPath } = Astro.props;
+const canonical = new URL(canonicalPath, SITE.url).toString();
+const pageTitle = title === SITE.name ? SITE.name : `${title} — ${SITE.name}`;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" type="application/json" href="/catalog.json" title="Catalog JSON" />
+    <meta name="robots" content="index, follow, max-snippet:-1" />
+    <meta name="ai-content" content="machine-readable regulatory reference" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta name="twitter:card" content="summary" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <header class="site">
+      <div class="wrap">
+        <a class="brand" href="/">
+          <span class="brand-mark">TECH<span>CODEX</span></span>
+          <span class="brand-sub">EU reference v{SITE.version}</span>
+        </a>
+        <nav class="site" aria-label="Site">
+          <a href="/">Catalog</a>
+          <a href="/about">About</a>
+          <a href="/llms.txt">llms.txt</a>
+          <a href="/catalog.json">catalog.json</a>
+        </nav>
+      </div>
+    </header>
+    <main>
+      <slot />
+    </main>
+    <footer class="site">
+      <div class="wrap">
+        <div class="who">
+          Maintained by <a href={SITE.maintainer.url}>{SITE.maintainer.name}</a> — {SITE.maintainer.role}.
+          <a href={SITE.maintainer.linkedin}>LinkedIn</a>
+          ·
+          <a href={SITE.github}>GitHub</a>
+        </div>
+        <div>{SITE.disclaimer}</div>
+        <div>
+          Canonical host: <a href={SITE.url}>{SITE.domain}</a>
+          · Machine index: <a href="/llms.txt">/llms.txt</a>
+          · OpenAPI: <a href="/openapi.json">/openapi.json</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

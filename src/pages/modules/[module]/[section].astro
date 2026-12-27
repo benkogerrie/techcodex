@@ -1,0 +1,66 @@
+---
+import Base from "../../../layouts/Base.astro";
+import FormatLinks from "../../../components/FormatLinks.astro";
+import Blocks from "../../../components/Blocks.astro";
+import SourceBox from "../../../components/SourceBox.astro";
+import { liveModules } from "../../../data/catalog";
+
+export function getStaticPaths() {
+  return liveModules.flatMap((m) =>
+    m.sections.map((s) => ({
+      params: { module: m.slug, section: s.slug },
+      props: { mod: m, section: s },
+    })),
+  );
+}
+
+const { mod, section } = Astro.props;
+---
+
+<Base
+  title={`${section.title} — ${mod.shortTitle}`}
+  description={section.summary}
+  canonicalPath={`/modules/${mod.slug}/${section.slug}`}
+>
+  <div class="wrap measure">
+    <p class="kicker">
+      <a href={`/modules/${mod.slug}`}>{mod.shortTitle}</a>
+    </p>
+    <h1>{section.title}</h1>
+    <p class="lede">{section.summary}</p>
+    <p class="meta-row">
+      <span class="badge live">Live</span>
+      {section.citations.map((c) => <span>{c}</span>)}
+    </p>
+    <FormatLinks
+      html={`/modules/${mod.slug}/${section.slug}`}
+      md={`/modules/${mod.slug}/${section.slug}.md`}
+      json={`/modules/${mod.slug}/${section.slug}.json`}
+    />
+
+    <Blocks blocks={section.blocks} />
+
+    {
+      section.items && section.items.length ? (
+        <>
+          <h2 id="items">Structured items</h2>
+          <div class="items">
+            {section.items.map((it) => (
+              <article class="item" id={it.id}>
+                <div class="id">{it.id} · {it.citation}</div>
+                <h3>{it.title}</h3>
+                <p>{it.text}</p>
+              </article>
+            ))}
+          </div>
+        </>
+      ) : null
+    }
+
+    <SourceBox
+      source={section.source}
+      citations={section.citations}
+      lastVerified={mod.lastVerified}
+    />
+  </div>
+</Base>

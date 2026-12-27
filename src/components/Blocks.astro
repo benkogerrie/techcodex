@@ -1,0 +1,89 @@
+---
+import type { Block } from "../lib/types";
+
+interface Props { blocks: Block[] }
+const { blocks } = Astro.props;
+---
+
+{
+  blocks.map((b) => {
+    if (b.type === "p") return <p>{b.text}</p>;
+    if (b.type === "h2") return <h2 id={b.id}>{b.text}</h2>;
+    if (b.type === "h3") return <h3 id={b.id}>{b.text}</h3>;
+    if (b.type === "excerpt") {
+      return (
+        <blockquote class="excerpt">
+          <div set:text={b.text} />
+          <footer>{b.citation}</footer>
+        </blockquote>
+      );
+    }
+    if (b.type === "note") {
+      return (
+        <div class="note">
+          <strong>{b.title ?? "Note"}.</strong> {b.text}
+        </div>
+      );
+    }
+    if (b.type === "ul") {
+      return (
+        <ul>
+          {b.items.map((i) => <li>{i}</li>)}
+        </ul>
+      );
+    }
+    if (b.type === "ol") {
+      return (
+        <ol>
+          {b.items.map((i) => <li>{i}</li>)}
+        </ol>
+      );
+    }
+    if (b.type === "table") {
+      return (
+        <table>
+          {b.caption ? <caption>{b.caption}</caption> : null}
+          <thead>
+            <tr>{b.columns.map((c) => <th>{c}</th>)}</tr>
+          </thead>
+          <tbody>
+            {b.rows.map((r) => (
+              <tr>{r.map((cell) => <td>{cell}</td>)}</tr>
+            ))}
+          </tbody>
+        </table>
+      );
+    }
+    if (b.type === "deflist") {
+      return (
+        <dl class="deflist">
+          {b.items.map((item) => (
+            <>
+              <dt>
+                {item.term} <span class="cite">{item.citation}</span>
+              </dt>
+              <dd>{item.definition}</dd>
+            </>
+          ))}
+        </dl>
+      );
+    }
+    if (b.type === "meta") {
+      return (
+        <table>
+          <tbody>
+            {b.fields.map((f) => (
+              <tr>
+                <th>{f.label}</th>
+                <td>
+                  {f.href ? <a href={f.href}>{f.value}</a> : f.value}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      );
+    }
+    return null;
+  })
+}
