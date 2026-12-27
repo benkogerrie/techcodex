@@ -108,20 +108,43 @@ const eaContent = publish(ea, {
   },
 });
 
-const register = rva_index.registrations.filter(r => r.scope_pdf_urls.length > 0);
+import registerData from "../../../data/rva/register.json";
+import monitoring from "../../../data/rva/summary.json";
+import history from "../../../data/rva/changes.json";
+
+const register = registerData.filter(r => r.scope_pdf_urls.length > 0);
 const method = [
-  ["Sources", "The 28 December 2026 snapshot covers 808 registrations. Dutch is the default when both languages exist. Select EN or NL to request an explicit edition. A PDF link may later serve an updated revision."],
+  ["Sources", `The ${monitoring.date} snapshot covers ${monitoring.withAnnex} registrations. Dutch is the default when both languages exist. Select EN or NL to request an explicit edition. A PDF link may later serve an updated revision.`],
   ["Evidence", "Automated extraction maps table cells to page headers where possible. Shortened labels end in an ellipsis. Page keywords may come from separate rows, notes or exclusions. Read the original for precise wording and conditions."],
   ["Location and status", "A mapped site is stronger evidence than the organisation’s registered city. Warnings require review. No result alone establishes current eligibility. Review status changes, validity dates, struck activities, flexible scopes and footnotes."],
   ["Comparison", "Shared reference numbers are text matches, not proof of equivalent accreditation. Compare the material, method, site, version and any restrictions in the official annexes."],
 ];
 
+type Event = {registration:string;company:string;source:string;kind:string;observed:string;
+  language?:string;after?:string[];added?:number;removed?:number;examplesAdded?:string[];examplesRemoved?:string[]};
+const recent:Event[] = history.slice(0,50);
 const scopeContent = publish(scopes, {
+  changes: {
+    dataset: {...monitoring, recent, feed:"/rva-data/changes.json"},
+    items: [
+      ...recent.map((e,i)=>({
+        id:"event-"+i, href:e.source, title:e.registration+" · "+e.company,
+        citation:e.observed+" · "+e.kind.replaceAll("_"," "),
+        text:[e.language, e.after?.join(", "), e.added!==undefined?`Extracted rows added: ${e.added}, removed: ${e.removed}.`:"",
+          ...(e.examplesAdded??[]).map(t=>"+ "+t),...(e.examplesRemoved??[]).map(t=>"− "+t),
+          "Verify the decision and effective date with the RvA."].filter(Boolean).join(" · "),
+      })),
+      ...monitoring.notices.map((e,i)=>({
+        id:"notice-"+i,href:e.source,title:e.registration+" · "+e.company,
+        citation:"Current notice · "+e.kind,text:e.details.join(" · "),
+      })),
+    ],
+  },
   overview: {
     dataset: { manifest: "/rva-data/catalog.json", document: "/rva-data/{registration}-{language}.json" },
     items: register.map(r => ({
       id: r.registration_number, citation: r.discipline, title: r.organization_name,
-      href: r.rva_detail_url, text: [r.postal_code_city, r.scope_pdf_urls.map(p=>p.lang).join(" / ")].join(" · "),
+      href: r.rva_detail_url, text: [...r.status_events.flatMap(e=>e.lines), r.postal_code_city, r.scope_pdf_urls.map(p=>p.lang).join(" / ")].join(" · "),
     })),
   },
   method: {

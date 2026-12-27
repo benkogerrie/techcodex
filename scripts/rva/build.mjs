@@ -8,8 +8,13 @@ const target = process.argv[3] || "public/rva-data";
 const { documents, parts, date } = JSON.parse(
   fs.readFileSync(source + "/manifest.json"),
 );
-const regs = JSON.parse(fs.readFileSync("specs/v0.5/module-13-ea-rva.json"))
-  .rva_index.registrations;
+const read = name => JSON.parse(fs.readFileSync(source + "/" + name + ".json"));
+const regs = read("register");
+const summary = read("summary");
+const changes = read("changes");
+if (date !== summary.date || documents.length !== summary.editions ||
+    regs.length !== summary.registrations || summary.withAnnex !== regs.filter(r=>r.scope_pdf_urls.length).length)
+  throw Error("Inconsistent RvA snapshot");
 const directory = new Map(regs.map((r) => [r.registration_number, r]));
 const lookup = Array.from({ length: 512 }, () => Object.create(null));
 const catalog = [];
@@ -85,6 +90,8 @@ for (const [file, hash] of parts) {
       city: r.postal_code_city,
       detail: r.rva_detail_url,
       events: r.status_events,
+      restricted: r.status_events.some(e=>["Schorsingen","Intrekkingen"].includes(e.label)
+        && !/deel van de scope/i.test(e.lines.join(" "))),
       review: !!(
         reviewPages.length ||
         emptyPages.length ||
@@ -103,6 +110,7 @@ if (
 )
   throw Error("Incomplete scope snapshot");
 save("catalog", { date, documents: catalog });
+save("changes", { ...summary, changes });
 lookup.forEach((v, i) => save("terms-" + i, v));
 console.log(
   "RvA documents:",

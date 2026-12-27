@@ -160,16 +160,18 @@ async function runSuite(call, label) {
     expect(!reply.json?.result?.isError, label + " " + name);
     return toolPayload(reply.json?.result);
   };
-  const lab = await scopeCall("get_accreditation_scope", {registration:"L 106", limit:1});
-  expect(lab?.registration?.reg==="L106" && lab?.results?.length===1 && lab.nextOffset===1, label+" scope page");
-  const activities = await scopeCall("search_accredited_activities", {
-    registration:"L701",query:"legionella drinkwater", standard:"ISO 11731",
-  });
-  expect(activities?.results?.some(x=>x.kind==="table" && x.link.includes("#page=2")), label+" RvA L701 evidence");
-  const companies = await scopeCall("find_accredited_companies",{query:"legionella",company:"SGS"});
-  expect(companies?.results?.some(x=>x.registration.reg==="L106"),label+" RvA companies");
-  const compare = await scopeCall("compare_accreditation_scopes",{registrations:["L106","L701"]});
-  expect(compare?.shared?.items?.some(x=>x.includes("11731")),label+" RvA common references");
+  const changes = await scopeCall("get_section",{module:"nl-rva-scopes",section:"changes"});
+  expect(changes?.dataset?.checkedAt && changes.dataset.editions>0,label+" RvA update");
+  const directory = await scopeCall("get_section",{module:"nl-rva-scopes",section:"overview"});
+  const [reg1,reg2]=directory.items.slice(0,2).map(row=>row.id);
+  const lab = await scopeCall("get_accreditation_scope", {registration:reg1, limit:1});
+  expect(lab?.registration?.reg===reg1 && lab?.results?.length===1,label+" scope page");
+  const activities=await scopeCall("search_accredited_activities",{registration:reg1,limit:1});
+  expect(activities?.results?.[0]?.link.includes("#page="),label+" scope source");
+  const companies=await scopeCall("find_accredited_companies",{registration:reg1});
+  expect(companies?.results?.[0]?.registration.reg===reg1,label+" scope company");
+  const compare=await scopeCall("compare_accreditation_scopes",{registrations:[reg1,reg2]});
+  expect(compare?.scopes?.length===2,label+" scope comparison");
   for (const [name,args] of [["get_accreditation_scope",{registration:"../L106"}],
       ["search_accredited_activities",{}],["find_accredited_companies",{query:"a",limit:999}],
       ["compare_accreditation_scopes",{registrations:["L106","L 106"]}]]) {

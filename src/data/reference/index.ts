@@ -1,3 +1,4 @@
+import monitoring from "../../../data/rva/summary.json";
 import type { ModuleDoc, SourceRef } from "../../lib/types";
 
 // Only descriptors belong in the Worker. Keep snapshot imports in content.ts.
@@ -58,11 +59,12 @@ export const scopes = referenceModule(
   "Search scope annexes by registration, activity, method or site. Results are leads for verification. Check the original annex for conditions, exclusions and struck text.",
   { name: "Raad voor Accreditatie (RvA)", url: "https://www.rva.nl/alle-geaccrediteerden/" },
   [
-    ["overview", "Scope register", 808, "One entry per registration with an annex. Use the linked RvA pages to confirm current status. The eleven withdrawn registrations without annexes remain in Module 13."],
+    ["changes", "Daily changes and status notices", monitoring.recent + monitoring.notices.length, `Checked ${monitoring.checkedAt}. Latest scan: ${monitoring.newEvents} new events. Current notices: ${monitoring.notices.length}. A new listing is not necessarily a new accreditation decision.`],
+    ["overview", "Scope register", monitoring.withAnnex, "One entry per registration with an annex. Use the linked RvA pages to confirm current status. Module 13 is a historical snapshot."],
     ["method", "Coverage and interpretation", 4, "How to read extracted rows, page keywords, language editions, dates and comparison results."],
   ],
 );
-scopes.version = scopes.lastVerified = "2026-12-28";
+scopes.version = scopes.lastVerified = monitoring.date;
 
 export const referenceModules = [
   nando,

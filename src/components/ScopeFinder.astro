@@ -1,3 +1,8 @@
+---
+import status from "../../data/rva/summary.json";
+---
+<p><a href="/modules/nl-rva-scopes/changes">Daily changes and status notices</a> · <a href="/rva-data/changes.json">JSON feed</a></p>
+<p class="meta-row">Last successful check {status.checkedAt} · {status.newEvents} new events · {status.notices.length} current notices</p>
 <section id="scope-finder" aria-labelledby="finder-title">
   <h2 id="finder-title">Find a scope</h2>
   <p>Search in the language of the annex. Try <button type="button" class="example">Legionella</button> or enter a registration such as L106.</p>
@@ -66,6 +71,7 @@
         const r=row.registration;
         add("strong",r.reg+" · "+r.name);
         add("p",r.standard+" · "+r.lang+" · "+(r.start||"Start unclear")+" – "+r.end);
+        for (const event of r.events) add("strong",event.label+" · "+event.lines.join(" · "));
         if (r.through>r.end) add("p","Extension recorded until "+r.through);
         if(r.review||r.events.length||!r.start||r.end<=d.snapshot) add("p","Review status and possible restrictions in the register.");
         add("p",row.kind==="table"?row.values.filter(Boolean).join(" · "):"Page keywords only. Verify the activity in the PDF.");
