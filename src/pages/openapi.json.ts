@@ -22,10 +22,90 @@ export const GET: APIRoute = () => {
     servers: [{ url: SITE.url, description: "Canonical host" }],
     tags: [
       { name: "catalog", description: "Site-level indexes" },
+      { name: "mcp", description: "Public read-only MCP (Streamable HTTP)" },
       { name: "modules", description: "Live and planned modules" },
       { name: "sections", description: "Query sections of a live module" },
     ],
     paths: {
+      "/mcp": {
+        get: {
+          tags: ["mcp"],
+          summary: "MCP endpoint descriptor",
+          operationId: "getMcpDescriptor",
+          responses: {
+            "200": {
+              description: "JSON descriptor (transport, tools, no auth)",
+              content: {
+                "application/json": {
+                  schema: { $ref: "#/components/schemas/McpDescriptor" },
+                },
+              },
+            },
+          },
+        },
+        options: {
+          tags: ["mcp"],
+          summary: "CORS preflight",
+          operationId: "optionsMcp",
+          responses: {
+            "204": { description: "Access-Control-Allow-Origin: *" },
+          },
+        },
+        post: {
+          tags: ["mcp"],
+          summary: "MCP Streamable HTTP (JSON-RPC 2.0)",
+          description:
+            "Public read-only MCP server. Methods: initialize, notifications/initialized, ping, tools/list, tools/call. Tools: list_modules, get_module, get_section, search_codex. No authentication.",
+          operationId: "postMcp",
+          requestBody: {
+            required: true,
+            content: {
+              "application/json": {
+                schema: { $ref: "#/components/schemas/JsonRpcRequest" },
+                examples: {
+                  initialize: {
+                    value: {
+                      jsonrpc: "2.0",
+                      id: 1,
+                      method: "initialize",
+                      params: {
+                        protocolVersion: "2025-03-26",
+                        capabilities: {},
+                        clientInfo: { name: "example", version: "1.0" },
+                      },
+                    },
+                  },
+                  toolsList: {
+                    value: { jsonrpc: "2.0", id: 2, method: "tools/list" },
+                  },
+                  search: {
+                    value: {
+                      jsonrpc: "2.0",
+                      id: 3,
+                      method: "tools/call",
+                      params: {
+                        name: "search_codex",
+                        arguments: { query: "self-evolving", limit: 8 },
+                      },
+                    },
+                  },
+                },
+              },
+            },
+          },
+          responses: {
+            "200": {
+              description: "JSON-RPC 2.0 response",
+              content: {
+                "application/json": {
+                  schema: { $ref: "#/components/schemas/JsonRpcResponse" },
+                },
+              },
+            },
+            "202": { description: "Notification acknowledged (no body)" },
+          },
+        },
+      },
       "/catalog.json": {
         get: {
           tags: ["catalog"],
@@ -143,6 +223,26 @@ export const GET: APIRoute = () => {
     },
     components: {
       schemas: {
+        McpDescriptor: {
+          type: "object",
+          properties: {
+            url: { type: "string", format: "uri" },
+            transport: { type: "string", enum: ["streamable-http"] },
+            auth: { type: "boolean" },
+            tools: { type: "array", items: { type: "string" } },
+          },
+        },
+        JsonRpcRequest: {
+          type: "object",
+          required: ["jsonrpc", "method"],
+          properties: {
+            jsonrpc: { type: "string", enum: ["2.0"] },
+            id: { type: ["string", "number", "null"] },
+            method: { type: "string" },
+            params: { type: "object" },
+          },
+        },
+        JsonRpcResponse: { type: "object" },
         Catalog: {
           type: "object",
           required: ["name", "modules"],

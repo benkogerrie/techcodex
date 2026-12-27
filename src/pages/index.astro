@@ -19,6 +19,8 @@ function fmt(d: string | null): string {
           Structured, citable datasets of Union instruments. Zero login.
           Every live module is available as HTML, Markdown and JSON so
           crawlers, <code>curl</code>, WebFetch and humans read the same text.
+          Agents can also query the public read-only MCP server at
+          <a href="/mcp"><code>/mcp</code></a>.
         </p>
         <p class="meta-row">
           <span class="badge live">v{SITE.version}</span>
@@ -29,6 +31,7 @@ function fmt(d: string | null): string {
       <aside class="machine-panel">
         <h2>Machine endpoints</h2>
         <ul>
+          <li><a href="/mcp">/mcp</a></li>
           <li><a href="/llms.txt">/llms.txt</a></li>
           <li><a href="/llms-full.txt">/llms-full.txt</a></li>
           <li><a href="/catalog.json">/catalog.json</a></li>

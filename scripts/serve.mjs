@@ -1,16 +1,27 @@
 #!/usr/bin/env node
 /**
  * Static server for dist/ with UTF-8 Content-Type on .md/.txt/.json/.html.
+ * Also serves POST/GET/OPTIONS /mcp via the bundled Pages Function handler.
  * Astro preview infers MIME without charset, which garbles “Höll” in Chromium.
  */
 import { createServer } from "node:http";
 import { readFile, stat } from "node:fs/promises";
 import { extname, join, normalize } from "node:path";
 import { fileURLToPath } from "node:url";
+import { loadMcpHandler } from "./mcp-bundle.mjs";
 
 const ROOT = fileURLToPath(new URL("../dist", import.meta.url));
 const HOST = process.env.HOST || "127.0.0.1";
 const PORT = Number(process.env.PORT || 4321);
+
+let mcpHandler = null;
+async function getMcpHandler() {
+  if (!mcpHandler) {
+    const mod = await loadMcpHandler();
+    mcpHandler = mod.handleMcpRequest;
+  }
+  return mcpHandler;
+}
 
 const MIME = {
   ".html": "text/html; charset=utf-8",
@@ -60,8 +71,41 @@ async function resolve(urlPath) {
   return null;
 }
 
+function isMcpPath(urlPath) {
+  const path = safePath(urlPath || "/");
+  return path === "/mcp" || path === "/mcp/";
+}
+
+async function handleMcp(req, res) {
+  const handler = await getMcpHandler();
+  const chunks = [];
+  for await (const chunk of req) chunks.push(chunk);
+  const body = Buffer.concat(chunks);
+  const headers = new Headers();
+  for (const [key, value] of Object.entries(req.headers)) {
+    if (value) headers.set(key, Array.isArray(value) ? value.join(", ") : value);
+  }
+  const method = req.method || "GET";
+  const request = new Request(`http://${HOST}:${PORT}/mcp`, {
+    method,
+    headers,
+    body: body.length && method !== "GET" && method !== "HEAD" ? body : undefined,
+  });
+  const response = await handler(request);
+  const outHeaders = {};
+  response.headers.forEach((value, key) => {
+    outHeaders[key] = value;
+  });
+  res.writeHead(response.status, outHeaders);
+  res.end(Buffer.from(await response.arrayBuffer()));
+}
+
 const server = createServer(async (req, res) => {
   try {
+    if (isMcpPath(req.url || "/")) {
+      await handleMcp(req, res);
+      return;
+    }
     const file = await resolve(req.url || "/");
     if (!file) {
       const fallback = join(ROOT, "404.html");

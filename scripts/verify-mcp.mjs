@@ -1,0 +1,355 @@
+#!/usr/bin/env node
+/**
+ * Verify the TechCodex MCP server: JSON-RPC lifecycle, all four tools, error cases.
+ * Bundles the Pages Function handler (no Node fs) and exercises it in-process
+ * plus over HTTP. Pass a base URL to also hit a live/preview host:
+ *   node scripts/verify-mcp.mjs [baseUrl]
+ */
+import http from "node:http";
+import { loadMcpHandler } from "./mcp-bundle.mjs";
+
+const LIVE = process.argv[2] ? process.argv[2].replace(/\/$/, "") : "";
+
+let failed = 0;
+function fail(msg, extra) {
+  failed++;
+  console.error("FAIL", msg, extra ?? "");
+}
+function ok(msg) {
+  console.log("OK", msg);
+}
+
+function rpc(method, params, id = 1) {
+  const body = { jsonrpc: "2.0", method };
+  if (id !== undefined) body.id = id;
+  if (params !== undefined) body.params = params;
+  return body;
+}
+
+async function postHandler(handler, payload, headers = {}) {
+  const res = await handler(
+    new Request("https://techcodex.org/mcp", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", ...headers },
+      body: typeof payload === "string" ? payload : JSON.stringify(payload),
+    }),
+  );
+  const text = await res.text();
+  let json = null;
+  try {
+    json = text ? JSON.parse(text) : null;
+  } catch {
+    json = { _raw: text };
+  }
+  return { status: res.status, headers: res.headers, json, text };
+}
+
+async function postHttp(url, payload, extraHeaders = {}) {
+  const res = await fetch(url, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", ...extraHeaders },
+    body: typeof payload === "string" ? payload : JSON.stringify(payload),
+  });
+  const text = await res.text();
+  let json = null;
+  try {
+    json = text ? JSON.parse(text) : null;
+  } catch {
+    json = { _raw: text };
+  }
+  return { status: res.status, headers: res.headers, json, text };
+}
+
+function expect(cond, msg, extra) {
+  if (cond) ok(msg);
+  else fail(msg, extra);
+}
+
+function toolPayload(result) {
+  if (!result?.structuredContent) {
+    const text = result?.content?.[0]?.text;
+    if (typeof text === "string") return JSON.parse(text);
+    return null;
+  }
+  return result.structuredContent;
+}
+
+async function runSuite(call, label) {
+  console.log(`\n== ${label} ==`);
+
+  const init = await call(rpc("initialize", {
+    protocolVersion: "2025-03-26",
+    capabilities: {},
+    clientInfo: { name: "techcodex-verify", version: "0.1.0" },
+  }));
+  expect(init.status === 200, `${label} initialize HTTP 200`, init.status);
+  expect(init.json?.result?.protocolVersion === "2025-03-26", `${label} initialize protocolVersion`);
+  expect(init.json?.result?.capabilities?.tools, `${label} initialize tools capability`);
+  expect(init.json?.result?.serverInfo?.name === "techcodex", `${label} initialize serverInfo`);
+  console.log("initialize result:", JSON.stringify(init.json?.result, null, 2));
+
+  const noted = await call({ jsonrpc: "2.0", method: "notifications/initialized", params: {} });
+  expect(noted.status === 202 || noted.status === 200, `${label} notifications/initialized`, noted.status);
+
+  const ping = await call(rpc("ping"));
+  expect(ping.status === 200 && ping.json?.result && typeof ping.json.result === "object", `${label} ping`);
+
+  const listed = await call(rpc("tools/list"));
+  const tools = listed.json?.result?.tools ?? [];
+  const names = tools.map((t) => t.name).sort();
+  expect(listed.status === 200, `${label} tools/list HTTP 200`);
+  expect(
+    names.join(",") === "get_module,get_section,list_modules,search_codex",
+    `${label} tools/list names`,
+    names,
+  );
+  for (const t of tools) {
+    const a = t.annotations || {};
+    expect(
+      a.readOnlyHint === true &&
+        a.destructiveHint === false &&
+        a.idempotentHint === true &&
+        a.openWorldHint === false,
+      `${label} ${t.name} read-only annotations`,
+      a,
+    );
+  }
+  console.log("tools/list:", JSON.stringify(tools.map((t) => ({
+    name: t.name,
+    description: t.description,
+    annotations: t.annotations,
+  })), null, 2));
+
+  const modules = await call(rpc("tools/call", {
+    name: "list_modules",
+    arguments: { status: "all" },
+  }));
+  const moduleData = toolPayload(modules.json?.result);
+  expect(!modules.json?.result?.isError, `${label} list_modules not isError`);
+  expect(moduleData?.count >= 3, `${label} list_modules count`, moduleData?.count);
+  const machinery = moduleData?.modules?.find((m) => m.slug === "eu-machinery-regulation-2023-1230");
+  expect(machinery?.status === "live", `${label} list_modules machinery live`);
+  expect(machinery?.celex === "32023R1230", `${label} list_modules CELEX`, machinery?.celex);
+  expect(
+    machinery?.consolidationId === "02023R1230-20260727",
+    `${label} list_modules consolidation`,
+    machinery?.consolidationId,
+  );
+  expect(machinery?.effectiveDate === "2027-01-20", `${label} list_modules effectiveDate`);
+  expect(typeof machinery?.html === "string" && machinery.html.endsWith("/modules/eu-machinery-regulation-2023-1230"), `${label} list_modules html`);
+  expect(machinery?.md?.endsWith(".md") && machinery?.json?.endsWith(".json"), `${label} list_modules md/json`);
+  const planned = moduleData?.modules?.filter((m) => m.status === "planned") ?? [];
+  expect(planned.length === 2, `${label} list_modules planned count`, planned.length);
+  console.log("list_modules:", JSON.stringify({
+    count: moduleData?.count,
+    modules: moduleData?.modules?.map((m) => ({
+      slug: m.slug,
+      status: m.status,
+      version: m.version,
+      celex: m.celex,
+      consolidationId: m.consolidationId,
+      effectiveDate: m.effectiveDate,
+      html: m.html,
+      md: m.md,
+      json: m.json,
+    })),
+  }, null, 2));
+
+  const liveOnly = await call(rpc("tools/call", {
+    name: "list_modules",
+    arguments: { status: "live" },
+  }));
+  const liveData = toolPayload(liveOnly.json?.result);
+  expect(liveData?.modules?.every((m) => m.status === "live"), `${label} list_modules status=live`);
+
+  const got = await call(rpc("tools/call", {
+    name: "get_module",
+    arguments: { module: "eu-machinery-regulation-2023-1230" },
+  }));
+  const gotData = toolPayload(got.json?.result);
+  expect(gotData?.module?.title?.includes("2023/1230"), `${label} get_module title`);
+  expect(Array.isArray(gotData?.module?.sections) && gotData.module.sections.length >= 8, `${label} get_module sections`);
+  expect(gotData?.module?.consolidationId === "02023R1230-20260727", `${label} get_module consolidationId`);
+  console.log("get_module:", JSON.stringify({
+    id: gotData?.module?.id,
+    slug: gotData?.module?.slug,
+    status: gotData?.module?.status,
+    version: gotData?.module?.version,
+    celex: gotData?.module?.celex,
+    consolidationId: gotData?.module?.consolidationId,
+    effectiveDate: gotData?.module?.effectiveDate,
+    sectionCount: gotData?.module?.sections?.length,
+    sections: gotData?.module?.sections?.map((s) => s.slug),
+  }, null, 2));
+
+  const section = await call(rpc("tools/call", {
+    name: "get_section",
+    arguments: {
+      module: "eu-machinery-regulation-2023-1230",
+      section: "definitions",
+    },
+  }));
+  const sectionData = toolPayload(section.json?.result);
+  expect(sectionData?.section?.slug === "definitions", `${label} get_section slug`);
+  expect(sectionData?.section?.citations?.includes("Article 3"), `${label} get_section citation`);
+  expect(
+    sectionData?.section?.consolidationId === "02023R1230-20260727",
+    `${label} get_section consolidationId`,
+  );
+  expect(
+    sectionData?.section?.officialSource?.url?.includes("CELEX:02023R1230-20260727"),
+    `${label} get_section official source`,
+  );
+  expect(sectionData?.section?.canonical?.includes("/definitions"), `${label} get_section canonical`);
+  expect(Array.isArray(sectionData?.items) && sectionData.items.length > 0, `${label} get_section items`);
+  console.log("get_section:", JSON.stringify({
+    title: sectionData?.section?.title,
+    citations: sectionData?.section?.citations,
+    consolidationId: sectionData?.section?.consolidationId,
+    officialSource: sectionData?.section?.officialSource,
+    canonical: sectionData?.section?.canonical,
+    html: sectionData?.section?.html,
+    md: sectionData?.section?.md,
+    json: sectionData?.section?.json,
+    itemCount: sectionData?.items?.length,
+    blockCount: sectionData?.blocks?.length,
+  }, null, 2));
+
+  const search = await call(rpc("tools/call", {
+    name: "search_codex",
+    arguments: { query: "self-evolving", limit: 8 },
+  }));
+  const searchData = toolPayload(search.json?.result);
+  expect(searchData?.count >= 1, `${label} search_codex hits`, searchData?.count);
+  const annexHit = searchData?.hits?.find((h) => h.kind === "annex" || h.section?.slug === "annex-i");
+  expect(Boolean(annexHit), `${label} search_codex finds annex I`);
+  expect(annexHit?.officialSource?.url, `${label} search_codex official source`);
+  expect(annexHit?.consolidationId === "02023R1230-20260727", `${label} search_codex consolidationId`);
+  console.log("search_codex:", JSON.stringify({
+    query: searchData?.query,
+    count: searchData?.count,
+    hits: searchData?.hits?.map((h) => ({
+      kind: h.kind,
+      score: h.score,
+      title: h.title,
+      citation: h.citation,
+      consolidationId: h.consolidationId,
+      snippet: h.snippet,
+      html: h.html,
+    })),
+  }, null, 2));
+
+  const defSearch = await call(rpc("tools/call", {
+    name: "search_codex",
+    arguments: { query: "substantial modification" },
+  }));
+  const defData = toolPayload(defSearch.json?.result);
+  const defHit = defData?.hits?.find((h) => /substantial modification/i.test(h.title) || /substantial modification/i.test(h.snippet));
+  expect(Boolean(defHit), `${label} search_codex finds substantial modification`);
+
+  const badJson = await call("{not-json");
+  expect(badJson.json?.error?.code === -32700, `${label} malformed JSON -32700`, badJson.json?.error);
+
+  const unknownMethod = await call(rpc("nope/method"));
+  expect(unknownMethod.json?.error?.code === -32601, `${label} unknown method -32601`);
+
+  const unknownTool = await call(rpc("tools/call", { name: "invent_law", arguments: {} }));
+  expect(
+    unknownTool.json?.error?.code === -32601 || unknownTool.json?.error?.code === -32602,
+    `${label} unknown tool JSON-RPC error`,
+    unknownTool.json?.error,
+  );
+
+  const missingQuery = await call(rpc("tools/call", { name: "search_codex", arguments: {} }));
+  expect(missingQuery.json?.error?.code === -32602, `${label} missing query -32602`);
+
+  const unknownModule = await call(rpc("tools/call", {
+    name: "get_module",
+    arguments: { module: "does-not-exist" },
+  }));
+  expect(unknownModule.json?.result?.isError === true, `${label} unknown module isError`);
+
+  const unknownSection = await call(rpc("tools/call", {
+    name: "get_section",
+    arguments: { module: "eu-machinery-regulation-2023-1230", section: "does-not-exist" },
+  }));
+  expect(unknownSection.json?.result?.isError === true, `${label} unknown section isError`);
+}
+
+async function startLocalServer(handler) {
+  const server = http.createServer(async (req, res) => {
+    const chunks = [];
+    for await (const chunk of req) chunks.push(chunk);
+    const body = Buffer.concat(chunks);
+    const headers = new Headers();
+    for (const [k, v] of Object.entries(req.headers)) {
+      if (v) headers.set(k, Array.isArray(v) ? v.join(", ") : v);
+    }
+    const request = new Request(`http://127.0.0.1${req.url}`, {
+      method: req.method,
+      headers,
+      body: body.length && req.method !== "GET" && req.method !== "HEAD" ? body : undefined,
+    });
+    const response = await handler(request);
+    res.writeHead(response.status, Object.fromEntries(response.headers.entries()));
+    res.end(Buffer.from(await response.arrayBuffer()));
+  });
+  await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
+  const { port } = server.address();
+  return { server, url: `http://127.0.0.1:${port}/mcp` };
+}
+
+async function main() {
+  console.log("Bundling MCP handler (platform:neutral)…");
+  const mod = await loadMcpHandler();
+  const handler = mod.handleMcpRequest;
+  if (typeof handler !== "function") {
+    fail("bundled module missing handleMcpRequest");
+    process.exit(1);
+  }
+  ok("Pages Function + handler bundle (no Node fs)");
+
+  const get = await handler(new Request("https://techcodex.org/mcp", { method: "GET" }));
+  const getJson = await get.json();
+  expect(get.status === 200, "GET /mcp 200");
+  expect(get.headers.get("access-control-allow-origin") === "*", "GET CORS *");
+  expect(getJson.transport === "streamable-http", "GET discovery transport");
+  expect(Array.isArray(getJson.tools) && getJson.tools.includes("search_codex"), "GET discovery tools");
+
+  const opt = await handler(new Request("https://techcodex.org/mcp", { method: "OPTIONS" }));
+  expect(opt.status === 204, "OPTIONS /mcp 204");
+  expect(opt.headers.get("access-control-allow-origin") === "*", "OPTIONS CORS *");
+
+  await runSuite((payload) => postHandler(handler, payload), "in-process");
+
+  const local = await startLocalServer(handler);
+  try {
+    const cors = await fetch(local.url, { method: "OPTIONS" });
+    expect(cors.status === 204, "local HTTP OPTIONS 204");
+    expect(cors.headers.get("access-control-allow-origin") === "*", "local HTTP CORS *");
+    await runSuite((payload) => postHttp(local.url, payload), "local HTTP");
+  } finally {
+    local.server.close();
+  }
+
+  if (LIVE) {
+    const mcpUrl = LIVE.endsWith("/mcp") ? LIVE : `${LIVE}/mcp`;
+    console.log(`\n== live ${mcpUrl} ==`);
+    try {
+      await runSuite((payload) => postHttp(mcpUrl, payload), mcpUrl);
+    } catch (err) {
+      fail(`live MCP request failed: ${err.message}`);
+    }
+  }
+
+  if (failed) {
+    console.error(`\nMCP verification failed (${failed} checks).`);
+    process.exit(1);
+  }
+  console.log("\nAll MCP checks passed.");
+}
+
+main().catch((err) => {
+  console.error(err);
+  process.exit(1);
+});

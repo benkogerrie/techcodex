@@ -10,6 +10,7 @@ export const GET: APIRoute = () => {
   const paths = [
     "/",
     "/about",
+    "/mcp",
     "/llms.txt",
     "/llms-full.txt",
     "/catalog.json",
