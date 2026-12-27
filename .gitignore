@@ -8,3 +8,5 @@ data/raw/
 .env
 .env.*
 _worker.bundle
+
+/public/rva-data/

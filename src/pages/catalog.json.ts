@@ -38,6 +38,10 @@ export const GET: APIRoute = () => {
         "get_definition",
         "lookup_classification",
         "lookup_substance",
+        "search_accredited_activities",
+        "find_accredited_companies",
+        "get_accreditation_scope",
+        "compare_accreditation_scopes",
       ],
       get_article: {
         modules: [

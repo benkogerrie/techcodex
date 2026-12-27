@@ -1,4 +1,5 @@
 ---
+import ScopeFinder from "../../../components/ScopeFinder.astro";
 import Base from "../../../layouts/Base.astro";
 import FormatLinks from "../../../components/FormatLinks.astro";
 import { allModules, findModule } from "../../../data/catalog";
@@ -47,6 +48,7 @@ if (!mod) throw new Error("unknown module");
             </p>
           ) : null}
           {mod.officialCitation ? <p>{mod.officialCitation}</p> : null}
+          {mod.slug === "nl-rva-scopes" && <ScopeFinder />}
           <h2>Sections</h2>
           <nav class="section-nav" aria-label="Sections">
             {mod.sections.map((s) => (

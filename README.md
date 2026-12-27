@@ -28,6 +28,8 @@ Maintained by [Robbie Höll](https://robbie.es) — AI Architect. [LinkedIn](htt
 - **NL Bbl & Bal EU-Crosswalk** — 92 explicit CELEX citations covering 55 EU acts.
 - **European Accreditation Bodies & NL RvA Index** — 47 EA directory entries, 819 Dutch registrations and 21 NANDO name matches.
 
+- **Dutch RvA accreditation scopes** — activity and method lookup across 808 registrations, with direct page links. See [the scope build notes](scripts/rva/README.md).
+
 ## Planned
 
 - (none in this version)
@@ -47,7 +49,7 @@ Maintained by [Robbie Höll](https://robbie.es) — AI Architect. [LinkedIn](htt
 
 Every live section also exists at `{path}.md` and `{path}.json`. Per-article lookup (`get_article` / static routes) covers **249** articles: `/modules/eu-machinery-regulation-2023-1230/articles/article-{n}`, `/modules/eu-ai-act-2024-1689/articles/article-{n}` (including `4a`, `60a`, `75a`–`75d`), and `/modules/eu-cra-2024-2847/articles/article-{n}`.
 
-MCP tools: `list_modules`, `get_module`, `get_section`, `search_codex`, `get_article`, `get_definition`, `lookup_classification`, `lookup_substance`.
+MCP tools: `list_modules`, `get_module`, `get_section`, `search_codex`, `get_article`, `get_definition`, `lookup_classification`, `lookup_substance`, `search_accredited_activities`, `find_accredited_companies`, `get_accreditation_scope`, `compare_accreditation_scopes`.
 
 ### MCP edge telemetry (`MCP_METRICS`)
 

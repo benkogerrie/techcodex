@@ -1,0 +1,112 @@
+// Offline static export. The Worker never imports the snapshots.
+import fs from "node:fs";
+import { gunzipSync } from "node:zlib";
+import { createHash } from "node:crypto";
+import { words, bucket, stride } from "../../src/lib/rva/terms.mjs";
+const source = process.argv[2] || "data/rva";
+const target = process.argv[3] || "public/rva-data";
+const { documents, parts, date } = JSON.parse(
+  fs.readFileSync(source + "/manifest.json"),
+);
+const regs = JSON.parse(fs.readFileSync("specs/v0.5/module-13-ea-rva.json"))
+  .rva_index.registrations;
+const directory = new Map(regs.map((r) => [r.registration_number, r]));
+const lookup = Array.from({ length: 512 }, () => Object.create(null));
+const catalog = [];
+const seen = new Set();
+fs.mkdirSync(target, { recursive: true });
+function save(name, value) {
+  const json = JSON.stringify(value);
+  if (Buffer.byteLength(json) > 20000000)
+    throw Error("Oversized asset " + name);
+  fs.writeFileSync(target + "/" + name + ".json", json);
+}
+for (const [file, hash] of parts) {
+  const bytes = fs.readFileSync(source + "/" + file);
+  if (createHash("sha256").update(bytes).digest("hex") !== hash)
+    throw Error(file);
+  for (const line of gunzipSync(bytes).toString().trimEnd().split("\n")) {
+    const rows = JSON.parse(line);
+    const id = catalog.length;
+    const d = documents[id];
+    const r = directory.get(d.reg);
+    const tag = d.reg + "-" + d.lang;
+    if (
+      !r?.scope_pdf_urls.some(
+        (p) => p.lang === d.lang && p.url_without_cache_buster === d.url,
+      ) ||
+      seen.has(tag) ||
+      !rows.length ||
+      rows.length >= stride ||
+      rows.length !== d.entries ||
+      new Set(rows.map((row) => row[0])).size !== d.pages
+    )
+      throw Error(tag);
+    seen.add(tag);
+    const standards = new Set();
+    rows.forEach(([page, labels, cells, location, extra], i) => {
+      const text = [...cells, ...extra].join(" ");
+      const tokens = new Set(words(text));
+      for (const w of words(location || r.postal_code_city || ""))
+        tokens.add("site:" + w);
+      for (const term of tokens) {
+        (lookup[bucket(term)][term] ??= []).push(id * stride + i);
+      }
+      if (cells.length)
+        for (const ref of cells
+          .join(" ")
+          .matchAll(
+            /\b(?:(?:nen|EN|iso|iec|brl|astm|din|npr|nvl|as|cen|nvn)[\s\/-]*)+\d{3,6}(?:-\d+)?\b/gi,
+          )) {
+          standards.add(
+            ref[0]
+              .replace(/^en (?=NEN|ISO|EN|BRL)/, "")
+              .toUpperCase()
+              .replace(/[- /]+(?=[A-Z]|\d{3,})/g, " "),
+          );
+        }
+    });
+    save(tag, { ...d, rows, standards: [...standards].sort() });
+    const { keywordPages, emptyPages, reviewPages, ...meta } = d;
+    const extensions = r.status_events
+      .flatMap((event) => event.lines)
+      .map((s) => s.match(/verlengd tot (\d{2})-(\d{2})-(\d{4})/i))
+      .filter(Boolean)
+      .map((m) => m[3] + "-" + m[2] + "-" + m[1]);
+    const through = [d.end, d.extendedUntil, ...extensions]
+      .filter(Boolean)
+      .sort()
+      .at(-1);
+    catalog.push({
+      ...meta,
+      through,
+      name: r.organization_name,
+      discipline: r.discipline,
+      city: r.postal_code_city,
+      detail: r.rva_detail_url,
+      events: r.status_events,
+      review: !!(
+        reviewPages.length ||
+        emptyPages.length ||
+        !d.start ||
+        through <= date ||
+        d.start > date
+      ),
+      primary: r.scope_pdf_urls[0].lang === d.lang,
+    });
+  }
+}
+if (
+  catalog.length !== documents.length ||
+  (
+    seen.size !== regs.reduce((n, r) => n + r.scope_pdf_urls.length, 0))
+)
+  throw Error("Incomplete scope snapshot");
+save("catalog", { date, documents: catalog });
+lookup.forEach((v, i) => save("terms-" + i, v));
+console.log(
+  "RvA documents:",
+  catalog.length,
+  "indexed terms:",
+  lookup.reduce((n, v) => n + Object.keys(v).length, 0),
+);

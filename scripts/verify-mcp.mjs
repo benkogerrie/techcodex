@@ -110,7 +110,7 @@ async function runSuite(call, label) {
   const names = tools.map((t) => t.name).sort();
   expect(listed.status === 200, `${label} tools/list HTTP 200`);
   expect(
-    names.join(",") === "get_article,get_definition,get_module,get_section,list_modules,lookup_classification,lookup_substance,search_codex",
+    names.join(",") === "compare_accreditation_scopes,find_accredited_companies,get_accreditation_scope,get_article,get_definition,get_module,get_section,list_modules,lookup_classification,lookup_substance,search_accredited_activities,search_codex",
     `${label} tools/list names`,
     names,
   );
@@ -141,7 +141,7 @@ async function runSuite(call, label) {
   }));
   const moduleData = toolPayload(modules.json?.result);
   expect(!modules.json?.result?.isError, `${label} list_modules not isError`);
-  expect(moduleData?.count === 13, `${label} list_modules count`, moduleData?.count);
+  expect(moduleData?.count === 14, `${label} list_modules count`, moduleData?.count);
   expect(moduleData?.techcodex?.version === "0.5.0", `${label} list_modules techcodex.version`, moduleData?.techcodex?.version);
   for (const [slug, section, key, count] of [
     ["eu-nando-notified-bodies", "notified-bodies", "notified_bodies", 517],
@@ -154,6 +154,27 @@ async function runSuite(call, label) {
     const payload = toolPayload(response.json?.result);
     expect(payload?.items?.length === count, `${label} ${slug} items`);
     expect(payload?.dataset?.[key]?.length === count, `${label} ${slug} source records`);
+  }
+  const scopeCall = async (name, args) => {
+    const reply = await call(rpc("tools/call", {name, arguments: args}));
+    expect(!reply.json?.result?.isError, label + " " + name);
+    return toolPayload(reply.json?.result);
+  };
+  const lab = await scopeCall("get_accreditation_scope", {registration:"L 106", limit:1});
+  expect(lab?.registration?.reg==="L106" && lab?.results?.length===1 && lab.nextOffset===1, label+" scope page");
+  const activities = await scopeCall("search_accredited_activities", {
+    registration:"L701",query:"legionella drinkwater", standard:"ISO 11731",
+  });
+  expect(activities?.results?.some(x=>x.kind==="table" && x.link.includes("#page=2")), label+" RvA L701 evidence");
+  const companies = await scopeCall("find_accredited_companies",{query:"legionella",company:"SGS"});
+  expect(companies?.results?.some(x=>x.registration.reg==="L106"),label+" RvA companies");
+  const compare = await scopeCall("compare_accreditation_scopes",{registrations:["L106","L701"]});
+  expect(compare?.shared?.items?.some(x=>x.includes("11731")),label+" RvA common references");
+  for (const [name,args] of [["get_accreditation_scope",{registration:"../L106"}],
+      ["search_accredited_activities",{}],["find_accredited_companies",{query:"a",limit:999}],
+      ["compare_accreditation_scopes",{registrations:["L106","L 106"]}]]) {
+    const bad=await call(rpc("tools/call",{name,arguments:args}));
+    expect(bad.json?.error?.code===-32602,label+" invalid "+name);
   }
   const machinery = moduleData?.modules?.find((m) => m.slug === "eu-machinery-regulation-2023-1230");
   expect(machinery?.status === "live", `${label} list_modules machinery live`);
@@ -1772,7 +1793,7 @@ async function checkWellKnownAndJson404(base) {
   expect(wellJson?.version === "0.5.0", "well-known version 0.5.0", wellJson?.version);
   const tools = wellJson?.tools ?? [];
   expect(
-    ["list_modules", "get_module", "get_section", "search_codex", "get_article", "get_definition", "lookup_classification", "lookup_substance"].every((n) => tools.includes(n)),
+    ["list_modules", "get_module", "get_section", "search_codex", "get_article", "get_definition", "lookup_classification", "lookup_substance", "search_accredited_activities", "find_accredited_companies", "get_accreditation_scope", "compare_accreditation_scopes"].every((n) => tools.includes(n)),
     "well-known tools",
     tools,
   );

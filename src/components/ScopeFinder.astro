@@ -1,0 +1,93 @@
+<section id="scope-finder" aria-labelledby="finder-title">
+  <h2 id="finder-title">Find a scope</h2>
+  <p>Search in the language of the annex. Try <button type="button" class="example">Legionella</button> or enter a registration such as L106.</p>
+  <form>
+    <div class="fields">
+      <label>Activity or material<input name="query" placeholder="Legionella drinkwater" maxlength="120"/></label>
+      <label>Standard<input name="standard" placeholder="ISO 11731" maxlength="80"/></label>
+      <label>Organisation<input name="company" placeholder="SGS" maxlength="120"/></label>
+      <label>Registration<input name="registration" placeholder="L106" maxlength="10"/></label>
+      <label>Location<input name="location" placeholder="Haarlem" maxlength="80"/></label>
+      <label>Annex language<select name="language"><option value="">Dutch, else English</option><option value="NL">Dutch only</option><option value="EN">English only</option></select></label>
+    </div>
+    <button class="action" type="submit">Search scopes</button>
+  </form>
+  <p role="status" aria-live="polite"></p>
+  <div class="results"></div>
+  <button type="button" class="more action" hidden>Show more</button>
+  <p class="meta-row"><a href="/rva-data/catalog.json">Source manifest (JSON)</a> · <a href="/modules/nl-rva-scopes/method">How to interpret results</a></p>
+</section>
+<style>
+  #scope-finder {margin-block:2rem;padding-block:1rem;border-block:1px solid #8794a555}
+  .fields {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:1rem}
+  label {font-size:.92rem;font-weight:600}
+  input,select,.action {box-sizing:border-box;font:inherit;font-weight:400;padding:.65rem .75rem;border-radius:.4rem;border:1px solid #8494a4;background:transparent;color:inherit}
+  input,select {display:block;width:100%;margin-top:.25rem;font-size:1rem}
+  button {cursor:pointer}
+  .action {background:#164b64;color:white;margin-top:1rem;border:0}
+  .example {background:none;border:none;padding:0;text-decoration:underline;color:inherit;font:inherit}
+  .results :global(article) {border-top:1px solid #8794a555;padding-block:1rem;overflow-wrap:anywhere}
+  .results :global(p) {margin-block:.45rem}
+</style>
+<script>
+  const root=document.querySelector<HTMLElement>("#scope-finder");
+  if(root){
+  const form=root.querySelector("form")!;
+  const status=root.querySelector<HTMLElement>('[role="status"]')!;
+  const results=root.querySelector<HTMLElement>(".results")!;
+  const more=root.querySelector<HTMLButtonElement>(".more")!;
+  let current: AbortController;
+  let filters:Record<string,string>={};
+  let next=0;
+  async function search(offset:number) {
+    current?.abort();
+    const ctrl=current=new AbortController();
+    if (!offset) results.replaceChildren();
+    more.hidden=true;
+    status.textContent="Searching…";
+    try {
+      const response=await fetch("/mcp",{method:"POST",signal:ctrl.signal,
+        headers:{"Content-Type":"application/json","Accept":"application/json, text/event-stream"},
+        body:JSON.stringify({jsonrpc:"2.0",id:1,method:"tools/call",params:{
+          name:filters.registration?"search_accredited_activities":"find_accredited_companies",
+          arguments:{...filters,offset,limit:6},
+        }})});
+      if(!response.ok) throw Error();
+      const rpc=await response.json();
+      const d=rpc.result?.structuredContent;
+      if(rpc.error||rpc.result?.isError) {
+        status.textContent=rpc.error?.message||d?.error||"Check the search fields.";
+        return;
+      }
+      status.textContent=d.total ? d.total+" "+(filters.registration?"entries":"registrations")+" · Check the original annex for exclusions, dates and restrictions." : "No match in this edition. Try fewer words or another language.";
+      for(const row of d.results) {
+        const a=document.createElement("article");
+        const add=(tag:string,s:string)=>{const el=document.createElement(tag);el.textContent=s;a.append(el);return el};
+        const r=row.registration;
+        add("strong",r.reg+" · "+r.name);
+        add("p",r.standard+" · "+r.lang+" · "+(r.start||"Start unclear")+" – "+r.end);
+        if (r.through>r.end) add("p","Extension recorded until "+r.through);
+        if(r.review||r.events.length||!r.start||r.end<=d.snapshot) add("p","Review status and possible restrictions in the register.");
+        add("p",row.kind==="table"?row.values.filter(Boolean).join(" · "):"Page keywords only. Verify the activity in the PDF.");
+        if(row.site) add("p","Site: "+row.site);
+        else if(r.city) add("p","Registration address only: "+r.city);
+        (add("a","PDF · page "+row.page) as HTMLAnchorElement).href=row.link;
+        add("span"," · ");
+        (add("a","RvA register") as HTMLAnchorElement).href=r.detail;
+        results.append(a);
+      }
+      next=d.nextOffset;
+      more.hidden=next===null;
+    } catch { if(!ctrl.signal.aborted) status.textContent="Search unavailable. Try again or open the RvA register."; }
+  }
+  form.addEventListener("submit",e=>{
+    e.preventDefault();
+    filters=Object.fromEntries([...new FormData(form)].map(([k,v])=>[k,String(v).trim()]).filter(([,v])=>v));
+    search(0);
+  });
+  more.addEventListener("click",()=>search(next));
+  root.querySelector(".example")!.addEventListener("click",()=>{
+    form.reset(); form.querySelector("input")!.value="Legionella";form.requestSubmit();
+  });
+  }
+</script>

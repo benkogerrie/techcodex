@@ -385,7 +385,7 @@ async function main() {
           }));
         }
         const tools = Array.isArray(doc.tools) ? doc.tools : [];
-        for (const name of ["list_modules", "get_module", "get_section", "search_codex", "get_article", "get_definition", "lookup_classification", "lookup_substance"]) {
+        for (const name of ["list_modules", "get_module", "get_section", "search_codex", "get_article", "get_definition", "lookup_classification", "lookup_substance", "search_accredited_activities", "find_accredited_companies", "get_accreditation_scope", "compare_accreditation_scopes"]) {
           if (!tools.includes(name)) fail(`/.well-known/mcp.json missing tool ${name}`);
         }
       } catch {
@@ -695,7 +695,7 @@ async function main() {
   const batteryMod = catalog.modules?.find((m) => m.slug === batterySlug);
   if (batteryMod?.status !== "live") fail("catalog battery module is not live", batteryMod?.status);
   const liveCount = (catalog.modules || []).filter((m) => m.status === "live").length;
-  expectCount("catalog live modules", liveCount, 13);
+  expectCount("catalog live modules", liveCount, 14);
 
   const batTl = await jsonAt(`/modules/${batterySlug}/timeline.json`);
   expectCount("battery timeline.json items", batTl?.items?.length, 93);
@@ -1165,6 +1165,7 @@ function hasLink(html, { rel, type, href, hrefIncludes }) {
 }
 
 const registrySources = {
+  "nl-rva-scopes": "https://www.rva.nl/alle-geaccrediteerden/",
   "eu-nando-notified-bodies": "https://webgate.ec.europa.eu/es/search-api/rest/search",
   "nl-bbl-bal-eu-crosswalk": "https://repository.officiele-overheidspublicaties.nl",
   "eu-accreditation-ea-rva": "https://european-accreditation.org/ea-members/directory-of-ea-members-and-mla-signatories/",
