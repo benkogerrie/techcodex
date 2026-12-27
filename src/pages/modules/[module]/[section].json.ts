@@ -1,5 +1,5 @@
 import type { APIRoute } from "astro";
-import { liveModules } from "../../../data/catalog";
+import { contentLiveModules as liveModules } from "../../../data/content";
 import { jsonResponse, sectionToJson } from "../../../lib/markdown";
 
 export function getStaticPaths() {

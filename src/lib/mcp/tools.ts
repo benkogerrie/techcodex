@@ -58,6 +58,17 @@ import {
   findDefinition as findNis2Definition,
   definitionUrls as nis2DefinitionUrls,
 } from "../../data/nis2/source";
+import {
+  ESPR_CONSOLIDATION_ID,
+  ESPR_EURLEX_CONSOLIDATED,
+  ESPR_SLUG,
+  esprSectionAssetPath,
+  esprSourceRef,
+} from "../../data/espr/meta";
+import {
+  findDefinitionMeta as findEsprDefinitionMeta,
+  definitionUrls as esprDefinitionUrls,
+} from "../../data/espr/lookup";
 import { SITE } from "../../data/site";
 import { isLive, moduleToJson, plannedToJson, sectionToJson } from "../markdown";
 import type { ModuleDoc, PlannedModule, SectionDoc } from "../types";
@@ -278,12 +289,73 @@ function getModule(args: Record<string, unknown>): ToolOutcome {
   };
 }
 
-function getSection(args: Record<string, unknown>): ToolOutcome {
+async function fetchAssetJson(
+  ctx: ToolContext,
+  path: string,
+  notFound: ToolError,
+): Promise<{ ok: true; data: unknown } | ToolFail> {
+  const assets = ctx.env?.ASSETS;
+  if (!assets?.fetch) {
+    return {
+      ok: false,
+      error: {
+        ...notFound,
+        message: `${notFound.message} (missing env.ASSETS.fetch)`,
+      },
+    };
+  }
+  const response = await assets.fetch(new Request(new URL(path, ctx.request.url)));
+  if (!response.ok) {
+    return {
+      ok: false,
+      error: {
+        ...notFound,
+        data: { ...(typeof notFound.data === "object" && notFound.data ? notFound.data : {}), status: response.status },
+      },
+    };
+  }
+  try {
+    return { ok: true, data: await response.json() };
+  } catch {
+    return {
+      ok: false,
+      error: {
+        code: "not_found",
+        message: `Asset was not valid JSON: ${path}`,
+        data: { path },
+      },
+    };
+  }
+}
+
+async function getSection(args: Record<string, unknown>, ctx: ToolContext): Promise<ToolOutcome> {
   const resolved = resolveLiveSection(args);
   if (isFail(resolved)) return resolved;
   const { mod, section } = resolved;
-  const payload = sectionToJson(mod, section);
   const ids = moduleIdentifiers(mod);
+  if (mod.slug === ESPR_SLUG) {
+    const loaded = await fetchAssetJson(ctx, esprSectionAssetPath(section.slug), {
+      code: "not_found",
+      message: `Unknown section: ${section.slug}`,
+      data: { module: mod.slug, section: section.slug },
+    });
+    if (!loaded.ok) return loaded;
+    const payload = loaded.data as {
+      section?: Record<string, unknown>;
+    };
+    return {
+      ok: true,
+      data: {
+        ...payload,
+        section: {
+          ...(payload.section ?? {}),
+          consolidationId: section.source.celex ?? ids.consolidationId,
+          officialSource: section.source,
+        },
+      },
+    };
+  }
+  const payload = sectionToJson(mod, section);
   return {
     ok: true,
     data: {
@@ -377,7 +449,7 @@ async function getArticle(args: Record<string, unknown>, ctx: ToolContext): Prom
   return { ok: true, data: payload };
 }
 
-function getDefinition(args: Record<string, unknown>): ToolOutcome {
+async function getDefinition(args: Record<string, unknown>, ctx: ToolContext): Promise<ToolOutcome> {
   const resolved = resolveModule(args);
   if (isFail(resolved)) return resolved;
   if (!isLive(resolved)) {
@@ -559,6 +631,62 @@ function getDefinition(args: Record<string, unknown>): ToolOutcome {
       },
     };
   }
+  if (resolved.slug === ESPR_SLUG) {
+    const def = findEsprDefinitionMeta(defKey);
+    if (!def) {
+      return {
+        ok: false,
+        error: {
+          code: "not_found",
+          message: `Unknown Article 2 definition: ${defKey}`,
+          data: { module: resolved.slug, definition: defKey },
+        },
+      };
+    }
+    const loaded = await fetchAssetJson(ctx, esprSectionAssetPath("definitions"), {
+      code: "not_found",
+      message: `Unknown Article 2 definition: ${defKey}`,
+      data: { module: resolved.slug, definition: defKey },
+    });
+    if (!loaded.ok) return loaded;
+    const payload = loaded.data as { items?: Array<{ id?: string; text?: string }> };
+    const item = (payload.items ?? []).find((it) => it.id === `art-2-${def.number}`);
+    const verbatim = typeof item?.text === "string" ? item.text : "";
+    if (!verbatim) {
+      return {
+        ok: false,
+        error: {
+          code: "not_found",
+          message: `Unknown Article 2 definition: ${defKey}`,
+          data: { module: resolved.slug, definition: defKey },
+        },
+      };
+    }
+    const urls = esprDefinitionUrls(def);
+    const source = esprSourceRef();
+    return {
+      ok: true,
+      data: {
+        techcodex: { version: SITE.version, disclaimer: SITE.disclaimer },
+        module: { id: resolved.id, slug: resolved.slug, title: resolved.title },
+        definition: {
+          number: def.number,
+          label: def.label,
+          term: def.term,
+          citation: `Article 2, point ${def.label}`,
+          verbatim,
+          slug: urls.fragment,
+        },
+        consolidationId: ESPR_CONSOLIDATION_ID,
+        officialSource: source,
+        eurlex: ESPR_EURLEX_CONSOLIDATED,
+        canonical: urls.canonical,
+        html: urls.html,
+        md: urls.md,
+        json: urls.json,
+      },
+    };
+  }
   if (resolved.slug === NIS2_SLUG) {
     const def = findNis2Definition(defKey);
     if (!def) {
@@ -601,7 +729,7 @@ function getDefinition(args: Record<string, unknown>): ToolOutcome {
     ok: false,
     error: {
       code: "not_found",
-      message: `No Article 3 or Article 6 definitions are published for module: ${resolved.slug}`,
+      message: `No Article 2, Article 3 or Article 6 definitions are published for module: ${resolved.slug}`,
       data: { module: resolved.slug },
     },
   };
@@ -846,7 +974,7 @@ export const TOOLS: McpTool[] = [
   {
     name: "search_codex",
     description:
-      "Keyword search across live modules, including the Machinery Regulation (59 articles, 38 Article 3 definitions, Annex I), the EU AI Act (119 articles including 4a/60a/75a–75d, 70 Article 3 definitions, Art. 5, Annex I/III, GPAI Arts. 51–56, timeline), the EU Cyber Resilience Act (71 articles including unconsolidated EHDS 32025R0327 Art. 104 on Arts. 13/31/32, 51 Article 3 definitions, Annex I/III/IV, Arts. 13/14/24, timeline), the EU Battery Regulation (68 Article 3(1) definitions, Annex I including hexavalent chromium, Art. 8, Art. 59–60, Annex XII, Digital Battery Passport Annex XIII, timeline), the EU NIS2 Directive (41 Article 6 definitions, Annex I/II sectors, Art. 21/23/34, Implementing Regulation 32024R2690), NACE Rev. 2.1 codes and correspondence, and REACH SVHC / EU OEL records (substance name, CAS, EC). Returns ranked hits with snippets and exact source references from the published datasets only. For CN/HS/CPA code lookup use lookup_classification. For exact CAS/EC substance lookup use lookup_substance. For full article verbatim text use get_article.",
+      "Keyword search across live modules, including the Machinery Regulation (59 articles, 38 Article 3 definitions, Annex I), the EU AI Act (119 articles including 4a/60a/75a–75d, 70 Article 3 definitions, Art. 5, Annex I/III, GPAI Arts. 51–56, timeline), the EU Cyber Resilience Act (71 articles including unconsolidated EHDS 32025R0327 Art. 104 on Arts. 13/31/32, 51 Article 3 definitions, Annex I/III/IV, Arts. 13/14/24, timeline), the EU Battery Regulation (68 Article 3(1) definitions, Annex I including hexavalent chromium, Art. 8, Art. 59–60, Annex XII, Digital Battery Passport Annex XIII, timeline), the EU NIS2 Directive (41 Article 6 definitions, Annex I/II sectors, Art. 21/23/34, Implementing Regulation 32024R2690), the EU Ecodesign for Sustainable Products Regulation (58 Article 2 definitions, Digital Product Passport, 32026R1778, 32026D1736, Annex VII CN codes, Working Plan 52025DC0187), NACE Rev. 2.1 codes and correspondence, and REACH SVHC / EU OEL records (substance name, CAS, EC). Returns ranked hits with snippets and exact source references from the published datasets only. For CN/HS/CPA code lookup use lookup_classification. For exact CAS/EC substance lookup use lookup_substance. For full article verbatim text use get_article.",
     inputSchema: {
       type: "object",
       additionalProperties: false,
@@ -897,7 +1025,7 @@ export const TOOLS: McpTool[] = [
   {
     name: "get_definition",
     description:
-      "Return one verified definition by number, term, or slug from a live module that publishes definitions (Machinery Regulation 2023/1230: 38 Article 3 definitions; EU AI Act 2024/1689: 70 Article 3 definitions including (14a) SME and (14b) SMC; EU Cyber Resilience Act 2024/2847: 51 Article 3 definitions; EU Battery Regulation 2023/1542: 68 Article 3(1) definitions; EU NIS2 Directive 2022/2555: 41 Article 6 definitions). Includes exact definition text, citation, consolidation ID, official EUR-Lex link, and canonical TechCodex URLs.",
+      "Return one verified definition by number, term, or slug from a live module that publishes definitions (Machinery Regulation 2023/1230: 38 Article 3 definitions; EU AI Act 2024/1689: 70 Article 3 definitions including (14a) SME and (14b) SMC; EU Cyber Resilience Act 2024/2847: 51 Article 3 definitions; EU Battery Regulation 2023/1542: 68 Article 3(1) definitions; EU NIS2 Directive 2022/2555: 41 Article 6 definitions; EU ESPR 2024/1781: 58 Article 2 definitions including digital product passport and unsold consumer product). Includes exact definition text, citation, consolidation ID, official EUR-Lex link, and canonical TechCodex URLs.",
     inputSchema: {
       type: "object",
       additionalProperties: false,

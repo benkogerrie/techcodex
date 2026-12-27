@@ -96,7 +96,7 @@ async function runSuite(call, label) {
   expect(init.json?.result?.protocolVersion === "2025-03-26", `${label} initialize protocolVersion`);
   expect(init.json?.result?.capabilities?.tools, `${label} initialize tools capability`);
   expect(init.json?.result?.serverInfo?.name === "techcodex", `${label} initialize serverInfo`);
-  expect(init.json?.result?.serverInfo?.version === "0.2.2", `${label} initialize serverInfo.version`, init.json?.result?.serverInfo?.version);
+  expect(init.json?.result?.serverInfo?.version === "0.3.0", `${label} initialize serverInfo.version`, init.json?.result?.serverInfo?.version);
   console.log("initialize result:", JSON.stringify(init.json?.result, null, 2));
 
   const noted = await call({ jsonrpc: "2.0", method: "notifications/initialized", params: {} });
@@ -141,8 +141,8 @@ async function runSuite(call, label) {
   }));
   const moduleData = toolPayload(modules.json?.result);
   expect(!modules.json?.result?.isError, `${label} list_modules not isError`);
-  expect(moduleData?.count === 7, `${label} list_modules count`, moduleData?.count);
-  expect(moduleData?.techcodex?.version === "0.2.2", `${label} list_modules techcodex.version`, moduleData?.techcodex?.version);
+  expect(moduleData?.count === 8, `${label} list_modules count`, moduleData?.count);
+  expect(moduleData?.techcodex?.version === "0.3.0", `${label} list_modules techcodex.version`, moduleData?.techcodex?.version);
   const machinery = moduleData?.modules?.find((m) => m.slug === "eu-machinery-regulation-2023-1230");
   expect(machinery?.status === "live", `${label} list_modules machinery live`);
   expect(machinery?.celex === "32023R1230", `${label} list_modules CELEX`, machinery?.celex);
@@ -203,6 +203,16 @@ async function runSuite(call, label) {
     nis2?.consolidationId,
   );
   expect(nis2?.effectiveDate === "2024-10-18", `${label} list_modules nis2 effectiveDate`);
+  const espr = moduleData?.modules?.find((m) => m.slug === "eu-espr-2024-1781");
+  expect(espr?.status === "live", `${label} list_modules espr live`);
+  expect(espr?.id === "eu-espr-2024-1781", `${label} list_modules espr id`);
+  expect(espr?.celex === "32024R1781", `${label} list_modules espr celex`, espr?.celex);
+  expect(
+    espr?.consolidationId === "02024R1781-20240628",
+    `${label} list_modules espr consolidation`,
+    espr?.consolidationId,
+  );
+  expect(espr?.effectiveDate === "2024-07-18", `${label} list_modules espr effectiveDate`);
   console.log("list_modules:", JSON.stringify({
     count: moduleData?.count,
     modules: moduleData?.modules?.map((m) => ({
@@ -1225,6 +1235,148 @@ async function runSuite(call, label) {
   }));
   expect(toolPayload(nis2SearchDns.json?.result)?.count >= 1, `${label} search_codex DNS service provider`);
 
+  const esprMod = await call(rpc("tools/call", {
+    name: "get_module",
+    arguments: { module: "eu-espr-2024-1781" },
+  }));
+  const esprModData = toolPayload(esprMod.json?.result);
+  expect(!esprMod.json?.result?.isError, `${label} get_module espr not isError`);
+  expect(esprModData?.module?.slug === "eu-espr-2024-1781", `${label} get_module espr slug`);
+  expect(esprModData?.module?.status === "live", `${label} get_module espr live`);
+  expect(esprModData?.module?.espr?.definitions === 58, `${label} get_module espr 58 definitions`, esprModData?.module?.espr);
+  expect(esprModData?.module?.espr?.timelineEntries === 36, `${label} get_module espr 36 timeline`);
+  expect(esprModData?.module?.espr?.relativeDeadlines === 10, `${label} get_module espr 10 relative deadlines`);
+  expect(esprModData?.module?.espr?.annexIParameters === 20, `${label} get_module espr Annex I 20`);
+  expect(esprModData?.module?.espr?.annexIiiDataElements === 12, `${label} get_module espr Annex III 12`);
+  expect(esprModData?.module?.espr?.annexViiCnEntries === 10, `${label} get_module espr Annex VII 10 CN`);
+  expect(esprModData?.module?.espr?.dppRegistry === "32026R1778", `${label} get_module espr 32026R1778`);
+  expect(esprModData?.module?.espr?.dppStandardsDecision === "32026D1736", `${label} get_module espr 32026D1736`);
+  expect(esprModData?.module?.espr?.workingPlan === "52025DC0187", `${label} get_module espr 52025DC0187`);
+  expect(esprModData?.module?.espr?.amendingActs === 0, `${label} get_module espr 0 amending acts`);
+  expect(esprModData?.module?.consolidationId === "02024R1781-20240628", `${label} get_module espr consolidationId`);
+  const esprSections = (esprModData?.module?.sections ?? []).map((s) => s.slug);
+  expect(
+    ["overview", "timeline", "definitions", "ecodesign-parameters", "digital-product-passport", "unsold-goods-destruction", "working-plan-enforcement"].every((s) => esprSections.includes(s)),
+    `${label} get_module espr sections`,
+    esprSections,
+  );
+
+  const esprDefsSec = await call(rpc("tools/call", {
+    name: "get_section",
+    arguments: { module: "eu-espr-2024-1781", section: "definitions" },
+  }));
+  const esprDefsSecData = toolPayload(esprDefsSec.json?.result);
+  expect(!esprDefsSec.json?.result?.isError, `${label} get_section espr definitions not isError`);
+  expect(esprDefsSecData?.items?.length === 58, `${label} get_section espr 58 definitions`, esprDefsSecData?.items?.length);
+  expect(esprDefsSecData?.section?.consolidationId === "02024R1781-20240628", `${label} get_section espr definitions consolidation`);
+
+  const esprTlSec = await call(rpc("tools/call", {
+    name: "get_section",
+    arguments: { module: "eu-espr-2024-1781", section: "timeline" },
+  }));
+  const esprTlSecData = toolPayload(esprTlSec.json?.result);
+  expect(esprTlSecData?.items?.length === 46, `${label} get_section espr 46 timeline items`, esprTlSecData?.items?.length);
+  const esprTlBlob = JSON.stringify(esprTlSecData);
+  expect(esprTlBlob.includes("2024-07-18"), `${label} get_section espr timeline 2024-07-18`);
+  expect(esprTlBlob.includes("2026-07-19"), `${label} get_section espr timeline 2026-07-19`);
+
+  const esprDppSec = await call(rpc("tools/call", {
+    name: "get_section",
+    arguments: { module: "eu-espr-2024-1781", section: "digital-product-passport" },
+  }));
+  const esprDppData = toolPayload(esprDppSec.json?.result);
+  const esprDppBlob = JSON.stringify(esprDppData);
+  expect(esprDppBlob.includes("32026R1778"), `${label} get_section espr 32026R1778`);
+  expect(esprDppBlob.includes("32026D1736"), `${label} get_section espr 32026D1736`);
+  expect(esprDppBlob.includes("EN 18216"), `${label} get_section espr EN 18216`);
+  const esprAnn3 = (esprDppData?.items ?? []).filter((it) => it.part === "annex-iii");
+  expect(esprAnn3.length === 12, `${label} get_section espr Annex III 12`, esprAnn3.length);
+
+  const esprEcoSec = await call(rpc("tools/call", {
+    name: "get_section",
+    arguments: { module: "eu-espr-2024-1781", section: "ecodesign-parameters" },
+  }));
+  const esprEcoData = toolPayload(esprEcoSec.json?.result);
+  const esprAspects = (esprEcoData?.items ?? []).filter((it) => it.part === "art-5-1");
+  const esprAnnI = (esprEcoData?.items ?? []).filter((it) => it.part === "annex-i");
+  expect(esprAspects.length === 16, `${label} get_section espr Art. 5(1) 16 aspects`, esprAspects.length);
+  expect(esprAnnI.length === 20, `${label} get_section espr Annex I 20`, esprAnnI.length);
+
+  const esprUnsoldSec = await call(rpc("tools/call", {
+    name: "get_section",
+    arguments: { module: "eu-espr-2024-1781", section: "unsold-goods-destruction" },
+  }));
+  const esprUnsoldData = toolPayload(esprUnsoldSec.json?.result);
+  const esprUnsoldBlob = JSON.stringify(esprUnsoldData);
+  expect((esprUnsoldData?.items ?? []).length === 10, `${label} get_section espr Annex VII 10 CN`, esprUnsoldData?.items?.length);
+  expect(esprUnsoldBlob.includes("32026R0002"), `${label} get_section espr 32026R0002`);
+  expect(esprUnsoldBlob.includes("32026R0296"), `${label} get_section espr 32026R0296`);
+  expect(esprUnsoldBlob.includes("6403"), `${label} get_section espr CN 6403`);
+
+  const esprWpSec = await call(rpc("tools/call", {
+    name: "get_section",
+    arguments: { module: "eu-espr-2024-1781", section: "working-plan-enforcement" },
+  }));
+  const esprWpBlob = JSON.stringify(toolPayload(esprWpSec.json?.result));
+  expect(esprWpBlob.includes("52025DC0187"), `${label} get_section espr 52025DC0187`);
+  expect(esprWpBlob.includes("Article 74"), `${label} get_section espr Article 74`);
+
+  const esprDef1 = await call(rpc("tools/call", {
+    name: "get_definition",
+    arguments: { module: "eu-espr-2024-1781", definition: "1" },
+  }));
+  const esprDef1Data = toolPayload(esprDef1.json?.result);
+  expect(!esprDef1.json?.result?.isError, `${label} get_definition espr 1 not isError`);
+  expect(esprDef1Data?.definition?.term === "product", `${label} get_definition espr 1 term`);
+  expect(typeof esprDef1Data?.definition?.verbatim === "string" && esprDef1Data.definition.verbatim.includes("physical goods"), `${label} get_definition espr 1 verbatim`);
+  expect(esprDef1Data?.consolidationId === "02024R1781-20240628", `${label} get_definition espr 1 consolidation`);
+  expect(String(esprDef1Data?.officialSource?.url || "").includes("02024R1781-20240628"), `${label} get_definition espr 1 EUR-Lex`);
+  expect(esprDef1Data?.definition?.citation?.includes("Article 2"), `${label} get_definition espr 1 citation Art. 2`);
+
+  const esprDefDpp = await call(rpc("tools/call", {
+    name: "get_definition",
+    arguments: { module: "eu-espr-2024-1781", definition: "DPP" },
+  }));
+  expect(toolPayload(esprDefDpp.json?.result)?.definition?.number === "28", `${label} get_definition espr DPP alias`);
+
+  const esprDefUnsold = await call(rpc("tools/call", {
+    name: "get_definition",
+    arguments: { module: "eu-espr-2024-1781", definition: "unsold goods" },
+  }));
+  expect(toolPayload(esprDefUnsold.json?.result)?.definition?.number === "37", `${label} get_definition espr unsold goods alias`);
+
+  const esprDef58 = await call(rpc("tools/call", {
+    name: "get_definition",
+    arguments: { module: "eu-espr-2024-1781", definition: "58" },
+  }));
+  expect(toolPayload(esprDef58.json?.result)?.definition?.term === "product presenting a serious risk", `${label} get_definition espr 58`);
+
+  const esprSearch = await call(rpc("tools/call", {
+    name: "search_codex",
+    arguments: { query: "32026R1778", module: "eu-espr-2024-1781", limit: 8 },
+  }));
+  const esprSearchData = toolPayload(esprSearch.json?.result);
+  expect(esprSearchData?.count >= 1, `${label} search_codex 32026R1778`, esprSearchData?.count);
+  expect(esprSearchData?.hits?.some((h) => h.module?.slug === "eu-espr-2024-1781"), `${label} search_codex hits Module 8`);
+
+  const esprSearchStd = await call(rpc("tools/call", {
+    name: "search_codex",
+    arguments: { query: "32026D1736", module: "eu-espr-2024-1781", limit: 8 },
+  }));
+  expect(toolPayload(esprSearchStd.json?.result)?.count >= 1, `${label} search_codex 32026D1736`);
+
+  const esprSearchDpp = await call(rpc("tools/call", {
+    name: "search_codex",
+    arguments: { query: "digital product passport", module: "eu-espr-2024-1781", limit: 8 },
+  }));
+  expect(toolPayload(esprSearchDpp.json?.result)?.count >= 1, `${label} search_codex digital product passport`);
+
+  const esprSearchCn = await call(rpc("tools/call", {
+    name: "search_codex",
+    arguments: { query: "6403", module: "eu-espr-2024-1781", limit: 8 },
+  }));
+  expect(toolPayload(esprSearchCn.json?.result)?.count >= 1, `${label} search_codex Annex VII CN 6403`);
+
   const badJson = await call("{not-json");
   expect(badJson.json?.error?.code === -32700, `${label} malformed JSON -32700`, badJson.json?.error);
 
@@ -1295,7 +1447,7 @@ async function checkWellKnownAndJson404(base) {
   expect(wellJson?.transport === "streamable-http", "well-known transport");
   expect(wellJson?.protocol === "JSON-RPC 2.0" || wellJson?.protocolVersion, "well-known protocol");
   expect(wellJson?.auth === false, "well-known auth");
-  expect(wellJson?.version === "0.2.2", "well-known version 0.2.2", wellJson?.version);
+  expect(wellJson?.version === "0.3.0", "well-known version 0.3.0", wellJson?.version);
   const tools = wellJson?.tools ?? [];
   expect(
     ["list_modules", "get_module", "get_section", "search_codex", "get_article", "get_definition", "lookup_classification", "lookup_substance"].every((n) => tools.includes(n)),
@@ -1356,6 +1508,10 @@ async function main() {
     !pagesCode.includes("Where a market surveillance authority has reason to suspect non-compliance with this Regulation by a provider or a deployer of an AI system referred to in Artic"),
     "Worker bundle must not inline AI Act Art. 75a verbatim",
   );
+  expect(
+    !pagesCode.includes("negatively affects the reuse and recycling of materials in the product in which it is present"),
+    "Worker bundle must not inline ESPR Art. 2(27) verbatim",
+  );
   expect(!/\bfrom\s*["']node:fs["']/.test(pagesCode), "Worker bundle has no node:fs");
 
   const mod = await loadMcpHandler();
@@ -1379,7 +1535,7 @@ async function main() {
   expect(getJson.tools.includes("get_article") && getJson.tools.includes("get_definition"), "GET discovery deep-dive tools");
   expect(getJson.tools.includes("lookup_classification"), "GET discovery lookup_classification");
   expect(getJson.tools.includes("lookup_substance"), "GET discovery lookup_substance");
-  expect(getJson.version === "0.2.2", "GET discovery version 0.2.2", getJson.version);
+  expect(getJson.version === "0.3.0", "GET discovery version 0.3.0", getJson.version);
 
   const opt = await handler(new Request("https://techcodex.org/mcp", { method: "OPTIONS" }));
   expect(opt.status === 204, "OPTIONS /mcp 204");

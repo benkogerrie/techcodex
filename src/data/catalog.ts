@@ -15,6 +15,7 @@ import { aiActModule } from "./ai-act/module";
 import { craModule } from "./cra/module";
 import { batteryModule } from "./battery/module";
 import { nis2Module } from "./nis2/module";
+import { esprModuleSlim } from "./espr/slim";
 import { SOURCE_PIN } from "./site";
 
 export const machineryModule: ModuleDoc = {
@@ -56,6 +57,7 @@ export const liveModules: ModuleDoc[] = [
   craModule,
   batteryModule,
   nis2Module,
+  esprModuleSlim,
 ];
 
 export const allModules: Array<ModuleDoc | PlannedModule> = [

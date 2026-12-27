@@ -682,7 +682,7 @@ async function main() {
     }
   }
 
-  if (catalog.version !== "0.2.2") fail("catalog.json version is not 0.2.2", catalog.version);
+  if (catalog.version !== "0.3.0") fail("catalog.json version is not 0.3.0", catalog.version);
   if (catalog.mcp?.get_article?.articles !== 249) {
     fail("catalog.json mcp.get_article.articles is not 249", catalog.mcp?.get_article);
   }
@@ -695,7 +695,7 @@ async function main() {
   const batteryMod = catalog.modules?.find((m) => m.slug === batterySlug);
   if (batteryMod?.status !== "live") fail("catalog battery module is not live", batteryMod?.status);
   const liveCount = (catalog.modules || []).filter((m) => m.status === "live").length;
-  expectCount("catalog live modules", liveCount, 7);
+  expectCount("catalog live modules", liveCount, 8);
 
   const batTl = await jsonAt(`/modules/${batterySlug}/timeline.json`);
   expectCount("battery timeline.json items", batTl?.items?.length, 93);
@@ -851,6 +851,70 @@ async function main() {
   if (!nis2OverText.includes("32024R2690")) fail("nis2 overview missing 32024R2690");
   if (!nis2OverText.includes("Art. 3(43)") && !nis2OverText.includes("CRA Art. 3(43)")) {
     fail("nis2 overview missing CRA Art. 3(43) cross-reference");
+  }
+
+  const esprSlug = "eu-espr-2024-1781";
+  const esprMod = catalog.modules?.find((m) => m.slug === esprSlug);
+  if (esprMod?.status !== "live") fail("catalog espr module is not live", esprMod?.status);
+  if (esprMod?.id !== "eu-espr-2024-1781") fail("catalog espr id", esprMod?.id);
+
+  const esprTl = await jsonAt(`/modules/${esprSlug}/timeline.json`);
+  expectCount("espr timeline.json items", esprTl?.items?.length, 46);
+  const esprTlText = JSON.stringify(esprTl);
+  for (const d of ["2024-06-13", "2024-07-18", "2026-07-19", "2025-04-16"]) {
+    if (!esprTlText.includes(d)) fail(`espr timeline.json missing ${d}`);
+  }
+
+  const esprDefs = await jsonAt(`/modules/${esprSlug}/definitions.json`);
+  expectCount("espr definitions.json items", esprDefs?.items?.length, 58);
+  const esprDefIds = new Set((esprDefs?.items ?? []).map((it) => it.id));
+  for (const id of ["art-2-1", "art-2-6", "art-2-27", "art-2-28", "art-2-37", "art-2-58"]) {
+    if (!esprDefIds.has(id)) fail(`espr definitions.json missing ${id}`);
+  }
+
+  const esprEco = await jsonAt(`/modules/${esprSlug}/ecodesign-parameters.json`);
+  const esprAspects = (esprEco?.items ?? []).filter((it) => it.part === "art-5-1");
+  const esprAnnI = (esprEco?.items ?? []).filter((it) => it.part === "annex-i");
+  expectCount("espr Art. 5(1) product aspects", esprAspects.length, 16);
+  expectCount("espr Annex I parameters", esprAnnI.length, 20);
+
+  const esprDpp = await jsonAt(`/modules/${esprSlug}/digital-product-passport.json`);
+  const esprDppText = JSON.stringify(esprDpp);
+  if (!esprDppText.includes("32026R1778")) fail("espr digital-product-passport missing 32026R1778");
+  if (!esprDppText.includes("32026D1736")) fail("espr digital-product-passport missing 32026D1736");
+  if (!esprDppText.includes("EN 18216")) fail("espr digital-product-passport missing EN 18216");
+  expectCount("espr Annex III data elements", (esprDpp?.items ?? []).filter((it) => it.part === "annex-iii").length, 12);
+  expectCount("espr DPP harmonised standards", (esprDpp?.items ?? []).filter((it) => it.part === "harmonised-standard").length, 6);
+
+  const esprUnsold = await jsonAt(`/modules/${esprSlug}/unsold-goods-destruction.json`);
+  expectCount("espr Annex VII CN entries", esprUnsold?.items?.length, 10);
+  const esprUnsoldText = JSON.stringify(esprUnsold);
+  if (!esprUnsoldText.includes("32026R0002")) fail("espr unsold-goods-destruction missing 32026R0002");
+  if (!esprUnsoldText.includes("32026R0296")) fail("espr unsold-goods-destruction missing 32026R0296");
+  for (const cn of ["4203", "61", "62", "6403"]) {
+    if (!esprUnsoldText.includes(cn)) fail(`espr Annex VII missing CN ${cn}`);
+  }
+
+  const esprWp = await jsonAt(`/modules/${esprSlug}/working-plan-enforcement.json`);
+  const esprWpText = JSON.stringify(esprWp);
+  if (!esprWpText.includes("52025DC0187")) fail("espr working-plan-enforcement missing 52025DC0187");
+  if (!esprWpText.includes("Article 74") && !esprWpText.includes("Art. 74")) fail("espr working-plan-enforcement missing Article 74");
+
+  const esprOver = await jsonAt(`/modules/${esprSlug}/overview.json`);
+  const esprOverText = JSON.stringify(esprOver);
+  if (!esprOverText.includes("02024R1781-20240628")) fail("espr overview missing pinned consolidation");
+  if (!esprOverText.includes("eu-battery-regulation-2023-1542")) fail("espr overview missing Battery cross-reference");
+  if (!esprOverText.includes("eu-reach-svhc-oel")) fail("espr overview missing REACH cross-reference");
+  if (!esprOverText.includes("eu-nace-rev-2-1-hs-cn")) fail("espr overview missing NACE/CN cross-reference");
+  if (!esprOverText.includes("52025DC0187")) fail("espr overview missing Working Plan 52025DC0187");
+
+  const esprHtmlDefs = await get(`/modules/${esprSlug}/definitions`);
+  if (esprHtmlDefs.status !== 200) fail("espr definitions HTML", esprHtmlDefs.status);
+  else {
+    if (!hasLink(esprHtmlDefs.body, { rel: "alternate", type: "text/markdown" })) {
+      fail("espr definitions HTML missing rel=alternate markdown");
+    }
+    if (!esprHtmlDefs.body.includes("application/ld+json")) fail("espr definitions HTML missing JSON-LD");
   }
 
   if (catalog.modules?.some((m) => m.status === "planned")) {
@@ -1173,20 +1237,23 @@ async function checkSeoAndDiscoverability(catalog) {
         }
       }
     }
-    if (spec.info?.version !== "0.2.2") fail("openapi.json info.version is not 0.2.2", spec.info?.version);
+    if (spec.info?.version !== "0.3.0") fail("openapi.json info.version is not 0.3.0", spec.info?.version);
     console.log("OK openapi.json schemas, descriptions, 404s");
   }
 
   const llms = await get("/llms.txt");
   if (llms.status !== 200) fail("/llms.txt", llms.status);
   else {
-    if (!llms.body.includes("Version: 0.2.2")) fail("/llms.txt missing Version: 0.2.2");
+    if (!llms.body.includes("Version: 0.3.0")) fail("/llms.txt missing Version: 0.3.0");
     if (!llms.body.includes("249")) fail("/llms.txt missing 249 full articles");
     if (!llms.body.includes("eu-battery-regulation-2023-1542")) {
       fail("/llms.txt missing Module 6 slug");
     }
     if (!llms.body.includes("eu-nis2-directive-2022-2555")) {
       fail("/llms.txt missing Module 7 slug");
+    }
+    if (!llms.body.includes("eu-espr-2024-1781")) {
+      fail("/llms.txt missing Module 8 slug");
     }
     const disclaimerHits = llms.body.split("Do not rely on this site as legal advice").length - 1;
     if (disclaimerHits !== 1) {

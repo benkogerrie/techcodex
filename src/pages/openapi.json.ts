@@ -206,7 +206,7 @@ export const GET: APIRoute = () => {
           tags: ["modules"],
           summary: "Module metadata (live or planned)",
           description:
-            "Full module JSON: status, official source, lastVerified, section list, per-article indexes for Machinery (59), AI Act (119) and CRA (71) — 249 full articles total — plus AI Act / CRA / Battery / NIS2 count objects, and (for NACE Rev. 2.1) classification counts plus derivedCrosswalk: true. Planned modules have empty sections and no dataset records.",
+            "Full module JSON: status, official source, lastVerified, section list, per-article indexes for Machinery (59), AI Act (119) and CRA (71) — 249 full articles total — plus AI Act / CRA / Battery / NIS2 / ESPR count objects, and (for NACE Rev. 2.1) classification counts plus derivedCrosswalk: true. Planned modules have empty sections and no dataset records.",
           operationId: "getModule",
           parameters: [
             {
@@ -284,6 +284,10 @@ export const GET: APIRoute = () => {
                   "annex-ii-sectors",
                   "risk-management-reporting",
                   "enforcement-fines",
+                  "ecodesign-parameters",
+                  "digital-product-passport",
+                  "unsold-goods-destruction",
+                  "working-plan-enforcement",
                 ],
               },
             },

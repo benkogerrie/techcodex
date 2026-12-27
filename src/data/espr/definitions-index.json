@@ -1,0 +1,383 @@
+[
+  {
+    "number": "1",
+    "label": "(1)",
+    "term": "product",
+    "aliases": []
+  },
+  {
+    "number": "2",
+    "label": "(2)",
+    "term": "component",
+    "aliases": []
+  },
+  {
+    "number": "3",
+    "label": "(3)",
+    "term": "intermediate product",
+    "aliases": []
+  },
+  {
+    "number": "4",
+    "label": "(4)",
+    "term": "energy-related product",
+    "aliases": [
+      "energy related product",
+      "ErP"
+    ]
+  },
+  {
+    "number": "5",
+    "label": "(5)",
+    "term": "product group",
+    "aliases": []
+  },
+  {
+    "number": "6",
+    "label": "(6)",
+    "term": "ecodesign",
+    "aliases": [
+      "eco-design",
+      "eco design"
+    ]
+  },
+  {
+    "number": "7",
+    "label": "(7)",
+    "term": "ecodesign requirement",
+    "aliases": []
+  },
+  {
+    "number": "8",
+    "label": "(8)",
+    "term": "performance requirement",
+    "aliases": []
+  },
+  {
+    "number": "9",
+    "label": "(9)",
+    "term": "information requirement",
+    "aliases": []
+  },
+  {
+    "number": "10",
+    "label": "(10)",
+    "term": "supply chain",
+    "aliases": []
+  },
+  {
+    "number": "11",
+    "label": "(11)",
+    "term": "value chain",
+    "aliases": []
+  },
+  {
+    "number": "12",
+    "label": "(12)",
+    "term": "life cycle",
+    "aliases": []
+  },
+  {
+    "number": "13",
+    "label": "(13)",
+    "term": "end-of-life",
+    "aliases": []
+  },
+  {
+    "number": "14",
+    "label": "(14)",
+    "term": "environmental impact",
+    "aliases": []
+  },
+  {
+    "number": "15",
+    "label": "(15)",
+    "term": "class of performance",
+    "aliases": []
+  },
+  {
+    "number": "16",
+    "label": "(16)",
+    "term": "remanufacturing",
+    "aliases": []
+  },
+  {
+    "number": "17",
+    "label": "(17)",
+    "term": "upgrading",
+    "aliases": []
+  },
+  {
+    "number": "18",
+    "label": "(18)",
+    "term": "refurbishment",
+    "aliases": []
+  },
+  {
+    "number": "19",
+    "label": "(19)",
+    "term": "maintenance",
+    "aliases": []
+  },
+  {
+    "number": "20",
+    "label": "(20)",
+    "term": "repair",
+    "aliases": []
+  },
+  {
+    "number": "21",
+    "label": "(21)",
+    "term": "premature obsolescence",
+    "aliases": []
+  },
+  {
+    "number": "22",
+    "label": "(22)",
+    "term": "durability",
+    "aliases": []
+  },
+  {
+    "number": "23",
+    "label": "(23)",
+    "term": "reliability",
+    "aliases": []
+  },
+  {
+    "number": "24",
+    "label": "(24)",
+    "term": "environmental footprint",
+    "aliases": []
+  },
+  {
+    "number": "25",
+    "label": "(25)",
+    "term": "carbon footprint",
+    "aliases": []
+  },
+  {
+    "number": "26",
+    "label": "(26)",
+    "term": "material footprint",
+    "aliases": []
+  },
+  {
+    "number": "27",
+    "label": "(27)",
+    "term": "substance of concern",
+    "aliases": [
+      "SVHC",
+      "substance of concern",
+      "substances of concern"
+    ]
+  },
+  {
+    "number": "28",
+    "label": "(28)",
+    "term": "digital product passport",
+    "aliases": [
+      "DPP",
+      "digital product passport",
+      "product passport"
+    ]
+  },
+  {
+    "number": "29",
+    "label": "(29)",
+    "term": "data carrier",
+    "aliases": [
+      "QR code",
+      "barcode",
+      "data carrier"
+    ]
+  },
+  {
+    "number": "30",
+    "label": "(30)",
+    "term": "unique product identifier",
+    "aliases": [
+      "UPI",
+      "unique identifier"
+    ]
+  },
+  {
+    "number": "31",
+    "label": "(31)",
+    "term": "unique operator identifier",
+    "aliases": []
+  },
+  {
+    "number": "32",
+    "label": "(32)",
+    "term": "digital product passport service provider",
+    "aliases": []
+  },
+  {
+    "number": "33",
+    "label": "(33)",
+    "term": "unique facility identifier",
+    "aliases": []
+  },
+  {
+    "number": "34",
+    "label": "(34)",
+    "term": "destruction",
+    "aliases": [
+      "destroy",
+      "discarding"
+    ]
+  },
+  {
+    "number": "35",
+    "label": "(35)",
+    "term": "customer",
+    "aliases": []
+  },
+  {
+    "number": "36",
+    "label": "(36)",
+    "term": "consumer product",
+    "aliases": []
+  },
+  {
+    "number": "37",
+    "label": "(37)",
+    "term": "unsold consumer product",
+    "aliases": [
+      "unsold goods",
+      "deadstock",
+      "surplus stock"
+    ]
+  },
+  {
+    "number": "38",
+    "label": "(38)",
+    "term": "self-regulation measure",
+    "aliases": []
+  },
+  {
+    "number": "39",
+    "label": "(39)",
+    "term": "making available on the market",
+    "aliases": []
+  },
+  {
+    "number": "40",
+    "label": "(40)",
+    "term": "placing on the market",
+    "aliases": []
+  },
+  {
+    "number": "41",
+    "label": "(41)",
+    "term": "putting into service",
+    "aliases": []
+  },
+  {
+    "number": "42",
+    "label": "(42)",
+    "term": "manufacturer",
+    "aliases": []
+  },
+  {
+    "number": "43",
+    "label": "(43)",
+    "term": "authorised representative",
+    "aliases": []
+  },
+  {
+    "number": "44",
+    "label": "(44)",
+    "term": "importer",
+    "aliases": []
+  },
+  {
+    "number": "45",
+    "label": "(45)",
+    "term": "distributor",
+    "aliases": []
+  },
+  {
+    "number": "46",
+    "label": "(46)",
+    "term": "economic operator",
+    "aliases": [
+      "economic operators"
+    ]
+  },
+  {
+    "number": "47",
+    "label": "(47)",
+    "term": "independent operator",
+    "aliases": []
+  },
+  {
+    "number": "48",
+    "label": "(48)",
+    "term": "professional repairer",
+    "aliases": []
+  },
+  {
+    "number": "49",
+    "label": "(49)",
+    "term": "technical specification",
+    "aliases": []
+  },
+  {
+    "number": "50",
+    "label": "(50)",
+    "term": "CE marking",
+    "aliases": [
+      "CE mark",
+      "CE-marking"
+    ]
+  },
+  {
+    "number": "51",
+    "label": "(51)",
+    "term": "conformity assessment",
+    "aliases": []
+  },
+  {
+    "number": "52",
+    "label": "(52)",
+    "term": "conformity assessment body",
+    "aliases": []
+  },
+  {
+    "number": "53",
+    "label": "(53)",
+    "term": "notified body",
+    "aliases": []
+  },
+  {
+    "number": "54",
+    "label": "(54)",
+    "term": "provider of an online marketplace",
+    "aliases": []
+  },
+  {
+    "number": "55",
+    "label": "(55)",
+    "term": "dealer",
+    "aliases": []
+  },
+  {
+    "number": "56",
+    "label": "(56)",
+    "term": "distance selling",
+    "aliases": []
+  },
+  {
+    "number": "57",
+    "label": "(57)",
+    "term": "product presenting a risk",
+    "aliases": []
+  },
+  {
+    "number": "58",
+    "label": "(58)",
+    "term": "product presenting a serious risk",
+    "aliases": []
+  }
+]

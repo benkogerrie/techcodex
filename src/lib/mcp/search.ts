@@ -45,6 +45,15 @@ import {
   formattedDefinitionText as nis2FormattedDefinitionText,
 } from "../../data/nis2/source";
 import {
+  ESPR_CONSOLIDATION_ID,
+  ESPR_SLUG,
+  esprSourceRef,
+} from "../../data/espr/meta";
+import {
+  DEFINITION_INDEX as ESPR_DEFINITION_INDEX,
+  definitionUrls as esprDefinitionUrls,
+} from "../../data/espr/lookup";
+import {
   CONSOLIDATION_ID,
   MACHINERY_ANNEX_I,
   MACHINERY_DEFINITIONS,
@@ -365,6 +374,26 @@ function buildIndex(): IndexedRecord[] {
         );
       }
     }
+    if (mod.slug === ESPR_SLUG) {
+      const definitionsSection = mod.sections.find((s) => s.slug === "definitions") ?? null;
+      for (const d of ESPR_DEFINITION_INDEX) {
+        const loc = esprDefinitionUrls(d);
+        out.push(
+          record({
+            kind: "definition",
+            id: `art-2-${d.number}`,
+            slug: `art-2-${d.number}`,
+            title: d.term,
+            citation: `Article 2, point ${d.label}`,
+            text: [d.term, d.label, `art-2-${d.number}`, ...d.aliases].join("\n"),
+            module: mod,
+            section: definitionsSection,
+            item: null,
+            loc: { html: loc.html, md: loc.md, json: loc.json },
+          }),
+        );
+      }
+    }
     if (isArticleModuleSlug(mod.slug)) {
       const articlesSection = mod.sections.find((s) => s.slug === "articles") ?? null;
       const bundle = ARTICLE_MODULES[mod.slug];
@@ -541,6 +570,7 @@ function hit(rec: IndexedRecord, score: number, tokens: string[], queryLower: st
   const craSource = rec.module.slug === CRA_SLUG ? craSourceRef() : null;
   const batterySource = rec.module.slug === BATTERY_SLUG ? batterySourceRef() : null;
   const nis2Source = rec.module.slug === NIS2_SLUG ? nis2SourceRef() : null;
+  const esprSource = rec.module.slug === ESPR_SLUG ? esprSourceRef() : null;
   const consolidationId =
     rec.module.slug === MACHINERY_SLUG
       ? CONSOLIDATION_ID
@@ -552,9 +582,11 @@ function hit(rec: IndexedRecord, score: number, tokens: string[], queryLower: st
             ? BATTERY_CONSOLIDATION_ID
             : rec.module.slug === NIS2_SLUG
               ? NIS2_CONSOLIDATION_ID
-              : section?.source.celex ?? rec.module.officialSource?.celex ?? null;
+              : rec.module.slug === ESPR_SLUG
+                ? ESPR_CONSOLIDATION_ID
+                : section?.source.celex ?? rec.module.officialSource?.celex ?? null;
   const officialSource =
-    machinerySource ?? aiActSource ?? craSource ?? batterySource ?? nis2Source ?? section?.source ?? rec.module.officialSource;
+    machinerySource ?? aiActSource ?? craSource ?? batterySource ?? nis2Source ?? esprSource ?? section?.source ?? rec.module.officialSource;
   return {
     kind: rec.kind,
     score,

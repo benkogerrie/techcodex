@@ -1,0 +1,595 @@
+{
+  "base_metadata_32024R1781": {
+    "sparql": "PREFIX cdm: <http://publications.europa.eu/ontology/cdm#> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> SELECT DISTINCT ?celex ?date ?eif ?eli WHERE { ?w cdm:resource_legal_id_celex \"32024R1781\"^^xsd:string . BIND(\"32024R1781\" AS ?celex) OPTIONAL { ?w cdm:work_date_document ?date } OPTIONAL { ?w cdm:resource_legal_date_entry-into-force ?eif } OPTIONAL { ?w cdm:resource_legal_eli ?eli } } ORDER BY ?eif LIMIT 5",
+    "http_status": [
+      200,
+      200
+    ],
+    "stable_across_2_runs": true,
+    "expected_rows": [
+      [
+        "32024R1781",
+        "2024-06-13",
+        "2024-07-18",
+        "http://data.europa.eu/eli/reg/2024/1781/oj"
+      ]
+    ],
+    "expected_row_count": 1
+  },
+  "consolidations_32024R1781": {
+    "sparql": "PREFIX cdm: <http://publications.europa.eu/ontology/cdm#> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> SELECT DISTINCT ?c ?celex WHERE { ?c cdm:act_consolidated_based_on_resource_legal ?w . ?w cdm:resource_legal_id_celex \"32024R1781\"^^xsd:string . OPTIONAL { ?c cdm:resource_legal_id_celex ?celex } } ORDER BY ?c LIMIT 50",
+    "http_status": [
+      200,
+      200
+    ],
+    "stable_across_2_runs": true,
+    "expected_rows": [
+      [
+        "http://publications.europa.eu/resource/cellar/434a9dd5-123b-11f1-8870-01aa75ed71a1",
+        ""
+      ],
+      [
+        "http://publications.europa.eu/resource/cellar/7261420f-7228-11f0-bf4e-01aa75ed71a1",
+        ""
+      ],
+      [
+        "http://publications.europa.eu/resource/cellar/78530460-7228-11f0-bf4e-01aa75ed71a1",
+        "02024R1781-20240628"
+      ],
+      [
+        "http://publications.europa.eu/resource/cellar/8bc2dfe0-db0c-11f0-8da2-01aa75ed71a1",
+        ""
+      ]
+    ],
+    "expected_row_count": 4
+  },
+  "consolidation_english_32024R1781": {
+    "sparql": "PREFIX cdm: <http://publications.europa.eu/ontology/cdm#> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> SELECT DISTINCT ?celex ?lang WHERE { ?c cdm:act_consolidated_based_on_resource_legal ?w . ?w cdm:resource_legal_id_celex \"32024R1781\"^^xsd:string . ?c cdm:resource_legal_id_celex ?celex . ?e cdm:expression_belongs_to_work ?c . ?e cdm:expression_uses_language ?l . BIND(STRAFTER(STR(?l), \"/language/\") AS ?lang) FILTER(?lang = \"ENG\") } ORDER BY ?celex LIMIT 50",
+    "http_status": [
+      200,
+      200
+    ],
+    "stable_across_2_runs": true,
+    "expected_rows": [
+      [
+        "02024R1781-20240628",
+        "ENG"
+      ]
+    ],
+    "expected_row_count": 1
+  },
+  "consolidation_versions_by_base_uri_32024R1781": {
+    "sparql": "PREFIX cdm: <http://publications.europa.eu/ontology/cdm#> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> SELECT DISTINCT ?c ?version ?docid WHERE { ?c cdm:act_consolidated_based_on_resource_legal <http://publications.europa.eu/resource/cellar/66b9f8da-34ea-11ef-b441-01aa75ed71a1> . OPTIONAL { ?c cdm:act_consolidated_version ?version } OPTIONAL { ?c cdm:work_id_document ?docid } FILTER(STRSTARTS(STR(?docid), \"consolidation:\") || STRSTARTS(STR(?docid), \"celex:\")) } ORDER BY ?docid LIMIT 100",
+    "http_status": [
+      200,
+      200
+    ],
+    "stable_across_2_runs": true,
+    "expected_rows": [
+      [
+        "http://publications.europa.eu/resource/cellar/434a9dd5-123b-11f1-8870-01aa75ed71a1",
+        "003",
+        "consolidation:2024R1781/20240628_0000030"
+      ],
+      [
+        "http://publications.europa.eu/resource/cellar/7261420f-7228-11f0-bf4e-01aa75ed71a1",
+        "001",
+        "consolidation:2024R1781/20240628_0000010"
+      ],
+      [
+        "http://publications.europa.eu/resource/cellar/78530460-7228-11f0-bf4e-01aa75ed71a1",
+        "",
+        "celex:02024R1781-20240628"
+      ],
+      [
+        "http://publications.europa.eu/resource/cellar/78530460-7228-11f0-bf4e-01aa75ed71a1",
+        "",
+        "consolidation:2024R1781/20240628"
+      ],
+      [
+        "http://publications.europa.eu/resource/cellar/8bc2dfe0-db0c-11f0-8da2-01aa75ed71a1",
+        "002",
+        "consolidation:2024R1781/20240628_0000020"
+      ]
+    ],
+    "expected_row_count": 5
+  },
+  "pinned_consolidation_identifiers_by_uri": {
+    "sparql": "PREFIX cdm: <http://publications.europa.eu/ontology/cdm#> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> SELECT DISTINCT ?o WHERE { <http://publications.europa.eu/resource/cellar/78530460-7228-11f0-bf4e-01aa75ed71a1> <http://www.w3.org/2002/07/owl#sameAs> ?o } ORDER BY ?o LIMIT 20",
+    "http_status": [
+      200,
+      200
+    ],
+    "stable_across_2_runs": true,
+    "expected_rows": [
+      [
+        "http://publications.europa.eu/resource/celex/02024R1781-20240628"
+      ],
+      [
+        "http://publications.europa.eu/resource/consolidation/2024R1781%2F20240628"
+      ],
+      [
+        "http://publications.europa.eu/resource/eli/reg/2024/1781/2024-06-28"
+      ]
+    ],
+    "expected_row_count": 3
+  },
+  "pinned_consolidation_incorporates": {
+    "sparql": "PREFIX cdm: <http://publications.europa.eu/ontology/cdm#> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> SELECT DISTINCT ?x ?celex WHERE { <http://publications.europa.eu/resource/cellar/78530460-7228-11f0-bf4e-01aa75ed71a1> cdm:act_consolidated_consolidates_resource_legal ?x . OPTIONAL { ?x cdm:resource_legal_id_celex ?celex } } ORDER BY ?celex LIMIT 50",
+    "http_status": [
+      200,
+      200
+    ],
+    "stable_across_2_runs": true,
+    "expected_rows": [
+      [
+        "http://publications.europa.eu/resource/cellar/127c1629-5455-11ef-acbc-01aa75ed71a1",
+        "32024R1781R(01)"
+      ],
+      [
+        "http://publications.europa.eu/resource/cellar/166ca00c-2401-11f0-ac85-01aa75ed71a1",
+        "32024R1781R(02)"
+      ],
+      [
+        "http://publications.europa.eu/resource/cellar/1ed82a12-016a-11f1-825d-01aa75ed71a1",
+        "32024R1781R(04)"
+      ],
+      [
+        "http://publications.europa.eu/resource/cellar/66b9f8da-34ea-11ef-b441-01aa75ed71a1",
+        "32024R1781"
+      ],
+      [
+        "http://publications.europa.eu/resource/cellar/b298a71c-cb31-11f0-8da2-01aa75ed71a1",
+        "32024R1781R(03)"
+      ]
+    ],
+    "expected_row_count": 5
+  },
+  "pinned_consolidation_english_expression": {
+    "sparql": "PREFIX cdm: <http://publications.europa.eu/ontology/cdm#> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> SELECT DISTINCT ?lang WHERE { ?e cdm:expression_belongs_to_work <http://publications.europa.eu/resource/cellar/78530460-7228-11f0-bf4e-01aa75ed71a1> . ?e cdm:expression_uses_language ?l . BIND(STRAFTER(STR(?l), \"/language/\") AS ?lang) FILTER(?lang = \"ENG\") } LIMIT 5",
+    "http_status": [
+      200,
+      200
+    ],
+    "stable_across_2_runs": true,
+    "expected_rows": [
+      [
+        "ENG"
+      ]
+    ],
+    "expected_row_count": 1
+  },
+  "amended_by_32024R1781": {
+    "sparql": "PREFIX cdm: <http://publications.europa.eu/ontology/cdm#> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> SELECT DISTINCT ?celex ?date WHERE { ?a cdm:resource_legal_amends_resource_legal ?w . ?w cdm:resource_legal_id_celex \"32024R1781\"^^xsd:string . ?a cdm:resource_legal_id_celex ?celex . OPTIONAL { ?a cdm:work_date_document ?date } } ORDER BY ?celex LIMIT 100",
+    "http_status": [
+      200,
+      200
+    ],
+    "stable_across_2_runs": true,
+    "expected_rows": [],
+    "expected_row_count": 0
+  },
+  "corrected_by_with_languages_32024R1781": {
+    "sparql": "PREFIX cdm: <http://publications.europa.eu/ontology/cdm#> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> SELECT DISTINCT ?celex ?lang WHERE { ?c cdm:resource_legal_corrects_resource_legal ?w . ?w cdm:resource_legal_id_celex \"32024R1781\"^^xsd:string . ?c cdm:resource_legal_id_celex ?celex . OPTIONAL { ?e cdm:expression_belongs_to_work ?c . ?e cdm:expression_uses_language ?l . BIND(STRAFTER(STR(?l), \"/language/\") AS ?lang) } } ORDER BY ?celex ?lang LIMIT 500",
+    "http_status": [
+      200,
+      200
+    ],
+    "stable_across_2_runs": true,
+    "expected_rows": [
+      [
+        "32024R1781R(01)",
+        "BUL"
+      ],
+      [
+        "32024R1781R(01)",
+        "CES"
+      ],
+      [
+        "32024R1781R(01)",
+        "DAN"
+      ],
+      [
+        "32024R1781R(01)",
+        "DEU"
+      ],
+      [
+        "32024R1781R(01)",
+        "ELL"
+      ],
+      [
+        "32024R1781R(01)",
+        "ENG"
+      ],
+      [
+        "32024R1781R(01)",
+        "EST"
+      ],
+      [
+        "32024R1781R(01)",
+        "FIN"
+      ],
+      [
+        "32024R1781R(01)",
+        "FRA"
+      ],
+      [
+        "32024R1781R(01)",
+        "GLE"
+      ],
+      [
+        "32024R1781R(01)",
+        "HRV"
+      ],
+      [
+        "32024R1781R(01)",
+        "HUN"
+      ],
+      [
+        "32024R1781R(01)",
+        "ITA"
+      ],
+      [
+        "32024R1781R(01)",
+        "LAV"
+      ],
+      [
+        "32024R1781R(01)",
+        "LIT"
+      ],
+      [
+        "32024R1781R(01)",
+        "MLT"
+      ],
+      [
+        "32024R1781R(01)",
+        "NLD"
+      ],
+      [
+        "32024R1781R(01)",
+        "POL"
+      ],
+      [
+        "32024R1781R(01)",
+        "POR"
+      ],
+      [
+        "32024R1781R(01)",
+        "RON"
+      ],
+      [
+        "32024R1781R(01)",
+        "SLK"
+      ],
+      [
+        "32024R1781R(01)",
+        "SLV"
+      ],
+      [
+        "32024R1781R(01)",
+        "SPA"
+      ],
+      [
+        "32024R1781R(01)",
+        "SWE"
+      ],
+      [
+        "32024R1781R(02)",
+        "BUL"
+      ],
+      [
+        "32024R1781R(02)",
+        "CES"
+      ],
+      [
+        "32024R1781R(02)",
+        "DAN"
+      ],
+      [
+        "32024R1781R(02)",
+        "DEU"
+      ],
+      [
+        "32024R1781R(02)",
+        "ELL"
+      ],
+      [
+        "32024R1781R(02)",
+        "ENG"
+      ],
+      [
+        "32024R1781R(02)",
+        "EST"
+      ],
+      [
+        "32024R1781R(02)",
+        "FIN"
+      ],
+      [
+        "32024R1781R(02)",
+        "FRA"
+      ],
+      [
+        "32024R1781R(02)",
+        "GLE"
+      ],
+      [
+        "32024R1781R(02)",
+        "HRV"
+      ],
+      [
+        "32024R1781R(02)",
+        "HUN"
+      ],
+      [
+        "32024R1781R(02)",
+        "ITA"
+      ],
+      [
+        "32024R1781R(02)",
+        "LAV"
+      ],
+      [
+        "32024R1781R(02)",
+        "LIT"
+      ],
+      [
+        "32024R1781R(02)",
+        "MLT"
+      ],
+      [
+        "32024R1781R(02)",
+        "NLD"
+      ],
+      [
+        "32024R1781R(02)",
+        "POL"
+      ],
+      [
+        "32024R1781R(02)",
+        "POR"
+      ],
+      [
+        "32024R1781R(02)",
+        "RON"
+      ],
+      [
+        "32024R1781R(02)",
+        "SLK"
+      ],
+      [
+        "32024R1781R(02)",
+        "SLV"
+      ],
+      [
+        "32024R1781R(02)",
+        "SPA"
+      ],
+      [
+        "32024R1781R(02)",
+        "SWE"
+      ],
+      [
+        "32024R1781R(03)",
+        "DEU"
+      ],
+      [
+        "32024R1781R(04)",
+        "CES"
+      ],
+      [
+        "32024R1781R(05)",
+        "DAN"
+      ],
+      [
+        "32024R1781R(05)",
+        "ITA"
+      ]
+    ],
+    "expected_row_count": 52
+  },
+  "based_on_or_completes_32024R1781": {
+    "sparql": "PREFIX cdm: <http://publications.europa.eu/ontology/cdm#> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> SELECT DISTINCT ?celex ?rel WHERE { ?w cdm:resource_legal_id_celex \"32024R1781\"^^xsd:string . { ?a cdm:resource_legal_based_on_resource_legal ?w . BIND(\"based_on\" AS ?rel) } UNION { ?a cdm:resource_legal_completes_resource_legal ?w . BIND(\"completes\" AS ?rel) } ?a cdm:resource_legal_id_celex ?celex } ORDER BY ?celex ?rel LIMIT 200",
+    "http_status": [
+      200,
+      200
+    ],
+    "stable_across_2_runs": true,
+    "expected_rows": [
+      [
+        "32024D2779",
+        "based_on"
+      ],
+      [
+        "32026R0002",
+        "based_on"
+      ],
+      [
+        "32026R0296",
+        "based_on"
+      ],
+      [
+        "32026R0296",
+        "completes"
+      ],
+      [
+        "32026R1778",
+        "based_on"
+      ],
+      [
+        "52025DC0187",
+        "based_on"
+      ],
+      [
+        "52025IP0242",
+        "based_on"
+      ],
+      [
+        "52025SC0112",
+        "based_on"
+      ]
+    ],
+    "expected_row_count": 8
+  },
+  "proposes_to_amend_32024R1781": {
+    "sparql": "PREFIX cdm: <http://publications.europa.eu/ontology/cdm#> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> SELECT DISTINCT ?celex WHERE { ?a cdm:resource_legal_proposes_to_amend_resource_legal ?w . ?w cdm:resource_legal_id_celex \"32024R1781\"^^xsd:string . ?a cdm:resource_legal_id_celex ?celex } ORDER BY ?celex LIMIT 100",
+    "http_status": [
+      200,
+      200
+    ],
+    "stable_across_2_runs": true,
+    "expected_rows": [
+      [
+        "52025PC0504"
+      ],
+      [
+        "52026PC0590"
+      ],
+      [
+        "52026PC1184"
+      ]
+    ],
+    "expected_row_count": 3
+  },
+  "repeals_32024R1781": {
+    "sparql": "PREFIX cdm: <http://publications.europa.eu/ontology/cdm#> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> SELECT DISTINCT ?celex WHERE { ?w cdm:resource_legal_id_celex \"32024R1781\"^^xsd:string . ?w cdm:resource_legal_repeals_resource_legal ?a . ?a cdm:resource_legal_id_celex ?celex } ORDER BY ?celex LIMIT 20",
+    "http_status": [
+      200,
+      200
+    ],
+    "stable_across_2_runs": true,
+    "expected_rows": [
+      [
+        "32009L0125"
+      ]
+    ],
+    "expected_row_count": 1
+  },
+  "base_metadata_32026R0002": {
+    "sparql": "PREFIX cdm: <http://publications.europa.eu/ontology/cdm#> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> SELECT DISTINCT ?celex ?date ?eif ?eli WHERE { ?w cdm:resource_legal_id_celex \"32026R0002\"^^xsd:string . BIND(\"32026R0002\" AS ?celex) OPTIONAL { ?w cdm:work_date_document ?date } OPTIONAL { ?w cdm:resource_legal_date_entry-into-force ?eif } OPTIONAL { ?w cdm:resource_legal_eli ?eli } } ORDER BY ?eif LIMIT 5",
+    "http_status": [
+      200,
+      200
+    ],
+    "stable_across_2_runs": true,
+    "expected_rows": [
+      [
+        "32026R0002",
+        "2026-02-09",
+        "2026-03-02",
+        "http://data.europa.eu/eli/reg_impl/2026/2/oj"
+      ],
+      [
+        "32026R0002",
+        "2026-02-09",
+        "2027-03-02",
+        "http://data.europa.eu/eli/reg_impl/2026/2/oj"
+      ]
+    ],
+    "expected_row_count": 2
+  },
+  "base_metadata_32026R0296": {
+    "sparql": "PREFIX cdm: <http://publications.europa.eu/ontology/cdm#> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> SELECT DISTINCT ?celex ?date ?eif ?eli WHERE { ?w cdm:resource_legal_id_celex \"32026R0296\"^^xsd:string . BIND(\"32026R0296\" AS ?celex) OPTIONAL { ?w cdm:work_date_document ?date } OPTIONAL { ?w cdm:resource_legal_date_entry-into-force ?eif } OPTIONAL { ?w cdm:resource_legal_eli ?eli } } ORDER BY ?eif LIMIT 5",
+    "http_status": [
+      200,
+      200
+    ],
+    "stable_across_2_runs": true,
+    "expected_rows": [
+      [
+        "32026R0296",
+        "2026-02-09",
+        "2026-05-12",
+        "http://data.europa.eu/eli/reg_del/2026/296/oj"
+      ],
+      [
+        "32026R0296",
+        "2026-02-09",
+        "2026-07-19",
+        "http://data.europa.eu/eli/reg_del/2026/296/oj"
+      ]
+    ],
+    "expected_row_count": 2
+  },
+  "base_metadata_32026R1778": {
+    "sparql": "PREFIX cdm: <http://publications.europa.eu/ontology/cdm#> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> SELECT DISTINCT ?celex ?date ?eif ?eli WHERE { ?w cdm:resource_legal_id_celex \"32026R1778\"^^xsd:string . BIND(\"32026R1778\" AS ?celex) OPTIONAL { ?w cdm:work_date_document ?date } OPTIONAL { ?w cdm:resource_legal_date_entry-into-force ?eif } OPTIONAL { ?w cdm:resource_legal_eli ?eli } } ORDER BY ?eif LIMIT 5",
+    "http_status": [
+      200,
+      200
+    ],
+    "stable_across_2_runs": true,
+    "expected_rows": [
+      [
+        "32026R1778",
+        "2026-07-16",
+        "2026-08-06",
+        "http://data.europa.eu/eli/reg_impl/2026/1778/oj"
+      ]
+    ],
+    "expected_row_count": 1
+  },
+  "base_metadata_32026D1736": {
+    "sparql": "PREFIX cdm: <http://publications.europa.eu/ontology/cdm#> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> SELECT DISTINCT ?celex ?date ?eif ?eli WHERE { ?w cdm:resource_legal_id_celex \"32026D1736\"^^xsd:string . BIND(\"32026D1736\" AS ?celex) OPTIONAL { ?w cdm:work_date_document ?date } OPTIONAL { ?w cdm:resource_legal_date_entry-into-force ?eif } OPTIONAL { ?w cdm:resource_legal_eli ?eli } } ORDER BY ?eif LIMIT 5",
+    "http_status": [
+      200,
+      200
+    ],
+    "stable_across_2_runs": true,
+    "expected_rows": [
+      [
+        "32026D1736",
+        "2026-07-14",
+        "2026-07-15",
+        "http://data.europa.eu/eli/dec_impl/2026/1736/oj"
+      ]
+    ],
+    "expected_row_count": 1
+  },
+  "base_metadata_32024D2779": {
+    "sparql": "PREFIX cdm: <http://publications.europa.eu/ontology/cdm#> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> SELECT DISTINCT ?celex ?date ?eif ?eli WHERE { ?w cdm:resource_legal_id_celex \"32024D2779\"^^xsd:string . BIND(\"32024D2779\" AS ?celex) OPTIONAL { ?w cdm:work_date_document ?date } OPTIONAL { ?w cdm:resource_legal_date_entry-into-force ?eif } OPTIONAL { ?w cdm:resource_legal_eli ?eli } } ORDER BY ?eif LIMIT 5",
+    "http_status": [
+      200,
+      200
+    ],
+    "stable_across_2_runs": true,
+    "expected_rows": [
+      [
+        "32024D2779",
+        "2024-10-24",
+        "2024-11-18",
+        "http://data.europa.eu/eli/dec/2024/2779/oj"
+      ]
+    ],
+    "expected_row_count": 1
+  },
+  "corrected_by_with_languages_32026R0002": {
+    "sparql": "PREFIX cdm: <http://publications.europa.eu/ontology/cdm#> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> SELECT DISTINCT ?celex ?lang WHERE { ?c cdm:resource_legal_corrects_resource_legal ?w . ?w cdm:resource_legal_id_celex \"32026R0002\"^^xsd:string . ?c cdm:resource_legal_id_celex ?celex . OPTIONAL { ?e cdm:expression_belongs_to_work ?c . ?e cdm:expression_uses_language ?l . BIND(STRAFTER(STR(?l), \"/language/\") AS ?lang) } } ORDER BY ?celex ?lang LIMIT 100",
+    "http_status": [
+      200,
+      200
+    ],
+    "stable_across_2_runs": true,
+    "expected_rows": [
+      [
+        "32026R0002R(01)",
+        "DEU"
+      ]
+    ],
+    "expected_row_count": 1
+  },
+  "corrected_by_with_languages_32026R0296": {
+    "sparql": "PREFIX cdm: <http://publications.europa.eu/ontology/cdm#> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> SELECT DISTINCT ?celex ?lang WHERE { ?c cdm:resource_legal_corrects_resource_legal ?w . ?w cdm:resource_legal_id_celex \"32026R0296\"^^xsd:string . ?c cdm:resource_legal_id_celex ?celex . OPTIONAL { ?e cdm:expression_belongs_to_work ?c . ?e cdm:expression_uses_language ?l . BIND(STRAFTER(STR(?l), \"/language/\") AS ?lang) } } ORDER BY ?celex ?lang LIMIT 100",
+    "http_status": [
+      200,
+      200
+    ],
+    "stable_across_2_runs": true,
+    "expected_rows": [
+      [
+        "32026R0296R(01)",
+        "DEU"
+      ]
+    ],
+    "expected_row_count": 1
+  }
+}

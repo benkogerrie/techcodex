@@ -13,6 +13,7 @@ import { BATTERY_CONSOLIDATION_ID, BATTERY_SLUG } from "../data/battery/meta";
 import { COUNTS as BATTERY_COUNTS } from "../data/battery/source";
 import { NIS2_CONSOLIDATION_ID, NIS2_SLUG } from "../data/nis2/meta";
 import { COUNTS as NIS2_COUNTS } from "../data/nis2/source";
+import { ESPR_CONSOLIDATION_ID, ESPR_COUNTS, ESPR_SLUG } from "../data/espr/meta";
 import naceManifest from "../data/nace/generated/manifest.json";
 import { NACE_SLUG } from "../data/nace/meta";
 import reachManifest from "../data/reach/generated/manifest.json";
@@ -317,6 +318,29 @@ export function moduleToJson(mod: ModuleDoc) {
               article21Measures: NIS2_COUNTS.article_21_minimum_measures,
               implementingRegulation: "32024R2690",
               amendingActs: NIS2_COUNTS.amending_acts_to_32022L2555,
+            },
+          }
+        : {}),
+      ...(mod.slug === ESPR_SLUG
+        ? {
+            consolidationId: ESPR_CONSOLIDATION_ID,
+            espr: {
+              articles: ESPR_COUNTS.articles,
+              chapters: ESPR_COUNTS.chapters,
+              annexes: ESPR_COUNTS.annexes,
+              timelineEntries: ESPR_COUNTS.timeline_entries,
+              relativeDeadlines: ESPR_COUNTS.relative_deadlines,
+              definitions: ESPR_COUNTS.article_2_definitions,
+              productAspects: ESPR_COUNTS.product_aspects_art_5_1,
+              annexIParameters: ESPR_COUNTS.annex_I_product_parameters,
+              annexIiiDataElements: ESPR_COUNTS.annex_III_dpp_data_elements,
+              annexViiCnEntries: ESPR_COUNTS.annex_VII_cn_entries,
+              annexViiGroups: ESPR_COUNTS.annex_VII_groups,
+              dppHarmonisedStandards: ESPR_COUNTS.dpp_harmonised_standards,
+              dppRegistry: "32026R1778",
+              dppStandardsDecision: "32026D1736",
+              workingPlan: "52025DC0187",
+              amendingActs: ESPR_COUNTS.amending_acts,
             },
           }
         : {}),
