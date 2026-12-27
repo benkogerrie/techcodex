@@ -1,6 +1,8 @@
 import type { APIRoute } from "astro";
-import { SITE } from "../data/site";
 import { allModules, liveModules } from "../data/catalog";
+import { MACHINERY_ARTICLES, articleUrls } from "../data/machinery/deepdive";
+import { MACHINERY_SLUG } from "../data/machinery/meta";
+import { SITE } from "../data/site";
 import { textResponse } from "../lib/markdown";
 
 export const GET: APIRoute = () => {
@@ -18,7 +20,7 @@ export const GET: APIRoute = () => {
     "",
     `Public read-only MCP at ${SITE.url}/mcp (Streamable HTTP / JSON-RPC 2.0, no auth).`,
     `Discovery: ${SITE.url}/.well-known/mcp.json`,
-    "Tools: list_modules, get_module, get_section, search_codex.",
+    "Tools: list_modules, get_module, get_section, search_codex, get_article, get_definition.",
     `Example: curl -s ${SITE.url}/mcp -H 'Content-Type: application/json' -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'`,
     "",
   ];
@@ -46,6 +48,15 @@ export const GET: APIRoute = () => {
         lines.push(`Items: ${s.items.length} structured records in the JSON.`);
       }
       lines.push("");
+      if (m.slug === MACHINERY_SLUG && s.slug === "articles") {
+        lines.push("### Per-article routes");
+        lines.push("");
+        for (const a of MACHINERY_ARTICLES) {
+          const urls = articleUrls(a.article_number);
+          lines.push(`- ${a.article} — ${a.title}: ${urls.canonical} · ${urls.md} · ${urls.json}`);
+        }
+        lines.push("");
+      }
     }
   }
 

@@ -1,8 +1,18 @@
 import { liveModules } from "../../data/catalog";
+import {
+  CONSOLIDATION_ID,
+  MACHINERY_ANNEX_I,
+  MACHINERY_ARTICLES,
+  MACHINERY_DEFINITIONS,
+  articleUrls,
+  definitionUrls,
+  machinerySourceRef,
+} from "../../data/machinery/deepdive";
+import { MACHINERY_SLUG } from "../../data/machinery/meta";
 import { SITE } from "../../data/site";
 import type { Block, CatalogItem, ModuleDoc, SectionDoc } from "../types";
 
-export type SearchKind = "module" | "section" | "definition" | "annex" | "item";
+export type SearchKind = "module" | "section" | "definition" | "annex" | "item" | "article";
 
 export type SearchHit = {
   kind: SearchKind;
@@ -31,6 +41,7 @@ type IndexedRecord = {
   module: ModuleDoc;
   section: SectionDoc | null;
   item: CatalogItem | null;
+  loc?: { html: string; md: string; json: string };
 };
 
 const TOKEN_RE = /[^a-z0-9]+/g;
@@ -73,7 +84,12 @@ function itemKind(section: SectionDoc): SearchKind {
   return "item";
 }
 
-function urls(mod: ModuleDoc, section?: SectionDoc): { html: string; md: string; json: string } {
+function urls(
+  mod: ModuleDoc,
+  section?: SectionDoc,
+  extra?: { html: string; md: string; json: string },
+): { html: string; md: string; json: string } {
+  if (extra) return extra;
   const path = section
     ? `/modules/${mod.slug}/${section.slug}`
     : `/modules/${mod.slug}`;
@@ -145,6 +161,7 @@ function buildIndex(): IndexedRecord[] {
       );
       for (const block of section.blocks) {
         if (block.type !== "deflist") continue;
+        if (section.slug === "definitions") continue;
         for (const def of block.items) {
           out.push(
             record({
@@ -161,20 +178,93 @@ function buildIndex(): IndexedRecord[] {
           );
         }
       }
-      for (const item of section.items ?? []) {
+      if (section.slug !== "articles" && section.slug !== "definitions") {
+        for (const item of section.items ?? []) {
+          const loc =
+            item.html && item.md && item.json
+              ? { html: item.html, md: item.md, json: item.json }
+              : undefined;
+          out.push(
+            record({
+              kind: itemKind(section),
+              id: item.id,
+              slug: item.id,
+              title: item.title,
+              citation: item.citation,
+              text: item.text,
+              module: mod,
+              section,
+              item,
+              loc,
+            }),
+          );
+        }
+      }
+    }
+    if (mod.slug === MACHINERY_SLUG) {
+      const articlesSection = mod.sections.find((s) => s.slug === "articles") ?? null;
+      const annexSection = mod.sections.find((s) => s.slug === "annex-i") ?? null;
+      for (const a of MACHINERY_ARTICLES) {
         out.push(
           record({
-            kind: itemKind(section),
-            id: item.id,
-            slug: item.id,
-            title: item.title,
-            citation: item.citation,
-            text: item.text,
+            kind: "article",
+            id: `article-${a.article_number}`,
+            slug: `article-${a.article_number}`,
+            title: `${a.article} — ${a.title}`,
+            citation: a.article,
+            text: [
+              a.article,
+              a.title,
+              a.chapter,
+              a.chapter_title,
+              a.core_obligation_or_scope,
+              a.verbatim_text,
+              a.exemptions_or_carve_outs,
+            ].join("\n"),
             module: mod,
-            section,
-            item,
+            section: articlesSection,
+            item: null,
+            loc: articleUrls(a.article_number),
           }),
         );
+      }
+      for (const d of MACHINERY_DEFINITIONS) {
+        const loc = definitionUrls(d);
+        const definitionsSection = mod.sections.find((s) => s.slug === "definitions") ?? null;
+        out.push(
+          record({
+            kind: "definition",
+            id: `art-3-${d.number}`,
+            slug: `art-3-${d.number}`,
+            title: d.term,
+            citation: `Article 3, point ${d.label}`,
+            text: d.verbatim_text,
+            module: mod,
+            section: definitionsSection,
+            item: null,
+            loc: { html: loc.html, md: loc.md, json: loc.json },
+          }),
+        );
+      }
+      for (const part of MACHINERY_ANNEX_I.parts) {
+        const letter = part.part.replace(/^PART\s+/i, "");
+        for (const it of part.items) {
+          for (const sub of it.subitems) {
+            out.push(
+              record({
+                kind: "annex",
+                id: `annex-i-${letter.toLowerCase()}-${sub.number.replace(/\./g, "-")}`,
+                slug: sub.number,
+                title: sub.text,
+                citation: `Annex I, Part ${letter}, point ${sub.number}`,
+                text: sub.full_text,
+                module: mod,
+                section: annexSection,
+                item: null,
+              }),
+            );
+          }
+        }
       }
     }
   }
@@ -266,9 +356,13 @@ function snippet(text: string, tokens: string[], queryLower: string): string {
 
 function hit(rec: IndexedRecord, score: number, tokens: string[], queryLower: string): SearchHit {
   const section = rec.section;
-  const loc = urls(rec.module, section ?? undefined);
-  const consolidationId = section?.source.celex ?? rec.module.officialSource?.celex ?? null;
-  const officialSource = section?.source ?? rec.module.officialSource;
+  const loc = urls(rec.module, section ?? undefined, rec.loc);
+  const machinerySource = rec.module.slug === MACHINERY_SLUG ? machinerySourceRef() : null;
+  const consolidationId =
+    rec.module.slug === MACHINERY_SLUG
+      ? CONSOLIDATION_ID
+      : section?.source.celex ?? rec.module.officialSource?.celex ?? null;
+  const officialSource = machinerySource ?? section?.source ?? rec.module.officialSource;
   return {
     kind: rec.kind,
     score,

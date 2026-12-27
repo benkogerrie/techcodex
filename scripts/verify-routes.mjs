@@ -43,6 +43,8 @@ const HEADER_PROBE_PATHS = [
   "/modules/sample.json",
   "/modules/sample/section.md",
   "/modules/sample/section.json",
+  "/modules/sample/articles/article-1.md",
+  "/modules/sample/articles/article-1.json",
 ];
 
 function fail(msg, extra) {
@@ -327,8 +329,24 @@ async function main() {
     }
   }
 
+  const machinerySlug = "eu-machinery-regulation-2023-1230";
+  const articlesJsonPath = `/modules/${machinerySlug}/articles.json`;
+  const definitionsJsonPath = `/modules/${machinerySlug}/definitions.json`;
+  const annexJsonPath = `/modules/${machinerySlug}/annex-i.json`;
+  const timelineJsonPath = `/modules/${machinerySlug}/timeline.json`;
+
+  const extraJsonChecks = [
+    articlesJsonPath,
+    definitionsJsonPath,
+    annexJsonPath,
+    timelineJsonPath,
+  ];
+  for (const extra of extraJsonChecks) {
+    if (!paths.includes(extra)) paths.push(extra);
+  }
+
   const unique = [...new Set(paths)];
-  console.log(`Checking ${unique.length} routes on ${BASE}`);
+  console.log(`Checking ${unique.length} catalogued routes on ${BASE}`);
 
   for (const path of unique) {
     const r = path === "/catalog.json" ? catalogRes : await get(path);
@@ -367,7 +385,7 @@ async function main() {
           }));
         }
         const tools = Array.isArray(doc.tools) ? doc.tools : [];
-        for (const name of ["list_modules", "get_module", "get_section", "search_codex"]) {
+        for (const name of ["list_modules", "get_module", "get_section", "search_codex", "get_article", "get_definition"]) {
           if (!tools.includes(name)) fail(`/.well-known/mcp.json missing tool ${name}`);
         }
       } catch {
@@ -378,13 +396,120 @@ async function main() {
     console.log("OK", r.status, path, shown);
   }
 
+  async function jsonAt(path) {
+    const r = await get(path);
+    if (r.status !== 200) {
+      fail(`${path} → ${r.status}`);
+      return null;
+    }
+    assertSingleContentType(path, r.contentTypes);
+    try {
+      return JSON.parse(r.body);
+    } catch {
+      fail(`${path} invalid JSON`);
+      return null;
+    }
+  }
+
+  const articlesDoc = await jsonAt(articlesJsonPath);
+  const articleItems = articlesDoc?.items ?? [];
+  expectCount("articles.json items", articleItems.length, 59);
+  const articleNumbers = articleItems.map((it) => String(it.id || "").replace(/^article-/, ""));
+  for (const n of ["1", "3", "25a", "25e", "54"]) {
+    if (!articleNumbers.includes(n)) fail(`articles.json missing article-${n}`);
+  }
+
+  const articlePaths = [];
+  for (const it of articleItems) {
+    for (const key of ["html", "md", "json", "href"]) {
+      const value = it[key];
+      if (typeof value === "string" && value) {
+        try {
+          articlePaths.push(new URL(value, BASE).pathname);
+        } catch {
+          articlePaths.push(value);
+        }
+      }
+    }
+  }
+  const uniqueArticles = [...new Set(articlePaths)];
+  console.log(`Checking ${uniqueArticles.length} per-article routes`);
+  for (const path of uniqueArticles) {
+    const r = await get(path);
+    if (r.status !== 200) {
+      fail(`${path} → ${r.status}`);
+      continue;
+    }
+    const okType = assertSingleContentType(path, r.contentTypes);
+    if (path.endsWith(".json")) {
+      try {
+        JSON.parse(r.body);
+      } catch {
+        fail(`${path} invalid JSON`);
+      }
+    }
+    if (path.endsWith(".md") && !r.body.startsWith("#")) {
+      fail(`${path} does not look like Markdown`);
+    }
+    const shown = okType ? mediaTypesIn(r.contentTypes[0])[0] : "invalid-content-type";
+    console.log("OK", r.status, path, shown);
+  }
+
+  for (const n of ["1", "3", "25a", "54"]) {
+    const sample = await jsonAt(`/modules/${machinerySlug}/articles/article-${n}.json`);
+    const art = sample?.article;
+    if (!art) {
+      fail(`article-${n}.json missing article object`);
+      continue;
+    }
+    if (art.article_number !== n) fail(`article-${n}.json article_number ${art.article_number}`);
+    if (!art.verbatim_text || typeof art.verbatim_text !== "string") {
+      fail(`article-${n}.json missing verbatim_text`);
+    }
+    if (art.consolidationId !== "02023R1230-20260727" && sample.consolidationId !== "02023R1230-20260727") {
+      fail(`article-${n}.json missing consolidation ID`);
+    }
+    if (!String(art.officialSource?.url || sample.officialSource?.url || "").includes("02023R1230-20260727")) {
+      fail(`article-${n}.json missing EUR-Lex URL`);
+    }
+  }
+
+  const definitionsDoc = await jsonAt(definitionsJsonPath);
+  expectCount("definitions.json items", definitionsDoc?.items?.length, 38);
+  const defIds = new Set((definitionsDoc?.items ?? []).map((it) => it.id));
+  for (const id of ["art-3-1", "art-3-37", "art-3-38"]) {
+    if (!defIds.has(id)) fail(`definitions.json missing ${id}`);
+  }
+
+  const annexDoc = await jsonAt(annexJsonPath);
+  const annexItems = annexDoc?.items ?? [];
+  const partA = annexItems.filter((it) => it.part === "A" || String(it.id).includes("-a-"));
+  const partB = annexItems.filter((it) => it.part === "B" || String(it.id).includes("-b-"));
+  expectCount("annex-i Part A items", partA.length, 6);
+  expectCount("annex-i Part B items", partB.length, 19);
+
+  const timelineDoc = await jsonAt(timelineJsonPath);
+  const dateItems = timelineDoc?.items ?? [];
+  if (dateItems.length < 5) fail("timeline.json missing Article 54 date items", dateItems.length);
+  const dateText = JSON.stringify(timelineDoc);
+  for (const d of ["20 January 2027", "20 January 2024", "20 October 2026", "19 July 2023", "20 July 2024"]) {
+    if (!dateText.includes(d)) fail(`timeline.json missing Article 54 date ${d}`);
+  }
+
   await checkJsonNotFoundPages();
 
   if (process.exitCode) {
     console.error("Verification failed.");
     process.exit(process.exitCode);
   }
-  console.log("All routes returned HTTP 200 with a single accurate Content-Type.");
+  console.log(
+    `All routes returned HTTP 200 with a single accurate Content-Type (${unique.length} catalogued + ${uniqueArticles.length} per-article).`,
+  );
+}
+
+function expectCount(label, actual, expected) {
+  if (actual !== expected) fail(`${label}: expected ${expected}, got ${actual}`);
+  else console.log("OK", label, actual);
 }
 
 function looksLikeHtml(body) {

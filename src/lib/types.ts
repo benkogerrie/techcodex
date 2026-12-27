@@ -38,6 +38,10 @@ export type CatalogItem = {
   title: string;
   text: string;
   part?: string;
+  href?: string;
+  html?: string;
+  md?: string;
+  json?: string;
 };
 
 export type SectionDoc = {

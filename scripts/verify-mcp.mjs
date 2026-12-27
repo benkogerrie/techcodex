@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Verify the TechCodex MCP server: JSON-RPC lifecycle, all four tools, error cases.
+ * Verify the TechCodex MCP server: JSON-RPC lifecycle, tools, error cases.
  * Bundles the Pages Function handler (no Node fs) and exercises it in-process
  * plus over HTTP. Pass a base URL to also hit a live/preview host:
  *   node scripts/verify-mcp.mjs [baseUrl]
@@ -99,7 +99,7 @@ async function runSuite(call, label) {
   const names = tools.map((t) => t.name).sort();
   expect(listed.status === 200, `${label} tools/list HTTP 200`);
   expect(
-    names.join(",") === "get_module,get_section,list_modules,search_codex",
+    names.join(",") === "get_article,get_definition,get_module,get_section,list_modules,search_codex",
     `${label} tools/list names`,
     names,
   );
@@ -168,7 +168,9 @@ async function runSuite(call, label) {
   }));
   const gotData = toolPayload(got.json?.result);
   expect(gotData?.module?.title?.includes("2023/1230"), `${label} get_module title`);
-  expect(Array.isArray(gotData?.module?.sections) && gotData.module.sections.length >= 8, `${label} get_module sections`);
+  expect(Array.isArray(gotData?.module?.sections) && gotData.module.sections.length >= 9, `${label} get_module sections`);
+  expect(gotData?.module?.sections?.some((s) => s.slug === "articles"), `${label} get_module has articles section`);
+  expect(Array.isArray(gotData?.module?.articles) && gotData.module.articles.length === 59, `${label} get_module 59 articles`);
   expect(gotData?.module?.consolidationId === "02023R1230-20260727", `${label} get_module consolidationId`);
   console.log("get_module:", JSON.stringify({
     id: gotData?.module?.id,
@@ -201,7 +203,7 @@ async function runSuite(call, label) {
     `${label} get_section official source`,
   );
   expect(sectionData?.section?.canonical?.includes("/definitions"), `${label} get_section canonical`);
-  expect(Array.isArray(sectionData?.items) && sectionData.items.length > 0, `${label} get_section items`);
+  expect(Array.isArray(sectionData?.items) && sectionData.items.length === 38, `${label} get_section 38 definitions`);
   console.log("get_section:", JSON.stringify({
     title: sectionData?.section?.title,
     citations: sectionData?.section?.citations,
@@ -247,6 +249,78 @@ async function runSuite(call, label) {
   const defHit = defData?.hits?.find((h) => /substantial modification/i.test(h.title) || /substantial modification/i.test(h.snippet));
   expect(Boolean(defHit), `${label} search_codex finds substantial modification`);
 
+  const artSearch = await call(rpc("tools/call", {
+    name: "search_codex",
+    arguments: { query: "25a", limit: 10 },
+  }));
+  const artSearchData = toolPayload(artSearch.json?.result);
+  const art25aHit = artSearchData?.hits?.find((h) => h.kind === "article" && /25a/i.test(h.title + h.citation + (h.html || "")));
+  expect(Boolean(art25aHit), `${label} search_codex finds Article 25a`, artSearchData?.hits?.slice(0, 3));
+  expect(art25aHit?.html?.includes("/articles/article-25a"), `${label} search_codex Article 25a URL`);
+  expect(art25aHit?.consolidationId === "02023R1230-20260727", `${label} search_codex article consolidationId`);
+
+  const crisisSearch = await call(rpc("tools/call", {
+    name: "search_codex",
+    arguments: { query: "crisis-relevant goods", limit: 8 },
+  }));
+  const crisisData = toolPayload(crisisSearch.json?.result);
+  const crisisHit = crisisData?.hits?.find((h) => h.kind === "definition" && /crisis-relevant/i.test(h.title));
+  expect(Boolean(crisisHit), `${label} search_codex finds crisis-relevant goods`);
+
+  const article3 = await call(rpc("tools/call", {
+    name: "get_article",
+    arguments: { module: "eu-machinery-regulation-2023-1230", article: "3" },
+  }));
+  const article3Data = toolPayload(article3.json?.result);
+  expect(!article3.json?.result?.isError, `${label} get_article 3 not isError`);
+  expect(article3Data?.article?.article_number === "3", `${label} get_article 3 number`);
+  expect(typeof article3Data?.article?.verbatim_text === "string" && article3Data.article.verbatim_text.includes("machinery"), `${label} get_article 3 verbatim`);
+  expect(article3Data?.consolidationId === "02023R1230-20260727" || article3Data?.article?.consolidationId === "02023R1230-20260727", `${label} get_article 3 consolidationId`);
+  expect(String(article3Data?.officialSource?.url || article3Data?.article?.officialSource?.url || "").includes("02023R1230-20260727"), `${label} get_article 3 EUR-Lex`);
+  expect(article3Data?.html?.includes("/articles/article-3") || article3Data?.article?.html?.includes("/articles/article-3"), `${label} get_article 3 canonical URL`);
+
+  const article25a = await call(rpc("tools/call", {
+    name: "get_article",
+    arguments: { module: "eu-machinery-regulation-2023-1230", article: "25a" },
+  }));
+  const article25aData = toolPayload(article25a.json?.result);
+  expect(article25aData?.article?.article_number === "25a", `${label} get_article 25a`);
+  expect(article25aData?.article?.inserted_by === "M1" || /M1/.test(JSON.stringify(article25aData?.article ?? {})), `${label} get_article 25a inserted_by`);
+
+  const article54 = await call(rpc("tools/call", {
+    name: "get_article",
+    arguments: { module: "eu-machinery-regulation-2023-1230", article: "54" },
+  }));
+  const article54Data = toolPayload(article54.json?.result);
+  expect(article54Data?.article?.article_number === "54", `${label} get_article 54`);
+  expect(String(article54Data?.article?.verbatim_text || "").includes("20 January 2027"), `${label} get_article 54 date`);
+
+  const def1 = await call(rpc("tools/call", {
+    name: "get_definition",
+    arguments: { module: "eu-machinery-regulation-2023-1230", definition: "1" },
+  }));
+  const def1Data = toolPayload(def1.json?.result);
+  expect(!def1.json?.result?.isError, `${label} get_definition 1 not isError`);
+  expect(def1Data?.definition?.term === "machinery", `${label} get_definition 1 term`);
+  expect(typeof def1Data?.definition?.verbatim === "string" && def1Data.definition.verbatim.includes("drive system"), `${label} get_definition 1 verbatim`);
+  expect(def1Data?.consolidationId === "02023R1230-20260727", `${label} get_definition 1 consolidationId`);
+  expect(String(def1Data?.officialSource?.url || "").includes("02023R1230-20260727"), `${label} get_definition 1 EUR-Lex`);
+  expect(def1Data?.canonical?.includes("/definitions"), `${label} get_definition 1 URL`);
+
+  const defTerm = await call(rpc("tools/call", {
+    name: "get_definition",
+    arguments: { module: "eu-machinery-regulation-2023-1230", definition: "machinery" },
+  }));
+  expect(toolPayload(defTerm.json?.result)?.definition?.number === 1, `${label} get_definition by term`);
+
+  const defSlug = await call(rpc("tools/call", {
+    name: "get_definition",
+    arguments: { module: "eu-machinery-regulation-2023-1230", definition: "crisis-relevant-goods" },
+  }));
+  const defSlugData = toolPayload(defSlug.json?.result);
+  expect(defSlugData?.definition?.number === 37, `${label} get_definition by slug`);
+  expect(defSlugData?.definition?.inserted_by === "M1", `${label} get_definition 37 M1`);
+
   const badJson = await call("{not-json");
   expect(badJson.json?.error?.code === -32700, `${label} malformed JSON -32700`, badJson.json?.error);
 
@@ -274,6 +348,24 @@ async function runSuite(call, label) {
     arguments: { module: "eu-machinery-regulation-2023-1230", section: "does-not-exist" },
   }));
   expect(unknownSection.json?.result?.isError === true, `${label} unknown section isError`);
+
+  const missingArticle = await call(rpc("tools/call", {
+    name: "get_article",
+    arguments: { module: "eu-machinery-regulation-2023-1230" },
+  }));
+  expect(missingArticle.json?.error?.code === -32602, `${label} missing article -32602`);
+
+  const unknownArticle = await call(rpc("tools/call", {
+    name: "get_article",
+    arguments: { module: "eu-machinery-regulation-2023-1230", article: "99z" },
+  }));
+  expect(unknownArticle.json?.result?.isError === true, `${label} unknown article isError`);
+
+  const unknownDef = await call(rpc("tools/call", {
+    name: "get_definition",
+    arguments: { module: "eu-machinery-regulation-2023-1230", definition: "not-a-term" },
+  }));
+  expect(unknownDef.json?.result?.isError === true, `${label} unknown definition isError`);
 }
 
 function looksLikeHtml(body) {
@@ -301,7 +393,7 @@ async function checkWellKnownAndJson404(base) {
   expect(wellJson?.auth === false, "well-known auth");
   const tools = wellJson?.tools ?? [];
   expect(
-    ["list_modules", "get_module", "get_section", "search_codex"].every((n) => tools.includes(n)),
+    ["list_modules", "get_module", "get_section", "search_codex", "get_article", "get_definition"].every((n) => tools.includes(n)),
     "well-known tools",
     tools,
   );
@@ -364,6 +456,7 @@ async function main() {
   expect(getJson.url === "https://techcodex.org/mcp", "GET discovery url");
   expect(getJson.wellKnown === "https://techcodex.org/.well-known/mcp.json", "GET discovery wellKnown");
   expect(Array.isArray(getJson.tools) && getJson.tools.includes("search_codex"), "GET discovery tools");
+  expect(getJson.tools.includes("get_article") && getJson.tools.includes("get_definition"), "GET discovery deep-dive tools");
 
   const opt = await handler(new Request("https://techcodex.org/mcp", { method: "OPTIONS" }));
   expect(opt.status === 204, "OPTIONS /mcp 204");

@@ -1,6 +1,7 @@
 import type { APIRoute } from "astro";
-import { SITE } from "../data/site";
 import { allModules, liveModules } from "../data/catalog";
+import { MACHINERY_ARTICLES, articleSitePath } from "../data/machinery/deepdive";
+import { SITE } from "../data/site";
 
 function url(loc: string, extra = "") {
   return `  <url>\n    <loc>${SITE.url}${loc}</loc>${extra}\n  </url>`;
@@ -30,6 +31,11 @@ export const GET: APIRoute = () => {
       paths.push(`/modules/${m.slug}/${s.slug}.md`);
       paths.push(`/modules/${m.slug}/${s.slug}.json`);
     }
+  }
+
+  for (const a of MACHINERY_ARTICLES) {
+    const path = articleSitePath(a.article_number);
+    paths.push(path, `${path}.md`, `${path}.json`);
   }
 
   const body = `<?xml version="1.0" encoding="UTF-8"?>

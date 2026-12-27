@@ -1,0 +1,129 @@
+---
+import Base from "../../../../layouts/Base.astro";
+import FormatLinks from "../../../../components/FormatLinks.astro";
+import SourceBox from "../../../../components/SourceBox.astro";
+import { findLiveModule } from "../../../../data/catalog";
+import {
+  MACHINERY_ARTICLES,
+  articleRouteSlug,
+  articleSitePath,
+  machinerySourceRef,
+} from "../../../../data/machinery/deepdive";
+import { MACHINERY_SLUG } from "../../../../data/machinery/meta";
+import type { DeepDiveArticle } from "../../../../data/machinery/deepdive";
+
+export function getStaticPaths() {
+  const mod = findLiveModule(MACHINERY_SLUG);
+  if (!mod) return [];
+  return MACHINERY_ARTICLES.map((article) => ({
+    params: { module: MACHINERY_SLUG, article: articleRouteSlug(article.article_number) },
+    props: { mod, article },
+  }));
+}
+
+interface Props {
+  mod: import("../../../../lib/types").ModuleDoc;
+  article: DeepDiveArticle;
+}
+
+const { mod, article } = Astro.props;
+const path = articleSitePath(article.article_number);
+const source = machinerySourceRef();
+const refs = article.cross_references;
+const showMarkers =
+  article.verbatim_text_with_consolidation_markers !== article.verbatim_text;
+---
+
+<Base
+  title={`${article.article} — ${article.title} — ${mod.shortTitle}`}
+  description={article.core_obligation_or_scope}
+  canonicalPath={path}
+>
+  <div class="wrap measure">
+    <p class="kicker">
+      <a href={`/modules/${mod.slug}`}>{mod.shortTitle}</a>
+      {" · "}
+      <a href={`/modules/${mod.slug}/articles`}>Articles</a>
+    </p>
+    <h1>{article.article} — {article.title}</h1>
+    <p class="lede">{article.chapter} — {article.chapter_title}</p>
+    <p class="meta-row">
+      <span class="badge live">Live</span>
+      <span>{article.article}</span>
+      {article.inserted_by ? <span>Inserted by {article.inserted_by}</span> : null}
+      {article.amendment_markers_in_text.map((m) => <span>{m}</span>)}
+    </p>
+    <FormatLinks html={path} md={`${path}.md`} json={`${path}.json`} />
+
+    <table>
+      <tbody>
+        <tr><th>Chapter</th><td>{article.chapter} — {article.chapter_title}</td></tr>
+        {article.inserted_by ? (
+          <tr><th>Inserted by</th><td>{article.inserted_by}</td></tr>
+        ) : null}
+        {article.amendment_markers_in_text.length ? (
+          <tr>
+            <th>Amendment markers</th>
+            <td>{article.amendment_markers_in_text.join(", ")}</td>
+          </tr>
+        ) : null}
+        {article.c1_corrected_dates_in_article.length ? (
+          <tr>
+            <th>C1-corrected dates</th>
+            <td>{article.c1_corrected_dates_in_article.join("; ")}</td>
+          </tr>
+        ) : null}
+      </tbody>
+    </table>
+
+    <h2 id="core-obligation">Core obligation / scope</h2>
+    <p>{article.core_obligation_or_scope}</p>
+
+    <h2 id="exemptions">Exemptions / carve-outs</h2>
+    <p>{article.exemptions_or_carve_outs}</p>
+
+    <h2 id="cross-references">Cross-references</h2>
+    <ul>
+      <li>Articles of this Regulation: {refs.articles_of_this_regulation.join("; ") || "none"}</li>
+      <li>Annexes: {refs.annexes.join("; ") || "none"}</li>
+      <li>Chapters: {refs.chapters.join("; ") || "none"}</li>
+      <li>External provisions / other EU acts: {refs.external_provisions_and_eu_acts.join("; ") || "none"}</li>
+    </ul>
+
+    <h2 id="dates">Dates mentioned in article</h2>
+    {
+      article.dates_mentioned_in_article.length ? (
+        <ul>
+          {article.dates_mentioned_in_article.map((d) => <li>{d}</li>)}
+        </ul>
+      ) : (
+        <p>None.</p>
+      )
+    }
+    <p>{article.transition_application_review_dates}</p>
+
+    <h2 id="verbatim">Verbatim text</h2>
+    <blockquote class="excerpt">
+      <div set:text={article.verbatim_text} />
+      <footer>{article.article} · {source.celex}</footer>
+    </blockquote>
+
+    {
+      showMarkers ? (
+        <>
+          <h2 id="consolidation-markers">Verbatim text with consolidation markers</h2>
+          <blockquote class="excerpt">
+            <div set:text={article.verbatim_text_with_consolidation_markers} />
+            <footer>{article.article} · {source.celex}</footer>
+          </blockquote>
+        </>
+      ) : null
+    }
+
+    <SourceBox
+      source={source}
+      citations={[article.article]}
+      lastVerified={mod.lastVerified}
+    />
+  </div>
+</Base>

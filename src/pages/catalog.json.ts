@@ -29,7 +29,14 @@ export const GET: APIRoute = () => {
       transport: "streamable-http",
       protocol: "JSON-RPC 2.0",
       auth: false,
-      tools: ["list_modules", "get_module", "get_section", "search_codex"],
+      tools: [
+        "list_modules",
+        "get_module",
+        "get_section",
+        "search_codex",
+        "get_article",
+        "get_definition",
+      ],
     },
     modules: allModules.map((m) => ({
       id: m.id,

@@ -48,7 +48,7 @@ const { mod, section } = Astro.props;
             {section.items.map((it) => (
               <article class="item" id={it.id}>
                 <div class="id">{it.id} · {it.citation}</div>
-                <h3>{it.title}</h3>
+                <h3>{it.href ? <a href={it.href}>{it.title}</a> : it.title}</h3>
                 <p>{it.text}</p>
               </article>
             ))}

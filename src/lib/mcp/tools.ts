@@ -1,6 +1,15 @@
 import { allModules, findLiveModule, findModule, liveModules } from "../../data/catalog";
+import {
+  CONSOLIDATION_ID,
+  EURLEX_CONSOLIDATED_URL,
+  findArticle,
+  findDefinition,
+  definitionUrls,
+  machinerySourceRef,
+} from "../../data/machinery/deepdive";
+import { MACHINERY_SLUG } from "../../data/machinery/meta";
 import { SITE } from "../../data/site";
-import { isLive, moduleToJson, plannedToJson, sectionToJson } from "../markdown";
+import { articleToJson, isLive, moduleToJson, plannedToJson, sectionToJson } from "../markdown";
 import type { ModuleDoc, PlannedModule, SectionDoc } from "../types";
 import { READ_ONLY_ANNOTATIONS } from "./protocol";
 import { searchCodex } from "./search";
@@ -229,6 +238,116 @@ function getSection(args: Record<string, unknown>): ToolOutcome {
   };
 }
 
+function resolveMachineryModule(raw: Record<string, unknown>): ModuleDoc | ToolFail {
+  const resolved = resolveModule(raw);
+  if (isFail(resolved)) return resolved;
+  if (!isLive(resolved) || resolved.slug !== MACHINERY_SLUG) {
+    return {
+      ok: false,
+      error: {
+        code: "not_found",
+        message: `No article/definition deep-dive is published for module: ${resolved.slug}`,
+        data: { module: resolved.slug },
+      },
+    };
+  }
+  return resolved;
+}
+
+function getArticle(args: Record<string, unknown>): ToolOutcome {
+  const resolved = resolveMachineryModule(args);
+  if (isFail(resolved)) return resolved;
+  const articleKey =
+    asString(args.article) ?? asString(args.number) ?? asString(args.id);
+  if (!articleKey) {
+    return {
+      ok: false,
+      error: {
+        code: "invalid_params",
+        message: 'Missing required parameter: article (e.g. "3", "25a", "54").',
+      },
+    };
+  }
+  const article = findArticle(articleKey);
+  if (!article) {
+    return {
+      ok: false,
+      error: {
+        code: "not_found",
+        message: `Unknown article: ${articleKey}`,
+        data: { module: resolved.slug, article: articleKey },
+      },
+    };
+  }
+  const payload = articleToJson(resolved, article);
+  const source = machinerySourceRef();
+  return {
+    ok: true,
+    data: {
+      ...payload,
+      consolidationId: CONSOLIDATION_ID,
+      officialSource: source,
+      eurlex: EURLEX_CONSOLIDATED_URL,
+    },
+  };
+}
+
+function getDefinition(args: Record<string, unknown>): ToolOutcome {
+  const resolved = resolveMachineryModule(args);
+  if (isFail(resolved)) return resolved;
+  const defKey =
+    asString(args.definition) ??
+    asString(args.term) ??
+    asString(args.number) ??
+    asString(args.slug);
+  if (!defKey) {
+    return {
+      ok: false,
+      error: {
+        code: "invalid_params",
+        message: "Missing required parameter: definition (number, term, or slug).",
+      },
+    };
+  }
+  const def = findDefinition(defKey);
+  if (!def) {
+    return {
+      ok: false,
+      error: {
+        code: "not_found",
+        message: `Unknown Article 3 definition: ${defKey}`,
+        data: { module: resolved.slug, definition: defKey },
+      },
+    };
+  }
+  const urls = definitionUrls(def);
+  const source = machinerySourceRef();
+  return {
+    ok: true,
+    data: {
+      techcodex: { version: SITE.version, disclaimer: SITE.disclaimer },
+      module: { id: resolved.id, slug: resolved.slug, title: resolved.title },
+      definition: {
+        number: def.number,
+        label: def.label,
+        term: def.term,
+        citation: `Article 3, point ${def.label}`,
+        verbatim: def.verbatim_text,
+        subpoints: def.subpoints,
+        inserted_by: def.inserted_by,
+        slug: urls.fragment,
+      },
+      consolidationId: CONSOLIDATION_ID,
+      officialSource: source,
+      eurlex: EURLEX_CONSOLIDATED_URL,
+      canonical: urls.canonical,
+      html: urls.html,
+      md: urls.md,
+      json: urls.json,
+    },
+  };
+}
+
 function search(args: Record<string, unknown>): ToolOutcome {
   const query = asString(args.query) ?? asString(args.q);
   if (!query) {
@@ -333,7 +452,7 @@ export const TOOLS: McpTool[] = [
   {
     name: "search_codex",
     description:
-      "Keyword search across live modules, sections, definitions, and annexes. Returns ranked hits with snippets and exact source references from the published datasets only.",
+      "Keyword search across live modules, all 59 Machinery Regulation articles (including 25a–25e), all 38 Article 3 definitions, Annex I Parts A and B, and other published sections. Returns ranked hits with snippets and exact source references from the published datasets only.",
     inputSchema: {
       type: "object",
       additionalProperties: false,
@@ -355,6 +474,55 @@ export const TOOLS: McpTool[] = [
     },
     annotations: READ_ONLY_ANNOTATIONS,
     handler: search,
+  },
+  {
+    name: "get_article",
+    description:
+      "Return one verified article of a live module (e.g. article \"3\", \"25a\", or \"54\"), including verbatim consolidated text, citations, consolidation ID 02023R1230-20260727, official EUR-Lex link, and canonical TechCodex HTML / Markdown / JSON URLs.",
+    inputSchema: {
+      type: "object",
+      additionalProperties: false,
+      required: ["module", "article"],
+      properties: {
+        module: {
+          type: "string",
+          description: "Module slug or id, e.g. eu-machinery-regulation-2023-1230.",
+        },
+        article: {
+          type: "string",
+          description: 'Article number, e.g. "3", "25a", "54", or "article-25a".',
+        },
+        number: { type: "string", description: "Alias of article." },
+        slug: { type: "string", description: "Alias of module." },
+      },
+    },
+    annotations: READ_ONLY_ANNOTATIONS,
+    handler: getArticle,
+  },
+  {
+    name: "get_definition",
+    description:
+      "Return one verified Article 3 definition by number, term, or slug, including exact definition text, citation, consolidation ID, official EUR-Lex link, and canonical TechCodex URLs.",
+    inputSchema: {
+      type: "object",
+      additionalProperties: false,
+      required: ["module", "definition"],
+      properties: {
+        module: {
+          type: "string",
+          description: "Module slug or id.",
+        },
+        definition: {
+          type: "string",
+          description: 'Definition number, term, or slug, e.g. "1", "machinery", "crisis-relevant-goods".',
+        },
+        term: { type: "string", description: "Alias of definition." },
+        number: { type: "string", description: "Alias of definition." },
+        slug: { type: "string", description: "Alias of module, or definition slug if definition is omitted." },
+      },
+    },
+    annotations: READ_ONLY_ANNOTATIONS,
+    handler: getDefinition,
   },
 ];
 

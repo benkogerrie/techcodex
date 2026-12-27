@@ -36,7 +36,7 @@ export const GET: APIRoute = () => {
     "",
     "No login. CORS `Access-Control-Allow-Origin: *`. Tools are read-only and return published TechCodex records only.",
     "",
-    "Tools: `list_modules`, `get_module`, `get_section`, `search_codex`.",
+    "Tools: `list_modules`, `get_module`, `get_section`, `search_codex`, `get_article`, `get_definition`.",
     "",
     "```",
     `curl -s ${SITE.url}/mcp \\`,
@@ -67,6 +67,11 @@ export const GET: APIRoute = () => {
         lines.push(
           `  - [${s.title}](${SITE.url}/modules/${m.slug}/${s.slug}) · ${SITE.url}/modules/${m.slug}/${s.slug}.md · ${SITE.url}/modules/${m.slug}/${s.slug}.json`,
         );
+        if (s.slug === "articles") {
+          lines.push(
+            `    Per-article lookup: ${SITE.url}/modules/${m.slug}/articles/article-{n} (HTML, .md, .json) for all 59 articles including 25a–25e.`,
+          );
+        }
       }
     }
     lines.push("");

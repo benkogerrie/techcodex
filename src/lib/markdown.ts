@@ -1,5 +1,14 @@
-import type { Block, ModuleDoc, PlannedModule, SectionDoc } from "./types";
+import type { DeepDiveArticle } from "../data/machinery/deepdive";
+import {
+  CONSOLIDATION_ID,
+  EURLEX_CONSOLIDATED_URL,
+  MACHINERY_ARTICLES,
+  articleUrls,
+  machinerySourceRef,
+} from "../data/machinery/deepdive";
+import { MACHINERY_SLUG } from "../data/machinery/meta";
 import { SITE } from "../data/site";
+import type { Block, ModuleDoc, PlannedModule, SectionDoc } from "./types";
 
 function esc(text: string): string {
   return text.replace(/\r\n/g, "\n");
@@ -196,7 +205,116 @@ export function moduleToJson(mod: ModuleDoc) {
         json: `${SITE.url}/modules/${mod.slug}/${s.slug}.json`,
         itemCount: s.items?.length ?? 0,
       })),
+      ...(mod.slug === MACHINERY_SLUG
+        ? {
+            articles: MACHINERY_ARTICLES.map((a) => {
+              const urls = articleUrls(a.article_number);
+              return {
+                number: a.article_number,
+                citation: a.article,
+                title: a.title,
+                chapter: a.chapter,
+                html: urls.html,
+                md: urls.md,
+                json: urls.json,
+              };
+            }),
+          }
+        : {}),
     },
+  };
+}
+
+export function articleToMarkdown(mod: ModuleDoc, article: DeepDiveArticle): string {
+  const urls = articleUrls(article.article_number);
+  const extra = [
+    "",
+    `Module: ${mod.title}`,
+    `Canonical: ${urls.canonical}`,
+    `JSON: ${urls.json}`,
+    `Official source: ${EURLEX_CONSOLIDATED_URL}`,
+    `Consolidation: ${CONSOLIDATION_ID}`,
+    `Citation: ${article.article}`,
+    `Last verified: ${mod.lastVerified ?? "n/a"}`,
+  ];
+  const refs = article.cross_references;
+  const body = [
+    `Chapter: ${article.chapter} — ${article.chapter_title}`,
+    article.inserted_by ? `Inserted by: ${article.inserted_by}` : "",
+    article.amendment_markers_in_text.length
+      ? `Amendment markers: ${article.amendment_markers_in_text.join(", ")}`
+      : "",
+    "",
+    "## Core obligation / scope",
+    "",
+    article.core_obligation_or_scope,
+    "",
+    "## Exemptions / carve-outs",
+    "",
+    article.exemptions_or_carve_outs,
+    "",
+    "## Cross-references",
+    "",
+    `- Articles of this Regulation: ${refs.articles_of_this_regulation.join("; ") || "none"}`,
+    `- Annexes: ${refs.annexes.join("; ") || "none"}`,
+    `- Chapters: ${refs.chapters.join("; ") || "none"}`,
+    `- External provisions / other EU acts: ${refs.external_provisions_and_eu_acts.join("; ") || "none"}`,
+    "",
+    "## Dates mentioned in article",
+    "",
+    article.dates_mentioned_in_article.length
+      ? article.dates_mentioned_in_article.map((d) => `- ${d}`).join("\n")
+      : "None.",
+    "",
+    "## Transition / application / review dates",
+    "",
+    article.transition_application_review_dates,
+    "",
+    "## Verbatim text",
+    "",
+    article.verbatim_text
+      .split("\n")
+      .map((line) => `> ${line}`)
+      .join("\n"),
+    "",
+    `> — ${article.article}`,
+  ].join("\n");
+  return header(`${article.article} — ${article.title}`, extra) + "\n" + body + "\n";
+}
+
+export function articleToJson(mod: ModuleDoc, article: DeepDiveArticle) {
+  const urls = articleUrls(article.article_number);
+  const source = machinerySourceRef();
+  return {
+    techcodex: {
+      version: SITE.version,
+      generated: SITE.lastVerified,
+      disclaimer: SITE.disclaimer,
+    },
+    module: {
+      id: mod.id,
+      slug: mod.slug,
+      title: mod.title,
+      status: mod.status,
+      version: mod.version,
+    },
+    article: {
+      ...article,
+      citation: article.article,
+      consolidationId: CONSOLIDATION_ID,
+      officialSource: source,
+      canonical: urls.canonical,
+      html: urls.html,
+      md: urls.md,
+      json: urls.json,
+    },
+    source,
+    consolidationId: CONSOLIDATION_ID,
+    officialSource: source,
+    canonical: urls.canonical,
+    html: urls.html,
+    md: urls.md,
+    json: urls.json,
   };
 }
 
