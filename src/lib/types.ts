@@ -45,6 +45,8 @@ export type CatalogItem = {
 };
 
 export type SectionDoc = {
+  itemCount?: number;
+  dataset?: unknown;
   id: string;
   slug: string;
   title: string;

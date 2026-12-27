@@ -141,8 +141,18 @@ async function runSuite(call, label) {
   }));
   const moduleData = toolPayload(modules.json?.result);
   expect(!modules.json?.result?.isError, `${label} list_modules not isError`);
-  expect(moduleData?.count === 10, `${label} list_modules count`, moduleData?.count);
+  expect(moduleData?.count === 11, `${label} list_modules count`, moduleData?.count);
   expect(moduleData?.techcodex?.version === "0.4.0", `${label} list_modules techcodex.version`, moduleData?.techcodex?.version);
+  for (const [slug, section, key, count] of [
+    ["eu-nando-notified-bodies", "notified-bodies", "notified_bodies", 517],
+  ]) {
+    const response = await call(rpc("tools/call", {
+      name: "get_section", arguments: { module: slug, section },
+    }));
+    const payload = toolPayload(response.json?.result);
+    expect(payload?.items?.length === count, `${label} ${slug} items`);
+    expect(payload?.dataset?.[key]?.length === count, `${label} ${slug} source records`);
+  }
   const machinery = moduleData?.modules?.find((m) => m.slug === "eu-machinery-regulation-2023-1230");
   expect(machinery?.status === "live", `${label} list_modules machinery live`);
   expect(machinery?.celex === "32023R1230", `${label} list_modules CELEX`, machinery?.celex);

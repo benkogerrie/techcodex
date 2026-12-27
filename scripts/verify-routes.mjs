@@ -695,7 +695,7 @@ async function main() {
   const batteryMod = catalog.modules?.find((m) => m.slug === batterySlug);
   if (batteryMod?.status !== "live") fail("catalog battery module is not live", batteryMod?.status);
   const liveCount = (catalog.modules || []).filter((m) => m.status === "live").length;
-  expectCount("catalog live modules", liveCount, 10);
+  expectCount("catalog live modules", liveCount, 11);
 
   const batTl = await jsonAt(`/modules/${batterySlug}/timeline.json`);
   expectCount("battery timeline.json items", batTl?.items?.length, 93);
@@ -1164,6 +1164,10 @@ function hasLink(html, { rel, type, href, hrefIncludes }) {
   });
 }
 
+const registrySources = {
+  "eu-nando-notified-bodies": "https://webgate.ec.europa.eu/es/search-api/rest/search",
+};
+
 function assertContentJsonLd(path, html, { types, requireBasedOn, requireDateModified, requireCitation }) {
   const nodes = jsonLdNodes(extractJsonLd(html));
   if (!nodes.length) {
@@ -1182,7 +1186,10 @@ function assertContentJsonLd(path, html, { types, requireBasedOn, requireDateMod
       fail(`${path} JSON-LD missing Dataset/TechArticle for isBasedOn`);
     } else {
       const url = basedOnUrl(primary);
-      if (!url.includes("eur-lex.europa.eu") && !url.includes("CELEX")) {
+      const expected = registrySources[path.split("/")[2]];
+      if (expected) {
+        if (url !== expected) fail(`${path} JSON-LD expected ${expected}`, url);
+      } else if (!url.includes("eur-lex.europa.eu") && !url.includes("CELEX")) {
         fail(`${path} JSON-LD isBasedOn missing EUR-Lex/CELEX URL`, url || JSON.stringify(primary.isBasedOn));
       }
     }
