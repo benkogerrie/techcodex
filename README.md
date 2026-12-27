@@ -26,6 +26,7 @@ Maintained by [Robbie Höll](https://robbie.es) — AI Architect. [LinkedIn](htt
 | Path | Purpose |
 | --- | --- |
 | `/mcp` | Public read-only MCP server (Streamable HTTP / JSON-RPC 2.0, no auth) |
+| `/.well-known/mcp.json` | MCP discovery metadata |
 | `/llms.txt` | Concise structured index |
 | `/llms-full.txt` | Expanded section summaries |
 | `/catalog.json` | Catalog metadata |

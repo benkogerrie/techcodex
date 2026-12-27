@@ -15,6 +15,7 @@ export const GET: APIRoute = () => {
     maintainer: SITE.maintainer,
     endpoints: {
       mcp: `${SITE.url}/mcp`,
+      mcpWellKnown: `${SITE.url}/.well-known/mcp.json`,
       llms: `${SITE.url}/llms.txt`,
       llmsFull: `${SITE.url}/llms-full.txt`,
       catalog: `${SITE.url}/catalog.json`,
@@ -24,6 +25,7 @@ export const GET: APIRoute = () => {
     },
     mcp: {
       url: `${SITE.url}/mcp`,
+      wellKnown: `${SITE.url}/.well-known/mcp.json`,
       transport: "streamable-http",
       protocol: "JSON-RPC 2.0",
       auth: false,

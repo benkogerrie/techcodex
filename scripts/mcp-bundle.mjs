@@ -12,6 +12,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const CACHE = join(ROOT, ".cache");
 const HANDLER_OUT = join(CACHE, "mcp-handler.mjs");
 const PAGES_OUT = join(CACHE, "pages-mcp.mjs");
+const MIDDLEWARE_OUT = join(CACHE, "pages-middleware.mjs");
 
 async function loadEsbuild() {
   try {
@@ -60,6 +61,18 @@ export async function bundleMcp({ pagesFunction = true } = {}) {
     const pagesCode = readFileSync(PAGES_OUT, "utf8");
     assertNoNodeFs(pagesCode, "Pages Function");
     pagesBytes = pagesCode.length;
+
+    await esbuild.build({
+      entryPoints: [join(ROOT, "functions/_middleware.ts")],
+      bundle: true,
+      format: "esm",
+      platform: "neutral",
+      target: "es2022",
+      outfile: MIDDLEWARE_OUT,
+      logLevel: "silent",
+      legalComments: "none",
+    });
+    assertNoNodeFs(readFileSync(MIDDLEWARE_OUT, "utf8"), "Pages middleware");
   }
 
   return {
