@@ -126,7 +126,7 @@ async function runSuite(call, label) {
   }));
   const moduleData = toolPayload(modules.json?.result);
   expect(!modules.json?.result?.isError, `${label} list_modules not isError`);
-  expect(moduleData?.count >= 3, `${label} list_modules count`, moduleData?.count);
+  expect(moduleData?.count >= 4, `${label} list_modules count`, moduleData?.count);
   const machinery = moduleData?.modules?.find((m) => m.slug === "eu-machinery-regulation-2023-1230");
   expect(machinery?.status === "live", `${label} list_modules machinery live`);
   expect(machinery?.celex === "32023R1230", `${label} list_modules CELEX`, machinery?.celex);
@@ -148,6 +148,15 @@ async function runSuite(call, label) {
   const nace = moduleData?.modules?.find((m) => m.slug === "eu-nace-rev-2-1-hs-cn");
   expect(nace?.status === "live", `${label} list_modules nace live`);
   expect(nace?.id === "eu-nace-hs-cn", `${label} list_modules nace id`);
+  const aiAct = moduleData?.modules?.find((m) => m.slug === "eu-ai-act-2024-1689");
+  expect(aiAct?.status === "live", `${label} list_modules ai-act live`);
+  expect(aiAct?.id === "eu-ai-act-2024-1689", `${label} list_modules ai-act id`);
+  expect(aiAct?.celex === "32024R1689", `${label} list_modules ai-act celex`, aiAct?.celex);
+  expect(
+    aiAct?.consolidationId === "02024R1689-20260727",
+    `${label} list_modules ai-act consolidation`,
+    aiAct?.consolidationId,
+  );
   console.log("list_modules:", JSON.stringify({
     count: moduleData?.count,
     modules: moduleData?.modules?.map((m) => ({
@@ -493,6 +502,138 @@ async function runSuite(call, label) {
     arguments: { cas: "000-00-0" },
   }));
   expect(unknownSub.json?.result?.isError === true, `${label} lookup_substance unknown CAS isError`);
+
+  const aiActMod = await call(rpc("tools/call", {
+    name: "get_module",
+    arguments: { module: "eu-ai-act-2024-1689" },
+  }));
+  const aiActModData = toolPayload(aiActMod.json?.result);
+  expect(aiActModData?.module?.status === "live", `${label} get_module ai-act live`);
+  expect(aiActModData?.module?.aiAct?.definitions === 70, `${label} get_module ai-act 70 definitions`, aiActModData?.module?.aiAct);
+  expect(aiActModData?.module?.aiAct?.timelineEntries === 20, `${label} get_module ai-act 20 timeline`);
+  expect(aiActModData?.module?.aiAct?.article5Points === 10, `${label} get_module ai-act 10 Art. 5 points`);
+  expect(aiActModData?.module?.aiAct?.annexIiiCategories === 8, `${label} get_module ai-act 8 Annex III cats`);
+  expect(aiActModData?.module?.aiAct?.annexIiiSubitems === 24, `${label} get_module ai-act 24 Annex III sub`);
+  expect(aiActModData?.module?.aiAct?.annexIActs === 20, `${label} get_module ai-act 20 Annex I acts`);
+  const aiActSections = (aiActModData?.module?.sections ?? []).map((s) => s.slug);
+  expect(
+    ["overview", "timeline", "definitions", "article-5", "annex-iii", "annex-i", "gpai"].every((s) => aiActSections.includes(s)),
+    `${label} get_module ai-act sections`,
+    aiActSections,
+  );
+
+  const aiDefs = await call(rpc("tools/call", {
+    name: "get_section",
+    arguments: { module: "eu-ai-act-2024-1689", section: "definitions" },
+  }));
+  const aiDefsData = toolPayload(aiDefs.json?.result);
+  expect(aiDefsData?.items?.length === 70, `${label} get_section ai-act 70 definitions`, aiDefsData?.items?.length);
+  expect(aiDefsData?.section?.consolidationId === "02024R1689-20260727", `${label} get_section ai-act definitions consolidation`);
+  expect(aiDefsData?.section?.officialSource?.url?.includes("CELEX:02024R1689-20260727"), `${label} get_section ai-act EUR-Lex`);
+
+  const aiArt5 = await call(rpc("tools/call", {
+    name: "get_section",
+    arguments: { module: "eu-ai-act-2024-1689", section: "article-5" },
+  }));
+  const aiArt5Data = toolPayload(aiArt5.json?.result);
+  expect(aiArt5Data?.items?.length === 10, `${label} get_section Art. 5 10 points`, aiArt5Data?.items?.length);
+  expect(aiArt5Data?.items?.some((it) => /ba/.test(it.id) || /\(ba\)/.test(it.citation)), `${label} get_section Art. 5 has (ba)`);
+  expect(aiArt5Data?.items?.some((it) => /bb/.test(it.id) || /\(bb\)/.test(it.citation)), `${label} get_section Art. 5 has (bb)`);
+
+  const aiAnn3 = await call(rpc("tools/call", {
+    name: "get_section",
+    arguments: { module: "eu-ai-act-2024-1689", section: "annex-iii" },
+  }));
+  const aiAnn3Data = toolPayload(aiAnn3.json?.result);
+  const ann3Cats = (aiAnn3Data?.items ?? []).filter((it) => it.part === "category");
+  const ann3Subs = (aiAnn3Data?.items ?? []).filter((it) => it.part === "sub-item");
+  expect(ann3Cats.length === 8, `${label} get_section Annex III 8 categories`, ann3Cats.length);
+  expect(ann3Subs.length === 24, `${label} get_section Annex III 24 sub-items`, ann3Subs.length);
+
+  const aiAnn1 = await call(rpc("tools/call", {
+    name: "get_section",
+    arguments: { module: "eu-ai-act-2024-1689", section: "annex-i" },
+  }));
+  const aiAnn1Data = toolPayload(aiAnn1.json?.result);
+  expect(aiAnn1Data?.items?.length === 20, `${label} get_section Annex I 20 acts`, aiAnn1Data?.items?.length);
+  const point21 = aiAnn1Data?.items?.find((it) => it.id === "annex-i-b-21" || /point 21/.test(it.citation));
+  expect(Boolean(point21), `${label} get_section Annex I point 21`);
+  expect(/2023\/1230/.test(point21?.title || point21?.text || ""), `${label} get_section Annex I point 21 Machinery`);
+  expect(String(point21?.href || "").includes("eu-machinery-regulation-2023-1230"), `${label} get_section Annex I point 21 Module 1 link`);
+
+  const aiTl = await call(rpc("tools/call", {
+    name: "get_section",
+    arguments: { module: "eu-ai-act-2024-1689", section: "timeline" },
+  }));
+  const aiTlData = toolPayload(aiTl.json?.result);
+  expect(aiTlData?.items?.length === 20, `${label} get_section timeline 20`, aiTlData?.items?.length);
+  const tlText = JSON.stringify(aiTlData);
+  for (const d of ["2026-12-02", "2027-12-02", "2028-08-02", "2030-08-02"]) {
+    expect(tlText.includes(d), `${label} get_section timeline has ${d}`);
+  }
+
+  const aiGpai = await call(rpc("tools/call", {
+    name: "get_section",
+    arguments: { module: "eu-ai-act-2024-1689", section: "gpai" },
+  }));
+  const aiGpaiData = toolPayload(aiGpai.json?.result);
+  expect(aiGpaiData?.items?.length === 6, `${label} get_section GPAI 6 articles`, aiGpaiData?.items?.length);
+  expect(/10\^25/.test(JSON.stringify(aiGpaiData)), `${label} get_section GPAI 10^25`);
+
+  const aiDef1 = await call(rpc("tools/call", {
+    name: "get_definition",
+    arguments: { module: "eu-ai-act-2024-1689", definition: "1" },
+  }));
+  const aiDef1Data = toolPayload(aiDef1.json?.result);
+  expect(!aiDef1.json?.result?.isError, `${label} get_definition AI Act 1 not isError`);
+  expect(aiDef1Data?.definition?.term === "AI system", `${label} get_definition AI Act 1 term`);
+  expect(typeof aiDef1Data?.definition?.verbatim === "string" && aiDef1Data.definition.verbatim.includes("machine-based system"), `${label} get_definition AI Act 1 verbatim`);
+  expect(aiDef1Data?.consolidationId === "02024R1689-20260727", `${label} get_definition AI Act 1 consolidation`);
+  expect(String(aiDef1Data?.officialSource?.url || "").includes("02024R1689-20260727"), `${label} get_definition AI Act 1 EUR-Lex`);
+
+  const aiDefSme = await call(rpc("tools/call", {
+    name: "get_definition",
+    arguments: { module: "eu-ai-act-2024-1689", definition: "14a" },
+  }));
+  const aiDefSmeData = toolPayload(aiDefSme.json?.result);
+  expect(aiDefSmeData?.definition?.number === "14a", `${label} get_definition 14a number`);
+  expect(/SME/i.test(`${aiDefSmeData?.definition?.term ?? ""} ${aiDefSmeData?.definition?.verbatim ?? ""}`), `${label} get_definition 14a SME`);
+  expect(aiDefSmeData?.definition?.inserted_by === "M1", `${label} get_definition 14a inserted_by`);
+
+  const aiDefSmeAlias = await call(rpc("tools/call", {
+    name: "get_definition",
+    arguments: { module: "eu-ai-act-2024-1689", definition: "SME" },
+  }));
+  expect(toolPayload(aiDefSmeAlias.json?.result)?.definition?.number === "14a", `${label} get_definition SME alias`);
+
+  const aiDefGpai = await call(rpc("tools/call", {
+    name: "get_definition",
+    arguments: { module: "eu-ai-act-2024-1689", definition: "63" },
+  }));
+  expect(toolPayload(aiDefGpai.json?.result)?.definition?.term === "general-purpose AI model", `${label} get_definition 63 GPAI`);
+
+  const aiSearch = await call(rpc("tools/call", {
+    name: "search_codex",
+    arguments: { query: "general-purpose AI model", module: "eu-ai-act-2024-1689", limit: 8 },
+  }));
+  const aiSearchData = toolPayload(aiSearch.json?.result);
+  expect(aiSearchData?.count >= 1, `${label} search_codex GPAI`, aiSearchData?.count);
+  expect(aiSearchData?.hits?.some((h) => h.module?.slug === "eu-ai-act-2024-1689"), `${label} search_codex hits Module 4`);
+  expect(aiSearchData?.hits?.some((h) => h.kind === "definition" && /general-purpose AI model/i.test(h.title)), `${label} search_codex GPAI definition`);
+
+  const aiSearchTl = await call(rpc("tools/call", {
+    name: "search_codex",
+    arguments: { query: "2 December 2027", module: "eu-ai-act-2024-1689", limit: 8 },
+  }));
+  const aiSearchTlData = toolPayload(aiSearchTl.json?.result);
+  expect(aiSearchTlData?.count >= 1, `${label} search_codex 2 December 2027`, aiSearchTlData?.count);
+
+  const aiSearchAnn = await call(rpc("tools/call", {
+    name: "search_codex",
+    arguments: { query: "2023/1230", module: "eu-ai-act-2024-1689", limit: 8 },
+  }));
+  const aiSearchAnnData = toolPayload(aiSearchAnn.json?.result);
+  expect(aiSearchAnnData?.hits?.some((h) => /annex/i.test(h.kind + h.title + (h.citation || "")) && /2023\/1230/.test(h.title + h.snippet + (h.citation || ""))), `${label} search_codex Annex I Machinery`);
 
   const badJson = await call("{not-json");
   expect(badJson.json?.error?.code === -32700, `${label} malformed JSON -32700`, badJson.json?.error);

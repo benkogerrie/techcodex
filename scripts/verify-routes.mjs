@@ -531,6 +531,44 @@ async function main() {
   }
   const reachMod = catalog.modules?.find((m) => m.slug === reachSlug);
   if (reachMod?.status !== "live") fail("catalog reach module is not live", reachMod?.status);
+
+  const aiActSlug = "eu-ai-act-2024-1689";
+  const aiActMod = catalog.modules?.find((m) => m.slug === aiActSlug);
+  if (aiActMod?.status !== "live") fail("catalog ai-act module is not live", aiActMod?.status);
+  const aiTl = await jsonAt(`/modules/${aiActSlug}/timeline.json`);
+  expectCount("ai-act timeline.json items", aiTl?.items?.length, 20);
+  const aiTlText = JSON.stringify(aiTl);
+  for (const d of ["2026-12-02", "2027-12-02", "2028-08-02", "2030-08-02"]) {
+    if (!aiTlText.includes(d)) fail(`ai-act timeline.json missing ${d}`);
+  }
+  const aiDefs = await jsonAt(`/modules/${aiActSlug}/definitions.json`);
+  expectCount("ai-act definitions.json items", aiDefs?.items?.length, 70);
+  const aiDefIds = new Set((aiDefs?.items ?? []).map((it) => it.id));
+  for (const id of ["art-3-1", "art-3-14a", "art-3-14b", "art-3-63", "art-3-68"]) {
+    if (!aiDefIds.has(id)) fail(`ai-act definitions.json missing ${id}`);
+  }
+  const aiArt5 = await jsonAt(`/modules/${aiActSlug}/article-5.json`);
+  expectCount("ai-act article-5.json items", aiArt5?.items?.length, 10);
+  const art5Ids = (aiArt5?.items ?? []).map((it) => it.id).join(" ");
+  if (!/ba/.test(art5Ids) || !/bb/.test(art5Ids)) fail("ai-act article-5.json missing (ba)/(bb)");
+  const aiAnn3 = await jsonAt(`/modules/${aiActSlug}/annex-iii.json`);
+  const ann3Cats = (aiAnn3?.items ?? []).filter((it) => it.part === "category");
+  const ann3Subs = (aiAnn3?.items ?? []).filter((it) => it.part === "sub-item");
+  expectCount("ai-act annex-iii.json categories", ann3Cats.length, 8);
+  expectCount("ai-act annex-iii.json sub-items", ann3Subs.length, 24);
+  const aiAnn1 = await jsonAt(`/modules/${aiActSlug}/annex-i.json`);
+  expectCount("ai-act annex-i.json items", aiAnn1?.items?.length, 20);
+  const p21 = (aiAnn1?.items ?? []).find((it) => it.id === "annex-i-b-21");
+  if (!p21) fail("ai-act annex-i.json missing Section B point 21");
+  else if (!/2023\/1230/.test(p21.title || p21.text || "")) {
+    fail("ai-act annex-i.json point 21 is not Regulation (EU) 2023/1230");
+  } else if (!String(p21.href || "").includes("eu-machinery-regulation-2023-1230")) {
+    fail("ai-act annex-i.json point 21 missing Module 1 cross-link");
+  }
+  const aiGpai = await jsonAt(`/modules/${aiActSlug}/gpai.json`);
+  expectCount("ai-act gpai.json items", aiGpai?.items?.length, 6);
+  if (!/10\^25/.test(JSON.stringify(aiGpai))) fail("ai-act gpai.json missing 10^25 threshold");
+
   if (catalog.modules?.some((m) => m.status === "planned")) {
     fail("catalog still lists planned modules", catalog.modules.filter((m) => m.status === "planned").map((m) => m.slug));
   }

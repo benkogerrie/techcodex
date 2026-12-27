@@ -9,6 +9,8 @@
  * Module 1: Regulation (EU) 2023/1230.
  * Module 2: REACH / CAD / CMRD / IOELV / Directive (EU) 2026/2450 (§4 of the Module 2 spec).
  * Module 3: NACE Rev. 2.1 / CPA 2.2 / CN / ShowVoc TSVs (§4 of the Module 3 spec).
+ * Module 4: Regulation (EU) 2024/1689 (AI Act) / 02024R1689-20260727 / Digital Omnibus 32026R1744
+ *           (four bounded GET SPARQL checks from the Module 4 spec).
  */
 import { createHash } from "node:crypto";
 
@@ -156,6 +158,43 @@ const PIN_M3 = {
   },
 };
 
+/** Module 4 — four bounded GET SPARQL checks (spec §7). Timeout 25 s; no CELEX prefix scans. */
+const PIN_M4 = {
+  base_celex: "32024R1689",
+  latest_consolidation: "02024R1689-20260727",
+  consolidations: ["02024R1689-20240712", "02024R1689-20260727"],
+  consolidations_without_english_expression: ["02024R1689-20240712"],
+  amending_acts: ["32026R1744"],
+  corrigenda: [
+    "32024R1689R(01)",
+    "32024R1689R(02)",
+    "32024R1689R(03)",
+    "32024R1689R(04)",
+  ],
+  corrigenda_with_english_expression: [],
+  amending_act_corrigenda: {
+    "32026R1744": ["32026R1744R(01)"],
+  },
+  amending_act_corrigenda_with_english_expression: [],
+};
+
+const M4_QUERIES = {
+  consolidations: `PREFIX cdm: <http://publications.europa.eu/ontology/cdm#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT DISTINCT ?celex WHERE { ?c cdm:act_consolidated_based_on_resource_legal ?w . ?w cdm:resource_legal_id_celex "32024R1689"^^xsd:string . ?c cdm:resource_legal_id_celex ?celex . FILTER(STRSTARTS(STR(?celex), "02024R1689-")) } ORDER BY ?celex LIMIT 50`,
+  amended_by: `PREFIX cdm: <http://publications.europa.eu/ontology/cdm#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT DISTINCT ?celex ?date WHERE { ?a cdm:resource_legal_amends_resource_legal ?w . ?w cdm:resource_legal_id_celex "32024R1689"^^xsd:string . ?a cdm:resource_legal_id_celex ?celex . OPTIONAL { ?a cdm:work_date_document ?date } } ORDER BY ?celex LIMIT 100`,
+  corrected_by_with_languages: `PREFIX cdm: <http://publications.europa.eu/ontology/cdm#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT DISTINCT ?celex ?lang WHERE { ?c cdm:resource_legal_corrects_resource_legal ?w . ?w cdm:resource_legal_id_celex "32024R1689"^^xsd:string . ?c cdm:resource_legal_id_celex ?celex . OPTIONAL { ?e cdm:expression_belongs_to_work ?c . ?e cdm:expression_uses_language ?l . BIND(STRAFTER(STR(?l), "/language/") AS ?lang) } } ORDER BY ?celex ?lang LIMIT 200`,
+  amending_act_corrigenda: `PREFIX cdm: <http://publications.europa.eu/ontology/cdm#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT DISTINCT ?celex ?lang WHERE { ?c cdm:resource_legal_corrects_resource_legal ?w . ?w cdm:resource_legal_id_celex "32026R1744"^^xsd:string . ?c cdm:resource_legal_id_celex ?celex . OPTIONAL { ?e cdm:expression_belongs_to_work ?c . ?e cdm:expression_uses_language ?l . BIND(STRAFTER(STR(?l), "/language/") AS ?lang) } } ORDER BY ?celex ?lang LIMIT 100`,
+};
+
+const M4_TIMEOUT_MS = 25000;
+
 function fetchOpts(extra = {}) {
   return {
     headers: { "User-Agent": UA, ...extra.headers },
@@ -184,11 +223,11 @@ function releaseSparqlSlot() {
   else sparqlInFlight -= 1;
 }
 
-async function sparql(query, { retries = SPARQL_RETRIES, timeoutMs = TIMEOUT_MS } = {}) {
+async function sparqlRaw(fullQuery, { retries = SPARQL_RETRIES, timeoutMs = TIMEOUT_MS } = {}) {
   await acquireSparqlSlot();
   try {
     const url = new URL(SPARQL);
-    url.searchParams.set("query", PREFIX + query);
+    url.searchParams.set("query", fullQuery);
     let lastErr;
     for (let attempt = 1; attempt <= retries; attempt++) {
       try {
@@ -214,6 +253,10 @@ async function sparql(query, { retries = SPARQL_RETRIES, timeoutMs = TIMEOUT_MS 
   } finally {
     releaseSparqlSlot();
   }
+}
+
+async function sparql(query, { retries = SPARQL_RETRIES, timeoutMs = TIMEOUT_MS } = {}) {
+  return sparqlRaw(PREFIX + query, { retries, timeoutMs });
 }
 
 function latestByPrefix(ids, prefix) {
@@ -666,11 +709,120 @@ async function checkModule2(report) {
   }
 }
 
+function isEngLang(lang) {
+  if (!lang) return false;
+  const s = String(lang);
+  return /(?:^|\/)ENG$/i.test(s) || s.toUpperCase() === "ENG";
+}
+
+function groupCelexLangs(rows) {
+  const map = new Map();
+  for (const row of rows) {
+    if (!row.celex) continue;
+    const langs = map.get(row.celex) || [];
+    if (row.lang) langs.push(row.lang);
+    map.set(row.celex, langs);
+  }
+  return map;
+}
+
+async function checkModule4(report) {
+  const observed = {
+    consolidations: [],
+    amended_by: [],
+    corrigenda: {},
+    amending_act_corrigenda: {},
+  };
+  report.observed.module4 = observed;
+
+  let consolidations;
+  let amendedBy;
+  let corrected;
+  let amendingCorr;
+  try {
+    [consolidations, amendedBy, corrected, amendingCorr] = await Promise.all([
+      sparqlRaw(M4_QUERIES.consolidations, { timeoutMs: M4_TIMEOUT_MS }),
+      sparqlRaw(M4_QUERIES.amended_by, { timeoutMs: M4_TIMEOUT_MS }),
+      sparqlRaw(M4_QUERIES.corrected_by_with_languages, { timeoutMs: M4_TIMEOUT_MS }),
+      sparqlRaw(M4_QUERIES.amending_act_corrigenda, { timeoutMs: M4_TIMEOUT_MS }),
+    ]);
+  } catch (err) {
+    throw new Error(`SOURCE_UNREACHABLE: Module 4 SPARQL failed: ${String(err)}`);
+  }
+
+  const consIds = [...new Set(consolidations.map((r) => r.celex).filter(Boolean))].sort();
+  observed.consolidations = consIds;
+  const newer = consIds.filter(
+    (id) => /^02024R1689-\d{8}$/.test(id) && id > PIN_M4.latest_consolidation,
+  );
+  if (newer.length) {
+    report.ok = false;
+    report.failures.push(
+      `M4: newer consolidation than ${PIN_M4.latest_consolidation}: ${newer.join(", ")}`,
+    );
+  }
+  if (!consIds.includes(PIN_M4.latest_consolidation)) {
+    report.ok = false;
+    report.failures.push(`M4: pinned consolidation missing: ${PIN_M4.latest_consolidation}`);
+  }
+
+  const amendingIds = [...new Set(amendedBy.map((r) => r.celex).filter(Boolean))].sort();
+  observed.amended_by = amendedBy.map((r) => ({ celex: r.celex, date: r.date ?? null }));
+  const extraAmend = amendingIds.filter((id) => !PIN_M4.amending_acts.includes(id));
+  if (extraAmend.length) {
+    report.ok = false;
+    report.failures.push(`M4: unpinned amending acts: ${extraAmend.join(", ")}`);
+  }
+  for (const id of PIN_M4.amending_acts) {
+    if (!amendingIds.includes(id)) {
+      report.ok = false;
+      report.failures.push(`M4: pinned amending act missing: ${id}`);
+    }
+  }
+
+  const corrMap = groupCelexLangs(corrected);
+  observed.corrigenda = Object.fromEntries(
+    [...corrMap.entries()].map(([celex, langs]) => [celex, [...new Set(langs)].sort()]),
+  );
+  for (const [celex, langs] of corrMap) {
+    const known = PIN_M4.corrigenda.includes(celex);
+    const english = langs.some(isEngLang);
+    if (!known && english) {
+      report.ok = false;
+      report.failures.push(`M4: new English corrigendum of 32024R1689: ${celex}`);
+    } else if (!known) {
+      report.warnings.push(
+        `M4 INFO: new non-English corrigendum of 32024R1689: ${celex} (${langs.join(", ") || "no lang"})`,
+      );
+    } else if (english && !PIN_M4.corrigenda_with_english_expression.includes(celex)) {
+      report.ok = false;
+      report.failures.push(`M4: corrigendum ${celex} now has an English expression`);
+    }
+  }
+
+  const amCorrMap = groupCelexLangs(amendingCorr);
+  observed.amending_act_corrigenda = Object.fromEntries(
+    [...amCorrMap.entries()].map(([celex, langs]) => [celex, [...new Set(langs)].sort()]),
+  );
+  const knownAmCorr = new Set(PIN_M4.amending_act_corrigenda["32026R1744"] ?? []);
+  for (const [celex, langs] of amCorrMap) {
+    const english = langs.some(isEngLang);
+    if (english) {
+      report.ok = false;
+      report.failures.push(`M4: 32026R1744 corrigendum with English expression: ${celex}`);
+    } else if (!knownAmCorr.has(celex)) {
+      report.warnings.push(
+        `M4 INFO: new non-English corrigendum of 32026R1744: ${celex} (${langs.join(", ") || "no lang"})`,
+      );
+    }
+  }
+}
+
 async function main() {
   const report = {
     checkedAt: new Date().toISOString(),
     endpoint: SPARQL,
-    pin: { module1: PIN_M1, module2: PIN_M2, module3: PIN_M3 },
+    pin: { module1: PIN_M1, module2: PIN_M2, module3: PIN_M3, module4: PIN_M4 },
     observed: {},
     ok: true,
     warnings: [],
@@ -684,9 +836,12 @@ async function main() {
     await checkModule2(report);
     process.stderr.write("check-sources: module 3…\n");
     await checkModule3(report);
+    process.stderr.write("check-sources: module 4…\n");
+    await checkModule4(report);
     process.stderr.write("check-sources: done\n");
   } catch (err) {
-    report.failures.push(String(err));
+    const msg = String(err);
+    report.failures.push(msg);
     console.error(JSON.stringify(report, null, 2));
     process.exit(1);
   }
