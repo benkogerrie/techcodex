@@ -13,6 +13,8 @@
  *           (four bounded GET SPARQL checks from the Module 4 spec).
  * Module 5: Regulation (EU) 2024/2847 (CRA) / 02024R2847-20241120 / EHDS 32025R0327 Art. 104
  *           (seven bounded GET SPARQL checks from the Module 5 spec).
+ * Module 6: Regulation (EU) 2023/1542 (Battery Regulation) / 02023R1542-20261111 / M1–M4
+ *           (URI-based CELLAR consolidation queries; CELEX-literal consolidations are intermittent).
  */
 import { createHash } from "node:crypto";
 
@@ -20,7 +22,7 @@ const SPARQL = "https://publications.europa.eu/webapi/rdf/sparql";
 const PREFIX = `PREFIX cdm: <http://publications.europa.eu/ontology/cdm#>
 PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
 `;
-const UA = "TechCodex-source-check/0.1 (+https://techcodex.org)";
+const UA = "TechCodex-source-check/0.2 (+https://techcodex.org)";
 const TIMEOUT_MS = 60000;
 const SPARQL_RETRIES = 4;
 const SPARQL_CONCURRENCY = 2;
@@ -244,6 +246,106 @@ const M5_QUERIES = {
 };
 
 const M5_TIMEOUT_MS = 25000;
+
+/** Module 6 — URI-based CELLAR checks (spec §8). Do not treat a missing
+ *  02023R1542-20261111 on a single CELEX-literal run as removal. */
+const PIN_M6 = {
+  base_celex: "32023R1542",
+  latest_consolidation: "02023R1542-20261111",
+  consolidations: [
+    "02023R1542-20230728",
+    "02023R1542-20240718",
+    "02023R1542-20250731",
+    "02023R1542-20260813",
+    "02023R1542-20261111",
+  ],
+  numbered_consolidations: [
+    "2023R1542/20230728",
+    "2023R1542/20240718",
+    "2023R1542/20250731",
+    "2023R1542/20260813",
+    "2023R1542/20261111",
+  ],
+  amending_acts: ["32024R1781", "32025R1561", "32026R1738", "32026R1770"],
+  corrigenda: [
+    "32023R1542R(01)",
+    "32023R1542R(02)",
+    "32023R1542R(03)",
+    "32023R1542R(04)",
+    "32023R1542R(05)",
+    "32023R1542R(06)",
+    "32023R1542R(07)",
+    "32023R1542R(08)",
+    "32023R1542R(09)",
+    "32023R1542R(10)",
+    "32023R1542R(11)",
+    "32023R1542R(12)",
+    "32023R1542R(13)",
+    "32023R1542R(14)",
+    "32023R1542R(15)",
+  ],
+  corrigenda_with_english_expression: [
+    "32023R1542R(05)",
+    "32023R1542R(11)",
+    "32023R1542R(13)",
+  ],
+  amending_act_corrigenda: {
+    "32024R1781": [
+      "32024R1781R(01)",
+      "32024R1781R(02)",
+      "32024R1781R(03)",
+      "32024R1781R(04)",
+      "32024R1781R(05)",
+    ],
+    "32025R1561": [],
+    "32026R1738": ["32026R1738R(01)", "32026R1738R(02)", "32026R1738R(03)"],
+    "32026R1770": [],
+  },
+  amending_act_corrigenda_with_english_expression: {
+    "32024R1781": ["32024R1781R(01)", "32024R1781R(02)"],
+    "32025R1561": [],
+    "32026R1738": [],
+    "32026R1770": [],
+  },
+  based_on_or_completes: [
+    "32025R0606",
+    "32025R2289",
+    "32026R1770",
+    "52025XC00214",
+    "52026DC0470",
+    "52026XC05531",
+  ],
+  proposes_to_amend: [
+    "52025PC0258",
+    "52025PC0501",
+    "52025PC0504",
+    "52025PC0981",
+    "52025PC0982",
+    "52026PC0590",
+    "52026PC1184",
+  ],
+  pinned_sha256: "aa233c7a92a44914a1de5b87327cccf07031415706af1f24cab47bf2b39dec10",
+  cellar_celex_url: "http://publications.europa.eu/resource/celex/02023R1542-20261111",
+};
+
+const M6_QUERIES = {
+  amended_by: `PREFIX cdm: <http://publications.europa.eu/ontology/cdm#> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> SELECT DISTINCT ?celex ?date WHERE { ?a cdm:resource_legal_amends_resource_legal ?w . ?w cdm:resource_legal_id_celex "32023R1542"^^xsd:string . ?a cdm:resource_legal_id_celex ?celex . OPTIONAL { ?a cdm:work_date_document ?date } } ORDER BY ?celex LIMIT 100`,
+  amending_act_corrigenda_32024R1781: `PREFIX cdm: <http://publications.europa.eu/ontology/cdm#> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> SELECT DISTINCT ?celex ?lang WHERE { ?c cdm:resource_legal_corrects_resource_legal ?w . ?w cdm:resource_legal_id_celex "32024R1781"^^xsd:string . ?c cdm:resource_legal_id_celex ?celex . OPTIONAL { ?e cdm:expression_belongs_to_work ?c . ?e cdm:expression_uses_language ?l . BIND(STRAFTER(STR(?l), "/language/") AS ?lang) } } ORDER BY ?celex ?lang LIMIT 200`,
+  amending_act_corrigenda_32025R1561: `PREFIX cdm: <http://publications.europa.eu/ontology/cdm#> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> SELECT DISTINCT ?celex ?lang WHERE { ?c cdm:resource_legal_corrects_resource_legal ?w . ?w cdm:resource_legal_id_celex "32025R1561"^^xsd:string . ?c cdm:resource_legal_id_celex ?celex . OPTIONAL { ?e cdm:expression_belongs_to_work ?c . ?e cdm:expression_uses_language ?l . BIND(STRAFTER(STR(?l), "/language/") AS ?lang) } } ORDER BY ?celex ?lang LIMIT 200`,
+  amending_act_corrigenda_32026R1738: `PREFIX cdm: <http://publications.europa.eu/ontology/cdm#> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> SELECT DISTINCT ?celex ?lang WHERE { ?c cdm:resource_legal_corrects_resource_legal ?w . ?w cdm:resource_legal_id_celex "32026R1738"^^xsd:string . ?c cdm:resource_legal_id_celex ?celex . OPTIONAL { ?e cdm:expression_belongs_to_work ?c . ?e cdm:expression_uses_language ?l . BIND(STRAFTER(STR(?l), "/language/") AS ?lang) } } ORDER BY ?celex ?lang LIMIT 200`,
+  amending_act_corrigenda_32026R1770: `PREFIX cdm: <http://publications.europa.eu/ontology/cdm#> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> SELECT DISTINCT ?celex ?lang WHERE { ?c cdm:resource_legal_corrects_resource_legal ?w . ?w cdm:resource_legal_id_celex "32026R1770"^^xsd:string . ?c cdm:resource_legal_id_celex ?celex . OPTIONAL { ?e cdm:expression_belongs_to_work ?c . ?e cdm:expression_uses_language ?l . BIND(STRAFTER(STR(?l), "/language/") AS ?lang) } } ORDER BY ?celex ?lang LIMIT 200`,
+  based_on_or_completes: `PREFIX cdm: <http://publications.europa.eu/ontology/cdm#> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> SELECT DISTINCT ?celex WHERE { ?w cdm:resource_legal_id_celex "32023R1542"^^xsd:string . { ?a cdm:resource_legal_based_on_resource_legal ?w } UNION { ?a cdm:resource_legal_completes_resource_legal ?w } ?a cdm:resource_legal_id_celex ?celex } ORDER BY ?celex LIMIT 200`,
+  consolidation_english: `PREFIX cdm: <http://publications.europa.eu/ontology/cdm#> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> SELECT DISTINCT ?celex ?lang WHERE { ?c cdm:act_consolidated_based_on_resource_legal ?w . ?w cdm:resource_legal_id_celex "32023R1542"^^xsd:string . ?c cdm:resource_legal_id_celex ?celex . ?e cdm:expression_belongs_to_work ?c . ?e cdm:expression_uses_language ?l . BIND(STRAFTER(STR(?l), "/language/") AS ?lang) FILTER(?lang = "ENG") } ORDER BY ?celex LIMIT 50`,
+  consolidation_versions_by_base_uri: `PREFIX cdm: <http://publications.europa.eu/ontology/cdm#> SELECT DISTINCT ?c ?number ?version WHERE { ?c cdm:act_consolidated_based_on_resource_legal <http://publications.europa.eu/resource/cellar/d0065c31-2ce3-11ee-95a2-01aa75ed71a1> . OPTIONAL { ?c cdm:act_consolidated_number ?number } OPTIONAL { ?c cdm:work_version ?version } } ORDER BY ?number LIMIT 100`,
+  consolidations: `PREFIX cdm: <http://publications.europa.eu/ontology/cdm#> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> SELECT DISTINCT ?celex WHERE { ?c cdm:act_consolidated_based_on_resource_legal ?w . ?w cdm:resource_legal_id_celex "32023R1542"^^xsd:string . ?c cdm:resource_legal_id_celex ?celex } ORDER BY ?celex LIMIT 50`,
+  corrected_by_with_languages: `PREFIX cdm: <http://publications.europa.eu/ontology/cdm#> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> SELECT DISTINCT ?celex ?lang WHERE { ?c cdm:resource_legal_corrects_resource_legal ?w . ?w cdm:resource_legal_id_celex "32023R1542"^^xsd:string . ?c cdm:resource_legal_id_celex ?celex . OPTIONAL { ?e cdm:expression_belongs_to_work ?c . ?e cdm:expression_uses_language ?l . BIND(STRAFTER(STR(?l), "/language/") AS ?lang) } } ORDER BY ?celex ?lang LIMIT 500`,
+  pinned_consolidation_identifiers_by_uri: `PREFIX cdm: <http://publications.europa.eu/ontology/cdm#> SELECT DISTINCT ?o WHERE { <http://publications.europa.eu/resource/cellar/25ae2154-fe55-11f1-b38b-01aa75ed71a1> <http://www.w3.org/2002/07/owl#sameAs> ?o } ORDER BY ?o LIMIT 20`,
+  pinned_consolidation_incorporates: `PREFIX cdm: <http://publications.europa.eu/ontology/cdm#> SELECT DISTINCT ?x ?celex WHERE { <http://publications.europa.eu/resource/cellar/25ae2154-fe55-11f1-b38b-01aa75ed71a1> cdm:act_consolidated_consolidates_resource_legal ?x . OPTIONAL { ?x cdm:resource_legal_id_celex ?celex } } ORDER BY ?celex LIMIT 50`,
+  proposes_to_amend: `PREFIX cdm: <http://publications.europa.eu/ontology/cdm#> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> SELECT DISTINCT ?celex WHERE { ?a cdm:resource_legal_proposes_to_amend_resource_legal ?w . ?w cdm:resource_legal_id_celex "32023R1542"^^xsd:string . ?a cdm:resource_legal_id_celex ?celex } ORDER BY ?celex LIMIT 100`,
+};
+
+const M6_TIMEOUT_MS = 25000;
+const M6_SHA_TIMEOUT_MS = 60000;
 
 function fetchOpts(extra = {}) {
   return {
@@ -999,11 +1101,227 @@ async function checkModule5(report) {
   }
 }
 
+async function checkModule6(report) {
+  const observed = {
+    numbered_consolidations: [],
+    pinned_identifiers: [],
+    pinned_incorporates: [],
+    consolidations_celex_literal: [],
+    consolidation_english: [],
+    amended_by: [],
+    corrigenda: {},
+    amending_act_corrigenda: {},
+    based_on_or_completes: [],
+    proposes_to_amend: [],
+    pinned_sha256: null,
+  };
+  report.observed.module6 = observed;
+
+  let versionsByUri;
+  let pinnedIds;
+  let pinnedIncorporates;
+  let consolidations;
+  let consolidationEnglish;
+  let amendedBy;
+  let corrected;
+  let corr1781;
+  let corr1561;
+  let corr1738;
+  let corr1770;
+  let basedOnOrCompletes;
+  let proposesToAmend;
+  try {
+    [
+      versionsByUri,
+      pinnedIds,
+      pinnedIncorporates,
+      consolidations,
+      consolidationEnglish,
+      amendedBy,
+      corrected,
+      corr1781,
+      corr1561,
+      corr1738,
+      corr1770,
+      basedOnOrCompletes,
+      proposesToAmend,
+    ] = await Promise.all([
+      sparqlRaw(M6_QUERIES.consolidation_versions_by_base_uri, { timeoutMs: M6_TIMEOUT_MS }),
+      sparqlRaw(M6_QUERIES.pinned_consolidation_identifiers_by_uri, { timeoutMs: M6_TIMEOUT_MS }),
+      sparqlRaw(M6_QUERIES.pinned_consolidation_incorporates, { timeoutMs: M6_TIMEOUT_MS }),
+      sparqlRaw(M6_QUERIES.consolidations, { timeoutMs: M6_TIMEOUT_MS }),
+      sparqlRaw(M6_QUERIES.consolidation_english, { timeoutMs: M6_TIMEOUT_MS }),
+      sparqlRaw(M6_QUERIES.amended_by, { timeoutMs: M6_TIMEOUT_MS }),
+      sparqlRaw(M6_QUERIES.corrected_by_with_languages, { timeoutMs: M6_TIMEOUT_MS }),
+      sparqlRaw(M6_QUERIES.amending_act_corrigenda_32024R1781, { timeoutMs: M6_TIMEOUT_MS }),
+      sparqlRaw(M6_QUERIES.amending_act_corrigenda_32025R1561, { timeoutMs: M6_TIMEOUT_MS }),
+      sparqlRaw(M6_QUERIES.amending_act_corrigenda_32026R1738, { timeoutMs: M6_TIMEOUT_MS }),
+      sparqlRaw(M6_QUERIES.amending_act_corrigenda_32026R1770, { timeoutMs: M6_TIMEOUT_MS }),
+      sparqlRaw(M6_QUERIES.based_on_or_completes, { timeoutMs: M6_TIMEOUT_MS }),
+      sparqlRaw(M6_QUERIES.proposes_to_amend, { timeoutMs: M6_TIMEOUT_MS }),
+    ]);
+  } catch (err) {
+    throw new Error(`SOURCE_UNREACHABLE: Module 6 SPARQL failed: ${String(err)}`);
+  }
+
+  const numbered = [...new Set(versionsByUri.map((r) => r.number).filter(Boolean))].sort();
+  observed.numbered_consolidations = numbered;
+  const extraNumbered = numbered.filter((id) => !PIN_M6.numbered_consolidations.includes(id));
+  if (extraNumbered.length) {
+    report.ok = false;
+    report.failures.push(
+      `M6: consolidation_versions_by_base_uri numbered consolidations not in pin: ${extraNumbered.join(", ")}`,
+    );
+  }
+  for (const id of PIN_M6.numbered_consolidations) {
+    if (!numbered.includes(id)) {
+      report.ok = false;
+      report.failures.push(`M6: pinned numbered consolidation missing from URI query: ${id}`);
+    }
+  }
+
+  const idUris = pinnedIds.map((r) => r.o).filter(Boolean);
+  observed.pinned_identifiers = idUris;
+  if (!idUris.some((u) => String(u).includes("celex/02023R1542-20261111"))) {
+    report.ok = false;
+    report.failures.push(
+      "M6: pinned_consolidation_identifiers_by_uri no longer returns celex/02023R1542-20261111",
+    );
+  }
+
+  const incIds = [...new Set(pinnedIncorporates.map((r) => r.celex).filter(Boolean))].sort();
+  observed.pinned_incorporates = incIds;
+
+  const consIds = [...new Set(consolidations.map((r) => r.celex).filter(Boolean))].sort();
+  observed.consolidations_celex_literal = consIds;
+  const newer = consIds.filter(
+    (id) => /^02023R1542-\d{8}$/.test(id) && id > PIN_M6.latest_consolidation,
+  );
+  if (newer.length) {
+    report.ok = false;
+    report.failures.push(
+      `M6: CELEX-literal consolidations newer than ${PIN_M6.latest_consolidation}: ${newer.join(", ")}`,
+    );
+  }
+  if (!consIds.includes(PIN_M6.latest_consolidation)) {
+    report.warnings.push(
+      "M6 INFO: CELEX-literal consolidations omitted 02023R1542-20261111 (known intermittent CELLAR quirk); URI query is authoritative.",
+    );
+  }
+
+  const engIds = [...new Set(consolidationEnglish.map((r) => r.celex).filter(Boolean))].sort();
+  observed.consolidation_english = engIds;
+  if (!engIds.includes(PIN_M6.latest_consolidation)) {
+    report.warnings.push(
+      "M6 INFO: consolidation_english omitted 02023R1542-20261111 (known intermittent CELLAR quirk); URI query is authoritative.",
+    );
+  }
+
+  const amendingIds = [...new Set(amendedBy.map((r) => r.celex).filter(Boolean))].sort();
+  observed.amended_by = amendedBy.map((r) => ({ celex: r.celex, date: r.date ?? null }));
+  const extraAmend = amendingIds.filter((id) => !PIN_M6.amending_acts.includes(id));
+  if (extraAmend.length) {
+    report.ok = false;
+    report.failures.push(`M6: unpinned amending acts: ${extraAmend.join(", ")}`);
+  }
+  for (const id of PIN_M6.amending_acts) {
+    if (!amendingIds.includes(id)) {
+      report.ok = false;
+      report.failures.push(`M6: pinned amending act missing: ${id}`);
+    }
+  }
+
+  const corrMap = groupCelexLangs(corrected);
+  observed.corrigenda = Object.fromEntries(
+    [...corrMap.entries()].map(([celex, langs]) => [celex, [...new Set(langs)].sort()]),
+  );
+  for (const [celex, langs] of corrMap) {
+    const known = PIN_M6.corrigenda.includes(celex);
+    const english = langs.some(isEngLang);
+    if (!known && english) {
+      report.ok = false;
+      report.failures.push(`M6: new English corrigendum of 32023R1542: ${celex}`);
+    } else if (!known) {
+      report.warnings.push(
+        `M6 INFO: new non-English corrigendum of 32023R1542: ${celex} (${langs.join(", ") || "no lang"})`,
+      );
+    }
+  }
+
+  const amendingCorrRows = {
+    "32024R1781": corr1781,
+    "32025R1561": corr1561,
+    "32026R1738": corr1738,
+    "32026R1770": corr1770,
+  };
+  for (const [act, rows] of Object.entries(amendingCorrRows)) {
+    const map = groupCelexLangs(rows);
+    observed.amending_act_corrigenda[act] = Object.fromEntries(
+      [...map.entries()].map(([celex, langs]) => [celex, [...new Set(langs)].sort()]),
+    );
+    const known = new Set(PIN_M6.amending_act_corrigenda[act] ?? []);
+    const knownEng = new Set(PIN_M6.amending_act_corrigenda_with_english_expression[act] ?? []);
+    for (const [celex, langs] of map) {
+      const english = langs.some(isEngLang);
+      if (english && !knownEng.has(celex)) {
+        report.ok = false;
+        report.failures.push(`M6: ${act} corrigendum with new English expression: ${celex}`);
+      } else if (!known.has(celex) && !english) {
+        report.warnings.push(
+          `M6 INFO: new non-English corrigendum of ${act}: ${celex} (${langs.join(", ") || "no lang"})`,
+        );
+      }
+    }
+  }
+
+  const basedIds = [...new Set(basedOnOrCompletes.map((r) => r.celex).filter(Boolean))].sort();
+  observed.based_on_or_completes = basedIds;
+  const extraBased = basedIds.filter((id) => !PIN_M6.based_on_or_completes.includes(id));
+  if (extraBased.length) {
+    report.warnings.push(
+      `M6 INFO: based_on_or_completes CELEX not in pin: ${extraBased.join(", ")}`,
+    );
+  }
+
+  const proposeIds = [...new Set(proposesToAmend.map((r) => r.celex).filter(Boolean))].sort();
+  observed.proposes_to_amend = proposeIds;
+  const extraPropose = proposeIds.filter((id) => !PIN_M6.proposes_to_amend.includes(id));
+  if (extraPropose.length) {
+    report.warnings.push(`M6 INFO: proposes_to_amend CELEX not in pin: ${extraPropose.join(", ")}`);
+  }
+
+  try {
+    const res = await fetch(PIN_M6.cellar_celex_url, {
+      headers: {
+        Accept: "application/xhtml+xml",
+        "Accept-Language": "eng",
+        "User-Agent": UA,
+      },
+      signal: AbortSignal.timeout(M6_SHA_TIMEOUT_MS),
+      redirect: "follow",
+    });
+    if (!res.ok) {
+      throw new Error(`CELLAR CELEX HTTP ${res.status}`);
+    }
+    const buf = Buffer.from(await res.arrayBuffer());
+    const hash = createHash("sha256").update(buf).digest("hex");
+    observed.pinned_sha256 = hash;
+    if (hash !== PIN_M6.pinned_sha256) {
+      report.ok = false;
+      report.failures.push(
+        `M6: CELLAR CELEX 02023R1542-20261111 SHA-256 ${hash} !== pin ${PIN_M6.pinned_sha256}`,
+      );
+    }
+  } catch (err) {
+    throw new Error(`SOURCE_UNREACHABLE: Module 6 CELLAR XHTML SHA-256 failed: ${String(err)}`);
+  }
+}
+
 async function main() {
   const report = {
     checkedAt: new Date().toISOString(),
     endpoint: SPARQL,
-    pin: { module1: PIN_M1, module2: PIN_M2, module3: PIN_M3, module4: PIN_M4, module5: PIN_M5 },
+    pin: { module1: PIN_M1, module2: PIN_M2, module3: PIN_M3, module4: PIN_M4, module5: PIN_M5, module6: PIN_M6 },
     observed: {},
     ok: true,
     warnings: [],
@@ -1021,6 +1339,8 @@ async function main() {
     await checkModule4(report);
     process.stderr.write("check-sources: module 5…\n");
     await checkModule5(report);
+    process.stderr.write("check-sources: module 6…\n");
+    await checkModule6(report);
     process.stderr.write("check-sources: done\n");
   } catch (err) {
     const msg = String(err);

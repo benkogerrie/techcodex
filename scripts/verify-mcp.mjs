@@ -87,6 +87,7 @@ async function runSuite(call, label) {
   expect(init.json?.result?.protocolVersion === "2025-03-26", `${label} initialize protocolVersion`);
   expect(init.json?.result?.capabilities?.tools, `${label} initialize tools capability`);
   expect(init.json?.result?.serverInfo?.name === "techcodex", `${label} initialize serverInfo`);
+  expect(init.json?.result?.serverInfo?.version === "0.2.0", `${label} initialize serverInfo.version`, init.json?.result?.serverInfo?.version);
   console.log("initialize result:", JSON.stringify(init.json?.result, null, 2));
 
   const noted = await call({ jsonrpc: "2.0", method: "notifications/initialized", params: {} });
@@ -127,7 +128,8 @@ async function runSuite(call, label) {
   }));
   const moduleData = toolPayload(modules.json?.result);
   expect(!modules.json?.result?.isError, `${label} list_modules not isError`);
-  expect(moduleData?.count >= 5, `${label} list_modules count`, moduleData?.count);
+  expect(moduleData?.count === 6, `${label} list_modules count`, moduleData?.count);
+  expect(moduleData?.techcodex?.version === "0.2.0", `${label} list_modules techcodex.version`, moduleData?.techcodex?.version);
   const machinery = moduleData?.modules?.find((m) => m.slug === "eu-machinery-regulation-2023-1230");
   expect(machinery?.status === "live", `${label} list_modules machinery live`);
   expect(machinery?.celex === "32023R1230", `${label} list_modules CELEX`, machinery?.celex);
@@ -168,6 +170,16 @@ async function runSuite(call, label) {
     cra?.consolidationId,
   );
   expect(cra?.effectiveDate === "2027-12-11", `${label} list_modules cra effectiveDate`);
+  const battery = moduleData?.modules?.find((m) => m.slug === "eu-battery-regulation-2023-1542");
+  expect(battery?.status === "live", `${label} list_modules battery live`);
+  expect(battery?.id === "eu-battery-regulation-2023-1542", `${label} list_modules battery id`);
+  expect(battery?.celex === "32023R1542", `${label} list_modules battery celex`, battery?.celex);
+  expect(
+    battery?.consolidationId === "02023R1542-20261111",
+    `${label} list_modules battery consolidation`,
+    battery?.consolidationId,
+  );
+  expect(battery?.effectiveDate === "2024-02-18", `${label} list_modules battery effectiveDate`);
   console.log("list_modules:", JSON.stringify({
     count: moduleData?.count,
     modules: moduleData?.modules?.map((m) => ({
@@ -800,6 +812,126 @@ async function runSuite(call, label) {
   const craSearchAnn4Data = toolPayload(craSearchAnn4.json?.result);
   expect(craSearchAnn4Data?.hits?.some((h) => /Hardware Devices with Security Boxes/i.test(h.title + h.snippet)), `${label} search_codex Annex IV`);
 
+  const batteryMod = await call(rpc("tools/call", {
+    name: "get_module",
+    arguments: { module: "eu-battery-regulation-2023-1542" },
+  }));
+  const batteryModData = toolPayload(batteryMod.json?.result);
+  expect(batteryModData?.module?.status === "live", `${label} get_module battery live`);
+  expect(batteryModData?.module?.battery?.definitions === 68, `${label} get_module battery 68 definitions`, batteryModData?.module?.battery);
+  expect(batteryModData?.module?.battery?.art32Groups === 3, `${label} get_module battery 3 Art. 3(2) groups`);
+  expect(batteryModData?.module?.battery?.timelineEntries === 93, `${label} get_module battery 93 timeline`);
+  expect(batteryModData?.module?.battery?.annexISubstances === 4, `${label} get_module battery 4 Annex I substances`);
+  expect(batteryModData?.module?.battery?.annexXiiiItems === 28, `${label} get_module battery 28 Annex XIII items`);
+  expect(batteryModData?.module?.battery?.amendingActs === 4, `${label} get_module battery 4 amending acts`);
+  expect(batteryModData?.module?.consolidationId === "02023R1542-20261111", `${label} get_module battery consolidationId`);
+  const batterySections = (batteryModData?.module?.sections ?? []).map((s) => s.slug);
+  expect(
+    ["overview", "timeline", "scope-categories", "definitions", "substances-recycled-content", "collection-recycling", "battery-passport", "conformity-operators"].every((s) => batterySections.includes(s)),
+    `${label} get_module battery sections`,
+    batterySections,
+  );
+
+  const batDefs = await call(rpc("tools/call", {
+    name: "get_section",
+    arguments: { module: "eu-battery-regulation-2023-1542", section: "definitions" },
+  }));
+  const batDefsData = toolPayload(batDefs.json?.result);
+  const batArt31 = (batDefsData?.items ?? []).filter((it) => it.part === "art-3-1");
+  const batArt32 = (batDefsData?.items ?? []).filter((it) => it.part === "art-3-2");
+  expect(batArt31.length === 68, `${label} get_section battery 68 Art. 3(1)`, batArt31.length);
+  expect(batArt32.length === 3, `${label} get_section battery 3 Art. 3(2) groups`, batArt32.length);
+  expect(batDefsData?.section?.consolidationId === "02023R1542-20261111", `${label} get_section battery definitions consolidation`);
+  expect(batDefsData?.section?.officialSource?.url?.includes("CELEX:02023R1542-20261111"), `${label} get_section battery EUR-Lex`);
+
+  const batTl = await call(rpc("tools/call", {
+    name: "get_section",
+    arguments: { module: "eu-battery-regulation-2023-1542", section: "timeline" },
+  }));
+  const batTlData = toolPayload(batTl.json?.result);
+  expect(batTlData?.items?.length === 93, `${label} get_section battery timeline 93`, batTlData?.items?.length);
+  const batTlText = JSON.stringify(batTlData);
+  expect(batTlText.includes("2027-02-18"), `${label} get_section battery timeline 2027-02-18`);
+  expect(batTlText.includes("2027-08-18"), `${label} get_section battery timeline 2027-08-18`);
+  expect(/32025R1561/.test(batTlText) || /18 August 2027/.test(batTlText), `${label} get_section battery due diligence deferral`);
+
+  const batSub = await call(rpc("tools/call", {
+    name: "get_section",
+    arguments: { module: "eu-battery-regulation-2023-1542", section: "substances-recycled-content" },
+  }));
+  const batSubData = toolPayload(batSub.json?.result);
+  const annexIItems = (batSubData?.items ?? []).filter((it) => it.part === "annex-i");
+  expect(annexIItems.length === 4, `${label} get_section battery 4 Annex I substances`, annexIItems.length);
+  expect(/hexavalent chromium/i.test(JSON.stringify(batSubData)), `${label} get_section battery hexavalent chromium`);
+  expect(/32026R1738/.test(JSON.stringify(batSubData)), `${label} get_section battery 32026R1738`);
+
+  const batCol = await call(rpc("tools/call", {
+    name: "get_section",
+    arguments: { module: "eu-battery-regulation-2023-1542", section: "collection-recycling" },
+  }));
+  const batColData = toolPayload(batCol.json?.result);
+  expect((batColData?.items ?? []).filter((it) => it.part === "collection").length === 5, `${label} get_section battery 5 collection targets`);
+  expect((batColData?.items ?? []).filter((it) => it.part === "annex-xii-b").length === 6, `${label} get_section battery Annex XII Part B`);
+  expect((batColData?.items ?? []).filter((it) => it.part === "annex-xii-c").length === 10, `${label} get_section battery Annex XII Part C`);
+
+  const batPass = await call(rpc("tools/call", {
+    name: "get_section",
+    arguments: { module: "eu-battery-regulation-2023-1542", section: "battery-passport" },
+  }));
+  const batPassData = toolPayload(batPass.json?.result);
+  expect(batPassData?.items?.length === 28, `${label} get_section battery 28 Annex XIII items`, batPassData?.items?.length);
+
+  const batDef1 = await call(rpc("tools/call", {
+    name: "get_definition",
+    arguments: { module: "eu-battery-regulation-2023-1542", definition: "1" },
+  }));
+  const batDef1Data = toolPayload(batDef1.json?.result);
+  expect(!batDef1.json?.result?.isError, `${label} get_definition battery 1 not isError`);
+  expect(batDef1Data?.definition?.term === "battery", `${label} get_definition battery 1 term`);
+  expect(typeof batDef1Data?.definition?.verbatim === "string" && batDef1Data.definition.verbatim.includes("chemical energy"), `${label} get_definition battery 1 verbatim`);
+  expect(batDef1Data?.consolidationId === "02023R1542-20261111", `${label} get_definition battery 1 consolidation`);
+  expect(String(batDef1Data?.officialSource?.url || "").includes("02023R1542-20261111"), `${label} get_definition battery 1 EUR-Lex`);
+
+  const batDefSli = await call(rpc("tools/call", {
+    name: "get_definition",
+    arguments: { module: "eu-battery-regulation-2023-1542", definition: "SLI" },
+  }));
+  expect(toolPayload(batDefSli.json?.result)?.definition?.number === "12", `${label} get_definition battery SLI alias`);
+
+  const batDefLmt = await call(rpc("tools/call", {
+    name: "get_definition",
+    arguments: { module: "eu-battery-regulation-2023-1542", definition: "LMT battery" },
+  }));
+  expect(toolPayload(batDefLmt.json?.result)?.definition?.number === "11", `${label} get_definition battery LMT alias`);
+
+  const batDef68 = await call(rpc("tools/call", {
+    name: "get_definition",
+    arguments: { module: "eu-battery-regulation-2023-1542", definition: "68" },
+  }));
+  expect(toolPayload(batDef68.json?.result)?.definition?.term === "market participant", `${label} get_definition battery 68`);
+
+  const batSearch = await call(rpc("tools/call", {
+    name: "search_codex",
+    arguments: { query: "hexavalent chromium", module: "eu-battery-regulation-2023-1542", limit: 8 },
+  }));
+  const batSearchData = toolPayload(batSearch.json?.result);
+  expect(batSearchData?.count >= 1, `${label} search_codex hexavalent chromium`, batSearchData?.count);
+  expect(batSearchData?.hits?.some((h) => h.module?.slug === "eu-battery-regulation-2023-1542"), `${label} search_codex hits Module 6`);
+
+  const batSearchPass = await call(rpc("tools/call", {
+    name: "search_codex",
+    arguments: { query: "battery passport", module: "eu-battery-regulation-2023-1542", limit: 8 },
+  }));
+  const batSearchPassData = toolPayload(batSearchPass.json?.result);
+  expect(batSearchPassData?.count >= 1, `${label} search_codex battery passport`, batSearchPassData?.count);
+
+  const batSearchDd = await call(rpc("tools/call", {
+    name: "search_codex",
+    arguments: { query: "18 August 2027", module: "eu-battery-regulation-2023-1542", limit: 8 },
+  }));
+  const batSearchDdData = toolPayload(batSearchDd.json?.result);
+  expect(batSearchDdData?.count >= 1, `${label} search_codex 18 August 2027`, batSearchDdData?.count);
+
   const badJson = await call("{not-json");
   expect(badJson.json?.error?.code === -32700, `${label} malformed JSON -32700`, badJson.json?.error);
 
@@ -870,6 +1002,7 @@ async function checkWellKnownAndJson404(base) {
   expect(wellJson?.transport === "streamable-http", "well-known transport");
   expect(wellJson?.protocol === "JSON-RPC 2.0" || wellJson?.protocolVersion, "well-known protocol");
   expect(wellJson?.auth === false, "well-known auth");
+  expect(wellJson?.version === "0.2.0", "well-known version 0.2.0", wellJson?.version);
   const tools = wellJson?.tools ?? [];
   expect(
     ["list_modules", "get_module", "get_section", "search_codex", "get_article", "get_definition", "lookup_classification", "lookup_substance"].every((n) => tools.includes(n)),
@@ -938,6 +1071,7 @@ async function main() {
   expect(getJson.tools.includes("get_article") && getJson.tools.includes("get_definition"), "GET discovery deep-dive tools");
   expect(getJson.tools.includes("lookup_classification"), "GET discovery lookup_classification");
   expect(getJson.tools.includes("lookup_substance"), "GET discovery lookup_substance");
+  expect(getJson.version === "0.2.0", "GET discovery version 0.2.0", getJson.version);
 
   const opt = await handler(new Request("https://techcodex.org/mcp", { method: "OPTIONS" }));
   expect(opt.status === 204, "OPTIONS /mcp 204");

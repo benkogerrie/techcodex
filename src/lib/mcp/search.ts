@@ -24,6 +24,16 @@ import {
   formattedDefinitionText as craFormattedDefinitionText,
 } from "../../data/cra/source";
 import {
+  BATTERY_CONSOLIDATION_ID,
+  BATTERY_SLUG,
+  batterySourceRef,
+} from "../../data/battery/meta";
+import {
+  DEFINITIONS as BATTERY_DEFINITIONS,
+  definitionUrls as batteryDefinitionUrls,
+  formattedDefinitionText as batteryFormattedDefinitionText,
+} from "../../data/battery/source";
+import {
   CONSOLIDATION_ID,
   MACHINERY_ANNEX_I,
   MACHINERY_ARTICLES,
@@ -301,6 +311,26 @@ function buildIndex(): IndexedRecord[] {
         );
       }
     }
+    if (mod.slug === BATTERY_SLUG) {
+      const definitionsSection = mod.sections.find((s) => s.slug === "definitions") ?? null;
+      for (const d of BATTERY_DEFINITIONS) {
+        const loc = batteryDefinitionUrls(d);
+        out.push(
+          record({
+            kind: "definition",
+            id: `art-3-${d.number}`,
+            slug: `art-3-${d.number}`,
+            title: d.term,
+            citation: `Article 3(1), point ${d.label}`,
+            text: batteryFormattedDefinitionText(d),
+            module: mod,
+            section: definitionsSection,
+            item: null,
+            loc: { html: loc.html, md: loc.md, json: loc.json },
+          }),
+        );
+      }
+    }
     if (mod.slug === MACHINERY_SLUG) {
       const articlesSection = mod.sections.find((s) => s.slug === "articles") ?? null;
       const annexSection = mod.sections.find((s) => s.slug === "annex-i") ?? null;
@@ -460,6 +490,7 @@ function hit(rec: IndexedRecord, score: number, tokens: string[], queryLower: st
   const machinerySource = rec.module.slug === MACHINERY_SLUG ? machinerySourceRef() : null;
   const aiActSource = rec.module.slug === AI_ACT_SLUG ? aiActSourceRef() : null;
   const craSource = rec.module.slug === CRA_SLUG ? craSourceRef() : null;
+  const batterySource = rec.module.slug === BATTERY_SLUG ? batterySourceRef() : null;
   const consolidationId =
     rec.module.slug === MACHINERY_SLUG
       ? CONSOLIDATION_ID
@@ -467,9 +498,11 @@ function hit(rec: IndexedRecord, score: number, tokens: string[], queryLower: st
         ? AI_ACT_CONSOLIDATION_ID
         : rec.module.slug === CRA_SLUG
           ? CRA_CONSOLIDATION_ID
-          : section?.source.celex ?? rec.module.officialSource?.celex ?? null;
+          : rec.module.slug === BATTERY_SLUG
+            ? BATTERY_CONSOLIDATION_ID
+            : section?.source.celex ?? rec.module.officialSource?.celex ?? null;
   const officialSource =
-    machinerySource ?? aiActSource ?? craSource ?? section?.source ?? rec.module.officialSource;
+    machinerySource ?? aiActSource ?? craSource ?? batterySource ?? section?.source ?? rec.module.officialSource;
   return {
     kind: rec.kind,
     score,

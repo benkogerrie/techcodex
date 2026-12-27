@@ -1,6 +1,6 @@
 {
   "name": "techcodex",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "description": "Open machine-readable European technical and regulatory reference for LLMs and AI agents.",
