@@ -1,4 +1,6 @@
 import { allModules, findLiveModule, findModule, liveModules } from "../../data/catalog";
+import { lookupClassification } from "../../data/nace/lookup";
+import { NACE_SLUG } from "../../data/nace/meta";
 import {
   CONSOLIDATION_ID,
   EURLEX_CONSOLIDATED_URL,
@@ -386,6 +388,85 @@ function search(args: Record<string, unknown>): ToolOutcome {
   };
 }
 
+const CLASSIFICATION_SCHEMES = [
+  "auto",
+  "NACE21",
+  "NACE2",
+  "CPA22",
+  "CN2026",
+  "CN2027",
+  "HS2022",
+] as const;
+
+function lookupClassificationTool(args: Record<string, unknown>): ToolOutcome {
+  const code = asString(args.code);
+  const query = asString(args.query) ?? asString(args.q);
+  if (!code && !query) {
+    return {
+      ok: false,
+      error: {
+        code: "invalid_params",
+        message: "Missing required parameter: code or query.",
+      },
+    };
+  }
+  let scheme: (typeof CLASSIFICATION_SCHEMES)[number] = "auto";
+  if (args.scheme !== undefined && args.scheme !== null && args.scheme !== "") {
+    if (
+      typeof args.scheme !== "string" ||
+      !CLASSIFICATION_SCHEMES.includes(args.scheme as (typeof CLASSIFICATION_SCHEMES)[number])
+    ) {
+      return {
+        ok: false,
+        error: {
+          code: "invalid_params",
+          message: 'Invalid scheme. Use auto, NACE21, NACE2, CPA22, CN2026, CN2027, or HS2022.',
+          data: { scheme: args.scheme },
+        },
+      };
+    }
+    scheme = args.scheme as (typeof CLASSIFICATION_SCHEMES)[number];
+  }
+  let limit: number | undefined;
+  if (args.limit !== undefined) {
+    if (typeof args.limit !== "number" || !Number.isFinite(args.limit)) {
+      return {
+        ok: false,
+        error: {
+          code: "invalid_params",
+          message: "limit must be a number.",
+          data: { limit: args.limit },
+        },
+      };
+    }
+    limit = args.limit;
+  }
+  const { hits, note } = lookupClassification({ code, query, scheme, limit });
+  if (code && hits.length === 0) {
+    return {
+      ok: false,
+      error: {
+        code: "not_found",
+        message: `No classification record for ${scheme === "auto" ? "code" : scheme}: ${code}`,
+        data: { code, scheme },
+      },
+    };
+  }
+  return {
+    ok: true,
+    data: {
+      techcodex: { version: SITE.version, disclaimer: SITE.disclaimer },
+      module: { id: "eu-nace-hs-cn", slug: NACE_SLUG },
+      scheme,
+      code: code ?? null,
+      query: query ?? null,
+      count: hits.length,
+      derivedNote: note,
+      hits,
+    },
+  };
+}
+
 export const TOOLS: McpTool[] = [
   {
     name: "list_modules",
@@ -452,7 +533,7 @@ export const TOOLS: McpTool[] = [
   {
     name: "search_codex",
     description:
-      "Keyword search across live modules, all 59 Machinery Regulation articles (including 25a–25e), all 38 Article 3 definitions, Annex I Parts A and B, and other published sections. Returns ranked hits with snippets and exact source references from the published datasets only.",
+      "Keyword search across live modules, including the Machinery Regulation (59 articles, 38 Article 3 definitions, Annex I) and NACE Rev. 2.1 codes and correspondence. Returns ranked hits with snippets and exact source references from the published datasets only. For CN/HS/CPA code lookup use lookup_classification.",
     inputSchema: {
       type: "object",
       additionalProperties: false,
@@ -523,6 +604,39 @@ export const TOOLS: McpTool[] = [
     },
     annotations: READ_ONLY_ANNOTATIONS,
     handler: getDefinition,
+  },
+  {
+    name: "lookup_classification",
+    description:
+      "Look up NACE Rev. 2.1, NACE Rev. 2, CPA Ver. 2.2, CN 2026, CN 2027 or HS 2022 codes, or search headings. CN/HS → NACE Rev. 2.1 is derived (CN/HS → CPA 2.2 → structural NACE) and always flagged derived: true. 28 CPA subcategories (03.00.xx / 72.30.00) resolve to NACE divisions 03 or 72.",
+    inputSchema: {
+      type: "object",
+      additionalProperties: false,
+      properties: {
+        code: {
+          type: "string",
+          description:
+            'Classification code, e.g. "01.11", "A", "01.43.01", "0101 21 00", "01012100", "0101.21".',
+        },
+        query: {
+          type: "string",
+          description: "Heading / text search across NACE and CPA labels when code is omitted.",
+        },
+        scheme: {
+          type: "string",
+          enum: ["auto", "NACE21", "NACE2", "CPA22", "CN2026", "CN2027", "HS2022"],
+          description: "Restrict to one scheme. Default: auto (try all).",
+        },
+        limit: {
+          type: "integer",
+          minimum: 1,
+          maximum: 50,
+          description: "Max hits (default 10).",
+        },
+      },
+    },
+    annotations: READ_ONLY_ANNOTATIONS,
+    handler: lookupClassificationTool,
   },
 ];
 

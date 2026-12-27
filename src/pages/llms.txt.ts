@@ -36,7 +36,7 @@ export const GET: APIRoute = () => {
     "",
     "No login. CORS `Access-Control-Allow-Origin: *`. Tools are read-only and return published TechCodex records only.",
     "",
-    "Tools: `list_modules`, `get_module`, `get_section`, `search_codex`, `get_article`, `get_definition`.",
+    "Tools: `list_modules`, `get_module`, `get_section`, `search_codex`, `get_article`, `get_definition`, `lookup_classification`.",
     "",
     "```",
     `curl -s ${SITE.url}/mcp \\`,

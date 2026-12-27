@@ -99,7 +99,7 @@ async function runSuite(call, label) {
   const names = tools.map((t) => t.name).sort();
   expect(listed.status === 200, `${label} tools/list HTTP 200`);
   expect(
-    names.join(",") === "get_article,get_definition,get_module,get_section,list_modules,search_codex",
+    names.join(",") === "get_article,get_definition,get_module,get_section,list_modules,lookup_classification,search_codex",
     `${label} tools/list names`,
     names,
   );
@@ -139,7 +139,10 @@ async function runSuite(call, label) {
   expect(typeof machinery?.html === "string" && machinery.html.endsWith("/modules/eu-machinery-regulation-2023-1230"), `${label} list_modules html`);
   expect(machinery?.md?.endsWith(".md") && machinery?.json?.endsWith(".json"), `${label} list_modules md/json`);
   const planned = moduleData?.modules?.filter((m) => m.status === "planned") ?? [];
-  expect(planned.length === 2, `${label} list_modules planned count`, planned.length);
+  expect(planned.length === 1, `${label} list_modules planned count`, planned.length);
+  const nace = moduleData?.modules?.find((m) => m.slug === "eu-nace-rev-2-1-hs-cn");
+  expect(nace?.status === "live", `${label} list_modules nace live`);
+  expect(nace?.id === "eu-nace-hs-cn", `${label} list_modules nace id`);
   console.log("list_modules:", JSON.stringify({
     count: moduleData?.count,
     modules: moduleData?.modules?.map((m) => ({
@@ -321,6 +324,97 @@ async function runSuite(call, label) {
   expect(defSlugData?.definition?.number === 37, `${label} get_definition by slug`);
   expect(defSlugData?.definition?.inserted_by === "M1", `${label} get_definition 37 M1`);
 
+  const naceModule = await call(rpc("tools/call", {
+    name: "get_module",
+    arguments: { module: "eu-nace-rev-2-1-hs-cn" },
+  }));
+  const naceMod = toolPayload(naceModule.json?.result);
+  expect(naceMod?.module?.status === "live", `${label} get_module nace live`);
+  expect(naceMod?.module?.derivedCrosswalk === true, `${label} get_module nace derivedCrosswalk`);
+  expect(naceMod?.module?.classifications?.nace21?.total === 1047, `${label} get_module nace 1047 codes`);
+  const naceSections = (naceMod?.module?.sections ?? []).map((s) => s.slug);
+  expect(
+    ["overview", "nace-rev-2-1", "nace-correspondence", "cn-hs-crosswalk"].every((s) => naceSections.includes(s)),
+    `${label} get_module nace sections`,
+    naceSections,
+  );
+
+  const naceHier = await call(rpc("tools/call", {
+    name: "get_section",
+    arguments: { module: "eu-nace-rev-2-1-hs-cn", section: "nace-rev-2-1" },
+  }));
+  const naceHierData = toolPayload(naceHier.json?.result);
+  expect(naceHierData?.items?.length === 1047, `${label} get_section nace hierarchy 1047`, naceHierData?.items?.length);
+  expect(naceHierData?.section?.source?.url?.includes("CELEX:02006R1893-20250101"), `${label} get_section nace EUR-Lex`);
+
+  const naceSearch = await call(rpc("tools/call", {
+    name: "search_codex",
+    arguments: { query: "01.11", module: "eu-nace-rev-2-1-hs-cn", limit: 8 },
+  }));
+  const naceSearchData = toolPayload(naceSearch.json?.result);
+  expect(naceSearchData?.count >= 1, `${label} search_codex nace 01.11`, naceSearchData?.count);
+  const naceHit = naceSearchData?.hits?.find((h) => h.module?.slug === "eu-nace-rev-2-1-hs-cn");
+  expect(Boolean(naceHit), `${label} search_codex hits Module 3`);
+
+  const lookCn = await call(rpc("tools/call", {
+    name: "lookup_classification",
+    arguments: { code: "0101 21 00", scheme: "CN2026" },
+  }));
+  const lookCnData = toolPayload(lookCn.json?.result);
+  expect(!lookCn.json?.result?.isError, `${label} lookup CN 2026 not isError`);
+  const cnHit = lookCnData?.hits?.[0];
+  const cnGoods = cnHit?.goods?.[0] ?? cnHit;
+  expect(cnGoods?.cpa22Code === "01.43.01" || cnHit?.goods?.[0]?.cpa22Code === "01.43.01", `${label} lookup CN 0101 21 00 CPA`, JSON.stringify(cnHit)?.slice(0, 400));
+  expect(
+    lookCnData?.hits?.some((h) => h.goods?.some((g) => g.nace21Class === "01.43" && g.derived === true && g.naceLinkMethod === "structural_class_identity")),
+    `${label} lookup CN derived NACE 01.43`,
+  );
+
+  const lookNace = await call(rpc("tools/call", {
+    name: "lookup_classification",
+    arguments: { code: "01.11", scheme: "NACE21" },
+  }));
+  const lookNaceData = toolPayload(lookNace.json?.result);
+  expect(lookNaceData?.hits?.[0]?.code === "01.11", `${label} lookup NACE 01.11`);
+  expect(/cereals/i.test(lookNaceData?.hits?.[0]?.heading || ""), `${label} lookup NACE 01.11 heading`);
+
+  const lookFallback = await call(rpc("tools/call", {
+    name: "lookup_classification",
+    arguments: { code: "03.00.11", scheme: "CPA22" },
+  }));
+  const lookFb = toolPayload(lookFallback.json?.result);
+  const fbLink = lookFb?.hits?.[0]?.naceLink;
+  expect(fbLink?.naceLinkMethod === "structural_ancestor", `${label} lookup 03.00.11 structural_ancestor`, fbLink);
+  expect(fbLink?.nace21Nearest === "03", `${label} lookup 03.00.11 nearest 03`);
+
+  const look72 = await call(rpc("tools/call", {
+    name: "lookup_classification",
+    arguments: { code: "72.30.00", scheme: "CPA22" },
+  }));
+  const look72Data = toolPayload(look72.json?.result);
+  expect(look72Data?.hits?.[0]?.naceLink?.nace21Nearest === "72", `${label} lookup 72.30.00 nearest 72`);
+  expect(look72Data?.hits?.[0]?.naceLink?.naceLinkMethod === "structural_ancestor", `${label} lookup 72.30.00 ancestor`);
+
+  const lookUnmapped = await call(rpc("tools/call", {
+    name: "lookup_classification",
+    arguments: { code: "46.89", scheme: "NACE21" },
+  }));
+  const lookU = toolPayload(lookUnmapped.json?.result);
+  const uCorr = lookU?.hits?.[0]?.correspondence ?? [];
+  expect(uCorr.some((r) => r.flags?.unmapped || r.cardinalityRev21ToRev2 === "1:0"), `${label} lookup 46.89 unmapped`);
+
+  const missingLookup = await call(rpc("tools/call", {
+    name: "lookup_classification",
+    arguments: {},
+  }));
+  expect(missingLookup.json?.error?.code === -32602, `${label} lookup missing code -32602`);
+
+  const unknownLookup = await call(rpc("tools/call", {
+    name: "lookup_classification",
+    arguments: { code: "not-a-code", scheme: "NACE21" },
+  }));
+  expect(unknownLookup.json?.result?.isError === true, `${label} lookup unknown code isError`);
+
   const badJson = await call("{not-json");
   expect(badJson.json?.error?.code === -32700, `${label} malformed JSON -32700`, badJson.json?.error);
 
@@ -393,7 +487,7 @@ async function checkWellKnownAndJson404(base) {
   expect(wellJson?.auth === false, "well-known auth");
   const tools = wellJson?.tools ?? [];
   expect(
-    ["list_modules", "get_module", "get_section", "search_codex", "get_article", "get_definition"].every((n) => tools.includes(n)),
+    ["list_modules", "get_module", "get_section", "search_codex", "get_article", "get_definition", "lookup_classification"].every((n) => tools.includes(n)),
     "well-known tools",
     tools,
   );
@@ -457,6 +551,7 @@ async function main() {
   expect(getJson.wellKnown === "https://techcodex.org/.well-known/mcp.json", "GET discovery wellKnown");
   expect(Array.isArray(getJson.tools) && getJson.tools.includes("search_codex"), "GET discovery tools");
   expect(getJson.tools.includes("get_article") && getJson.tools.includes("get_definition"), "GET discovery deep-dive tools");
+  expect(getJson.tools.includes("lookup_classification"), "GET discovery lookup_classification");
 
   const opt = await handler(new Request("https://techcodex.org/mcp", { method: "OPTIONS" }));
   expect(opt.status === 204, "OPTIONS /mcp 204");

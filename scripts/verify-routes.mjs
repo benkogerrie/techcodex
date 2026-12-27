@@ -385,7 +385,7 @@ async function main() {
           }));
         }
         const tools = Array.isArray(doc.tools) ? doc.tools : [];
-        for (const name of ["list_modules", "get_module", "get_section", "search_codex", "get_article", "get_definition"]) {
+        for (const name of ["list_modules", "get_module", "get_section", "search_codex", "get_article", "get_definition", "lookup_classification"]) {
           if (!tools.includes(name)) fail(`/.well-known/mcp.json missing tool ${name}`);
         }
       } catch {
@@ -495,6 +495,23 @@ async function main() {
   for (const d of ["20 January 2027", "20 January 2024", "20 October 2026", "19 July 2023", "20 July 2024"]) {
     if (!dateText.includes(d)) fail(`timeline.json missing Article 54 date ${d}`);
   }
+
+  const naceSlug = "eu-nace-rev-2-1-hs-cn";
+  const naceHier = await jsonAt(`/modules/${naceSlug}/nace-rev-2-1.json`);
+  expectCount("nace-rev-2-1.json items", naceHier?.items?.length, 1047);
+  const naceCorr = await jsonAt(`/modules/${naceSlug}/nace-correspondence.json`);
+  expectCount("nace-correspondence.json items", naceCorr?.items?.length, 1598);
+  const naceX = await jsonAt(`/modules/${naceSlug}/cn-hs-crosswalk.json`);
+  expectCount("cn-hs-crosswalk.json fallback items", naceX?.items?.length, 28);
+  const xText = JSON.stringify(naceX);
+  if (!xText.includes("derived: true") && !xText.includes('"derived": true') && !xText.includes("derived: true")) {
+    if (!/derived/i.test(xText)) fail("cn-hs-crosswalk.json missing derived flag");
+  }
+  if (!xText.includes("03.00.11") || !xText.includes("72.30.00")) {
+    fail("cn-hs-crosswalk.json missing 03.00.11 / 72.30.00 fallbacks");
+  }
+  const naceMod = catalog.modules?.find((m) => m.slug === naceSlug);
+  if (naceMod?.status !== "live") fail("catalog nace module is not live", naceMod?.status);
 
   await checkJsonNotFoundPages();
   await checkSeoAndDiscoverability(catalog);

@@ -9,6 +9,7 @@ import { economicOperators } from "./machinery/economic-operators";
 import { conformity } from "./machinery/conformity";
 import { annexIII } from "./machinery/annex-iii";
 import { MACHINERY_SLUG, MACHINERY_BASE_SOURCE } from "./machinery/meta";
+import { naceModule } from "./nace/module";
 import { SOURCE_PIN } from "./site";
 
 export const machineryModule: ModuleDoc = {
@@ -58,26 +59,9 @@ export const plannedModules: PlannedModule[] = [
     summary:
       "Planned structured dataset of REACH substances of very high concern and occupational exposure limit values. No records are published in this version.",
   },
-  {
-    id: "eu-nace-hs-cn",
-    slug: "eu-nace-rev-2-1-hs-cn",
-    title: "EU NACE Rev. 2.1 & HS/CN Classification Crosswalk",
-    status: "planned",
-    version: null,
-    officialCitation: null,
-    officialSource: {
-      name: "Eurostat — NACE Rev. 2.1",
-      url: "https://ec.europa.eu/eurostat/web/nace",
-    },
-    effectiveDate: null,
-    lastVerified: null,
-    publishedDate: null,
-    summary:
-      "Planned crosswalk between NACE Rev. 2.1 activity codes and Harmonised System / Combined Nomenclature goods codes. No records are published in this version.",
-  },
 ];
 
-export const liveModules: ModuleDoc[] = [machineryModule];
+export const liveModules: ModuleDoc[] = [machineryModule, naceModule];
 
 export const allModules: Array<ModuleDoc | PlannedModule> = [
   ...liveModules,

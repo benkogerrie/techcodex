@@ -338,6 +338,9 @@ footer.site .who { font-family: var(--serif); }
 .machine-panel ul { margin: 0; padding-left: 1.1rem; }
 .machine-panel li { margin: 0.25rem 0; }
 
+table.items-table { font-size: 0.88rem; }
+table.items-table td:first-child { white-space: nowrap; }
+
 .items { margin: 1.2rem 0; }
 .item {
   border-top: 1px solid var(--rule);
