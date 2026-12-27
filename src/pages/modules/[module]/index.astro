@@ -1,0 +1,74 @@
+---
+import Base from "../../../layouts/Base.astro";
+import FormatLinks from "../../../components/FormatLinks.astro";
+import { allModules, findModule } from "../../../data/catalog";
+import { isLive } from "../../../lib/markdown";
+
+export function getStaticPaths() {
+  return allModules.map((m) => ({ params: { module: m.slug } }));
+}
+
+const mod = findModule(Astro.params.module!);
+if (!mod) throw new Error("unknown module");
+---
+
+<Base title={mod.title} description={mod.summary} canonicalPath={`/modules/${mod.slug}`}>
+  <div class="wrap measure">
+    <p class="kicker">Module</p>
+    <h1>{mod.title}</h1>
+    <p class="lede">{mod.summary}</p>
+    <p class="meta-row">
+      <span class:list={["badge", mod.status]}>{mod.status === "live" ? "Live" : "Planned"}</span>
+      {mod.version ? <span>Version {mod.version}</span> : null}
+      {mod.effectiveDate ? <span>Effective {mod.effectiveDate}</span> : null}
+      {mod.lastVerified ? <span>Verified {mod.lastVerified}</span> : null}
+    </p>
+    <FormatLinks
+      html={`/modules/${mod.slug}`}
+      md={`/modules/${mod.slug}.md`}
+      json={`/modules/${mod.slug}.json`}
+    />
+
+    {
+      isLive(mod) ? (
+        <>
+          {mod.officialSource ? (
+            <p>
+              Official source:{" "}
+              <a href={mod.officialSource.url}>{mod.officialSource.name}</a>
+            </p>
+          ) : null}
+          {mod.officialCitation ? <p>{mod.officialCitation}</p> : null}
+          <h2>Sections</h2>
+          <nav class="section-nav" aria-label="Sections">
+            {mod.sections.map((s) => (
+              <a class="card" href={`/modules/${mod.slug}/${s.slug}`}>
+                <div class="t">{s.title}</div>
+                <div class="s">{s.summary}</div>
+                <div class="formats" style="margin-top:0.45rem">
+                  <span>HTML</span>
+                  <span> · </span>
+                  <span>.md</span>
+                  <span> · </span>
+                  <span>.json</span>
+                </div>
+              </a>
+            ))}
+          </nav>
+        </>
+      ) : (
+        <div class="note">
+          <strong>Planned.</strong> This module is listed for catalog completeness.
+          No dataset, article numbers, or records are published here yet.
+          {mod.officialSource ? (
+            <>
+              {" "}
+              Upstream source when work begins:{" "}
+              <a href={mod.officialSource.url}>{mod.officialSource.name}</a>.
+            </>
+          ) : null}
+        </div>
+      )
+    }
+  </div>
+</Base>

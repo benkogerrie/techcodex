@@ -1,0 +1,57 @@
+import type { APIRoute } from "astro";
+import { SITE } from "../data/site";
+import { allModules, liveModules } from "../data/catalog";
+import { textResponse } from "../lib/markdown";
+
+export const GET: APIRoute = () => {
+  const lines: string[] = [
+    `# ${SITE.name} — full index`,
+    "",
+    `> ${SITE.tagline}`,
+    "",
+    SITE.disclaimer,
+    "",
+    `Canonical: ${SITE.url}`,
+    `Last verified: ${SITE.lastVerified}`,
+    "",
+  ];
+
+  for (const m of liveModules) {
+    lines.push(`# ${m.title}`);
+    lines.push("");
+    lines.push(`Status: live`);
+    lines.push(`Version: ${m.version}`);
+    lines.push(`Effective: ${m.effectiveDate}`);
+    lines.push(`Official: ${m.officialSource?.url}`);
+    lines.push("");
+    lines.push(m.summary);
+    lines.push("");
+    for (const s of m.sections) {
+      lines.push(`## ${s.title}`);
+      lines.push("");
+      lines.push(s.summary);
+      lines.push("");
+      lines.push(`Citations: ${s.citations.join("; ")}`);
+      lines.push(`HTML: ${SITE.url}/modules/${m.slug}/${s.slug}`);
+      lines.push(`Markdown: ${SITE.url}/modules/${m.slug}/${s.slug}.md`);
+      lines.push(`JSON: ${SITE.url}/modules/${m.slug}/${s.slug}.json`);
+      if (s.items?.length) {
+        lines.push(`Items: ${s.items.length} structured records in the JSON.`);
+      }
+      lines.push("");
+    }
+  }
+
+  lines.push("# Planned modules");
+  lines.push("");
+  for (const m of allModules.filter((x) => x.status === "planned")) {
+    lines.push(`## ${m.title}`);
+    lines.push("");
+    lines.push("Status: planned. No dataset published.");
+    lines.push(m.summary);
+    lines.push(`Placeholder: ${SITE.url}/modules/${m.slug}`);
+    lines.push("");
+  }
+
+  return textResponse(lines.join("\n"), "text/plain");
+};

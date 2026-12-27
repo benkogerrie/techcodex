@@ -1,0 +1,255 @@
+import type { Block, ModuleDoc, PlannedModule, SectionDoc } from "./types";
+import { SITE } from "../data/site";
+
+function esc(text: string): string {
+  return text.replace(/\r\n/g, "\n");
+}
+
+function renderBlocks(blocks: Block[]): string {
+  const out: string[] = [];
+  for (const b of blocks) {
+    switch (b.type) {
+      case "p":
+        out.push(esc(b.text));
+        break;
+      case "h2":
+        out.push(`## ${esc(b.text)}`);
+        break;
+      case "h3":
+        out.push(`### ${esc(b.text)}`);
+        break;
+      case "excerpt":
+        out.push(`> ${esc(b.text).replace(/\n/g, "\n> ")}\n>\n> — ${esc(b.citation)}`);
+        break;
+      case "note":
+        out.push(
+          `> **${esc(b.title ?? "Note")}.** ${esc(b.text)}`,
+        );
+        break;
+      case "ul":
+        out.push(b.items.map((i) => `- ${esc(i)}`).join("\n"));
+        break;
+      case "ol":
+        out.push(b.items.map((i, n) => `${n + 1}. ${esc(i)}`).join("\n"));
+        break;
+      case "table": {
+        const head = `| ${b.columns.join(" | ")} |`;
+        const sep = `| ${b.columns.map(() => "---").join(" | ")} |`;
+        const rows = b.rows.map((r) => `| ${r.join(" | ")} |`).join("\n");
+        out.push([b.caption ? `*${esc(b.caption)}*` : "", head, sep, rows].filter(Boolean).join("\n"));
+        break;
+      }
+      case "deflist":
+        for (const item of b.items) {
+          out.push(`**${esc(item.term)}** — ${esc(item.citation)}\n\n${esc(item.definition)}`);
+        }
+        break;
+      case "meta":
+        out.push(b.fields.map((f) => `- **${esc(f.label)}:** ${esc(f.value)}`).join("\n"));
+        break;
+    }
+    out.push("");
+  }
+  return out.join("\n").trim() + "\n";
+}
+
+function header(title: string, extra: string[] = []): string {
+  return [
+    `# ${title}`,
+    "",
+    `Source: ${SITE.name} (${SITE.url})`,
+    `Maintained by ${SITE.maintainer.name} — ${SITE.maintainer.role}`,
+    "",
+    SITE.disclaimer,
+    ...extra,
+    "",
+  ].join("\n");
+}
+
+export function sectionToMarkdown(mod: ModuleDoc, section: SectionDoc): string {
+  const extra = [
+    "",
+    `Module: ${mod.title}`,
+    `Canonical: ${SITE.url}/modules/${mod.slug}/${section.slug}`,
+    `JSON: ${SITE.url}/modules/${mod.slug}/${section.slug}.json`,
+    `Official source: ${section.source.url}`,
+    `Citations: ${section.citations.join("; ")}`,
+    `Last verified: ${mod.lastVerified ?? "n/a"}`,
+  ];
+  const items =
+    section.items && section.items.length
+      ? [
+          "",
+          "## Structured items",
+          "",
+          ...section.items.flatMap((it) => [
+            `### ${it.id} — ${it.title}`,
+            "",
+            `Citation: ${it.citation}`,
+            "",
+            it.text,
+            "",
+          ]),
+        ].join("\n")
+      : "";
+  return header(section.title, extra) + "\n" + renderBlocks(section.blocks) + items;
+}
+
+export function moduleToMarkdown(mod: ModuleDoc): string {
+  const extra = [
+    "",
+    `Status: ${mod.status}`,
+    `Version: ${mod.version ?? "n/a"}`,
+    `Canonical: ${SITE.url}/modules/${mod.slug}`,
+    `JSON: ${SITE.url}/modules/${mod.slug}.json`,
+    mod.officialSource ? `Official source: ${mod.officialSource.url}` : "",
+    `Effective date: ${mod.effectiveDate ?? "n/a"}`,
+    `Last verified: ${mod.lastVerified ?? "n/a"}`,
+  ].filter(Boolean);
+  const toc = mod.sections
+    .map(
+      (s) =>
+        `- [${s.title}](${SITE.url}/modules/${mod.slug}/${s.slug}) — [md](${SITE.url}/modules/${mod.slug}/${s.slug}.md) — [json](${SITE.url}/modules/${mod.slug}/${s.slug}.json)`,
+    )
+    .join("\n");
+  return (
+    header(mod.title, extra) +
+    "\n" +
+    mod.summary +
+    "\n\n## Sections\n\n" +
+    toc +
+    "\n"
+  );
+}
+
+export function plannedToMarkdown(mod: PlannedModule): string {
+  return header(mod.title, [
+    "",
+    "Status: planned",
+    `Canonical: ${SITE.url}/modules/${mod.slug}`,
+  ]) + "\n" + mod.summary + "\n\nThis module is planned. No dataset has been published yet.\n";
+}
+
+export function sectionToJson(mod: ModuleDoc, section: SectionDoc) {
+  return {
+    techcodex: {
+      version: SITE.version,
+      generated: SITE.lastVerified,
+      disclaimer: SITE.disclaimer,
+    },
+    module: {
+      id: mod.id,
+      slug: mod.slug,
+      title: mod.title,
+      status: mod.status,
+      version: mod.version,
+    },
+    section: {
+      id: section.id,
+      slug: section.slug,
+      title: section.title,
+      summary: section.summary,
+      citations: section.citations,
+      source: section.source,
+      canonical: `${SITE.url}/modules/${mod.slug}/${section.slug}`,
+      html: `${SITE.url}/modules/${mod.slug}/${section.slug}`,
+      md: `${SITE.url}/modules/${mod.slug}/${section.slug}.md`,
+      json: `${SITE.url}/modules/${mod.slug}/${section.slug}.json`,
+    },
+    blocks: section.blocks,
+    items: section.items ?? [],
+  };
+}
+
+export function moduleToJson(mod: ModuleDoc) {
+  return {
+    techcodex: {
+      version: SITE.version,
+      generated: SITE.lastVerified,
+      disclaimer: SITE.disclaimer,
+    },
+    module: {
+      id: mod.id,
+      slug: mod.slug,
+      title: mod.title,
+      shortTitle: mod.shortTitle,
+      status: mod.status,
+      version: mod.version,
+      officialCitation: mod.officialCitation,
+      officialSource: mod.officialSource,
+      effectiveDate: mod.effectiveDate,
+      lastVerified: mod.lastVerified,
+      publishedDate: mod.publishedDate,
+      summary: mod.summary,
+      canonical: `${SITE.url}/modules/${mod.slug}`,
+      html: `${SITE.url}/modules/${mod.slug}`,
+      md: `${SITE.url}/modules/${mod.slug}.md`,
+      json: `${SITE.url}/modules/${mod.slug}.json`,
+      sections: mod.sections.map((s) => ({
+        id: s.id,
+        slug: s.slug,
+        title: s.title,
+        summary: s.summary,
+        citations: s.citations,
+        html: `${SITE.url}/modules/${mod.slug}/${s.slug}`,
+        md: `${SITE.url}/modules/${mod.slug}/${s.slug}.md`,
+        json: `${SITE.url}/modules/${mod.slug}/${s.slug}.json`,
+        itemCount: s.items?.length ?? 0,
+      })),
+    },
+  };
+}
+
+export function plannedToJson(mod: PlannedModule) {
+  return {
+    techcodex: {
+      version: SITE.version,
+      generated: SITE.lastVerified,
+      disclaimer: SITE.disclaimer,
+    },
+    module: {
+      ...mod,
+      canonical: `${SITE.url}/modules/${mod.slug}`,
+      html: `${SITE.url}/modules/${mod.slug}`,
+      md: `${SITE.url}/modules/${mod.slug}.md`,
+      json: `${SITE.url}/modules/${mod.slug}.json`,
+      sections: [],
+    },
+  };
+}
+
+export function jsonResponse(data: unknown): Response {
+  return new Response(JSON.stringify(data, null, 2) + "\n", {
+    headers: {
+      "Content-Type": "application/json; charset=utf-8",
+      "Cache-Control": "public, max-age=300",
+      "Access-Control-Allow-Origin": "*",
+    },
+  });
+}
+
+export function markdownResponse(body: string): Response {
+  return new Response(body.endsWith("\n") ? body : body + "\n", {
+    headers: {
+      "Content-Type": "text/markdown; charset=utf-8",
+      "Cache-Control": "public, max-age=300",
+      "Access-Control-Allow-Origin": "*",
+    },
+  });
+}
+
+export function textResponse(body: string, type = "text/plain"): Response {
+  return new Response(body.endsWith("\n") ? body : body + "\n", {
+    headers: {
+      "Content-Type": `${type}; charset=utf-8`,
+      "Cache-Control": "public, max-age=300",
+      "Access-Control-Allow-Origin": "*",
+    },
+  });
+}
+
+export type AnyModule = ModuleDoc | PlannedModule;
+
+export function isLive(mod: AnyModule): mod is ModuleDoc {
+  return mod.status === "live";
+}

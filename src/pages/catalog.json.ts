@@ -1,0 +1,52 @@
+import type { APIRoute } from "astro";
+import { SITE } from "../data/site";
+import { allModules } from "../data/catalog";
+import { jsonResponse } from "../lib/markdown";
+
+export const GET: APIRoute = () => {
+  return jsonResponse({
+    name: SITE.name,
+    url: SITE.url,
+    version: SITE.version,
+    language: SITE.language,
+    lastVerified: SITE.lastVerified,
+    description: SITE.description,
+    disclaimer: SITE.disclaimer,
+    maintainer: SITE.maintainer,
+    endpoints: {
+      llms: `${SITE.url}/llms.txt`,
+      llmsFull: `${SITE.url}/llms-full.txt`,
+      catalog: `${SITE.url}/catalog.json`,
+      openapi: `${SITE.url}/openapi.json`,
+      sitemap: `${SITE.url}/sitemap.xml`,
+      robots: `${SITE.url}/robots.txt`,
+    },
+    modules: allModules.map((m) => ({
+      id: m.id,
+      slug: m.slug,
+      title: m.title,
+      status: m.status,
+      version: m.version,
+      officialCitation: m.officialCitation,
+      officialSource: m.officialSource,
+      effectiveDate: m.effectiveDate,
+      lastVerified: m.lastVerified,
+      publishedDate: m.publishedDate,
+      summary: m.summary,
+      html: `${SITE.url}/modules/${m.slug}`,
+      md: `${SITE.url}/modules/${m.slug}.md`,
+      json: `${SITE.url}/modules/${m.slug}.json`,
+      sections:
+        m.status === "live"
+          ? m.sections.map((s) => ({
+              id: s.id,
+              slug: s.slug,
+              title: s.title,
+              html: `${SITE.url}/modules/${m.slug}/${s.slug}`,
+              md: `${SITE.url}/modules/${m.slug}/${s.slug}.md`,
+              json: `${SITE.url}/modules/${m.slug}/${s.slug}.json`,
+            }))
+          : [],
+    })),
+  });
+};

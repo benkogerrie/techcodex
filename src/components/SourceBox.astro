@@ -1,0 +1,19 @@
+---
+import type { SourceRef } from "../lib/types";
+interface Props {
+  source: SourceRef;
+  citations: string[];
+  lastVerified?: string | null;
+}
+const { source, citations, lastVerified } = Astro.props;
+---
+<div class="source-box">
+  <strong>Official source.</strong>
+  {" "}
+  <a href={source.url}>{source.name}</a>
+  {source.celex ? <> · CELEX {source.celex}</> : null}
+  <br />
+  Citations used on this page: {citations.join("; ")}.
+  {lastVerified ? <> Last verified {lastVerified}.</> : null}
+  The Official Journal text on EUR-Lex is legally binding.
+</div>
