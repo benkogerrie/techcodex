@@ -187,6 +187,7 @@ export function sectionToJson(mod: ModuleDoc, section: SectionDoc) {
       json: `${SITE.url}/modules/${mod.slug}/${section.slug}.json`,
     },
     blocks: section.blocks,
+    ...(section.dataset === undefined ? {} : { dataset: section.dataset }),
     items: section.items ?? [],
   };
 }
@@ -224,7 +225,7 @@ export function moduleToJson(mod: ModuleDoc) {
         html: `${SITE.url}/modules/${mod.slug}/${s.slug}`,
         md: `${SITE.url}/modules/${mod.slug}/${s.slug}.md`,
         json: `${SITE.url}/modules/${mod.slug}/${s.slug}.json`,
-        itemCount: s.items?.length ?? 0,
+        itemCount: s.itemCount ?? s.items?.length ?? 0,
       })),
       ...(isArticleModuleSlug(mod.slug)
         ? {

@@ -1,0 +1,115 @@
+// Astro build only. Preserve original structured records alongside readable items.
+import type { CatalogItem, ModuleDoc } from "../../lib/types";
+import decrees from "../../../specs/v0.5/module-12-nl-bbl-bal.json";
+import accreditation from "../../../specs/v0.5/module-13-ea-rva.json";
+import { ea, dutch, nando } from "./index";
+import notifications from "../../../specs/v0.5/module-11-nando.json";
+
+type Content = { dataset: unknown; items: CatalogItem[] };
+
+function publish(mod: ModuleDoc, sections: Record<string, Content>): ModuleDoc {
+  return {
+    ...mod,
+    sections: mod.sections.map(section => {
+      const content = sections[section.slug];
+      if (content?.items.length !== section.itemCount ||
+          new Set(content.items.map(item => item.id)).size !== section.itemCount) {
+        throw new Error("Unexpected count or duplicate ID: " + section.id);
+      }
+      return { ...section, ...content };
+    }),
+  };
+}
+
+const { notified_bodies, legislations, cross_references, anomalies, ...overview } = notifications;
+const nandoContent = publish(nando, {
+  overview: {
+    dataset: { ...overview, legislations },
+    items: legislations.map(law => ({
+      id: String(law.legislation_id), citation: law.celex, title: law.official_title_nando,
+      text: law.legislation_status + " · " +
+        notified_bodies.filter(row => row.legislation_id === law.legislation_id).length + " notifications",
+    })),
+  },
+  "notified-bodies": {
+    dataset: { notified_bodies },
+    items: notified_bodies.map(row => ({
+      id: String(row.notification_id), title: row.official_name, href: row.smcs_url,
+      citation: [row.nb_number, row.legislation_celex].filter(Boolean).join(" · "),
+      text: [row.country_name, row.status, row.valid_from, row.valid_to].filter(Boolean).join(" · "),
+    })),
+  },
+  "cross-references": {
+    dataset: { cross_references, anomalies },
+    items: cross_references.map(row => ({
+      id: row.module_id ?? row.legislation_ids.join("-"), title: row.techcodex_module ?? "No dedicated module",
+      citation: row.legislation_ids.join(", "), text: row.note,
+    })),
+  },
+});
+
+const { eu_crosswalk, celex_summary, techcodex_module_links, ...dutchOverview } = decrees;
+const dutchContent = publish(dutch, {
+  overview: {
+    dataset: dutchOverview,
+    items: decrees.instruments.map(row => ({
+      id: row.bwb_id, citation: row.instrument, title: row.official_title,
+      href: decrees.metadata.primary_sources.find(ref => ref.bwb_id === row.bwb_id)?.bwb_xml_url,
+      text: row.intitule,
+    })),
+  },
+  "eu-crosswalk": {
+    dataset: { eu_crosswalk },
+    items: eu_crosswalk.map(row => ({
+      id: row.instrument + "-" + row.citation_index,
+      citation: [row.instrument, row.article_number, row.celex_raw].join(" · "),
+      title: row.celex_normalized + " · " + row.celex_act_title_en,
+      text: row.verbatim_context, href: row.eurlex_url,
+    })),
+  },
+  "celex-summary": {
+    dataset: { celex_summary, techcodex_module_links },
+    items: celex_summary.map(row => ({
+      id: row.celex_normalized, citation: row.celex_normalized, title: row.act_title_en,
+      text: "Bbl: " + row.citations_bbl + " · Bal: " + row.citations_bal, href: row.eurlex_url,
+    })),
+  },
+});
+
+const { ea_directory, rva_index, nl_nando_rva_crosswalk, ...eaOverview } = accreditation;
+const eaContent = publish(ea, {
+  overview: {
+    dataset: eaOverview,
+    items: accreditation.metadata.data_boundaries.map((text, index) => ({
+      id: "boundary-" + (index + 1), title: "Coverage", citation: "EA / RvA", text,
+    })),
+  },
+  "ea-directory": {
+    dataset: ea_directory,
+    items: ea_directory.bodies.map(row => ({
+      id: row.country_iso2 + "-" + row.acronym, citation: row.country,
+      title: row.official_name, text: [row.acronym, row.membership_category].filter(Boolean).join(" · "),
+    })),
+  },
+  "rva-index": {
+    dataset: rva_index,
+    items: rva_index.registrations.map(row => ({
+      id: row.registration_number, title: row.organization_name, citation: row.registration_number,
+      text: [row.discipline, row.department, row.register_listing_state].filter(Boolean).join(" · "),
+      href: row.rva_detail_url,
+    })),
+  },
+  "nl-nando-rva-crosswalk": {
+    dataset: nl_nando_rva_crosswalk,
+    items: nl_nando_rva_crosswalk.entries.map((row, index) => ({
+      id: "match-" + (index + 1), title: row.nando_official_name, citation: row.match_confidence,
+      text: row.match_rule + " · " + row.rva_registration_count + " registrations",
+    })),
+  },
+});
+
+export const referenceContent = [
+  nandoContent,
+  dutchContent,
+  eaContent,
+];

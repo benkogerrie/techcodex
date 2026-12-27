@@ -1,3 +1,4 @@
+import { referenceModules } from "../../data/reference";
 import { allModules, findLiveModule, findModule, liveModules } from "../../data/catalog";
 import { lookupClassification } from "../../data/nace/lookup";
 import { NACE_SLUG } from "../../data/nace/meta";
@@ -358,13 +359,16 @@ async function getSection(args: Record<string, unknown>, ctx: ToolContext): Prom
   if (isFail(resolved)) return resolved;
   const { mod, section } = resolved;
   const ids = moduleIdentifiers(mod);
-  if (mod.slug === ESPR_SLUG || mod.slug === ROHS_PPWR_SLUG || mod.slug === DATA_ACT_SLUG) {
+  const reference = referenceModules.includes(mod);
+  if (reference || mod.slug === ESPR_SLUG || mod.slug === ROHS_PPWR_SLUG || mod.slug === DATA_ACT_SLUG) {
     const assetPath =
       mod.slug === ESPR_SLUG
         ? esprSectionAssetPath(section.slug)
         : mod.slug === ROHS_PPWR_SLUG
           ? rohsPpwrSectionAssetPath(section.slug)
-          : dataActSectionAssetPath(section.slug);
+          : reference
+            ? `/modules/${mod.slug}/${section.slug}.json`
+            : dataActSectionAssetPath(section.slug);
     const loaded = await fetchAssetJson(ctx, assetPath, {
       code: "not_found",
       message: `Unknown section: ${section.slug}`,

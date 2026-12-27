@@ -1,3 +1,4 @@
+import { referenceContent } from "./reference/content";
 /**
  * Full published datasets for Astro HTML / Markdown / JSON page generation.
  * ESPR, Module 9 and Module 10 verbatim payloads live here so the MCP Worker catalog can stay slim.
@@ -15,7 +16,7 @@ export const contentLiveModules: ModuleDoc[] = catalogLive.map((m) => {
   if (m.slug === ESPR_SLUG) return esprModule;
   if (m.slug === ROHS_PPWR_SLUG) return rohsPpwrModule;
   if (m.slug === DATA_ACT_SLUG) return dataActModule;
-  return m;
+  return referenceContent.find(ref => ref.slug === m.slug) ?? m;
 });
 
 export const contentAllModules: Array<ModuleDoc | PlannedModule> = [
