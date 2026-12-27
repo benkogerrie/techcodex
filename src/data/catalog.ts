@@ -16,6 +16,7 @@ import { craModule } from "./cra/module";
 import { batteryModule } from "./battery/module";
 import { nis2Module } from "./nis2/module";
 import { esprModuleSlim } from "./espr/slim";
+import { rohsPpwrModuleSlim } from "./rohs-ppwr/slim";
 import { SOURCE_PIN } from "./site";
 
 export const machineryModule: ModuleDoc = {
@@ -58,6 +59,7 @@ export const liveModules: ModuleDoc[] = [
   batteryModule,
   nis2Module,
   esprModuleSlim,
+  rohsPpwrModuleSlim,
 ];
 
 export const allModules: Array<ModuleDoc | PlannedModule> = [

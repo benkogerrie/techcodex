@@ -682,7 +682,7 @@ async function main() {
     }
   }
 
-  if (catalog.version !== "0.3.0") fail("catalog.json version is not 0.3.0", catalog.version);
+  if (catalog.version !== "0.3.1") fail("catalog.json version is not 0.3.1", catalog.version);
   if (catalog.mcp?.get_article?.articles !== 249) {
     fail("catalog.json mcp.get_article.articles is not 249", catalog.mcp?.get_article);
   }
@@ -695,7 +695,7 @@ async function main() {
   const batteryMod = catalog.modules?.find((m) => m.slug === batterySlug);
   if (batteryMod?.status !== "live") fail("catalog battery module is not live", batteryMod?.status);
   const liveCount = (catalog.modules || []).filter((m) => m.status === "live").length;
-  expectCount("catalog live modules", liveCount, 8);
+  expectCount("catalog live modules", liveCount, 9);
 
   const batTl = await jsonAt(`/modules/${batterySlug}/timeline.json`);
   expectCount("battery timeline.json items", batTl?.items?.length, 93);
@@ -915,6 +915,102 @@ async function main() {
       fail("espr definitions HTML missing rel=alternate markdown");
     }
     if (!esprHtmlDefs.body.includes("application/ld+json")) fail("espr definitions HTML missing JSON-LD");
+  }
+
+  const m9Slug = "eu-rohs-2011-65-ppwr-2025-40";
+  const m9Mod = catalog.modules?.find((m) => m.slug === m9Slug);
+  if (m9Mod?.status !== "live") fail("catalog module 9 is not live", m9Mod?.status);
+  if (m9Mod?.id !== "eu-rohs-2011-65-ppwr-2025-40") fail("catalog module 9 id", m9Mod?.id);
+
+  const m9Tl = await jsonAt(`/modules/${m9Slug}/timeline.json`);
+  expectCount("module 9 timeline.json items", m9Tl?.items?.length, 55);
+  const m9TlText = JSON.stringify(m9Tl);
+  for (const d of ["2011-07-21", "2026-08-12", "2027-08-13"]) {
+    if (!m9TlText.includes(d)) fail(`module 9 timeline.json missing ${d}`);
+  }
+
+  const m9RohsDefs = await jsonAt(`/modules/${m9Slug}/rohs-definitions.json`);
+  expectCount("module 9 rohs-definitions.json items", m9RohsDefs?.items?.length, 28);
+  const m9RohsDefIds = new Set((m9RohsDefs?.items ?? []).map((it) => it.id));
+  for (const id of ["rohs-art-3-1", "rohs-art-3-28"]) {
+    if (!m9RohsDefIds.has(id)) fail(`module 9 rohs-definitions.json missing ${id}`);
+  }
+
+  const m9PpwrDefs = await jsonAt(`/modules/${m9Slug}/ppwr-definitions.json`);
+  expectCount("module 9 ppwr-definitions.json items", m9PpwrDefs?.items?.length, 71);
+  const m9PpwrDefIds = new Set((m9PpwrDefs?.items ?? []).map((it) => it.id));
+  for (const id of ["ppwr-art-3-1", "ppwr-art-3-71"]) {
+    if (!m9PpwrDefIds.has(id)) fail(`module 9 ppwr-definitions.json missing ${id}`);
+  }
+
+  const m9Ann1 = await jsonAt(`/modules/${m9Slug}/rohs-scope-categories.json`);
+  expectCount("module 9 Annex I categories", m9Ann1?.items?.length, 11);
+
+  const m9Ann2 = await jsonAt(`/modules/${m9Slug}/rohs-annex-ii.json`);
+  expectCount("module 9 Annex II substances", m9Ann2?.items?.length, 10);
+  if (!JSON.stringify(m9Ann2).includes("Cadmium (0,01 %)")) fail("module 9 Annex II missing cadmium 0,01 %");
+
+  const m9Ann3 = await jsonAt(`/modules/${m9Slug}/rohs-annex-iii.json`);
+  expectCount("module 9 Annex III rows", m9Ann3?.items?.length, 122);
+  const m9Ann3Sub = (m9Ann3?.items ?? []).filter((it) => it.part === "substantive");
+  expectCount("module 9 Annex III substantive", m9Ann3Sub.length, 117);
+  if (!JSON.stringify(m9Ann3).includes("Article 5(5)")) fail("module 9 Annex III missing Art. 5(5) caveat");
+
+  const m9Ann4 = await jsonAt(`/modules/${m9Slug}/rohs-annex-iv.json`);
+  expectCount("module 9 Annex IV entries", m9Ann4?.items?.length, 54);
+
+  const m9Pfas = await jsonAt(`/modules/${m9Slug}/ppwr-substances.json`);
+  const m9PfasText = JSON.stringify(m9Pfas);
+  if (!m9PfasText.includes("25 ppb") || !m9PfasText.includes("250 ppb") || !m9PfasText.includes("50 ppm")) {
+    fail("module 9 PFAS limits missing 25 ppb / 250 ppb / 50 ppm");
+  }
+  if (!m9PfasText.includes("100 mg/kg")) fail("module 9 missing heavy metals 100 mg/kg");
+
+  const m9Grades = await jsonAt(`/modules/${m9Slug}/ppwr-recyclability.json`);
+  expectCount("module 9 recyclability grades", m9Grades?.items?.length, 6);
+
+  const m9Recycled = await jsonAt(`/modules/${m9Slug}/ppwr-recycled-content-reuse.json`);
+  const m9RecycledText = JSON.stringify(m9Recycled);
+  if (!m9RecycledText.includes("30 %") || !m9RecycledText.includes("40 %")) {
+    fail("module 9 recycled content / reuse targets missing 30 % / 40 %");
+  }
+
+  const m9Waste = await jsonAt(`/modules/${m9Slug}/ppwr-labelling-waste.json`);
+  const m9WasteText = JSON.stringify(m9Waste);
+  if (!m9WasteText.includes("5 %") || !m9WasteText.includes("15 %")) {
+    fail("module 9 waste reduction missing 5 % / 15 %");
+  }
+
+  const m9Acts = await jsonAt(`/modules/${m9Slug}/ppwr-2026-acts.json`);
+  const m9ActsText = JSON.stringify(m9Acts);
+  for (const celex of ["32026D0429", "32026D1948", "32026R2859"]) {
+    if (!m9ActsText.includes(celex)) fail(`module 9 2026 acts missing ${celex}`);
+  }
+
+  const m9Over = await jsonAt(`/modules/${m9Slug}/overview.json`);
+  const m9OverText = JSON.stringify(m9Over);
+  if (!m9OverText.includes("02011L0065-20260701")) fail("module 9 overview missing pinned consolidation");
+  if (!m9OverText.includes("02011L0065-20270813")) fail("module 9 overview missing future consolidation");
+  if (!m9OverText.includes("32025L2456")) fail("module 9 overview missing M89 32025L2456");
+  if (!m9OverText.includes("eu-reach-svhc-oel")) fail("module 9 overview missing REACH cross-reference");
+  if (!m9OverText.includes("eu-espr-2024-1781")) fail("module 9 overview missing ESPR cross-reference");
+  if (!m9OverText.includes("eu-battery-regulation-2023-1542")) fail("module 9 overview missing Battery cross-reference");
+
+  const m9HtmlDefs = await get(`/modules/${m9Slug}/rohs-definitions`);
+  if (m9HtmlDefs.status !== 200) fail("module 9 rohs-definitions HTML", m9HtmlDefs.status);
+  else {
+    if (!hasLink(m9HtmlDefs.body, { rel: "alternate", type: "text/markdown" })) {
+      fail("module 9 rohs-definitions HTML missing rel=alternate markdown");
+    }
+    if (!m9HtmlDefs.body.includes("application/ld+json")) fail("module 9 rohs-definitions HTML missing JSON-LD");
+  }
+  const m9HtmlPpwr = await get(`/modules/${m9Slug}/ppwr-definitions`);
+  if (m9HtmlPpwr.status !== 200) fail("module 9 ppwr-definitions HTML", m9HtmlPpwr.status);
+  else {
+    if (!hasLink(m9HtmlPpwr.body, { rel: "alternate", type: "text/markdown" })) {
+      fail("module 9 ppwr-definitions HTML missing rel=alternate markdown");
+    }
+    if (!m9HtmlPpwr.body.includes("application/ld+json")) fail("module 9 ppwr-definitions HTML missing JSON-LD");
   }
 
   if (catalog.modules?.some((m) => m.status === "planned")) {
@@ -1237,14 +1333,14 @@ async function checkSeoAndDiscoverability(catalog) {
         }
       }
     }
-    if (spec.info?.version !== "0.3.0") fail("openapi.json info.version is not 0.3.0", spec.info?.version);
+    if (spec.info?.version !== "0.3.1") fail("openapi.json info.version is not 0.3.1", spec.info?.version);
     console.log("OK openapi.json schemas, descriptions, 404s");
   }
 
   const llms = await get("/llms.txt");
   if (llms.status !== 200) fail("/llms.txt", llms.status);
   else {
-    if (!llms.body.includes("Version: 0.3.0")) fail("/llms.txt missing Version: 0.3.0");
+    if (!llms.body.includes("Version: 0.3.1")) fail("/llms.txt missing Version: 0.3.1");
     if (!llms.body.includes("249")) fail("/llms.txt missing 249 full articles");
     if (!llms.body.includes("eu-battery-regulation-2023-1542")) {
       fail("/llms.txt missing Module 6 slug");
@@ -1254,6 +1350,9 @@ async function checkSeoAndDiscoverability(catalog) {
     }
     if (!llms.body.includes("eu-espr-2024-1781")) {
       fail("/llms.txt missing Module 8 slug");
+    }
+    if (!llms.body.includes("eu-rohs-2011-65-ppwr-2025-40")) {
+      fail("/llms.txt missing Module 9 slug");
     }
     const disclaimerHits = llms.body.split("Do not rely on this site as legal advice").length - 1;
     if (disclaimerHits !== 1) {

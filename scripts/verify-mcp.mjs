@@ -96,7 +96,7 @@ async function runSuite(call, label) {
   expect(init.json?.result?.protocolVersion === "2025-03-26", `${label} initialize protocolVersion`);
   expect(init.json?.result?.capabilities?.tools, `${label} initialize tools capability`);
   expect(init.json?.result?.serverInfo?.name === "techcodex", `${label} initialize serverInfo`);
-  expect(init.json?.result?.serverInfo?.version === "0.3.0", `${label} initialize serverInfo.version`, init.json?.result?.serverInfo?.version);
+  expect(init.json?.result?.serverInfo?.version === "0.3.1", `${label} initialize serverInfo.version`, init.json?.result?.serverInfo?.version);
   console.log("initialize result:", JSON.stringify(init.json?.result, null, 2));
 
   const noted = await call({ jsonrpc: "2.0", method: "notifications/initialized", params: {} });
@@ -141,8 +141,8 @@ async function runSuite(call, label) {
   }));
   const moduleData = toolPayload(modules.json?.result);
   expect(!modules.json?.result?.isError, `${label} list_modules not isError`);
-  expect(moduleData?.count === 8, `${label} list_modules count`, moduleData?.count);
-  expect(moduleData?.techcodex?.version === "0.3.0", `${label} list_modules techcodex.version`, moduleData?.techcodex?.version);
+  expect(moduleData?.count === 9, `${label} list_modules count`, moduleData?.count);
+  expect(moduleData?.techcodex?.version === "0.3.1", `${label} list_modules techcodex.version`, moduleData?.techcodex?.version);
   const machinery = moduleData?.modules?.find((m) => m.slug === "eu-machinery-regulation-2023-1230");
   expect(machinery?.status === "live", `${label} list_modules machinery live`);
   expect(machinery?.celex === "32023R1230", `${label} list_modules CELEX`, machinery?.celex);
@@ -213,6 +213,16 @@ async function runSuite(call, label) {
     espr?.consolidationId,
   );
   expect(espr?.effectiveDate === "2024-07-18", `${label} list_modules espr effectiveDate`);
+  const rohsPpwr = moduleData?.modules?.find((m) => m.slug === "eu-rohs-2011-65-ppwr-2025-40");
+  expect(rohsPpwr?.status === "live", `${label} list_modules rohs-ppwr live`);
+  expect(rohsPpwr?.id === "eu-rohs-2011-65-ppwr-2025-40", `${label} list_modules rohs-ppwr id`);
+  expect(rohsPpwr?.celex === "32011L0065", `${label} list_modules rohs-ppwr celex`, rohsPpwr?.celex);
+  expect(
+    rohsPpwr?.consolidationId === "02011L0065-20260701",
+    `${label} list_modules rohs-ppwr consolidation`,
+    rohsPpwr?.consolidationId,
+  );
+  expect(rohsPpwr?.effectiveDate === "2011-07-21", `${label} list_modules rohs-ppwr effectiveDate`);
   console.log("list_modules:", JSON.stringify({
     count: moduleData?.count,
     modules: moduleData?.modules?.map((m) => ({
@@ -1377,6 +1387,185 @@ async function runSuite(call, label) {
   }));
   expect(toolPayload(esprSearchCn.json?.result)?.count >= 1, `${label} search_codex Annex VII CN 6403`);
 
+  const m9Slug = "eu-rohs-2011-65-ppwr-2025-40";
+  const m9Mod = await call(rpc("tools/call", {
+    name: "get_module",
+    arguments: { module: m9Slug },
+  }));
+  const m9ModData = toolPayload(m9Mod.json?.result);
+  expect(!m9Mod.json?.result?.isError, `${label} get_module rohs-ppwr not isError`);
+  expect(m9ModData?.module?.slug === m9Slug, `${label} get_module rohs-ppwr slug`);
+  expect(m9ModData?.module?.status === "live", `${label} get_module rohs-ppwr live`);
+  expect(m9ModData?.module?.rohsPpwr?.rohsDefinitions === 28, `${label} get_module rohs 28 definitions`, m9ModData?.module?.rohsPpwr);
+  expect(m9ModData?.module?.rohsPpwr?.ppwrDefinitions === 71, `${label} get_module ppwr 71 definitions`);
+  expect(m9ModData?.module?.rohsPpwr?.annexICategories === 11, `${label} get_module Annex I 11`);
+  expect(m9ModData?.module?.rohsPpwr?.annexIISubstances === 10, `${label} get_module Annex II 10`);
+  expect(m9ModData?.module?.rohsPpwr?.annexIIISubstantive === 117, `${label} get_module Annex III 117`);
+  expect(m9ModData?.module?.rohsPpwr?.annexIVEntries === 54, `${label} get_module Annex IV 54`);
+  expect(m9ModData?.module?.rohsPpwr?.rohsTimelineEntries === 16, `${label} get_module RoHS timeline 16`);
+  expect(m9ModData?.module?.rohsPpwr?.ppwrTimelineEntries === 39, `${label} get_module PPWR timeline 39`);
+  expect(m9ModData?.module?.rohsPpwr?.suspendingAct === "32026R2859", `${label} get_module 32026R2859`);
+  expect(m9ModData?.module?.rohsPpwr?.futureConsolidation === "02011L0065-20270813", `${label} get_module future consolidation`);
+  expect(m9ModData?.module?.consolidationId === "02011L0065-20260701", `${label} get_module rohs-ppwr consolidationId`);
+  const m9Sections = (m9ModData?.module?.sections ?? []).map((s) => s.slug);
+  expect(
+    ["overview", "timeline", "rohs-definitions", "ppwr-definitions", "rohs-scope-categories", "rohs-annex-ii", "rohs-annex-iii", "rohs-annex-iv", "ppwr-substances", "ppwr-recyclability", "ppwr-recycled-content-reuse", "ppwr-labelling-waste", "ppwr-2026-acts"].every((s) => m9Sections.includes(s)),
+    `${label} get_module rohs-ppwr sections`,
+    m9Sections,
+  );
+
+  const m9RohsDefs = await call(rpc("tools/call", {
+    name: "get_section",
+    arguments: { module: m9Slug, section: "rohs-definitions" },
+  }));
+  const m9RohsDefsData = toolPayload(m9RohsDefs.json?.result);
+  expect(!m9RohsDefs.json?.result?.isError, `${label} get_section rohs-definitions not isError`);
+  expect(m9RohsDefsData?.items?.length === 28, `${label} get_section rohs 28 definitions`, m9RohsDefsData?.items?.length);
+
+  const m9PpwrDefs = await call(rpc("tools/call", {
+    name: "get_section",
+    arguments: { module: m9Slug, section: "ppwr-definitions" },
+  }));
+  const m9PpwrDefsData = toolPayload(m9PpwrDefs.json?.result);
+  expect(m9PpwrDefsData?.items?.length === 71, `${label} get_section ppwr 71 definitions`, m9PpwrDefsData?.items?.length);
+
+  const m9Ann3 = await call(rpc("tools/call", {
+    name: "get_section",
+    arguments: { module: m9Slug, section: "rohs-annex-iii" },
+  }));
+  const m9Ann3Data = toolPayload(m9Ann3.json?.result);
+  expect(m9Ann3Data?.items?.length === 122, `${label} get_section Annex III 122 rows`, m9Ann3Data?.items?.length);
+  const m9Ann3Sub = (m9Ann3Data?.items ?? []).filter((it) => it.part === "substantive");
+  expect(m9Ann3Sub.length === 117, `${label} get_section Annex III 117 substantive`, m9Ann3Sub.length);
+  expect(JSON.stringify(m9Ann3Data).includes("Article 5(5)"), `${label} get_section Annex III Art. 5(5) caveat`);
+
+  const m9Ann4 = await call(rpc("tools/call", {
+    name: "get_section",
+    arguments: { module: m9Slug, section: "rohs-annex-iv" },
+  }));
+  expect(toolPayload(m9Ann4.json?.result)?.items?.length === 54, `${label} get_section Annex IV 54`);
+
+  const m9Ann2 = await call(rpc("tools/call", {
+    name: "get_section",
+    arguments: { module: m9Slug, section: "rohs-annex-ii" },
+  }));
+  expect(toolPayload(m9Ann2.json?.result)?.items?.length === 10, `${label} get_section Annex II 10`);
+
+  const m9Tl = await call(rpc("tools/call", {
+    name: "get_section",
+    arguments: { module: m9Slug, section: "timeline" },
+  }));
+  expect(toolPayload(m9Tl.json?.result)?.items?.length === 55, `${label} get_section timeline 16+39`, toolPayload(m9Tl.json?.result)?.items?.length);
+
+  const m9Pfas = await call(rpc("tools/call", {
+    name: "get_section",
+    arguments: { module: m9Slug, section: "ppwr-substances" },
+  }));
+  const m9PfasBlob = JSON.stringify(toolPayload(m9Pfas.json?.result));
+  expect(m9PfasBlob.includes("25 ppb"), `${label} get_section PFAS 25 ppb`);
+  expect(m9PfasBlob.includes("250 ppb"), `${label} get_section PFAS 250 ppb`);
+  expect(m9PfasBlob.includes("50 ppm"), `${label} get_section PFAS 50 ppm`);
+  expect(m9PfasBlob.includes("100 mg/kg"), `${label} get_section heavy metals 100 mg/kg`);
+
+  const m9Acts = await call(rpc("tools/call", {
+    name: "get_section",
+    arguments: { module: m9Slug, section: "ppwr-2026-acts" },
+  }));
+  const m9ActsBlob = JSON.stringify(toolPayload(m9Acts.json?.result));
+  expect(m9ActsBlob.includes("32026D0429"), `${label} get_section 32026D0429`);
+  expect(m9ActsBlob.includes("32026D1948"), `${label} get_section 32026D1948`);
+  expect(m9ActsBlob.includes("32026R2859"), `${label} get_section 32026R2859`);
+  expect(m9ActsBlob.includes("2032"), `${label} get_section Art. 45(3) 2032`);
+
+  for (const slug of ["overview", "rohs-scope-categories", "ppwr-recyclability", "ppwr-recycled-content-reuse", "ppwr-labelling-waste"]) {
+    const sec = await call(rpc("tools/call", {
+      name: "get_section",
+      arguments: { module: m9Slug, section: slug },
+    }));
+    expect(!sec.json?.result?.isError, `${label} get_section ${slug} not isError`);
+  }
+
+  const m9Def1 = await call(rpc("tools/call", {
+    name: "get_definition",
+    arguments: { module: m9Slug, definition: "1" },
+  }));
+  const m9Def1Data = toolPayload(m9Def1.json?.result);
+  expect(!m9Def1.json?.result?.isError, `${label} get_definition rohs 1 not isError`);
+  expect(m9Def1Data?.definition?.term === "electrical and electronic equipment", `${label} get_definition rohs 1 term`);
+  expect(typeof m9Def1Data?.definition?.verbatim === "string" && m9Def1Data.definition.verbatim.length > 20, `${label} get_definition rohs 1 verbatim`);
+  expect(m9Def1Data?.consolidationId === "02011L0065-20260701", `${label} get_definition rohs 1 consolidation`);
+  expect(String(m9Def1Data?.officialSource?.url || "").includes("02011L0065-20260701"), `${label} get_definition rohs 1 EUR-Lex`);
+
+  const m9DefEee = await call(rpc("tools/call", {
+    name: "get_definition",
+    arguments: { module: m9Slug, definition: "EEE" },
+  }));
+  expect(toolPayload(m9DefEee.json?.result)?.definition?.number === "1", `${label} get_definition EEE alias`);
+
+  const m9DefRohsMfr = await call(rpc("tools/call", {
+    name: "get_definition",
+    arguments: { module: m9Slug, definition: "rohs:manufacturer" },
+  }));
+  expect(toolPayload(m9DefRohsMfr.json?.result)?.definition?.instrument === "rohs", `${label} get_definition rohs:manufacturer`);
+
+  const m9DefPpwr1 = await call(rpc("tools/call", {
+    name: "get_definition",
+    arguments: { module: m9Slug, definition: "ppwr-1" },
+  }));
+  const m9DefPpwr1Data = toolPayload(m9DefPpwr1.json?.result);
+  expect(m9DefPpwr1Data?.definition?.term === "packaging", `${label} get_definition ppwr-1 term`);
+  expect(m9DefPpwr1Data?.definition?.instrument === "ppwr", `${label} get_definition ppwr-1 instrument`);
+  expect(m9DefPpwr1Data?.consolidationId === "32025R0040", `${label} get_definition ppwr-1 celex`);
+  expect(typeof m9DefPpwr1Data?.definition?.verbatim === "string" && m9DefPpwr1Data.definition.verbatim.includes("containment"), `${label} get_definition ppwr-1 verbatim`);
+
+  const m9DefPackaging = await call(rpc("tools/call", {
+    name: "get_definition",
+    arguments: { module: m9Slug, definition: "packaging" },
+  }));
+  expect(toolPayload(m9DefPackaging.json?.result)?.definition?.number === "1", `${label} get_definition packaging`);
+
+  const m9DefPpwrMfr = await call(rpc("tools/call", {
+    name: "get_definition",
+    arguments: { module: m9Slug, definition: "ppwr:manufacturer" },
+  }));
+  expect(toolPayload(m9DefPpwrMfr.json?.result)?.definition?.instrument === "ppwr", `${label} get_definition ppwr:manufacturer`);
+
+  const m9Def71 = await call(rpc("tools/call", {
+    name: "get_definition",
+    arguments: { module: m9Slug, definition: "71" },
+  }));
+  expect(toolPayload(m9Def71.json?.result)?.definition?.term === "public contracts", `${label} get_definition ppwr 71`);
+
+  const m9SearchRohs = await call(rpc("tools/call", {
+    name: "search_codex",
+    arguments: { query: "electrical and electronic equipment", module: m9Slug, limit: 8 },
+  }));
+  expect(toolPayload(m9SearchRohs.json?.result)?.count >= 1, `${label} search_codex RoHS EEE`);
+
+  const m9SearchPpwr = await call(rpc("tools/call", {
+    name: "search_codex",
+    arguments: { query: "packaging", module: m9Slug, limit: 8 },
+  }));
+  expect(toolPayload(m9SearchPpwr.json?.result)?.count >= 1, `${label} search_codex PPWR packaging`);
+
+  const m9SearchPfas = await call(rpc("tools/call", {
+    name: "search_codex",
+    arguments: { query: "25 ppb", module: m9Slug, limit: 8 },
+  }));
+  expect(toolPayload(m9SearchPfas.json?.result)?.count >= 1, `${label} search_codex PFAS 25 ppb`);
+
+  const m9SearchSusp = await call(rpc("tools/call", {
+    name: "search_codex",
+    arguments: { query: "32026R2859", module: m9Slug, limit: 8 },
+  }));
+  expect(toolPayload(m9SearchSusp.json?.result)?.count >= 1, `${label} search_codex 32026R2859`);
+
+  const m9SearchFuture = await call(rpc("tools/call", {
+    name: "search_codex",
+    arguments: { query: "02011L0065-20270813", module: m9Slug, limit: 8 },
+  }));
+  expect(toolPayload(m9SearchFuture.json?.result)?.count >= 1, `${label} search_codex future consolidation`);
+
   const badJson = await call("{not-json");
   expect(badJson.json?.error?.code === -32700, `${label} malformed JSON -32700`, badJson.json?.error);
 
@@ -1447,7 +1636,7 @@ async function checkWellKnownAndJson404(base) {
   expect(wellJson?.transport === "streamable-http", "well-known transport");
   expect(wellJson?.protocol === "JSON-RPC 2.0" || wellJson?.protocolVersion, "well-known protocol");
   expect(wellJson?.auth === false, "well-known auth");
-  expect(wellJson?.version === "0.3.0", "well-known version 0.3.0", wellJson?.version);
+  expect(wellJson?.version === "0.3.1", "well-known version 0.3.1", wellJson?.version);
   const tools = wellJson?.tools ?? [];
   expect(
     ["list_modules", "get_module", "get_section", "search_codex", "get_article", "get_definition", "lookup_classification", "lookup_substance"].every((n) => tools.includes(n)),
@@ -1512,6 +1701,14 @@ async function main() {
     !pagesCode.includes("negatively affects the reuse and recycling of materials in the product in which it is present"),
     "Worker bundle must not inline ESPR Art. 2(27) verbatim",
   );
+  expect(
+    !pagesCode.includes("Packaging placed on the market shall be so manufactured that the presence and concentration of substances of concern as"),
+    "Worker bundle must not inline Module 9 source.json (PPWR Art. 5)",
+  );
+  expect(
+    !pagesCode.includes("This Directive shall, subject to paragraph 2, apply to EEE falling within the categories set out in Annex I."),
+    "Worker bundle must not inline Module 9 source.json (RoHS Art. 2)",
+  );
   expect(!/\bfrom\s*["']node:fs["']/.test(pagesCode), "Worker bundle has no node:fs");
 
   const mod = await loadMcpHandler();
@@ -1535,7 +1732,7 @@ async function main() {
   expect(getJson.tools.includes("get_article") && getJson.tools.includes("get_definition"), "GET discovery deep-dive tools");
   expect(getJson.tools.includes("lookup_classification"), "GET discovery lookup_classification");
   expect(getJson.tools.includes("lookup_substance"), "GET discovery lookup_substance");
-  expect(getJson.version === "0.3.0", "GET discovery version 0.3.0", getJson.version);
+  expect(getJson.version === "0.3.1", "GET discovery version 0.3.1", getJson.version);
 
   const opt = await handler(new Request("https://techcodex.org/mcp", { method: "OPTIONS" }));
   expect(opt.status === 204, "OPTIONS /mcp 204");
