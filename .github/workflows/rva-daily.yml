@@ -1,0 +1,70 @@
+name: Daily RvA scope monitor
+on:
+  schedule:
+    - cron: '23 4 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/rva-daily.yml', 'scripts/rva/refresh.py']
+permissions:
+  contents: read
+concurrency:
+  group: rva-daily
+  cancel-in-progress: false
+jobs:
+  scan:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: pip install pymupdf==1.26.6 lxml==6.0.2
+      - run: python scripts/rva/test_refresh.py
+      - run: python scripts/rva/refresh.py
+      - run: npm ci && npm run build && npm run verify:rva
+      - run: |
+          node scripts/serve.mjs &
+          for i in {1..30}; do curl -fsS http://127.0.0.1:4321/catalog.json >/dev/null && break; sleep 1; done
+          npm run verify
+          npm run verify:mcp
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rva-snapshot
+          path: data/rva/
+          retention-days: 3
+          if-no-files-found: error
+  publish:
+    needs: scan
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/download-artifact@v4
+        with:
+          name: rva-snapshot
+          path: incoming
+      - name: Publish only validated data
+        run: |
+          set -eu
+          test -f incoming/manifest.json && test -f incoming/changes.json
+          git rm -q -- 'data/rva/part-*.gz'
+          cp incoming/{manifest.json,changes.json,register.json,summary.json,part-*.gz} data/rva/
+          git add -- data/rva/
+          git diff --cached --quiet && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Refresh verified RvA scopes and changes $(date -u +%F)"
+          git push origin HEAD:main
+          python scripts/rva/check_live.py
