@@ -13,6 +13,7 @@ export const GET: APIRoute = () => {
     SITE.disclaimer,
     "",
     `Canonical: [${SITE.url}](${SITE.url})`,
+    `TechCodex version: ${SITE.version}`,
     `Last verified: ${SITE.lastVerified}`,
     "",
     "## MCP",

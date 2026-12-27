@@ -96,7 +96,7 @@ async function runSuite(call, label) {
   expect(init.json?.result?.protocolVersion === "2025-03-26", `${label} initialize protocolVersion`);
   expect(init.json?.result?.capabilities?.tools, `${label} initialize tools capability`);
   expect(init.json?.result?.serverInfo?.name === "techcodex", `${label} initialize serverInfo`);
-  expect(init.json?.result?.serverInfo?.version === "0.4.0", `${label} initialize serverInfo.version`, init.json?.result?.serverInfo?.version);
+  expect(init.json?.result?.serverInfo?.version === "0.5.0", `${label} initialize serverInfo.version`, init.json?.result?.serverInfo?.version);
   console.log("initialize result:", JSON.stringify(init.json?.result, null, 2));
 
   const noted = await call({ jsonrpc: "2.0", method: "notifications/initialized", params: {} });
@@ -142,7 +142,7 @@ async function runSuite(call, label) {
   const moduleData = toolPayload(modules.json?.result);
   expect(!modules.json?.result?.isError, `${label} list_modules not isError`);
   expect(moduleData?.count === 13, `${label} list_modules count`, moduleData?.count);
-  expect(moduleData?.techcodex?.version === "0.4.0", `${label} list_modules techcodex.version`, moduleData?.techcodex?.version);
+  expect(moduleData?.techcodex?.version === "0.5.0", `${label} list_modules techcodex.version`, moduleData?.techcodex?.version);
   for (const [slug, section, key, count] of [
     ["eu-nando-notified-bodies", "notified-bodies", "notified_bodies", 517],
     ["nl-bbl-bal-eu-crosswalk", "eu-crosswalk", "eu_crosswalk", 92],
@@ -1769,7 +1769,7 @@ async function checkWellKnownAndJson404(base) {
   expect(wellJson?.transport === "streamable-http", "well-known transport");
   expect(wellJson?.protocol === "JSON-RPC 2.0" || wellJson?.protocolVersion, "well-known protocol");
   expect(wellJson?.auth === false, "well-known auth");
-  expect(wellJson?.version === "0.4.0", "well-known version 0.4.0", wellJson?.version);
+  expect(wellJson?.version === "0.5.0", "well-known version 0.5.0", wellJson?.version);
   const tools = wellJson?.tools ?? [];
   expect(
     ["list_modules", "get_module", "get_section", "search_codex", "get_article", "get_definition", "lookup_classification", "lookup_substance"].every((n) => tools.includes(n)),
@@ -1869,7 +1869,7 @@ async function main() {
   expect(getJson.tools.includes("get_article") && getJson.tools.includes("get_definition"), "GET discovery deep-dive tools");
   expect(getJson.tools.includes("lookup_classification"), "GET discovery lookup_classification");
   expect(getJson.tools.includes("lookup_substance"), "GET discovery lookup_substance");
-  expect(getJson.version === "0.4.0", "GET discovery version 0.4.0", getJson.version);
+  expect(getJson.version === "0.5.0", "GET discovery version 0.5.0", getJson.version);
 
   const opt = await handler(new Request("https://techcodex.org/mcp", { method: "OPTIONS" }));
   expect(opt.status === 204, "OPTIONS /mcp 204");

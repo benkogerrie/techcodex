@@ -682,7 +682,7 @@ async function main() {
     }
   }
 
-  if (catalog.version !== "0.4.0") fail("catalog.json version is not 0.4.0", catalog.version);
+  if (catalog.version !== "0.5.0") fail("catalog.json version is not 0.5.0", catalog.version);
   if (catalog.mcp?.get_article?.articles !== 249) {
     fail("catalog.json mcp.get_article.articles is not 249", catalog.mcp?.get_article);
   }
@@ -1222,6 +1222,7 @@ function bareHttpUrls(text) {
 
 async function checkSeoAndDiscoverability(catalog) {
   const home = await get("/");
+  if (!home.body.includes(`v${catalog.version}`)) fail("Homepage version differs from catalog.json");
   assertContentJsonLd("/", home.body, {
     types: ["WebSite", "Dataset"],
     requireBasedOn: false,
@@ -1398,14 +1399,14 @@ async function checkSeoAndDiscoverability(catalog) {
         }
       }
     }
-    if (spec.info?.version !== "0.4.0") fail("openapi.json info.version is not 0.4.0", spec.info?.version);
+    if (spec.info?.version !== "0.5.0") fail("openapi.json info.version is not 0.5.0", spec.info?.version);
     console.log("OK openapi.json schemas, descriptions, 404s");
   }
 
   const llms = await get("/llms.txt");
   if (llms.status !== 200) fail("/llms.txt", llms.status);
   else {
-    if (!llms.body.includes("Version: 0.4.0")) fail("/llms.txt missing Version: 0.4.0");
+    if (!llms.body.includes("Version: 0.5.0")) fail("/llms.txt missing Version: 0.5.0");
     if (!llms.body.includes("249")) fail("/llms.txt missing 249 full articles");
     if (!llms.body.includes("eu-battery-regulation-2023-1542")) {
       fail("/llms.txt missing Module 6 slug");
