@@ -47,12 +47,15 @@ import {
 import {
   CONSOLIDATION_ID,
   MACHINERY_ANNEX_I,
-  MACHINERY_ARTICLES,
   MACHINERY_DEFINITIONS,
-  articleUrls,
   definitionUrls,
   machinerySourceRef,
 } from "../../data/machinery/deepdive";
+import {
+  ARTICLE_MODULES,
+  articleUrls,
+  isArticleModuleSlug,
+} from "../articles";
 import { MACHINERY_SLUG } from "../../data/machinery/meta";
 import { SITE } from "../../data/site";
 import type { Block, CatalogItem, ModuleDoc, SectionDoc } from "../types";
@@ -362,10 +365,11 @@ function buildIndex(): IndexedRecord[] {
         );
       }
     }
-    if (mod.slug === MACHINERY_SLUG) {
+    if (isArticleModuleSlug(mod.slug)) {
       const articlesSection = mod.sections.find((s) => s.slug === "articles") ?? null;
-      const annexSection = mod.sections.find((s) => s.slug === "annex-i") ?? null;
-      for (const a of MACHINERY_ARTICLES) {
+      const bundle = ARTICLE_MODULES[mod.slug];
+      for (const a of bundle.articles) {
+        const ua = a.unconsolidated_amendment;
         out.push(
           record({
             kind: "article",
@@ -378,17 +382,31 @@ function buildIndex(): IndexedRecord[] {
               a.title,
               a.chapter,
               a.chapter_title,
+              a.inserted_by ?? "",
               a.core_obligation_or_scope,
-              a.verbatim_text,
               a.exemptions_or_carve_outs,
+              ...(a.key_points ?? []).map((p) => p.text),
+              ua
+                ? [
+                    ua.amending_act_celex,
+                    ua.amending_act,
+                    ua.amending_provision,
+                    ua.effect,
+                    ua.status,
+                    "unconsolidated_amendment",
+                  ].join("\n")
+                : "",
             ].join("\n"),
             module: mod,
             section: articlesSection,
             item: null,
-            loc: articleUrls(a.article_number),
+            loc: articleUrls(mod.slug, a.article_number),
           }),
         );
       }
+    }
+    if (mod.slug === MACHINERY_SLUG) {
+      const annexSection = mod.sections.find((s) => s.slug === "annex-i") ?? null;
       for (const d of MACHINERY_DEFINITIONS) {
         const loc = definitionUrls(d);
         const definitionsSection = mod.sections.find((s) => s.slug === "definitions") ?? null;

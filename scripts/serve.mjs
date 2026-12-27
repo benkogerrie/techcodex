@@ -8,11 +8,13 @@ import { createServer } from "node:http";
 import { readFile, stat } from "node:fs/promises";
 import { extname, join, normalize } from "node:path";
 import { fileURLToPath } from "node:url";
+import { createDistAssets } from "./assets-fetch.mjs";
 import { loadMcpHandler } from "./mcp-bundle.mjs";
 
 const ROOT = fileURLToPath(new URL("../dist", import.meta.url));
 const HOST = process.env.HOST || "127.0.0.1";
 const PORT = Number(process.env.PORT || 4321);
+const ASSETS = createDistAssets(ROOT);
 
 let mcpHandler = null;
 async function getMcpHandler() {
@@ -91,7 +93,7 @@ async function handleMcp(req, res) {
     headers,
     body: body.length && method !== "GET" && method !== "HEAD" ? body : undefined,
   });
-  const response = await handler(request);
+  const response = await handler(request, { ASSETS });
   const outHeaders = {};
   response.headers.forEach((value, key) => {
     outHeaders[key] = value;

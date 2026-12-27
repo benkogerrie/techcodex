@@ -1,12 +1,10 @@
-import type { DeepDiveArticle } from "../data/machinery/deepdive";
 import {
-  CONSOLIDATION_ID,
-  EURLEX_CONSOLIDATED_URL,
-  MACHINERY_ARTICLES,
+  ARTICLE_MODULES,
+  articleModuleMeta,
   articleUrls,
-  machinerySourceRef,
-} from "../data/machinery/deepdive";
-import { MACHINERY_SLUG } from "../data/machinery/meta";
+  isArticleModuleSlug,
+  type CodexArticle,
+} from "./articles";
 import { AI_ACT_CONSOLIDATION_ID, AI_ACT_SLUG } from "../data/ai-act/meta";
 import { COUNTS as AI_ACT_COUNTS } from "../data/ai-act/source";
 import { CRA_CONSOLIDATION_ID, CRA_SLUG } from "../data/cra/meta";
@@ -217,10 +215,10 @@ export function moduleToJson(mod: ModuleDoc) {
         json: `${SITE.url}/modules/${mod.slug}/${s.slug}.json`,
         itemCount: s.items?.length ?? 0,
       })),
-      ...(mod.slug === MACHINERY_SLUG
+      ...(isArticleModuleSlug(mod.slug)
         ? {
-            articles: MACHINERY_ARTICLES.map((a) => {
-              const urls = articleUrls(a.article_number);
+            articles: ARTICLE_MODULES[mod.slug].articles.map((a) => {
+              const urls = articleUrls(mod.slug, a.article_number);
               return {
                 number: a.article_number,
                 citation: a.article,
@@ -231,6 +229,7 @@ export function moduleToJson(mod: ModuleDoc) {
                 json: urls.json,
               };
             }),
+            articleCount: ARTICLE_MODULES[mod.slug].total,
           }
         : {}),
       ...(mod.slug === NACE_SLUG
@@ -259,6 +258,8 @@ export function moduleToJson(mod: ModuleDoc) {
         ? {
             consolidationId: AI_ACT_CONSOLIDATION_ID,
             aiAct: {
+              articles: ARTICLE_MODULES[AI_ACT_SLUG].total,
+              insertedArticles: ARTICLE_MODULES[AI_ACT_SLUG].inserted,
               timelineEntries: AI_ACT_COUNTS.timeline_entries,
               definitions: AI_ACT_COUNTS.definitions,
               article5Points: AI_ACT_COUNTS.article_5_1_points,
@@ -274,6 +275,8 @@ export function moduleToJson(mod: ModuleDoc) {
         ? {
             consolidationId: CRA_CONSOLIDATION_ID,
             cra: {
+              articles: ARTICLE_MODULES[CRA_SLUG].total,
+              unconsolidatedAmendment: "32025R0327 Article 104 (Articles 13, 31, 32)",
               timelineEntries: CRA_COUNTS.timeline_entries,
               definitions: CRA_COUNTS.definitions,
               annexIiiClassI: CRA_COUNTS.annex_III_class_I_items,
@@ -321,24 +324,31 @@ export function moduleToJson(mod: ModuleDoc) {
   };
 }
 
-export function articleToMarkdown(mod: ModuleDoc, article: DeepDiveArticle): string {
-  const urls = articleUrls(article.article_number);
+export function articleToMarkdown(mod: ModuleDoc, article: CodexArticle): string {
+  const meta = articleModuleMeta(mod.slug);
+  const urls = articleUrls(mod.slug, article.article_number);
   const extra = [
     "",
     `Module: ${mod.title}`,
     `Canonical: ${urls.canonical}`,
     `JSON: ${urls.json}`,
-    `Official source: ${EURLEX_CONSOLIDATED_URL}`,
-    `Consolidation: ${CONSOLIDATION_ID}`,
+    `Official source: ${meta?.eurlex ?? ""}`,
+    `Consolidation: ${meta?.consolidationId ?? ""}`,
     `Citation: ${article.article}`,
     `Last verified: ${mod.lastVerified ?? "n/a"}`,
   ];
   const refs = article.cross_references;
+  const ua = article.unconsolidated_amendment;
   const body = [
     `Chapter: ${article.chapter} — ${article.chapter_title}`,
+    article.section ? `Section: ${article.section}${article.section_title ? ` — ${article.section_title}` : ""}` : "",
     article.inserted_by ? `Inserted by: ${article.inserted_by}` : "",
-    article.amendment_markers_in_text.length
+    article.title_note ? `Title note: ${article.title_note}` : "",
+    article.amendment_markers_in_text?.length
       ? `Amendment markers: ${article.amendment_markers_in_text.join(", ")}`
+      : "",
+    article.corrected_by?.length
+      ? `Corrected by: ${article.corrected_by.map((c) => `${c.marker} (${c.celex})`).join("; ")}`
       : "",
     "",
     "## Core obligation / scope",
@@ -351,20 +361,39 @@ export function articleToMarkdown(mod: ModuleDoc, article: DeepDiveArticle): str
     "",
     "## Cross-references",
     "",
-    `- Articles of this Regulation: ${refs.articles_of_this_regulation.join("; ") || "none"}`,
-    `- Annexes: ${refs.annexes.join("; ") || "none"}`,
-    `- Chapters: ${refs.chapters.join("; ") || "none"}`,
-    `- External provisions / other EU acts: ${refs.external_provisions_and_eu_acts.join("; ") || "none"}`,
+    `- Articles of this Regulation: ${refs?.articles_of_this_regulation?.join("; ") || "none"}`,
+    `- Annexes: ${refs?.annexes?.join("; ") || "none"}`,
+    `- Chapters: ${refs?.chapters?.join("; ") || "none"}`,
+    `- External provisions / other EU acts: ${refs?.external_provisions_and_eu_acts?.join("; ") || "none"}`,
     "",
     "## Dates mentioned in article",
     "",
-    article.dates_mentioned_in_article.length
+    article.dates_mentioned_in_article?.length
       ? article.dates_mentioned_in_article.map((d) => `- ${d}`).join("\n")
       : "None.",
     "",
     "## Transition / application / review dates",
     "",
-    article.transition_application_review_dates,
+    article.transition_application_review_dates ?? "",
+    ua
+      ? [
+          "",
+          `## Unconsolidated amendment — ${ua.amending_act} ${ua.amending_provision}`,
+          "",
+          ua.status,
+          "",
+          `- Effect: ${ua.effect}`,
+          ua.amending_act_application ? `- Application / interpretation: ${ua.amending_act_application}` : "",
+          ua.replacement_text_verbatim
+            ? ["", "### Replacement text (not in pinned consolidation)", "", ua.replacement_text_verbatim].join("\n")
+            : "",
+          ua.inserted_text_verbatim
+            ? ["", "### Inserted text (not in pinned consolidation)", "", ua.inserted_text_verbatim].join("\n")
+            : "",
+        ]
+          .filter(Boolean)
+          .join("\n")
+      : "",
     "",
     "## Verbatim text",
     "",
@@ -378,9 +407,15 @@ export function articleToMarkdown(mod: ModuleDoc, article: DeepDiveArticle): str
   return header(`${article.article} — ${article.title}`, extra) + "\n" + body + "\n";
 }
 
-export function articleToJson(mod: ModuleDoc, article: DeepDiveArticle) {
-  const urls = articleUrls(article.article_number);
-  const source = machinerySourceRef();
+export function articleToJson(mod: ModuleDoc, article: CodexArticle) {
+  const meta = articleModuleMeta(mod.slug);
+  const urls = articleUrls(mod.slug, article.article_number);
+  const source = meta?.source ?? {
+    name: mod.officialSource?.name ?? mod.title,
+    url: mod.officialSource?.url ?? urls.canonical,
+    celex: mod.officialSource?.celex,
+  };
+  const consolidationId = meta?.consolidationId ?? source.celex ?? null;
   return {
     techcodex: {
       version: SITE.version,
@@ -397,7 +432,7 @@ export function articleToJson(mod: ModuleDoc, article: DeepDiveArticle) {
     article: {
       ...article,
       citation: article.article,
-      consolidationId: CONSOLIDATION_ID,
+      consolidationId,
       officialSource: source,
       canonical: urls.canonical,
       html: urls.html,
@@ -405,8 +440,9 @@ export function articleToJson(mod: ModuleDoc, article: DeepDiveArticle) {
       json: urls.json,
     },
     source,
-    consolidationId: CONSOLIDATION_ID,
+    consolidationId,
     officialSource: source,
+    eurlex: meta?.eurlex ?? source.url,
     canonical: urls.canonical,
     html: urls.html,
     md: urls.md,

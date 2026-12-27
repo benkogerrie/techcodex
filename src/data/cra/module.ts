@@ -1,4 +1,5 @@
 import type { CatalogItem, ModuleDoc, SectionDoc } from "../../lib/types";
+import { craArticlesSection } from "../article-sections";
 import {
   CRA_AMENDING_CELEX,
   CRA_BASE_SOURCE,
@@ -140,6 +141,7 @@ const overview: SectionDoc = {
         `Annex III important products: ${COUNTS.annex_III_class_I_items} Class I items and ${COUNTS.annex_III_class_II_items} Class II items.`,
         `Annex IV critical products: ${COUNTS.annex_IV_items} items.`,
         `Annex I essential cybersecurity requirements: Part I (${COUNTS.annex_I_part_I_points} points, of which point (2) has ${COUNTS.annex_I_part_I_point_2_lettered_requirements} lettered requirements (a)–(m)) and Part II (${COUNTS.annex_I_part_II_points} points).`,
+        `All ${META.structure.articles} articles (1–71) as HTML, Markdown and JSON, with unconsolidated EHDS 32025R0327 Art. 104 on Articles 13, 31 and 32.`,
         "Key articles: Article 13 (manufacturer obligations, with the unconsolidated EHDS Article 104 flag), Article 14 (reporting obligations), Article 24 (open-source software stewards).",
       ],
     },
@@ -157,6 +159,8 @@ const overview: SectionDoc = {
     },
   ],
 };
+
+const articles = craArticlesSection();
 
 const timelineItems: CatalogItem[] = TIMELINE.map((t, i) => ({
   id: `timeline-${t.date}-${String(i + 1).padStart(2, "0")}`,
@@ -752,9 +756,10 @@ export const craModule: ModuleDoc = {
   effectiveDate: "2027-12-11",
   lastVerified: SOURCE.verification_date,
   publishedDate: "2024-11-20",
-  summary: `Live dataset of Regulation (EU) 2024/2847 as consolidated in ${CRA_CONSOLIDATION_ID}. Publishes all ${COUNTS.timeline_entries} application dates (including 11 September 2026 Art. 14 reporting and 11 December 2027 general application), all ${COUNTS.definitions} Article 3 definitions, Annex III (${COUNTS.annex_III_class_I_items} Class I / ${COUNTS.annex_III_class_II_items} Class II), Annex IV (${COUNTS.annex_IV_items} critical products), Annex I Part I and Part II, and Articles 13, 14 and 24, with the unconsolidated EHDS amendment ${CRA_AMENDING_CELEX} Article 104 flagged on Article 13.`,
+  summary: `Live dataset of Regulation (EU) 2024/2847 as consolidated in ${CRA_CONSOLIDATION_ID}. Publishes all ${META.structure.articles} articles (1–71), all ${COUNTS.timeline_entries} application dates (including 11 September 2026 Art. 14 reporting and 11 December 2027 general application), all ${COUNTS.definitions} Article 3 definitions, Annex III (${COUNTS.annex_III_class_I_items} Class I / ${COUNTS.annex_III_class_II_items} Class II), Annex IV (${COUNTS.annex_IV_items} critical products), Annex I Part I and Part II, and Articles 13, 14 and 24, with the unconsolidated EHDS amendment ${CRA_AMENDING_CELEX} Article 104 flagged on Articles 13, 31 and 32.`,
   sections: [
     overview,
+    articles,
     timeline,
     definitions,
     annexIii,

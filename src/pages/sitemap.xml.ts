@@ -1,6 +1,6 @@
 import type { APIRoute } from "astro";
 import { liveModules } from "../data/catalog";
-import { MACHINERY_ARTICLES, articleSitePath } from "../data/machinery/deepdive";
+import { ARTICLE_MODULES, articleSitePath } from "../lib/articles";
 import { SITE } from "../data/site";
 
 function isoDate(value: string | null | undefined): string | undefined {
@@ -43,16 +43,18 @@ export const GET: APIRoute = () => {
     }
   }
 
-  const machineryLastmod =
-    isoDate(liveModules.find((m) => m.slug.includes("machinery"))?.lastVerified) ??
-    siteLastmod;
-  for (const a of MACHINERY_ARTICLES) {
-    const path = articleSitePath(a.article_number);
-    entries.push(
-      { loc: path, lastmod: machineryLastmod },
-      { loc: `${path}.md`, lastmod: machineryLastmod },
-      { loc: `${path}.json`, lastmod: machineryLastmod },
-    );
+  for (const bundle of Object.values(ARTICLE_MODULES)) {
+    const lastmod =
+      isoDate(liveModules.find((m) => m.slug === bundle.slug)?.lastVerified) ??
+      siteLastmod;
+    for (const a of bundle.articles) {
+      const path = articleSitePath(bundle.slug, a.article_number);
+      entries.push(
+        { loc: path, lastmod },
+        { loc: `${path}.md`, lastmod },
+        { loc: `${path}.json`, lastmod },
+      );
+    }
   }
 
   const body = `<?xml version="1.0" encoding="UTF-8"?>

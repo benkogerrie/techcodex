@@ -1,4 +1,5 @@
 import type { CatalogItem, ModuleDoc, SectionDoc } from "../../lib/types";
+import { aiActArticlesSection } from "../article-sections";
 import { MACHINERY_SLUG } from "../machinery/meta";
 import {
   AI_ACT_AMENDING_CELEX,
@@ -140,6 +141,7 @@ const overview: SectionDoc = {
         `Article 5 prohibited AI practices: ${COUNTS.article_5_1_points} points of the first subparagraph of Art. 5(1), including (ba) and (bb).`,
         `Annex III high-risk AI systems: ${COUNTS.annex_III_categories} categories and ${COUNTS.annex_III_lettered_subitems} lettered sub-items.`,
         `Annex I: ${COUNTS.annex_I_listed_acts} Union harmonisation acts (Section A points 2–12; Section B points 13–21), with Section B point 21 cross-linking Module 1 EU Machinery Regulation ${MACHINERY_SLUG}.`,
+        `All ${META.structure.articles_in_consolidation} articles (1–113 plus 4a, 60a, 75a–75d) as HTML, Markdown and JSON.`,
         "GPAI: Articles 51–56 (Chapter V), including Art. 56(6) as replaced by 32026R1744.",
       ],
     },
@@ -154,6 +156,8 @@ const overview: SectionDoc = {
     },
   ],
 };
+
+const articles = aiActArticlesSection();
 
 const timelineItems: CatalogItem[] = TIMELINE.map((t, i) => ({
   id: `timeline-${t.date}-${String(i + 1).padStart(2, "0")}`,
@@ -568,6 +572,6 @@ export const aiActModule: ModuleDoc = {
   effectiveDate: "2026-08-02",
   lastVerified: SOURCE.verification_date,
   publishedDate: "2024-07-12",
-  summary: `Live dataset of Regulation (EU) 2024/1689 as consolidated in ${AI_ACT_CONSOLIDATION_ID}, including the Digital Omnibus on AI (${AI_ACT_AMENDING_CELEX}). Publishes all ${COUNTS.timeline_entries} application dates, all ${COUNTS.definitions} Article 3 definitions, ${COUNTS.article_5_1_points} Article 5 prohibition points, Annex III (${COUNTS.annex_III_categories} categories / ${COUNTS.annex_III_lettered_subitems} sub-items), Annex I (${COUNTS.annex_I_listed_acts} Union acts, Section B point 21 cross-linked to Module 1), and GPAI Articles 51–56.`,
-  sections: [overview, timeline, definitions, article5, annexIii, annexI, gpai],
+  summary: `Live dataset of Regulation (EU) 2024/1689 as consolidated in ${AI_ACT_CONSOLIDATION_ID}, including the Digital Omnibus on AI (${AI_ACT_AMENDING_CELEX}). Publishes all ${META.structure.articles_in_consolidation} articles (1–113 plus 4a, 60a, 75a–75d), all ${COUNTS.timeline_entries} application dates, all ${COUNTS.definitions} Article 3 definitions, ${COUNTS.article_5_1_points} Article 5 prohibition points, Annex III (${COUNTS.annex_III_categories} categories / ${COUNTS.annex_III_lettered_subitems} sub-items), Annex I (${COUNTS.annex_I_listed_acts} Union acts, Section B point 21 cross-linked to Module 1), and GPAI Articles 51–56.`,
+  sections: [overview, articles, timeline, definitions, article5, annexIii, annexI, gpai],
 };

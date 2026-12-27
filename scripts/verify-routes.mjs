@@ -411,23 +411,30 @@ async function main() {
     }
   }
 
-  const articlesDoc = await jsonAt(articlesJsonPath);
-  const articleItems = articlesDoc?.items ?? [];
-  expectCount("articles.json items", articleItems.length, 59);
-  const articleNumbers = articleItems.map((it) => String(it.id || "").replace(/^article-/, ""));
-  for (const n of ["1", "3", "25a", "25e", "54"]) {
-    if (!articleNumbers.includes(n)) fail(`articles.json missing article-${n}`);
-  }
+  const articleModuleSpecs = [
+    { slug: machinerySlug, expected: 59, samples: ["1", "3", "25a", "25e", "54"] },
+    { slug: "eu-ai-act-2024-1689", expected: 119, samples: ["1", "4a", "5", "60a", "75a", "75d", "113"] },
+    { slug: "eu-cra-2024-2847", expected: 71, samples: ["1", "13", "31", "32", "71"] },
+  ];
 
   const articlePaths = [];
-  for (const it of articleItems) {
-    for (const key of ["html", "md", "json", "href"]) {
-      const value = it[key];
-      if (typeof value === "string" && value) {
-        try {
-          articlePaths.push(new URL(value, BASE).pathname);
-        } catch {
-          articlePaths.push(value);
+  for (const spec of articleModuleSpecs) {
+    const articlesDoc = await jsonAt(`/modules/${spec.slug}/articles.json`);
+    const articleItems = articlesDoc?.items ?? [];
+    expectCount(`${spec.slug} articles.json items`, articleItems.length, spec.expected);
+    const articleNumbers = articleItems.map((it) => String(it.id || "").replace(/^article-/, ""));
+    for (const n of spec.samples) {
+      if (!articleNumbers.includes(n)) fail(`${spec.slug} articles.json missing article-${n}`);
+    }
+    for (const it of articleItems) {
+      for (const key of ["html", "md", "json", "href"]) {
+        const value = it[key];
+        if (typeof value === "string" && value) {
+          try {
+            articlePaths.push(new URL(value, BASE).pathname);
+          } catch {
+            articlePaths.push(value);
+          }
         }
       }
     }
@@ -568,6 +575,38 @@ async function main() {
   const aiGpai = await jsonAt(`/modules/${aiActSlug}/gpai.json`);
   expectCount("ai-act gpai.json items", aiGpai?.items?.length, 6);
   if (!/10\^25/.test(JSON.stringify(aiGpai))) fail("ai-act gpai.json missing 10^25 threshold");
+  const aiArticlesDoc = await jsonAt(`/modules/${aiActSlug}/articles.json`);
+  expectCount("ai-act articles.json items", aiArticlesDoc?.items?.length, 119);
+  const aiArticleNumbers = (aiArticlesDoc?.items ?? []).map((it) => String(it.id || "").replace(/^article-/, ""));
+  for (const n of ["1", "4a", "5", "60a", "75a", "75b", "75c", "75d", "113"]) {
+    if (!aiArticleNumbers.includes(n)) fail(`ai-act articles.json missing article-${n}`);
+  }
+  for (const n of ["4a", "5", "75a"]) {
+    const sample = await jsonAt(`/modules/${aiActSlug}/articles/article-${n}.json`);
+    const art = sample?.article;
+    if (!art) {
+      fail(`ai-act article-${n}.json missing article object`);
+      continue;
+    }
+    if (art.article_number !== n) fail(`ai-act article-${n}.json article_number ${art.article_number}`);
+    if (!art.verbatim_text || typeof art.verbatim_text !== "string") {
+      fail(`ai-act article-${n}.json missing verbatim_text`);
+    }
+    if (art.consolidationId !== "02024R1689-20260727" && sample.consolidationId !== "02024R1689-20260727") {
+      fail(`ai-act article-${n}.json missing consolidation ID`);
+    }
+    if (n === "4a" || n === "75a") {
+      const blob = JSON.stringify(art);
+      if (!blob.includes("32026R1744") && !blob.includes("M1")) {
+        fail(`ai-act article-${n}.json missing Digital Omnibus 32026R1744 / M1`);
+      }
+    }
+  }
+  const aiArt4aPage = await get(`/modules/${aiActSlug}/articles/article-4a`);
+  if (aiArt4aPage.status !== 200) fail(`ai-act article-4a HTML → ${aiArt4aPage.status}`);
+  else if (!hasLink(aiArt4aPage.body, { rel: "alternate", type: "text/markdown", hrefIncludes: "/articles/article-4a.md" })) {
+    fail("ai-act article-4a missing markdown alternate");
+  }
 
   const craSlug = "eu-cra-2024-2847";
   const craMod = catalog.modules?.find((m) => m.slug === craSlug);
@@ -612,8 +651,45 @@ async function main() {
   if (!/open-source software steward/i.test(JSON.stringify(craArt24))) {
     fail("cra article-24.json missing open-source software steward");
   }
+  const craArticlesDoc = await jsonAt(`/modules/${craSlug}/articles.json`);
+  expectCount("cra articles.json items", craArticlesDoc?.items?.length, 71);
+  const craArticleNumbers = (craArticlesDoc?.items ?? []).map((it) => String(it.id || "").replace(/^article-/, ""));
+  for (const n of ["1", "13", "31", "32", "71"]) {
+    if (!craArticleNumbers.includes(n)) fail(`cra articles.json missing article-${n}`);
+  }
+  for (const n of ["13", "31", "32"]) {
+    const sample = await jsonAt(`/modules/${craSlug}/articles/article-${n}.json`);
+    const art = sample?.article;
+    if (!art) {
+      fail(`cra article-${n}.json missing article object`);
+      continue;
+    }
+    if (art.article_number !== n) fail(`cra article-${n}.json article_number ${art.article_number}`);
+    if (!art.verbatim_text) fail(`cra article-${n}.json missing pinned verbatim_text`);
+    const ua = art.unconsolidated_amendment;
+    if (!ua || ua.amending_act_celex !== "32025R0327") {
+      fail(`cra article-${n}.json missing unconsolidated_amendment 32025R0327`);
+    }
+    if (!/interpretation/i.test(String(ua?.amending_act_application || ""))) {
+      fail(`cra article-${n}.json missing EHDS interpretation note`);
+    }
+    if (n === "13" && !/13\(4\)/.test(String(ua?.effect || ""))) fail("cra article-13.json missing 13(4) replacement effect");
+    if (n === "31" && !/31\(3\)/.test(String(ua?.effect || ""))) fail("cra article-31.json missing 31(3) replacement effect");
+    if (n === "32" && !/32\(5a\)/.test(String(ua?.effect || ""))) fail("cra article-32.json missing 32(5a) insertion effect");
+    if (n === "32" && !ua?.inserted_text_verbatim) fail("cra article-32.json missing inserted_text_verbatim");
+    if ((n === "13" || n === "31") && !ua?.replacement_text_verbatim) {
+      fail(`cra article-${n}.json missing replacement_text_verbatim`);
+    }
+  }
 
-  if (catalog.version !== "0.2.1") fail("catalog.json version is not 0.2.1", catalog.version);
+  if (catalog.version !== "0.2.2") fail("catalog.json version is not 0.2.2", catalog.version);
+  if (catalog.mcp?.get_article?.articles !== 249) {
+    fail("catalog.json mcp.get_article.articles is not 249", catalog.mcp?.get_article);
+  }
+  const breakdown = catalog.mcp?.get_article?.breakdown;
+  if (breakdown?.machinery !== 59 || breakdown?.aiAct !== 119 || breakdown?.cra !== 71) {
+    fail("catalog.json mcp.get_article.breakdown is not 59/119/71", breakdown);
+  }
 
   const batterySlug = "eu-battery-regulation-2023-1542";
   const batteryMod = catalog.modules?.find((m) => m.slug === batterySlug);
@@ -1097,14 +1173,15 @@ async function checkSeoAndDiscoverability(catalog) {
         }
       }
     }
-    if (spec.info?.version !== "0.2.1") fail("openapi.json info.version is not 0.2.1", spec.info?.version);
+    if (spec.info?.version !== "0.2.2") fail("openapi.json info.version is not 0.2.2", spec.info?.version);
     console.log("OK openapi.json schemas, descriptions, 404s");
   }
 
   const llms = await get("/llms.txt");
   if (llms.status !== 200) fail("/llms.txt", llms.status);
   else {
-    if (!llms.body.includes("Version: 0.2.1")) fail("/llms.txt missing Version: 0.2.1");
+    if (!llms.body.includes("Version: 0.2.2")) fail("/llms.txt missing Version: 0.2.2");
+    if (!llms.body.includes("249")) fail("/llms.txt missing 249 full articles");
     if (!llms.body.includes("eu-battery-regulation-2023-1542")) {
       fail("/llms.txt missing Module 6 slug");
     }

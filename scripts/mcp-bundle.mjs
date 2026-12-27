@@ -7,6 +7,7 @@ import { mkdirSync, readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { gzipSync } from "node:zlib";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const CACHE = join(ROOT, ".cache");
@@ -47,6 +48,7 @@ export async function bundleMcp({ pagesFunction = true } = {}) {
   assertNoNodeFs(handlerCode, "handler");
 
   let pagesBytes = 0;
+  let pagesGzipBytes = 0;
   if (pagesFunction) {
     await esbuild.build({
       entryPoints: [join(ROOT, "functions/mcp.ts")],
@@ -61,6 +63,7 @@ export async function bundleMcp({ pagesFunction = true } = {}) {
     const pagesCode = readFileSync(PAGES_OUT, "utf8");
     assertNoNodeFs(pagesCode, "Pages Function");
     pagesBytes = pagesCode.length;
+    pagesGzipBytes = gzipSync(pagesCode).length;
 
     await esbuild.build({
       entryPoints: [join(ROOT, "functions/_middleware.ts")],
@@ -80,6 +83,7 @@ export async function bundleMcp({ pagesFunction = true } = {}) {
     pagesOut: PAGES_OUT,
     handlerBytes: handlerCode.length,
     pagesBytes,
+    pagesGzipBytes,
   };
 }
 
