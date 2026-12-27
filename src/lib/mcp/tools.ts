@@ -83,6 +83,17 @@ import {
   findDefinitionMeta as findRohsPpwrDefinitionMeta,
   definitionUrls as rohsPpwrDefinitionUrls,
 } from "../../data/rohs-ppwr/lookup";
+import {
+  DATA_ACT_CELEX_BASE,
+  DATA_ACT_EURLEX_BASE,
+  DATA_ACT_SLUG,
+  dataActSectionAssetPath,
+  dataActSourceRef,
+} from "../../data/data-act/meta";
+import {
+  findDefinitionMeta as findDataActDefinitionMeta,
+  definitionUrls as dataActDefinitionUrls,
+} from "../../data/data-act/lookup";
 import { SITE } from "../../data/site";
 import { isLive, moduleToJson, plannedToJson, sectionToJson } from "../markdown";
 import type { ModuleDoc, PlannedModule, SectionDoc } from "../types";
@@ -347,11 +358,13 @@ async function getSection(args: Record<string, unknown>, ctx: ToolContext): Prom
   if (isFail(resolved)) return resolved;
   const { mod, section } = resolved;
   const ids = moduleIdentifiers(mod);
-  if (mod.slug === ESPR_SLUG || mod.slug === ROHS_PPWR_SLUG) {
+  if (mod.slug === ESPR_SLUG || mod.slug === ROHS_PPWR_SLUG || mod.slug === DATA_ACT_SLUG) {
     const assetPath =
       mod.slug === ESPR_SLUG
         ? esprSectionAssetPath(section.slug)
-        : rohsPpwrSectionAssetPath(section.slug);
+        : mod.slug === ROHS_PPWR_SLUG
+          ? rohsPpwrSectionAssetPath(section.slug)
+          : dataActSectionAssetPath(section.slug);
     const loaded = await fetchAssetJson(ctx, assetPath, {
       code: "not_found",
       message: `Unknown section: ${section.slug}`,
@@ -698,6 +711,62 @@ async function getDefinition(args: Record<string, unknown>, ctx: ToolContext): P
         consolidationId: ESPR_CONSOLIDATION_ID,
         officialSource: source,
         eurlex: ESPR_EURLEX_CONSOLIDATED,
+        canonical: urls.canonical,
+        html: urls.html,
+        md: urls.md,
+        json: urls.json,
+      },
+    };
+  }
+  if (resolved.slug === DATA_ACT_SLUG) {
+    const def = findDataActDefinitionMeta(defKey);
+    if (!def) {
+      return {
+        ok: false,
+        error: {
+          code: "not_found",
+          message: `Unknown Article 2 definition: ${defKey}`,
+          data: { module: resolved.slug, definition: defKey },
+        },
+      };
+    }
+    const loaded = await fetchAssetJson(ctx, dataActSectionAssetPath("definitions"), {
+      code: "not_found",
+      message: `Unknown Article 2 definition: ${defKey}`,
+      data: { module: resolved.slug, definition: defKey },
+    });
+    if (!loaded.ok) return loaded;
+    const payload = loaded.data as { items?: Array<{ id?: string; text?: string }> };
+    const item = (payload.items ?? []).find((it) => it.id === `art-2-${def.number}`);
+    const verbatim = typeof item?.text === "string" ? item.text : "";
+    if (!verbatim) {
+      return {
+        ok: false,
+        error: {
+          code: "not_found",
+          message: `Unknown Article 2 definition: ${defKey}`,
+          data: { module: resolved.slug, definition: defKey },
+        },
+      };
+    }
+    const urls = dataActDefinitionUrls(def);
+    const source = dataActSourceRef();
+    return {
+      ok: true,
+      data: {
+        techcodex: { version: SITE.version, disclaimer: SITE.disclaimer },
+        module: { id: resolved.id, slug: resolved.slug, title: resolved.title },
+        definition: {
+          number: def.number,
+          label: def.label,
+          term: def.term,
+          citation: `Article 2, point ${def.label}`,
+          verbatim,
+          slug: urls.fragment,
+        },
+        consolidationId: DATA_ACT_CELEX_BASE,
+        officialSource: source,
+        eurlex: DATA_ACT_EURLEX_BASE,
         canonical: urls.canonical,
         html: urls.html,
         md: urls.md,
@@ -1052,7 +1121,7 @@ export const TOOLS: McpTool[] = [
   {
     name: "search_codex",
     description:
-      "Keyword search across live modules, including the Machinery Regulation (59 articles, 38 Article 3 definitions, Annex I), the EU AI Act (119 articles including 4a/60a/75a–75d, 70 Article 3 definitions, Art. 5, Annex I/III, GPAI Arts. 51–56, timeline), the EU Cyber Resilience Act (71 articles including unconsolidated EHDS 32025R0327 Art. 104 on Arts. 13/31/32, 51 Article 3 definitions, Annex I/III/IV, Arts. 13/14/24, timeline), the EU Battery Regulation (68 Article 3(1) definitions, Annex I including hexavalent chromium, Art. 8, Art. 59–60, Annex XII, Digital Battery Passport Annex XIII, timeline), the EU NIS2 Directive (41 Article 6 definitions, Annex I/II sectors, Art. 21/23/34, Implementing Regulation 32024R2690), the EU Ecodesign for Sustainable Products Regulation (58 Article 2 definitions, Digital Product Passport, 32026R1778, 32026D1736, Annex VII CN codes, Working Plan 52025DC0187), EU RoHS 2011/65/EU (28 Article 3 definitions, Annex I/II/III/IV, pin 02011L0065-20260701) and PPWR (EU) 2025/40 (71 Article 3 definitions, PFAS 25 ppb / 250 ppb / 50 ppm, 32026R2859), NACE Rev. 2.1 codes and correspondence, and REACH SVHC / EU OEL records (substance name, CAS, EC). Returns ranked hits with snippets and exact source references from the published datasets only. For CN/HS/CPA code lookup use lookup_classification. For exact CAS/EC substance lookup use lookup_substance. For full article verbatim text use get_article.",
+      "Keyword search across live modules, including the Machinery Regulation (59 articles, 38 Article 3 definitions, Annex I), the EU AI Act (119 articles including 4a/60a/75a–75d, 70 Article 3 definitions, Art. 5, Annex I/III, GPAI Arts. 51–56, timeline), the EU Cyber Resilience Act (71 articles including unconsolidated EHDS 32025R0327 Art. 104 on Arts. 13/31/32, 51 Article 3 definitions, Annex I/III/IV, Arts. 13/14/24, timeline), the EU Battery Regulation (68 Article 3(1) definitions, Annex I including hexavalent chromium, Art. 8, Art. 59–60, Annex XII, Digital Battery Passport Annex XIII, timeline), the EU NIS2 Directive (41 Article 6 definitions, Annex I/II sectors, Art. 21/23/34, Implementing Regulation 32024R2690), the EU Ecodesign for Sustainable Products Regulation (58 Article 2 definitions, Digital Product Passport, 32026R1778, 32026D1736, Annex VII CN codes, Working Plan 52025DC0187), EU RoHS 2011/65/EU (28 Article 3 definitions, Annex I/II/III/IV, pin 02011L0065-20260701) and PPWR (EU) 2025/40 (71 Article 3 definitions, PFAS 25 ppb / 250 ppb / 50 ppm, 32026R2859), the EU Data Act 2023/2854 (43 Article 2 definitions, IoT data sharing, FRAND, Art. 13 blacklist/greylist, B2G exceptional need, cloud switching, 32026H2394), NACE Rev. 2.1 codes and correspondence, and REACH SVHC / EU OEL records (substance name, CAS, EC). Returns ranked hits with snippets and exact source references from the published datasets only. For CN/HS/CPA code lookup use lookup_classification. For exact CAS/EC substance lookup use lookup_substance. For full article verbatim text use get_article.",
     inputSchema: {
       type: "object",
       additionalProperties: false,
@@ -1103,7 +1172,7 @@ export const TOOLS: McpTool[] = [
   {
     name: "get_definition",
     description:
-      "Return one verified definition by number, term, or slug from a live module that publishes definitions (Machinery Regulation 2023/1230: 38 Article 3 definitions; EU AI Act 2024/1689: 70 Article 3 definitions including (14a) SME and (14b) SMC; EU Cyber Resilience Act 2024/2847: 51 Article 3 definitions; EU Battery Regulation 2023/1542: 68 Article 3(1) definitions; EU NIS2 Directive 2022/2555: 41 Article 6 definitions; EU ESPR 2024/1781: 58 Article 2 definitions including digital product passport and unsold consumer product; EU RoHS 2011/65/EU: 28 Article 3 definitions and PPWR (EU) 2025/40: 71 Article 3 definitions — disambiguate overlapping terms with prefix rohs- or ppwr-). Includes exact definition text, citation, consolidation ID, official EUR-Lex link, and canonical TechCodex URLs.",
+      "Return one verified definition by number, term, or slug from a live module that publishes definitions (Machinery Regulation 2023/1230: 38 Article 3 definitions; EU AI Act 2024/1689: 70 Article 3 definitions including (14a) SME and (14b) SMC; EU Cyber Resilience Act 2024/2847: 51 Article 3 definitions; EU Battery Regulation 2023/1542: 68 Article 3(1) definitions; EU NIS2 Directive 2022/2555: 41 Article 6 definitions; EU ESPR 2024/1781: 58 Article 2 definitions including digital product passport and unsold consumer product; EU RoHS 2011/65/EU: 28 Article 3 definitions and PPWR (EU) 2025/40: 71 Article 3 definitions — disambiguate overlapping terms with prefix rohs- or ppwr-; EU Data Act 2023/2854: 43 Article 2 definitions including connected product, data holder and switching). Includes exact definition text, citation, consolidation ID, official EUR-Lex link, and canonical TechCodex URLs.",
     inputSchema: {
       type: "object",
       additionalProperties: false,

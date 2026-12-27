@@ -682,7 +682,7 @@ async function main() {
     }
   }
 
-  if (catalog.version !== "0.3.1") fail("catalog.json version is not 0.3.1", catalog.version);
+  if (catalog.version !== "0.4.0") fail("catalog.json version is not 0.4.0", catalog.version);
   if (catalog.mcp?.get_article?.articles !== 249) {
     fail("catalog.json mcp.get_article.articles is not 249", catalog.mcp?.get_article);
   }
@@ -695,7 +695,7 @@ async function main() {
   const batteryMod = catalog.modules?.find((m) => m.slug === batterySlug);
   if (batteryMod?.status !== "live") fail("catalog battery module is not live", batteryMod?.status);
   const liveCount = (catalog.modules || []).filter((m) => m.status === "live").length;
-  expectCount("catalog live modules", liveCount, 9);
+  expectCount("catalog live modules", liveCount, 10);
 
   const batTl = await jsonAt(`/modules/${batterySlug}/timeline.json`);
   expectCount("battery timeline.json items", batTl?.items?.length, 93);
@@ -1011,6 +1011,62 @@ async function main() {
       fail("module 9 ppwr-definitions HTML missing rel=alternate markdown");
     }
     if (!m9HtmlPpwr.body.includes("application/ld+json")) fail("module 9 ppwr-definitions HTML missing JSON-LD");
+  }
+
+  const m10Slug = "eu-data-act-2023-2854";
+  const m10Mod = catalog.modules?.find((m) => m.slug === m10Slug);
+  if (m10Mod?.status !== "live") fail("catalog module 10 is not live", m10Mod?.status);
+  if (m10Mod?.id !== "eu-data-act-2023-2854") fail("catalog module 10 id", m10Mod?.id);
+
+  const m10Tl = await jsonAt(`/modules/${m10Slug}/timeline.json`);
+  expectCount("module 10 timeline.json items", m10Tl?.items?.length, 29);
+  const m10TlText = JSON.stringify(m10Tl);
+  for (const d of ["2024-01-11", "2025-09-12", "2026-09-12", "2027-01-12", "2027-09-12", "2028-09-12"]) {
+    if (!m10TlText.includes(d)) fail(`module 10 timeline.json missing ${d}`);
+  }
+
+  const m10Defs = await jsonAt(`/modules/${m10Slug}/definitions.json`);
+  expectCount("module 10 definitions.json items", m10Defs?.items?.length, 43);
+  const m10DefIds = new Set((m10Defs?.items ?? []).map((it) => it.id));
+  for (const id of ["art-2-1", "art-2-5", "art-2-13", "art-2-34", "art-2-41", "art-2-43"]) {
+    if (!m10DefIds.has(id)) fail(`module 10 definitions.json missing ${id}`);
+  }
+
+  const m10Frand = await jsonAt(`/modules/${m10Slug}/frand-unfair-terms.json`);
+  const m10FrandItems = m10Frand?.items ?? [];
+  expectCount("module 10 Art. 13 blacklist", m10FrandItems.filter((it) => it.part === "blacklist").length, 3);
+  expectCount("module 10 Art. 13 greylist", m10FrandItems.filter((it) => it.part === "greylist").length, 7);
+
+  const m10Cloud = await jsonAt(`/modules/${m10Slug}/cloud-switching.json`);
+  const m10CloudText = JSON.stringify(m10Cloud);
+  if (!m10CloudText.includes("Article 29") && !m10CloudText.includes("Art. 29")) {
+    fail("module 10 cloud-switching missing Article 29");
+  }
+  if (!m10CloudText.toLowerCase().includes("switching")) fail("module 10 cloud-switching missing switching");
+
+  const m10Over = await jsonAt(`/modules/${m10Slug}/overview.json`);
+  const m10OverText = JSON.stringify(m10Over);
+  if (!m10OverText.includes("32023R2854")) fail("module 10 overview missing pinned CELEX");
+  if (!m10OverText.includes("02023R2854-20231222")) fail("module 10 overview missing no-EN consolidation");
+  if (!m10OverText.includes("32023R2854R(01)")) fail("module 10 overview missing English corrigendum");
+  if (!m10OverText.includes("32026H2394")) fail("module 10 overview missing 32026H2394");
+  if (!m10OverText.includes("52025XC05026")) fail("module 10 overview missing 52025XC05026");
+  if (!m10OverText.includes("2016/679")) fail("module 10 overview missing GDPR");
+  if (!m10OverText.includes("2022/868")) fail("module 10 overview missing DGA");
+  if (!m10OverText.includes("96/9/EC")) fail("module 10 overview missing Database Directive");
+  if (!m10OverText.includes("eu-ai-act-2024-1689")) fail("module 10 overview missing AI Act cross-reference");
+
+  for (const slug of ["overview", "timeline", "definitions", "iot-data-sharing", "frand-unfair-terms", "b2g-exceptional-need", "cloud-switching", "international-access-interoperability", "enforcement"]) {
+    const html = await get(`/modules/${m10Slug}/${slug}`);
+    if (html.status !== 200) fail(`module 10 ${slug} HTML`, html.status);
+    else {
+      if (!hasLink(html.body, { rel: "alternate", type: "text/markdown" })) {
+        fail(`module 10 ${slug} HTML missing rel=alternate markdown`);
+      }
+      if (!html.body.includes("application/ld+json")) fail(`module 10 ${slug} HTML missing JSON-LD`);
+    }
+    const md = await get(`/modules/${m10Slug}/${slug}.md`);
+    if (md.status !== 200) fail(`module 10 ${slug}.md`, md.status);
   }
 
   if (catalog.modules?.some((m) => m.status === "planned")) {
@@ -1333,14 +1389,14 @@ async function checkSeoAndDiscoverability(catalog) {
         }
       }
     }
-    if (spec.info?.version !== "0.3.1") fail("openapi.json info.version is not 0.3.1", spec.info?.version);
+    if (spec.info?.version !== "0.4.0") fail("openapi.json info.version is not 0.4.0", spec.info?.version);
     console.log("OK openapi.json schemas, descriptions, 404s");
   }
 
   const llms = await get("/llms.txt");
   if (llms.status !== 200) fail("/llms.txt", llms.status);
   else {
-    if (!llms.body.includes("Version: 0.3.1")) fail("/llms.txt missing Version: 0.3.1");
+    if (!llms.body.includes("Version: 0.4.0")) fail("/llms.txt missing Version: 0.4.0");
     if (!llms.body.includes("249")) fail("/llms.txt missing 249 full articles");
     if (!llms.body.includes("eu-battery-regulation-2023-1542")) {
       fail("/llms.txt missing Module 6 slug");
@@ -1353,6 +1409,9 @@ async function checkSeoAndDiscoverability(catalog) {
     }
     if (!llms.body.includes("eu-rohs-2011-65-ppwr-2025-40")) {
       fail("/llms.txt missing Module 9 slug");
+    }
+    if (!llms.body.includes("eu-data-act-2023-2854")) {
+      fail("/llms.txt missing Module 10 slug");
     }
     const disclaimerHits = llms.body.split("Do not rely on this site as legal advice").length - 1;
     if (disclaimerHits !== 1) {

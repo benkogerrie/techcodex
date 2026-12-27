@@ -19,6 +19,11 @@ import {
   ROHS_PPWR_COUNTS,
   ROHS_PPWR_SLUG,
 } from "../data/rohs-ppwr/meta";
+import {
+  DATA_ACT_CELEX_BASE,
+  DATA_ACT_COUNTS,
+  DATA_ACT_SLUG,
+} from "../data/data-act/meta";
 import naceManifest from "../data/nace/generated/manifest.json";
 import { NACE_SLUG } from "../data/nace/meta";
 import reachManifest from "../data/reach/generated/manifest.json";
@@ -367,6 +372,27 @@ export function moduleToJson(mod: ModuleDoc) {
               ppwrAnnexes: ROHS_PPWR_COUNTS.ppwr_annexes,
               futureConsolidation: "02011L0065-20270813",
               suspendingAct: "32026R2859",
+            },
+          }
+        : {}),
+      ...(mod.slug === DATA_ACT_SLUG
+        ? {
+            consolidationId: DATA_ACT_CELEX_BASE,
+            dataAct: {
+              articles: DATA_ACT_COUNTS.articles,
+              chapters: DATA_ACT_COUNTS.chapters,
+              annexes: DATA_ACT_COUNTS.annexes,
+              recitals: DATA_ACT_COUNTS.recitals,
+              timelineEntries: DATA_ACT_COUNTS.timeline_entries,
+              relativeDeadlines: DATA_ACT_COUNTS.relative_deadlines,
+              definitions: DATA_ACT_COUNTS.article_2_definitions,
+              art13Blacklist: DATA_ACT_COUNTS.art_13_4_black_list_terms,
+              art13Greylist: DATA_ACT_COUNTS.art_13_5_grey_list_terms,
+              amendingActs: DATA_ACT_COUNTS.amending_acts,
+              englishCorrigendum: "32023R2854R(01)",
+              modelTerms: "32026H2394",
+              vehicleGuidance: "52025XC05026",
+              noEnglishConsolidation: "02023R2854-20231222",
             },
           }
         : {}),
