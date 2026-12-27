@@ -1,17 +1,20 @@
 /**
  * Full published datasets for Astro HTML / Markdown / JSON page generation.
- * ESPR and Module 9 verbatim payloads live here so the MCP Worker catalog can stay slim.
+ * ESPR, Module 9 and Module 10 verbatim payloads live here so the MCP Worker catalog can stay slim.
  */
 import { liveModules as catalogLive, plannedModules } from "./catalog";
 import { esprModule } from "./espr/module";
 import { ESPR_SLUG } from "./espr/meta";
 import { rohsPpwrModule } from "./rohs-ppwr/module";
 import { ROHS_PPWR_SLUG } from "./rohs-ppwr/meta";
+import { dataActModule } from "./data-act/module";
+import { DATA_ACT_SLUG } from "./data-act/meta";
 import type { ModuleDoc, PlannedModule } from "../lib/types";
 
 export const contentLiveModules: ModuleDoc[] = catalogLive.map((m) => {
   if (m.slug === ESPR_SLUG) return esprModule;
   if (m.slug === ROHS_PPWR_SLUG) return rohsPpwrModule;
+  if (m.slug === DATA_ACT_SLUG) return dataActModule;
   return m;
 });
 

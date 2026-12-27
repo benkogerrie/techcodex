@@ -65,6 +65,15 @@ import {
   definitionUrls as rohsPpwrDefinitionUrls,
 } from "../../data/rohs-ppwr/lookup";
 import {
+  DATA_ACT_CELEX_BASE,
+  DATA_ACT_SLUG,
+  dataActSourceRef,
+} from "../../data/data-act/meta";
+import {
+  DEFINITION_INDEX as DATA_ACT_DEFINITION_INDEX,
+  definitionUrls as dataActDefinitionUrls,
+} from "../../data/data-act/lookup";
+import {
   CONSOLIDATION_ID,
   MACHINERY_ANNEX_I,
   MACHINERY_DEFINITIONS,
@@ -405,6 +414,26 @@ function buildIndex(): IndexedRecord[] {
         );
       }
     }
+    if (mod.slug === DATA_ACT_SLUG) {
+      const definitionsSection = mod.sections.find((s) => s.slug === "definitions") ?? null;
+      for (const d of DATA_ACT_DEFINITION_INDEX) {
+        const loc = dataActDefinitionUrls(d);
+        out.push(
+          record({
+            kind: "definition",
+            id: `art-2-${d.number}`,
+            slug: `art-2-${d.number}`,
+            title: d.term,
+            citation: `Article 2, point ${d.label}`,
+            text: [d.term, d.label, `art-2-${d.number}`, ...d.aliases].join("\n"),
+            module: mod,
+            section: definitionsSection,
+            item: null,
+            loc: { html: loc.html, md: loc.md, json: loc.json },
+          }),
+        );
+      }
+    }
     if (mod.slug === ROHS_PPWR_SLUG) {
       for (const d of ROHS_PPWR_DEFINITION_INDEX) {
         const loc = rohsPpwrDefinitionUrls(d);
@@ -612,6 +641,7 @@ function hit(rec: IndexedRecord, score: number, tokens: string[], queryLower: st
   const batterySource = rec.module.slug === BATTERY_SLUG ? batterySourceRef() : null;
   const nis2Source = rec.module.slug === NIS2_SLUG ? nis2SourceRef() : null;
   const esprSource = rec.module.slug === ESPR_SLUG ? esprSourceRef() : null;
+  const dataActSource = rec.module.slug === DATA_ACT_SLUG ? dataActSourceRef() : null;
   const rohsPpwrIsPpwr =
     rec.module.slug === ROHS_PPWR_SLUG &&
     (section?.slug?.startsWith("ppwr") || rec.id?.startsWith("ppwr-"));
@@ -638,7 +668,9 @@ function hit(rec: IndexedRecord, score: number, tokens: string[], queryLower: st
                   ? rohsPpwrIsPpwr
                     ? PPWR_CELEX_BASE
                     : ROHS_CONSOLIDATION_ID
-                : section?.source.celex ?? rec.module.officialSource?.celex ?? null;
+                  : rec.module.slug === DATA_ACT_SLUG
+                    ? DATA_ACT_CELEX_BASE
+                    : section?.source.celex ?? rec.module.officialSource?.celex ?? null;
   const officialSource =
     machinerySource ??
     aiActSource ??
@@ -646,6 +678,7 @@ function hit(rec: IndexedRecord, score: number, tokens: string[], queryLower: st
     batterySource ??
     nis2Source ??
     esprSource ??
+    dataActSource ??
     rohsPpwrSource ??
     section?.source ??
     rec.module.officialSource;

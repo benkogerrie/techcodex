@@ -1,0 +1,1340 @@
+{
+  "timeline": [
+    {
+      "date": "2023-12-13",
+      "provision": "Title; CELLAR cdm:work_date_document",
+      "event": "Date of the act: Regulation (EU) 2023/2854 of 13 December 2023.",
+      "kind": "document_date"
+    },
+    {
+      "date": "2023-12-22",
+      "provision": "OJ header",
+      "event": "Publication in the Official Journal (OJ L, 2023/2854, 22.12.2023).",
+      "kind": "publication"
+    },
+    {
+      "date": "2024-01-11",
+      "provision": "Art. 50, first paragraph",
+      "event": "Entry into force on the twentieth day following publication. CELLAR entry-into-force value 2024-01-11.",
+      "kind": "entry_into_force"
+    },
+    {
+      "date": "2024-01-11",
+      "provision": "Art. 29(2)",
+      "event": "Start of the period during which providers of data processing services may impose reduced switching charges (from 11 January 2024 to 12 January 2027), capped at directly linked costs (Art. 29(3)).",
+      "kind": "switching_charges"
+    },
+    {
+      "date": "2024-01-11",
+      "provision": "Art. 44(1)",
+      "event": "Cut-off: specific data-availability obligations in Union legal acts that entered into force on or before 11 January 2024, and delegated or implementing acts pursuant thereto, remain unaffected.",
+      "kind": "reference_date"
+    },
+    {
+      "date": "2024-01-11",
+      "provision": "Art. 45(2)",
+      "event": "Delegation of power for delegated acts under Art. 29(7) and Art. 33(2) conferred for an indeterminate period from 11 January 2024.",
+      "kind": "delegation"
+    },
+    {
+      "date": "2024-01-11",
+      "provision": "Art. 50, last paragraph, point (b)",
+      "event": "Reference date for the Chapter IV transitional rule: pre-existing contracts due to expire at least 10 years from 11 January 2024.",
+      "kind": "reference_date"
+    },
+    {
+      "date": "2025-09-12",
+      "provision": "Art. 50, second paragraph",
+      "event": "General application: \"It shall apply from 12 September 2025.\"",
+      "kind": "application"
+    },
+    {
+      "date": "2025-09-12",
+      "provision": "Art. 50, fourth paragraph",
+      "event": "Chapter III applies in relation to obligations to make data available under Union law or national legislation adopted in accordance with Union law which enters into force after 12 September 2025.",
+      "kind": "application"
+    },
+    {
+      "date": "2025-09-12",
+      "provision": "Art. 50, fifth paragraph",
+      "event": "Chapter IV applies to contracts concluded after 12 September 2025.",
+      "kind": "application"
+    },
+    {
+      "date": "2025-09-12",
+      "provision": "Art. 40(2)",
+      "event": "Member States notify the Commission of rules on penalties by 12 September 2025.",
+      "kind": "member_state_obligation"
+    },
+    {
+      "date": "2025-09-12",
+      "provision": "Art. 41",
+      "event": "Commission to develop and recommend non-binding model contractual terms on data access and use and non-binding standard contractual clauses for cloud computing contracts before 12 September 2025. See note on Commission Recommendation (EU) 2026/2394.",
+      "kind": "commission_obligation"
+    },
+    {
+      "date": "2026-09-12",
+      "provision": "Art. 50, third paragraph",
+      "event": "The obligation resulting from Art. 3(1) applies to connected products and the services related to them placed on the market after 12 September 2026.",
+      "kind": "application"
+    },
+    {
+      "date": "2027-01-12",
+      "provision": "Art. 29(1) and 29(2)",
+      "event": "From 12 January 2027 providers of data processing services shall not impose any switching charges on the customer for the switching process.",
+      "kind": "switching_charges"
+    },
+    {
+      "date": "2027-09-12",
+      "provision": "Art. 50, sixth paragraph",
+      "event": "Chapter IV applies from 12 September 2027 to contracts concluded on or before 12 September 2025 provided that they are (a) of indefinite duration; or (b) due to expire at least 10 years from 11 January 2024.",
+      "kind": "application"
+    },
+    {
+      "date": "2028-09-12",
+      "provision": "Art. 49(1)",
+      "event": "Commission evaluation and report to the European Parliament, the Council and the EESC.",
+      "kind": "evaluation"
+    },
+    {
+      "date": "2028-09-12",
+      "provision": "Art. 49(2)",
+      "event": "Commission evaluation of the impact of Articles 23 to 31 and Articles 34 and 35 (cloud switching/interoperability), special focus on SME providers.",
+      "kind": "evaluation"
+    }
+  ],
+  "relative_deadlines": [
+    {
+      "provision": "Art. 7(1), second subparagraph",
+      "rule": "Exemption also covers data generated through use of connected products manufactured by or related services provided by an enterprise that has qualified as a medium-sized enterprise for less than one year, and connected products for one year after the date on which they were placed on the market by a medium-sized enterprise."
+    },
+    {
+      "provision": "Art. 10(9)",
+      "rule": "Dispute settlement body adopts its decision within 90 days of receipt of a request pursuant to Art. 10(1) and (4)."
+    },
+    {
+      "provision": "Art. 18(2)",
+      "rule": "Data holder may decline or seek modification of a Chapter V request no later than five working days after receipt for data necessary to respond to a public emergency, and no later than 30 working days after receipt in other cases of exceptional need."
+    },
+    {
+      "provision": "Art. 21(4)",
+      "rule": "Research individuals/organisations may keep data for up to six months following erasure by the public sector bodies, the Commission, the ECB and Union bodies."
+    },
+    {
+      "provision": "Art. 25(2)(a)",
+      "rule": "Mandatory maximum transitional period for switching of 30 calendar days, initiated after the maximum notice period."
+    },
+    {
+      "provision": "Art. 25(2)(d)",
+      "rule": "Maximum notice period for initiation of the switching process shall not exceed two months."
+    },
+    {
+      "provision": "Art. 25(2)(g)",
+      "rule": "Minimum period for data retrieval of at least 30 calendar days, starting after termination of the transitional period."
+    },
+    {
+      "provision": "Art. 25(4)",
+      "rule": "If the 30-calendar-day transitional period is technically unfeasible, provider notifies the customer within 14 working days of the switching request and indicates an alternative transitional period not exceeding seven months."
+    },
+    {
+      "provision": "Art. 25(5)",
+      "rule": "Customer has the right to extend the transitional period once."
+    },
+    {
+      "provision": "Art. 30(3)",
+      "rule": "Compatibility with common specifications or harmonised standards at least 12 months after their references were published in the central Union standards repository following publication of the underlying implementing acts."
+    },
+    {
+      "provision": "Art. 32(3), second subparagraph",
+      "rule": "If the addressee has not received a reply within one month (or the opinion concludes conditions are not met), it may reject the third-country request."
+    },
+    {
+      "provision": "Art. 45(6)",
+      "rule": "Delegated act enters into force only if no objection by EP or Council within three months of notification; extendable by three months."
+    }
+  ],
+  "definitions": [
+    {
+      "number": "1",
+      "label": "(1)",
+      "term": "data",
+      "aliases": [
+        "art-2-1",
+        "data"
+      ]
+    },
+    {
+      "number": "2",
+      "label": "(2)",
+      "term": "metadata",
+      "aliases": [
+        "art-2-2",
+        "metadata"
+      ]
+    },
+    {
+      "number": "3",
+      "label": "(3)",
+      "term": "personal data",
+      "aliases": [
+        "art-2-3",
+        "personal-data"
+      ]
+    },
+    {
+      "number": "4",
+      "label": "(4)",
+      "term": "non-personal data",
+      "aliases": [
+        "art-2-4",
+        "non-personal-data"
+      ]
+    },
+    {
+      "number": "5",
+      "label": "(5)",
+      "term": "connected product",
+      "aliases": [
+        "art-2-5",
+        "connected-product",
+        "IoT",
+        "IoT product",
+        "connected products"
+      ]
+    },
+    {
+      "number": "6",
+      "label": "(6)",
+      "term": "related service",
+      "aliases": [
+        "art-2-6",
+        "related-service",
+        "related services"
+      ]
+    },
+    {
+      "number": "7",
+      "label": "(7)",
+      "term": "processing",
+      "aliases": [
+        "art-2-7",
+        "processing"
+      ]
+    },
+    {
+      "number": "8",
+      "label": "(8)",
+      "term": "data processing service",
+      "aliases": [
+        "art-2-8",
+        "data-processing-service",
+        "cloud",
+        "cloud service",
+        "cloud computing"
+      ]
+    },
+    {
+      "number": "9",
+      "label": "(9)",
+      "term": "same service type",
+      "aliases": [
+        "art-2-9",
+        "same-service-type"
+      ]
+    },
+    {
+      "number": "10",
+      "label": "(10)",
+      "term": "data intermediation service",
+      "aliases": [
+        "art-2-10",
+        "data-intermediation-service",
+        "DGA data intermediation"
+      ]
+    },
+    {
+      "number": "11",
+      "label": "(11)",
+      "term": "data subject",
+      "aliases": [
+        "art-2-11",
+        "data-subject"
+      ]
+    },
+    {
+      "number": "12",
+      "label": "(12)",
+      "term": "user",
+      "aliases": [
+        "art-2-12",
+        "user"
+      ]
+    },
+    {
+      "number": "13",
+      "label": "(13)",
+      "term": "data holder",
+      "aliases": [
+        "art-2-13",
+        "data-holder"
+      ]
+    },
+    {
+      "number": "14",
+      "label": "(14)",
+      "term": "data recipient",
+      "aliases": [
+        "art-2-14",
+        "data-recipient"
+      ]
+    },
+    {
+      "number": "15",
+      "label": "(15)",
+      "term": "product data",
+      "aliases": [
+        "art-2-15",
+        "product-data"
+      ]
+    },
+    {
+      "number": "16",
+      "label": "(16)",
+      "term": "related service data",
+      "aliases": [
+        "art-2-16",
+        "related-service-data"
+      ]
+    },
+    {
+      "number": "17",
+      "label": "(17)",
+      "term": "readily available data",
+      "aliases": [
+        "art-2-17",
+        "readily-available-data"
+      ]
+    },
+    {
+      "number": "18",
+      "label": "(18)",
+      "term": "trade secret",
+      "aliases": [
+        "art-2-18",
+        "trade-secret"
+      ]
+    },
+    {
+      "number": "19",
+      "label": "(19)",
+      "term": "trade secret holder",
+      "aliases": [
+        "art-2-19",
+        "trade-secret-holder"
+      ]
+    },
+    {
+      "number": "20",
+      "label": "(20)",
+      "term": "profiling",
+      "aliases": [
+        "art-2-20",
+        "profiling"
+      ]
+    },
+    {
+      "number": "21",
+      "label": "(21)",
+      "term": "making available on the market",
+      "aliases": [
+        "art-2-21",
+        "making-available-on-the-market"
+      ]
+    },
+    {
+      "number": "22",
+      "label": "(22)",
+      "term": "placing on the market",
+      "aliases": [
+        "art-2-22",
+        "placing-on-the-market"
+      ]
+    },
+    {
+      "number": "23",
+      "label": "(23)",
+      "term": "consumer",
+      "aliases": [
+        "art-2-23",
+        "consumer"
+      ]
+    },
+    {
+      "number": "24",
+      "label": "(24)",
+      "term": "enterprise",
+      "aliases": [
+        "art-2-24",
+        "enterprise"
+      ]
+    },
+    {
+      "number": "25",
+      "label": "(25)",
+      "term": "small enterprise",
+      "aliases": [
+        "art-2-25",
+        "small-enterprise",
+        "SME",
+        "small enterprises"
+      ]
+    },
+    {
+      "number": "26",
+      "label": "(26)",
+      "term": "microenterprise",
+      "aliases": [
+        "art-2-26",
+        "microenterprise",
+        "micro-enterprise",
+        "micro enterprise"
+      ]
+    },
+    {
+      "number": "27",
+      "label": "(27)",
+      "term": "Union bodies",
+      "aliases": [
+        "art-2-27",
+        "union-bodies",
+        "Union bodie"
+      ]
+    },
+    {
+      "number": "28",
+      "label": "(28)",
+      "term": "public sector body",
+      "aliases": [
+        "art-2-28",
+        "public-sector-body"
+      ]
+    },
+    {
+      "number": "29",
+      "label": "(29)",
+      "term": "public emergency",
+      "aliases": [
+        "art-2-29",
+        "public-emergency"
+      ]
+    },
+    {
+      "number": "30",
+      "label": "(30)",
+      "term": "customer",
+      "aliases": [
+        "art-2-30",
+        "customer"
+      ]
+    },
+    {
+      "number": "31",
+      "label": "(31)",
+      "term": "virtual assistants",
+      "aliases": [
+        "art-2-31",
+        "virtual-assistants",
+        "virtual assistant"
+      ]
+    },
+    {
+      "number": "32",
+      "label": "(32)",
+      "term": "digital assets",
+      "aliases": [
+        "art-2-32",
+        "digital-assets",
+        "digital asset"
+      ]
+    },
+    {
+      "number": "33",
+      "label": "(33)",
+      "term": "on-premises ICT infrastructure",
+      "aliases": [
+        "art-2-33",
+        "on-premises-ict-infrastructure",
+        "on premises ICT",
+        "on-premise"
+      ]
+    },
+    {
+      "number": "34",
+      "label": "(34)",
+      "term": "switching",
+      "aliases": [
+        "art-2-34",
+        "switching",
+        "cloud switching",
+        "portability",
+        "switch"
+      ]
+    },
+    {
+      "number": "35",
+      "label": "(35)",
+      "term": "data egress charges",
+      "aliases": [
+        "art-2-35",
+        "data-egress-charges",
+        "data egress charge",
+        "egress",
+        "egress charges"
+      ]
+    },
+    {
+      "number": "36",
+      "label": "(36)",
+      "term": "switching charges",
+      "aliases": [
+        "art-2-36",
+        "switching-charges",
+        "switching charge",
+        "switching fee",
+        "switching fees"
+      ]
+    },
+    {
+      "number": "37",
+      "label": "(37)",
+      "term": "functional equivalence",
+      "aliases": [
+        "art-2-37",
+        "functional-equivalence"
+      ]
+    },
+    {
+      "number": "38",
+      "label": "(38)",
+      "term": "exportable data",
+      "aliases": [
+        "art-2-38",
+        "exportable-data"
+      ]
+    },
+    {
+      "number": "39",
+      "label": "(39)",
+      "term": "smart contract",
+      "aliases": [
+        "art-2-39",
+        "smart-contract",
+        "smart contracts"
+      ]
+    },
+    {
+      "number": "40",
+      "label": "(40)",
+      "term": "interoperability",
+      "aliases": [
+        "art-2-40",
+        "interoperability"
+      ]
+    },
+    {
+      "number": "41",
+      "label": "(41)",
+      "term": "open interoperability specification",
+      "aliases": [
+        "art-2-41",
+        "open-interoperability-specification",
+        "open interoperability specifications"
+      ]
+    },
+    {
+      "number": "42",
+      "label": "(42)",
+      "term": "common specifications",
+      "aliases": [
+        "art-2-42",
+        "common-specifications",
+        "common specification"
+      ]
+    },
+    {
+      "number": "43",
+      "label": "(43)",
+      "term": "harmonised standard",
+      "aliases": [
+        "art-2-43",
+        "harmonised-standard",
+        "harmonized standard",
+        "harmonised standards"
+      ]
+    }
+  ],
+  "chapters": [
+    {
+      "chapter": "I",
+      "title": "GENERAL PROVISIONS",
+      "articles": [
+        "Art. 1",
+        "Art. 2"
+      ]
+    },
+    {
+      "chapter": "II",
+      "title": "BUSINESS TO CONSUMER AND BUSINESS TO BUSINESS DATA SHARING",
+      "articles": [
+        "Art. 3",
+        "Art. 4",
+        "Art. 5",
+        "Art. 6",
+        "Art. 7"
+      ]
+    },
+    {
+      "chapter": "III",
+      "title": "OBLIGATIONS FOR DATA HOLDERS OBLIGED TO MAKE DATA AVAILABLE PURSUANT TO UNION LAW",
+      "articles": [
+        "Art. 8",
+        "Art. 9",
+        "Art. 10",
+        "Art. 11",
+        "Art. 12"
+      ]
+    },
+    {
+      "chapter": "IV",
+      "title": "UNFAIR CONTRACTUAL TERMS RELATED TO DATA ACCESS AND USE BETWEEN ENTERPRISES",
+      "articles": [
+        "Art. 13"
+      ]
+    },
+    {
+      "chapter": "V",
+      "title": "MAKING DATA AVAILABLE TO PUBLIC SECTOR BODIES, THE COMMISSION, THE EUROPEAN CENTRAL BANK AND UNION BODIES ON THE BASIS OF AN EXCEPTIONAL NEED",
+      "articles": [
+        "Art. 14",
+        "Art. 15",
+        "Art. 16",
+        "Art. 17",
+        "Art. 18",
+        "Art. 19",
+        "Art. 20",
+        "Art. 21",
+        "Art. 22"
+      ]
+    },
+    {
+      "chapter": "VI",
+      "title": "SWITCHING BETWEEN DATA PROCESSING SERVICES",
+      "articles": [
+        "Art. 23",
+        "Art. 24",
+        "Art. 25",
+        "Art. 26",
+        "Art. 27",
+        "Art. 28",
+        "Art. 29",
+        "Art. 30",
+        "Art. 31"
+      ]
+    },
+    {
+      "chapter": "VII",
+      "title": "UNLAWFUL INTERNATIONAL GOVERNMENTAL ACCESS AND TRANSFER OF NON-PERSONAL DATA",
+      "articles": [
+        "Art. 32"
+      ]
+    },
+    {
+      "chapter": "VIII",
+      "title": "INTEROPERABILITY",
+      "articles": [
+        "Art. 33",
+        "Art. 34",
+        "Art. 35",
+        "Art. 36"
+      ]
+    },
+    {
+      "chapter": "IX",
+      "title": "IMPLEMENTATION AND ENFORCEMENT",
+      "articles": [
+        "Art. 37",
+        "Art. 38",
+        "Art. 39",
+        "Art. 40",
+        "Art. 41",
+        "Art. 42"
+      ]
+    },
+    {
+      "chapter": "X",
+      "title": "SUI GENERIS RIGHT UNDER DIRECTIVE 96/9/EC",
+      "articles": [
+        "Art. 43"
+      ]
+    },
+    {
+      "chapter": "XI",
+      "title": "FINAL PROVISIONS",
+      "articles": [
+        "Art. 44",
+        "Art. 45",
+        "Art. 46",
+        "Art. 47",
+        "Art. 48",
+        "Art. 49",
+        "Art. 50"
+      ]
+    }
+  ],
+  "articles_index": [
+    {
+      "article": 1,
+      "chapter": "I",
+      "title": "Subject matter and scope"
+    },
+    {
+      "article": 2,
+      "chapter": "I",
+      "title": "Definitions"
+    },
+    {
+      "article": 3,
+      "chapter": "II",
+      "title": "Obligation to make product data and related service data accessible to the user"
+    },
+    {
+      "article": 4,
+      "chapter": "II",
+      "title": "The rights and obligations of users and data holders with regard to access, use and making available product data and related service data"
+    },
+    {
+      "article": 5,
+      "chapter": "II",
+      "title": "Right of the user to share data with third parties"
+    },
+    {
+      "article": 6,
+      "chapter": "II",
+      "title": "Obligations of third parties receiving data at the request of the user"
+    },
+    {
+      "article": 7,
+      "chapter": "II",
+      "title": "Scope of business-to-consumer and business-to-business data sharing obligations"
+    },
+    {
+      "article": 8,
+      "chapter": "III",
+      "title": "Conditions under which data holders make data available to data recipients"
+    },
+    {
+      "article": 9,
+      "chapter": "III",
+      "title": "Compensation for making data available"
+    },
+    {
+      "article": 10,
+      "chapter": "III",
+      "title": "Dispute settlement"
+    },
+    {
+      "article": 11,
+      "chapter": "III",
+      "title": "Technical protection measures on the unauthorised use or disclosure of data"
+    },
+    {
+      "article": 12,
+      "chapter": "III",
+      "title": "Scope of obligations for data holders obliged pursuant to Union law to make data available"
+    },
+    {
+      "article": 13,
+      "chapter": "IV",
+      "title": "Unfair contractual terms unilaterally imposed on another enterprise"
+    },
+    {
+      "article": 14,
+      "chapter": "V",
+      "title": "Obligation to make data available on the basis of an exceptional need"
+    },
+    {
+      "article": 15,
+      "chapter": "V",
+      "title": "Exceptional need to use data"
+    },
+    {
+      "article": 16,
+      "chapter": "V",
+      "title": "Relationship with other obligations to make data available to public sector bodies, the Commission, the European Central Bank and Union bodies"
+    },
+    {
+      "article": 17,
+      "chapter": "V",
+      "title": "Requests for data to be made available"
+    },
+    {
+      "article": 18,
+      "chapter": "V",
+      "title": "Compliance with requests for data"
+    },
+    {
+      "article": 19,
+      "chapter": "V",
+      "title": "Obligations of public sector bodies, the Commission, the European Central Bank and Union bodies"
+    },
+    {
+      "article": 20,
+      "chapter": "V",
+      "title": "Compensation in cases of an exceptional need"
+    },
+    {
+      "article": 21,
+      "chapter": "V",
+      "title": "Sharing of data obtained in the context of an exceptional need with research organisations or statistical bodies"
+    },
+    {
+      "article": 22,
+      "chapter": "V",
+      "title": "Mutual assistance and cross-border cooperation"
+    },
+    {
+      "article": 23,
+      "chapter": "VI",
+      "title": "Removing obstacles to effective switching"
+    },
+    {
+      "article": 24,
+      "chapter": "VI",
+      "title": "Scope of the technical obligations"
+    },
+    {
+      "article": 25,
+      "chapter": "VI",
+      "title": "Contractual terms concerning switching"
+    },
+    {
+      "article": 26,
+      "chapter": "VI",
+      "title": "Information obligation of providers of data processing services"
+    },
+    {
+      "article": 27,
+      "chapter": "VI",
+      "title": "Obligation of good faith"
+    },
+    {
+      "article": 28,
+      "chapter": "VI",
+      "title": "Contractual transparency obligations on international access and transfer"
+    },
+    {
+      "article": 29,
+      "chapter": "VI",
+      "title": "Gradual withdrawal of switching charges"
+    },
+    {
+      "article": 30,
+      "chapter": "VI",
+      "title": "Technical aspects of switching"
+    },
+    {
+      "article": 31,
+      "chapter": "VI",
+      "title": "Specific regime for certain data processing services"
+    },
+    {
+      "article": 32,
+      "chapter": "VII",
+      "title": "International governmental access and transfer"
+    },
+    {
+      "article": 33,
+      "chapter": "VIII",
+      "title": "Essential requirements regarding interoperability of data, of data sharing mechanisms and services, as well as of common European data spaces"
+    },
+    {
+      "article": 34,
+      "chapter": "VIII",
+      "title": "Interoperability for the purposes of in-parallel use of data processing services"
+    },
+    {
+      "article": 35,
+      "chapter": "VIII",
+      "title": "Interoperability of data processing services"
+    },
+    {
+      "article": 36,
+      "chapter": "VIII",
+      "title": "Essential requirements regarding smart contracts for executing data sharing agreements"
+    },
+    {
+      "article": 37,
+      "chapter": "IX",
+      "title": "Competent authorities and data coordinators"
+    },
+    {
+      "article": 38,
+      "chapter": "IX",
+      "title": "Right to lodge a complaint"
+    },
+    {
+      "article": 39,
+      "chapter": "IX",
+      "title": "Right to an effective judicial remedy"
+    },
+    {
+      "article": 40,
+      "chapter": "IX",
+      "title": "Penalties"
+    },
+    {
+      "article": 41,
+      "chapter": "IX",
+      "title": "Model contractual terms and standard contractual clauses"
+    },
+    {
+      "article": 42,
+      "chapter": "IX",
+      "title": "Role of the EDIB"
+    },
+    {
+      "article": 43,
+      "chapter": "X",
+      "title": "Databases containing certain data"
+    },
+    {
+      "article": 44,
+      "chapter": "XI",
+      "title": "Other Union legal acts governing rights and obligations on data access and use"
+    },
+    {
+      "article": 45,
+      "chapter": "XI",
+      "title": "Exercise of the delegation"
+    },
+    {
+      "article": 46,
+      "chapter": "XI",
+      "title": "Committee procedure"
+    },
+    {
+      "article": 47,
+      "chapter": "XI",
+      "title": "Amendment to Regulation (EU) 2017/2394"
+    },
+    {
+      "article": 48,
+      "chapter": "XI",
+      "title": "Amendment to Directive (EU) 2020/1828"
+    },
+    {
+      "article": 49,
+      "chapter": "XI",
+      "title": "Evaluation and review"
+    },
+    {
+      "article": 50,
+      "chapter": "XI",
+      "title": "Entry into force and application"
+    }
+  ],
+  "chapter_II": [
+    {
+      "ref": "Art. 3(1)",
+      "point": "Connected products shall be designed and manufactured, and related services designed and provided, so that product data and related service data, including relevant metadata, are, by default, easily, securely, free of charge, in a comprehensive, structured, commonly used and machine-readable format, and, where relevant and technically feasible, directly accessible to the user. Applies to connected products and related services placed on the market after 12 September 2026 (Art. 50)."
+    },
+    {
+      "ref": "Art. 3(2)",
+      "point": "Pre-contractual information by the seller, rentor or lessor of a connected product: type, format and estimated volume of product data; continuous/real-time generation; storage location and retention; how the user may access, retrieve or erase the data."
+    },
+    {
+      "ref": "Art. 3(3)",
+      "point": "Pre-contractual information by the related-service provider (points (a)-(i)), including identity of the prospective data holder, trade secret holder, complaint right (Art. 37) and contract duration."
+    },
+    {
+      "ref": "Art. 4(1)",
+      "point": "Where data cannot be directly accessed by the user, data holders make readily available data and relevant metadata accessible to the user without undue delay, of the same quality, easily, securely, free of charge, in a comprehensive, structured, commonly used and machine-readable format and, where relevant and technically feasible, continuously and in real-time."
+    },
+    {
+      "ref": "Art. 4(2)-(3)",
+      "point": "Contractual restriction/prohibition possible where processing could undermine security requirements resulting in serious adverse effect on health, safety or security of natural persons; notification to competent authority; complaint/dispute settlement."
+    },
+    {
+      "ref": "Art. 4(4)",
+      "point": "Data holders shall not make the exercise of user choices or rights unduly difficult, including by offering choices in a non-neutral manner or by subverting or impairing user autonomy via a user digital interface."
+    },
+    {
+      "ref": "Art. 4(6)-(9)",
+      "point": "Trade secrets preserved; agreed proportionate measures; withholding/suspension; refusal in exceptional circumstances where highly likely serious economic damage; notification to competent authority; challenge routes."
+    },
+    {
+      "ref": "Art. 4(10)-(11)",
+      "point": "User shall not use the data to develop a competing connected product, nor use coercive means or abuse gaps in technical infrastructure."
+    },
+    {
+      "ref": "Art. 4(12)",
+      "point": "Personal data of a data subject other than the user made available only with a valid legal basis under Art. 6 GDPR (and where relevant Art. 9 GDPR and Art. 5(3) Directive 2002/58/EC)."
+    },
+    {
+      "ref": "Art. 4(13)-(14)",
+      "point": "Data holder uses readily available non-personal data only on the basis of a contract with the user; shall not make non-personal product data available to third parties for purposes other than fulfilling the contract with the user."
+    },
+    {
+      "ref": "Art. 5(1)",
+      "point": "Upon request by a user or a party acting on behalf of a user, the data holder makes readily available data and metadata available to a third party without undue delay, free of charge to the user; in accordance with Articles 8 and 9."
+    },
+    {
+      "ref": "Art. 5(2)",
+      "point": "Does not apply to readily available data in testing of new connected products, substances or processes not yet placed on the market unless third-party use is contractually permitted."
+    },
+    {
+      "ref": "Art. 5(3)",
+      "point": "Gatekeepers designated pursuant to Art. 3 of Regulation (EU) 2022/1925 are not eligible third parties."
+    },
+    {
+      "ref": "Art. 5(9)-(12)",
+      "point": "Trade secret safeguards for disclosure to third parties; withholding/suspension; exceptional refusal; challenge routes."
+    },
+    {
+      "ref": "Art. 6(1)-(2)",
+      "point": "Third party processes data only for purposes and conditions agreed with the user, erases when no longer necessary; prohibitions (a)-(h) incl. no competing product, no making available to gatekeepers, no preventing a consumer user from sharing."
+    },
+    {
+      "ref": "Art. 7(1)",
+      "point": "SME exemption: Chapter II obligations do not apply to data generated through use of connected products manufactured or designed or related services provided by a microenterprise or small enterprise (conditions on partner/linked enterprises and subcontracting). Same for enterprises qualified as medium-sized for less than one year and connected products for one year after placement on the market by a medium-sized enterprise."
+    },
+    {
+      "ref": "Art. 7(2)",
+      "point": "Contractual terms excluding, derogating from or varying the effect of user rights under Chapter II to the detriment of the user are not binding on the user."
+    }
+  ],
+  "chapter_III": [
+    {
+      "ref": "Art. 8(1)",
+      "point": "In B2B relations, a data holder obliged under Art. 5 or other applicable Union law or national legislation adopted in accordance with Union law to make data available to a data recipient shall agree arrangements and do so under fair, reasonable and non-discriminatory (FRAND) terms and conditions and in a transparent manner, in accordance with Chapters III and IV."
+    },
+    {
+      "ref": "Art. 8(2)",
+      "point": "Contractual term not binding if unfair within Art. 13 or if, to the detriment of the user, it excludes/derogates/varies user rights under Chapter II."
+    },
+    {
+      "ref": "Art. 8(3)",
+      "point": "No discrimination between comparable categories of data recipients, including partner or linked enterprises; information on request showing no discrimination."
+    },
+    {
+      "ref": "Art. 8(4)",
+      "point": "No making data available to a data recipient, including on an exclusive basis, unless requested by the user under Chapter II."
+    },
+    {
+      "ref": "Art. 8(6)",
+      "point": "Obligation to make data available does not oblige disclosure of trade secrets unless otherwise provided."
+    },
+    {
+      "ref": "Art. 9(1)-(3)",
+      "point": "Compensation in B2B relations shall be non-discriminatory and reasonable and may include a margin; factors: costs of making data available and investments in collection and production; may depend on volume, format and nature."
+    },
+    {
+      "ref": "Art. 9(4)",
+      "point": "Where the data recipient is an SME or not-for-profit research organisation (without non-SME partner/linked enterprises), compensation shall not exceed the costs referred to in paragraph 2, point (a)."
+    },
+    {
+      "ref": "Art. 9(5)",
+      "point": "Commission shall adopt guidelines on calculation of reasonable compensation, taking into account EDIB advice."
+    },
+    {
+      "ref": "Art. 10",
+      "point": "Dispute settlement: access to certified dispute settlement bodies (incl. Art. 4(3),(9), Art. 5(12), FRAND terms, and cloud switching Arts. 23-31 via Art. 10(4)); decision within 90 days (Art. 10(9)); binding only with prior explicit consent (Art. 10(12)); court remedy unaffected (Art. 10(13))."
+    },
+    {
+      "ref": "Art. 11",
+      "point": "Technical protection measures (including smart contracts and encryption) against unauthorised use or disclosure; remedies in Art. 11(2) in circumstances of Art. 11(3)-(4)."
+    },
+    {
+      "ref": "Art. 12",
+      "point": "Scope: applies in B2B relations where a data holder is obliged under Art. 5 or applicable Union law/national legislation to make data available; derogating terms not binding."
+    }
+  ],
+  "chapter_IV": [
+    {
+      "ref": "Art. 13(1)",
+      "point": "A contractual term concerning access to and use of data or liability and remedies for breach or termination of data related obligations, unilaterally imposed by an enterprise on another enterprise, is not binding on the latter if unfair."
+    },
+    {
+      "ref": "Art. 13(3)",
+      "point": "Unfair if its use grossly deviates from good commercial practice in data access and use, contrary to good faith and fair dealing."
+    },
+    {
+      "ref": "Art. 13(4)",
+      "point": "Black list (shall be unfair): (a) exclude/limit liability for intentional acts or gross negligence; (b) exclude remedies for non-performance or liability for breach; (c) exclusive right to determine conformity of data or interpret any term."
+    },
+    {
+      "ref": "Art. 13(5)",
+      "point": "Grey list (presumed unfair): (a) inappropriately limit remedies/liability or extend liability of the other enterprise; (b) access/use of the other party data significantly detrimental to its legitimate interests; (c) prevent use of data provided or generated by that party; (d) prevent termination within a reasonable period; (e) prevent obtaining a copy of data; (f) termination at unreasonably short notice; (g) substantial unilateral change of price or substantive conditions without valid reason and termination right."
+    },
+    {
+      "ref": "Art. 13(6)",
+      "point": "Unilaterally imposed if supplied by one party and the other could not influence its content despite an attempt to negotiate; supplier bears burden of proof."
+    },
+    {
+      "ref": "Art. 13(7)-(9)",
+      "point": "Severability; exclusion of main subject matter and price adequacy; mandatory nature."
+    },
+    {
+      "ref": "Art. 50",
+      "point": "Applies to contracts concluded after 12 September 2025; from 12 September 2027 to contracts concluded on or before 12 September 2025 if of indefinite duration or due to expire at least 10 years from 11 January 2024."
+    }
+  ],
+  "chapter_V": [
+    {
+      "ref": "Art. 14",
+      "point": "Where a public sector body, the Commission, the ECB or a Union body demonstrates an exceptional need (Art. 15), data holders that are legal persons, other than public sector bodies, holding those data shall make them available upon a duly reasoned request. (Source text prints \"other than public sectors bodies\".)"
+    },
+    {
+      "ref": "Art. 15(1)(a)",
+      "point": "Exceptional need: data necessary to respond to a public emergency and cannot be obtained by alternative means in a timely and effective manner under equivalent conditions."
+    },
+    {
+      "ref": "Art. 15(1)(b)",
+      "point": "Outside public emergencies, only for non-personal data, where a specific task in the public interest explicitly provided for by law cannot be fulfilled and all other means (including market purchase) are exhausted."
+    },
+    {
+      "ref": "Art. 15(2)",
+      "point": "Art. 15(1)(b) shall not apply to microenterprises and small enterprises."
+    },
+    {
+      "ref": "Art. 16",
+      "point": "Relationship with reporting/access-to-information obligations; exclusion of criminal/administrative enforcement, customs and taxation."
+    },
+    {
+      "ref": "Art. 17",
+      "point": "Content and form requirements of requests (Art. 17(1)(a)-(j), 17(2)(a)-(i)); no reuse under DGA/Open Data Directive (Art. 17(3)); Commission model template (Art. 17(6))."
+    },
+    {
+      "ref": "Art. 18",
+      "point": "Compliance without undue delay; decline/modification grounds within five working days (public emergency) or 30 working days (other cases); anonymisation/pseudonymisation of personal data; referral to competent authority."
+    },
+    {
+      "ref": "Art. 19",
+      "point": "Obligations of recipients: purpose limitation, security, erasure, no competing product, trade secret safeguards."
+    },
+    {
+      "ref": "Art. 20",
+      "point": "Public emergency data free of charge except for micro and small enterprises; fair compensation for Art. 15(1)(b) requests; exception for official statistics where purchase not allowed by national law."
+    },
+    {
+      "ref": "Art. 21",
+      "point": "Sharing with research organisations or statistical bodies; retention up to six months after erasure; notification to data holder."
+    },
+    {
+      "ref": "Art. 22",
+      "point": "Mutual assistance and cross-border cooperation; prior notification of competent authority in the data holder Member State."
+    }
+  ],
+  "chapter_VI": [
+    {
+      "ref": "Art. 23",
+      "point": "Providers of data processing services shall take measures in Arts. 25, 26, 27, 29 and 30 and remove pre-commercial, commercial, technical, contractual and organisational obstacles to switching (points (a)-(e))."
+    },
+    {
+      "ref": "Art. 24",
+      "point": "Technical obligations in Arts. 23, 25, 29, 30 and 34 apply only to services, contracts or commercial practices of the source provider."
+    },
+    {
+      "ref": "Art. 25",
+      "point": "Written contract with switching clauses (Art. 25(2)(a)-(i)): maximum transitional period 30 calendar days; maximum notice period not exceeding two months; retrieval period at least 30 calendar days; erasure; switching charges. Alternative transitional period up to seven months if technically unfeasible (Art. 25(4)); customer right to extend once (Art. 25(5))."
+    },
+    {
+      "ref": "Art. 26",
+      "point": "Information on switching procedures and online register of data structures, formats, standards and open interoperability specifications."
+    },
+    {
+      "ref": "Art. 27",
+      "point": "All parties, including destination providers, cooperate in good faith."
+    },
+    {
+      "ref": "Art. 28",
+      "point": "Website information on jurisdiction of ICT infrastructure and measures against international governmental access/transfer of non-personal data; listed in contracts."
+    },
+    {
+      "ref": "Art. 29",
+      "point": "From 12 January 2027 no switching charges (Art. 29(1)); from 11 January 2024 to 12 January 2027 reduced switching charges not exceeding directly linked costs (Art. 29(2)-(3)); pre-contract information (Art. 29(4)-(6)); delegated act for monitoring mechanism (Art. 29(7))."
+    },
+    {
+      "ref": "Art. 30",
+      "point": "Technical aspects: IaaS-type functional equivalence (Art. 30(1)); open interfaces free of charge (Art. 30(2)); compatibility with common specifications/harmonised standards at least 12 months after publication of references (Art. 30(3)); export in structured, commonly used, machine-readable format where none published (Art. 30(5))."
+    },
+    {
+      "ref": "Art. 31",
+      "point": "Specific regime: custom-built services (Art. 31(1)) and non-production testing versions (Art. 31(2)); prior information (Art. 31(3))."
+    }
+  ],
+  "chapter_VII": [
+    {
+      "ref": "Art. 32(1)",
+      "point": "Providers of data processing services take all adequate technical, organisational and legal measures to prevent international and third-country governmental access and transfer of non-personal data held in the Union where this would conflict with Union or relevant Member State law."
+    },
+    {
+      "ref": "Art. 32(2)",
+      "point": "Third-country decisions recognised or enforceable only if based on an international agreement such as a mutual legal assistance treaty."
+    },
+    {
+      "ref": "Art. 32(3)",
+      "point": "Absent such agreement, conditions (a)-(c) must be met; opinion of national body; one-month rule."
+    },
+    {
+      "ref": "Art. 32(4)-(5)",
+      "point": "Minimum amount of data; inform the customer before complying unless law enforcement exception."
+    }
+  ],
+  "chapter_VIII": [
+    {
+      "ref": "Art. 33(1)",
+      "point": "Participants in data spaces offering data or data services comply with essential interoperability requirements (a)-(d); delegated acts (Art. 33(2)); harmonised standards presumption (Art. 33(3)); common specifications (Art. 33(5))."
+    },
+    {
+      "ref": "Art. 34",
+      "point": "In-parallel use: requirements of Art. 23, 24, 25(2)(a)(ii), (a)(iv), (e), (f) and 30(2)-(5) apply mutatis mutandis; data egress charges only to pass on egress costs incurred."
+    },
+    {
+      "ref": "Art. 35",
+      "point": "Open interoperability specifications and harmonised standards for interoperability of data processing services; common specifications by implementing acts; central Union standards repository (Art. 35(8))."
+    },
+    {
+      "ref": "Art. 36(1)",
+      "point": "Smart contracts for executing data sharing agreements: essential requirements (a) robustness and access control; (b) safe termination and interruption; (c) data archiving and continuity; (d) access control; (e) consistency."
+    },
+    {
+      "ref": "Art. 36(2)-(3)",
+      "point": "Conformity assessment and EU declaration of conformity by the vendor (or deployer)."
+    },
+    {
+      "ref": "Art. 36(4)-(11)",
+      "point": "Presumption via harmonised standards or common specifications; standardisation request; implementing acts; repeal; Member State objections."
+    }
+  ],
+  "chapter_IX": [
+    {
+      "ref": "Art. 37(1)-(2)",
+      "point": "Member States designate one or more competent authorities; data coordinator where more than one."
+    },
+    {
+      "ref": "Art. 37(3)",
+      "point": "GDPR supervisory authorities monitor application insofar as personal data protection is concerned; Chapters VI and VII GDPR apply mutatis mutandis; EDPS for Commission, ECB and Union bodies."
+    },
+    {
+      "ref": "Art. 37(5)",
+      "point": "Tasks and powers (a)-(j), including imposing effective, proportionate and dissuasive financial penalties and ensuring switching charges are withdrawn in accordance with Art. 29."
+    },
+    {
+      "ref": "Art. 37(10)-(13)",
+      "point": "Competence by establishment/main establishment; legal representative for non-EU entities."
+    },
+    {
+      "ref": "Art. 38",
+      "point": "Right to lodge a complaint."
+    },
+    {
+      "ref": "Art. 39",
+      "point": "Right to an effective judicial remedy."
+    },
+    {
+      "ref": "Art. 40(1)-(3)",
+      "point": "Member States lay down penalties (effective, proportionate, dissuasive); notify by 12 September 2025; criteria (a)-(f). The Regulation sets no euro or turnover caps of its own."
+    },
+    {
+      "ref": "Art. 40(4)",
+      "point": "For infringements of Chapters II, III and V, GDPR supervisory authorities may impose administrative fines in accordance with Art. 83 GDPR up to the amount referred to in Art. 83(5) GDPR."
+    },
+    {
+      "ref": "Art. 40(5)",
+      "point": "For infringements of Chapter V, the EDPS may impose fines in accordance with Art. 66 of Regulation (EU) 2018/1725 up to the amount referred to in Art. 66(3) thereof."
+    },
+    {
+      "ref": "Art. 41",
+      "point": "Non-binding model contractual terms and standard contractual clauses before 12 September 2025; implemented by Commission Recommendation (EU) 2026/2394 of 29 October 2026 (OJ L, 2026/2394, 6.11.2026)."
+    },
+    {
+      "ref": "Art. 42",
+      "point": "Role of the EDIB."
+    }
+  ],
+  "art_13_blacklist": [
+    {
+      "point": "a",
+      "text": "exclude or limit the liability of the party that unilaterally imposed the term for intentional acts or gross negligence;"
+    },
+    {
+      "point": "b",
+      "text": "exclude the remedies available to the party upon whom the term has been unilaterally imposed in the case of non-performance of contractual obligations, or the liability of the party that unilaterally imposed the term in the case of a breach of those obligations;"
+    },
+    {
+      "point": "c",
+      "text": "give the party that unilaterally imposed the term the exclusive right to determine whether the data supplied are in conformity with the contract or to interpret any contractual term."
+    }
+  ],
+  "art_13_greylist": [
+    {
+      "point": "a",
+      "text": "inappropriately limit remedies in the case of non-performance of contractual obligations or liability in the case of a breach of those obligations, or extend the liability of the enterprise upon whom the term has been unilaterally imposed;"
+    },
+    {
+      "point": "b",
+      "text": "allow the party that unilaterally imposed the term to access and use the data of the other contracting party in a manner that is significantly detrimental to the legitimate interests of the other contracting party, in particular when such data contain commercially sensitive data or are protected by trade secrets or by intellectual property rights;"
+    },
+    {
+      "point": "c",
+      "text": "prevent the party upon whom the term has been unilaterally imposed from using the data provided or generated by that party during the period of the contract, or to limit the use of such data to the extent that that party is not entitled to use, capture, access or control such data or exploit the value of such data in an adequate manner;"
+    },
+    {
+      "point": "d",
+      "text": "prevent the party upon whom the term has been unilaterally imposed from terminating the agreement within a reasonable period;"
+    },
+    {
+      "point": "e",
+      "text": "prevent the party upon whom the term has been unilaterally imposed from obtaining a copy of the data provided or generated by that party during the period of the contract or within a reasonable period after the termination thereof;"
+    },
+    {
+      "point": "f",
+      "text": "enable the party that unilaterally imposed the term to terminate the contract at unreasonably short notice, taking into consideration any reasonable possibility of the other contracting party to switch to an alternative and comparable service and the financial detriment caused by such termination, except where there are serious grounds for so doing;"
+    },
+    {
+      "point": "g",
+      "text": "enable the party that unilaterally imposed the term to substantially change the price specified in the contract or any other substantive condition related to the nature, format, quality or quantity of the data to be shared, where no valid reason and no right of the other party to terminate the contract in the case of such a change is specified in the contract. Point (g) of the first subparagraph shall not affect terms by which the party that unilaterally imposed the term reserves the right to unilaterally change the terms of a contract of an indeterminate duration, provided that the contract specified a valid reason for such unilateral changes, that the party that unilaterally imposed the term is required to provide the other contracting party with reasonable notice of any such intended change, and that the other contracting party is free to terminate the contract at no cost in the case of a change."
+    }
+  ],
+  "related_acts": [
+    {
+      "celex": "32026H2394",
+      "kind": "Commission Recommendation (non-binding)",
+      "date": "2026-10-29",
+      "title": "Commission Recommendation (EU) 2026/2394 of 29 October 2026 on non-binding model contractual terms on data access and use and non-binding standard contractual clauses for cloud computing contracts"
+    },
+    {
+      "celex": "52025XC05026",
+      "kind": "Commission communication (guidance, non-binding)",
+      "date": "2025-09-15",
+      "title": "Communication from the Commission - Guidance on vehicle data, accompanying Regulation (EU) 2023/2854 (Data Act)"
+    },
+    {
+      "celex": "52026IP0022",
+      "kind": "European Parliament resolution (non-binding)",
+      "date": "2026-01-22",
+      "title": "European technological sovereignty and digital infrastructure"
+    },
+    {
+      "celex": "52026IP0066",
+      "kind": "European Parliament resolution (non-binding)",
+      "date": "2026-03-10",
+      "title": "Copyright and generative artificial intelligence - opportunities and challenges"
+    }
+  ],
+  "english_corrigendum": {
+    "celex": "32023R2854R(01)",
+    "effect": "Art. 48: point number in the added Annex I point to Directive (EU) 2020/1828: for \"68.\" read \"(69)\"."
+  }
+}

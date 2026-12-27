@@ -96,7 +96,7 @@ async function runSuite(call, label) {
   expect(init.json?.result?.protocolVersion === "2025-03-26", `${label} initialize protocolVersion`);
   expect(init.json?.result?.capabilities?.tools, `${label} initialize tools capability`);
   expect(init.json?.result?.serverInfo?.name === "techcodex", `${label} initialize serverInfo`);
-  expect(init.json?.result?.serverInfo?.version === "0.3.1", `${label} initialize serverInfo.version`, init.json?.result?.serverInfo?.version);
+  expect(init.json?.result?.serverInfo?.version === "0.4.0", `${label} initialize serverInfo.version`, init.json?.result?.serverInfo?.version);
   console.log("initialize result:", JSON.stringify(init.json?.result, null, 2));
 
   const noted = await call({ jsonrpc: "2.0", method: "notifications/initialized", params: {} });
@@ -141,8 +141,8 @@ async function runSuite(call, label) {
   }));
   const moduleData = toolPayload(modules.json?.result);
   expect(!modules.json?.result?.isError, `${label} list_modules not isError`);
-  expect(moduleData?.count === 9, `${label} list_modules count`, moduleData?.count);
-  expect(moduleData?.techcodex?.version === "0.3.1", `${label} list_modules techcodex.version`, moduleData?.techcodex?.version);
+  expect(moduleData?.count === 10, `${label} list_modules count`, moduleData?.count);
+  expect(moduleData?.techcodex?.version === "0.4.0", `${label} list_modules techcodex.version`, moduleData?.techcodex?.version);
   const machinery = moduleData?.modules?.find((m) => m.slug === "eu-machinery-regulation-2023-1230");
   expect(machinery?.status === "live", `${label} list_modules machinery live`);
   expect(machinery?.celex === "32023R1230", `${label} list_modules CELEX`, machinery?.celex);
@@ -223,6 +223,16 @@ async function runSuite(call, label) {
     rohsPpwr?.consolidationId,
   );
   expect(rohsPpwr?.effectiveDate === "2011-07-21", `${label} list_modules rohs-ppwr effectiveDate`);
+  const dataAct = moduleData?.modules?.find((m) => m.slug === "eu-data-act-2023-2854");
+  expect(dataAct?.status === "live", `${label} list_modules data-act live`);
+  expect(dataAct?.id === "eu-data-act-2023-2854", `${label} list_modules data-act id`);
+  expect(dataAct?.celex === "32023R2854", `${label} list_modules data-act celex`, dataAct?.celex);
+  expect(
+    dataAct?.consolidationId === "32023R2854",
+    `${label} list_modules data-act consolidation`,
+    dataAct?.consolidationId,
+  );
+  expect(dataAct?.effectiveDate === "2024-01-11", `${label} list_modules data-act effectiveDate`);
   console.log("list_modules:", JSON.stringify({
     count: moduleData?.count,
     modules: moduleData?.modules?.map((m) => ({
@@ -1566,6 +1576,117 @@ async function runSuite(call, label) {
   }));
   expect(toolPayload(m9SearchFuture.json?.result)?.count >= 1, `${label} search_codex future consolidation`);
 
+  const m10Slug = "eu-data-act-2023-2854";
+  const m10Mod = await call(rpc("tools/call", {
+    name: "get_module",
+    arguments: { module: m10Slug },
+  }));
+  const m10ModData = toolPayload(m10Mod.json?.result);
+  expect(!m10Mod.json?.result?.isError, `${label} get_module data-act not isError`);
+  expect(m10ModData?.module?.slug === m10Slug, `${label} get_module data-act slug`);
+  expect(m10ModData?.module?.status === "live", `${label} get_module data-act live`);
+  expect(m10ModData?.module?.dataAct?.definitions === 43, `${label} get_module data-act 43 definitions`, m10ModData?.module?.dataAct);
+  expect(m10ModData?.module?.dataAct?.articles === 50, `${label} get_module data-act 50 articles`);
+  expect(m10ModData?.module?.dataAct?.chapters === 11, `${label} get_module data-act 11 chapters`);
+  expect(m10ModData?.module?.dataAct?.timelineEntries === 17, `${label} get_module data-act 17 timeline`);
+  expect(m10ModData?.module?.dataAct?.relativeDeadlines === 12, `${label} get_module data-act 12 relative`);
+  expect(m10ModData?.module?.dataAct?.art13Blacklist === 3, `${label} get_module data-act 3 blacklist`);
+  expect(m10ModData?.module?.dataAct?.art13Greylist === 7, `${label} get_module data-act 7 greylist`);
+  expect(m10ModData?.module?.dataAct?.englishCorrigendum === "32023R2854R(01)", `${label} get_module data-act corrigendum`);
+  expect(m10ModData?.module?.dataAct?.modelTerms === "32026H2394", `${label} get_module data-act 32026H2394`);
+  expect(m10ModData?.module?.dataAct?.noEnglishConsolidation === "02023R2854-20231222", `${label} get_module data-act no EN consolidation`);
+  expect(m10ModData?.module?.consolidationId === "32023R2854", `${label} get_module data-act consolidationId`);
+  const m10Sections = (m10ModData?.module?.sections ?? []).map((s) => s.slug);
+  expect(
+    ["overview", "timeline", "definitions", "iot-data-sharing", "frand-unfair-terms", "b2g-exceptional-need", "cloud-switching", "international-access-interoperability", "enforcement"].every((s) => m10Sections.includes(s)),
+    `${label} get_module data-act sections`,
+    m10Sections,
+  );
+
+  const m10Defs = await call(rpc("tools/call", {
+    name: "get_section",
+    arguments: { module: m10Slug, section: "definitions" },
+  }));
+  const m10DefsData = toolPayload(m10Defs.json?.result);
+  expect(!m10Defs.json?.result?.isError, `${label} get_section data-act definitions not isError`);
+  expect(m10DefsData?.items?.length === 43, `${label} get_section data-act 43 definitions`, m10DefsData?.items?.length);
+
+  const m10Tl = await call(rpc("tools/call", {
+    name: "get_section",
+    arguments: { module: m10Slug, section: "timeline" },
+  }));
+  const m10TlData = toolPayload(m10Tl.json?.result);
+  expect((m10TlData?.items?.length ?? 0) === 29, `${label} get_section data-act timeline 29 items`, m10TlData?.items?.length);
+
+  for (const slug of ["overview", "iot-data-sharing", "frand-unfair-terms", "b2g-exceptional-need", "cloud-switching", "international-access-interoperability", "enforcement"]) {
+    const sec = await call(rpc("tools/call", {
+      name: "get_section",
+      arguments: { module: m10Slug, section: slug },
+    }));
+    expect(!sec.json?.result?.isError, `${label} get_section ${slug} not isError`);
+  }
+
+  const m10Def1 = await call(rpc("tools/call", {
+    name: "get_definition",
+    arguments: { module: m10Slug, definition: "1" },
+  }));
+  const m10Def1Data = toolPayload(m10Def1.json?.result);
+  expect(!m10Def1.json?.result?.isError, `${label} get_definition data-act 1 not isError`);
+  expect(m10Def1Data?.definition?.term === "data", `${label} get_definition data-act 1 term`);
+  expect(typeof m10Def1Data?.definition?.verbatim === "string" && m10Def1Data.definition.verbatim.includes("digital representation"), `${label} get_definition data-act 1 verbatim`);
+  expect(m10Def1Data?.consolidationId === "32023R2854", `${label} get_definition data-act 1 consolidation`);
+  expect(String(m10Def1Data?.officialSource?.url || "").includes("32023R2854"), `${label} get_definition data-act 1 EUR-Lex`);
+
+  const m10DefSwitch = await call(rpc("tools/call", {
+    name: "get_definition",
+    arguments: { module: m10Slug, definition: "switching" },
+  }));
+  expect(toolPayload(m10DefSwitch.json?.result)?.definition?.number === "34", `${label} get_definition switching`);
+
+  const m10DefIot = await call(rpc("tools/call", {
+    name: "get_definition",
+    arguments: { module: m10Slug, definition: "connected product" },
+  }));
+  expect(toolPayload(m10DefIot.json?.result)?.definition?.number === "5", `${label} get_definition connected product`);
+
+  const m10Def43 = await call(rpc("tools/call", {
+    name: "get_definition",
+    arguments: { module: m10Slug, definition: "43" },
+  }));
+  expect(toolPayload(m10Def43.json?.result)?.definition?.term === "harmonised standard", `${label} get_definition data-act 43`);
+
+  const m10SearchDa = await call(rpc("tools/call", {
+    name: "search_codex",
+    arguments: { query: "Data Act", module: m10Slug, limit: 8 },
+  }));
+  const m10SearchDaData = toolPayload(m10SearchDa.json?.result);
+  expect(m10SearchDaData?.count >= 1, `${label} search_codex Data Act`, m10SearchDaData?.count);
+  expect(m10SearchDaData?.hits?.some((h) => h.module?.slug === m10Slug), `${label} search_codex hits Module 10`);
+
+  const m10SearchCloud = await call(rpc("tools/call", {
+    name: "search_codex",
+    arguments: { query: "cloud switching", module: m10Slug, limit: 8 },
+  }));
+  expect(toolPayload(m10SearchCloud.json?.result)?.count >= 1, `${label} search_codex cloud switching`);
+
+  const m10SearchTerms = await call(rpc("tools/call", {
+    name: "search_codex",
+    arguments: { query: "32026H2394", module: m10Slug, limit: 8 },
+  }));
+  expect(toolPayload(m10SearchTerms.json?.result)?.count >= 1, `${label} search_codex 32026H2394`);
+
+  const m10SearchFrand = await call(rpc("tools/call", {
+    name: "search_codex",
+    arguments: { query: "FRAND", module: m10Slug, limit: 8 },
+  }));
+  expect(toolPayload(m10SearchFrand.json?.result)?.count >= 1, `${label} search_codex FRAND`);
+
+  const m10SearchBlack = await call(rpc("tools/call", {
+    name: "search_codex",
+    arguments: { query: "Art. 13 blacklist", module: m10Slug, limit: 8 },
+  }));
+  expect(toolPayload(m10SearchBlack.json?.result)?.count >= 1, `${label} search_codex Art. 13 blacklist`);
+
   const badJson = await call("{not-json");
   expect(badJson.json?.error?.code === -32700, `${label} malformed JSON -32700`, badJson.json?.error);
 
@@ -1636,7 +1757,7 @@ async function checkWellKnownAndJson404(base) {
   expect(wellJson?.transport === "streamable-http", "well-known transport");
   expect(wellJson?.protocol === "JSON-RPC 2.0" || wellJson?.protocolVersion, "well-known protocol");
   expect(wellJson?.auth === false, "well-known auth");
-  expect(wellJson?.version === "0.3.1", "well-known version 0.3.1", wellJson?.version);
+  expect(wellJson?.version === "0.4.0", "well-known version 0.4.0", wellJson?.version);
   const tools = wellJson?.tools ?? [];
   expect(
     ["list_modules", "get_module", "get_section", "search_codex", "get_article", "get_definition", "lookup_classification", "lookup_substance"].every((n) => tools.includes(n)),
@@ -1709,6 +1830,10 @@ async function main() {
     !pagesCode.includes("This Directive shall, subject to paragraph 2, apply to EEE falling within the categories set out in Annex I."),
     "Worker bundle must not inline Module 9 source.json (RoHS Art. 2)",
   );
+  expect(
+    !pagesCode.includes("any digital representation of acts, facts or information and any compilation of such acts, facts or information, including in the form of sound, visual or audio-visual recording"),
+    "Worker bundle must not inline Module 10 source.json (Data Act Art. 2(1))",
+  );
   expect(!/\bfrom\s*["']node:fs["']/.test(pagesCode), "Worker bundle has no node:fs");
 
   const mod = await loadMcpHandler();
@@ -1732,7 +1857,7 @@ async function main() {
   expect(getJson.tools.includes("get_article") && getJson.tools.includes("get_definition"), "GET discovery deep-dive tools");
   expect(getJson.tools.includes("lookup_classification"), "GET discovery lookup_classification");
   expect(getJson.tools.includes("lookup_substance"), "GET discovery lookup_substance");
-  expect(getJson.version === "0.3.1", "GET discovery version 0.3.1", getJson.version);
+  expect(getJson.version === "0.4.0", "GET discovery version 0.4.0", getJson.version);
 
   const opt = await handler(new Request("https://techcodex.org/mcp", { method: "OPTIONS" }));
   expect(opt.status === 204, "OPTIONS /mcp 204");

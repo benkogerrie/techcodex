@@ -21,6 +21,11 @@
  *           (URI-based CELLAR queries from the Module 8 spec; 0 unconsolidated amending acts).
  * Module 9: Directive 2011/65/EU (RoHS) / 02011L0065-20260701 and Regulation (EU) 2025/40 (PPWR)
  *           (stable CELLAR SPARQL only; 5 flaky PPWR queries and EUR-Lex HTML URLs omitted).
+ * Module 10: Regulation (EU) 2023/2854 (Data Act) / original EN 32023R2854
+ *           (stable CELLAR SPARQL only; intermittent consolidation queries —
+ *           consolidations_32023R2854, consolidation_versions_by_base_uri_32023R2854,
+ *           consolidation_languages_by_uri_02023R2854, and
+ *           consolidated_celex_incorporates_by_uri — and EUR-Lex HTML URLs omitted).
  */
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
@@ -554,6 +559,21 @@ const M9_PINS = JSON.parse(
   readFileSync(new URL("./pins/m9-sparql.json", import.meta.url), "utf8"),
 );
 const M9_TIMEOUT_MS = 25000;
+
+/** Module 10 — stable CELLAR SPARQL only (omit intermittent consolidation queries). */
+const PIN_M10 = {
+  base: "32023R2854",
+  no_en_consolidation: "02023R2854-20231222",
+  english_corrigendum: "32023R2854R(01)",
+  model_terms: "32026H2394",
+  vehicle_guidance: "52025XC05026",
+  digital_omnibus_proposal: "52025PC0837",
+  amends: ["32017R2394", "32020L1828"],
+};
+const M10_PINS = JSON.parse(
+  readFileSync(new URL("./pins/m10-sparql.json", import.meta.url), "utf8"),
+);
+const M10_TIMEOUT_MS = 25000;
 
 function fetchOpts(extra = {}) {
   return {
@@ -2359,11 +2379,106 @@ async function checkModule9(report) {
   report.observed.module9 = observed;
 }
 
+async function checkModule10(report) {
+  const observed = {};
+  const names = Object.keys(M10_PINS);
+  let rowsByName;
+  try {
+    const results = await Promise.all(
+      names.map((name) => sparqlRaw(M10_PINS[name].sparql, { timeoutMs: M10_TIMEOUT_MS })),
+    );
+    rowsByName = Object.fromEntries(names.map((name, i) => [name, results[i]]));
+  } catch (err) {
+    throw new Error(`SOURCE_UNREACHABLE: Module 10 SPARQL failed: ${String(err)}`);
+  }
+
+  for (const name of names) {
+    const pin = M10_PINS[name];
+    const rows = rowsByName[name] || [];
+    observed[name] = rows;
+    const expectedKeys = new Set((pin.expected_rows || []).map((r) => m9RowKey(r)));
+    const observedKeys = new Set(
+      rows.map((row) => m9RowKey((pin.columns || []).map((col) => row[col] ?? ""))),
+    );
+    const extra = [...observedKeys].filter((k) => !expectedKeys.has(k));
+    const missing = [...expectedKeys].filter((k) => !observedKeys.has(k));
+    if (pin.expected_row_count !== undefined && observedKeys.size !== pin.expected_row_count) {
+      report.ok = false;
+      report.failures.push(
+        `M10: ${name} row count ${observedKeys.size} !== ${pin.expected_row_count}`,
+      );
+    }
+    if (extra.length) {
+      report.ok = false;
+      report.failures.push(`M10: ${name} extra rows: ${extra.slice(0, 8).join(" | ")}`);
+    }
+    if (missing.length) {
+      report.ok = false;
+      report.failures.push(`M10: ${name} missing rows: ${missing.slice(0, 8).join(" | ")}`);
+    }
+  }
+
+  report.warnings.push(
+    "M10 INFO: consolidated_celex_incorporates_by_uri omitted (CELLAR intermittently returns only 32023R2854 instead of R(02)–R(07)); English-absence is pinned via consolidation_english_32023R2854 = 0.",
+  );
+
+  const engCons = rowsByName.consolidation_english_32023R2854 || [];
+  if (engCons.length) {
+    report.ok = false;
+    report.failures.push(
+      `M10: consolidation_english_32023R2854 expected 0 English consolidations, got ${engCons.length}`,
+    );
+  }
+  const amended = rowsByName.amended_by_32023R2854 || [];
+  if (amended.length) {
+    report.ok = false;
+    report.failures.push(
+      `M10: amended_by_32023R2854 expected 0 amending acts, got ${amended.map((r) => r.celex).join(", ")}`,
+    );
+  }
+  const basedOn = (rowsByName.based_on_or_completes_32023R2854 || []).map((r) => r.celex);
+  if (!basedOn.includes(PIN_M10.model_terms)) {
+    report.ok = false;
+    report.failures.push(`M10: based_on_or_completes_32023R2854 missing ${PIN_M10.model_terms}`);
+  }
+  if (!basedOn.includes(PIN_M10.vehicle_guidance)) {
+    report.ok = false;
+    report.failures.push(
+      `M10: based_on_or_completes_32023R2854 missing ${PIN_M10.vehicle_guidance}`,
+    );
+  }
+  const proposes = (rowsByName.proposes_to_amend_32023R2854 || []).map((r) => r.celex);
+  if (!proposes.includes(PIN_M10.digital_omnibus_proposal)) {
+    report.ok = false;
+    report.failures.push(
+      `M10: proposes_to_amend_32023R2854 missing ${PIN_M10.digital_omnibus_proposal}`,
+    );
+  }
+  const amends = (rowsByName.amends_by_32023R2854 || []).map((r) => r.celex);
+  for (const celex of PIN_M10.amends) {
+    if (!amends.includes(celex)) {
+      report.ok = false;
+      report.failures.push(`M10: amends_by_32023R2854 missing ${celex}`);
+    }
+  }
+  const langs = (rowsByName.corrected_by_with_languages_32023R2854 || []).map(
+    (r) => `${r.celex}\t${r.lang}`,
+  );
+  if (!langs.includes(`${PIN_M10.english_corrigendum}\tENG`)) {
+    report.ok = false;
+    report.failures.push(
+      `M10: corrected_by_with_languages_32023R2854 missing ${PIN_M10.english_corrigendum} ENG`,
+    );
+  }
+
+  report.observed.module10 = observed;
+}
+
 async function main() {
   const report = {
     checkedAt: new Date().toISOString(),
     endpoint: SPARQL,
-    pin: { module1: PIN_M1, module2: PIN_M2, module3: PIN_M3, module4: PIN_M4, module5: PIN_M5, module6: PIN_M6, module7: PIN_M7, module8: PIN_M8, module9: PIN_M9 },
+    pin: { module1: PIN_M1, module2: PIN_M2, module3: PIN_M3, module4: PIN_M4, module5: PIN_M5, module6: PIN_M6, module7: PIN_M7, module8: PIN_M8, module9: PIN_M9, module10: PIN_M10 },
     observed: {},
     ok: true,
     warnings: [],
@@ -2389,6 +2504,8 @@ async function main() {
     await checkModule8(report);
     process.stderr.write("check-sources: module 9…\n");
     await checkModule9(report);
+    process.stderr.write("check-sources: module 10…\n");
+    await checkModule10(report);
     process.stderr.write("check-sources: done\n");
   } catch (err) {
     const msg = String(err);
