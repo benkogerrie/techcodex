@@ -2,20 +2,6 @@
 import fitz, json, gzip, re, hashlib, sys
 from pathlib import Path
 from extract import clean,terms,date
-root=Path(sys.argv[1])
-dest=Path(sys.argv[2])
-dest.mkdir(exist_ok=True,parents=True)
-registry=json.loads(Path('specs/v0.5/module-13-ea-rva.json').read_text())['rva_index']['registrations']
-manifest=[]
-batch=bytearray()
-parts=[]
-def flush():
-    name=f'part-{len(parts):03}.gz'
-    content=gzip.compress(batch,compresslevel=7,mtime=0)
-    (dest/name).write_bytes(content)
-    parts.append([name,hashlib.sha256(content).hexdigest()])
-    batch.clear()
-
 def supplement(d,path):
     pdf=fitz.open(path)
     assert d['sha256']==hashlib.sha256(path.read_bytes()).hexdigest()
@@ -43,25 +29,48 @@ def supplement(d,path):
     d['rows'].sort(key=lambda row:row[0])
     d['reviewPages']=flags
 
-for reg in registry:
-    key=reg['registration_number']
-    for link in reg['scope_pdf_urls']:
-        tag=key+'-'+link['lang']
-        infile=root/'out'/(tag+'.json')
-        d=json.loads(infile.read_text())
-        if tag=='I218-NL' and 'I I218, type A' in clean(fitz.open(root/'pdf'/(tag+'.pdf'))[0].get_text()):
-            d['number']=key  # duplicated prefix in RvA header
-        if d['number']!=key or not d['end'] or not d['standard']:
-            raise ValueError((tag,d['number'],d['standard'],d['end']))
-        supplement(d,root/'pdf'/(tag+'.pdf'))
-        rows=d.pop('rows')
-        d.pop('sites')
-        d.pop('number')
-        d['keywordPages']=[r[0] for r in rows if not r[2] and not any(s[0]==r[0] and s[2] for s in rows)]
-        d.update(url=link['url_without_cache_buster'],rows=sum(bool(r[2]) for r in rows),entries=len(rows))
+def process(key,link,path,d):
+    tag=key+'-'+link['lang']
+    if tag=='I218-NL' and 'I I218, type A' in clean(fitz.open(path)[0].get_text()):
+        d['number']=key
+    if d['number']!=key or d['lang']!=link['lang'] or not d['end'] or not d['standard']:
+        raise ValueError((tag,d['number'],d['standard'],d['end']))
+    supplement(d,path)
+    rows=d.pop('rows')
+    d.pop('sites')
+    d.pop('number')
+    d['keywordPages']=[r[0] for r in rows if not r[2] and not any(s[0]==r[0] and s[2] for s in rows)]
+    d.update(url=link['url_without_cache_buster'],rows=sum(bool(r[2]) for r in rows),entries=len(rows))
+    return d,rows
+
+def pack(dest,records,stamp):
+    dest.mkdir(exist_ok=True,parents=True)
+    manifest=[]
+    batch=bytearray()
+    parts=[]
+    def flush():
+        name=f'part-{len(parts):03}.gz'
+        content=gzip.compress(batch,compresslevel=7,mtime=0)
+        (dest/name).write_bytes(content)
+        parts.append([name,hashlib.sha256(content).hexdigest()])
+        batch.clear()
+    for d,rows in records:
         manifest.append(d)
         batch.extend((json.dumps(rows,ensure_ascii=False,separators=(',',':'))+'\n').encode())
         if len(batch)>1500000:flush()
-if batch:flush()
-(dest/'manifest.json').write_text(json.dumps(dict(date='2026-12-28',documents=manifest,parts=parts),ensure_ascii=False,separators=(',',':')))
-print(len(manifest),len(parts),sum(d['rows'] for d in manifest))
+    if batch:flush()
+    for f in dest.glob('part-*.gz'):
+        if f.name not in dict(parts):f.unlink()
+    (dest/'manifest.json').write_text(json.dumps(dict(date=stamp,documents=manifest,parts=parts),ensure_ascii=False,separators=(',',':')))
+
+if __name__=='__main__':
+    root=Path(sys.argv[1])
+    dest=Path(sys.argv[2])
+    registry=json.loads((dest/'register.json').read_text())
+    records=[]
+    for reg in registry:
+        key=reg['registration_number']
+        for link in reg['scope_pdf_urls']:
+            tag=key+'-'+link['lang']
+            records.append(process(key,link,root/'pdf'/(tag+'.pdf'),json.loads((root/'out'/(tag+'.json')).read_text())))
+    pack(dest,records,json.loads((dest/'summary.json').read_text())['date'])

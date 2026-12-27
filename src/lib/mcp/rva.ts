@@ -3,7 +3,7 @@ import { READ_ONLY_ANNOTATIONS } from "./protocol";
 import type { McpTool, ToolContext, ToolFail, ToolOutcome } from "./tools";
 
 const warning =
-  "Snapshot of RvA annexes. General search omits past end dates without known extensions. Hits are candidates, not a determination of current accreditation. Check the linked PDF for exclusions, struck text, sites and footnotes, and the registry for status. A page keyword is weaker evidence than a table row.";
+  "Snapshot of RvA annexes. General search omits full suspensions, withdrawals and past end dates without known extensions. Check partial restrictions in events. Hits are candidates, not a determination of current accreditation. Check the linked PDF for exclusions, struck text, sites and footnotes, and the registry for status. A page keyword is weaker evidence than a table row.";
 const text = { type: "string", minLength: 1, maxLength: 120 };
 const registration = { ...text, description: "RvA number, e.g. L106" };
 const paging = {
@@ -86,6 +86,7 @@ type Doc = {
   start: string | null;
   through: string;
   review: boolean;
+  restricted: boolean;
   events: unknown[];
 };
 type RecordRow = [number, string[], string[], string, string[]];
@@ -191,7 +192,7 @@ async function run(
           (language ? d.lang === language : d.primary) &&
           (!regs.length || regs.includes(d.reg)) &&
           (!company || matches(d.name, company)) &&
-          (regs.length || (d.through > date && (!d.start || d.start <= date))),
+          (regs.length || (!d.restricted && d.through > date && (!d.start || d.start <= date))),
       );
     if (regs.length && candidates.length !== regs.length)
       return missing("Registration, company or language edition unavailable");
