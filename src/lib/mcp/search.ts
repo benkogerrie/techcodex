@@ -1,5 +1,16 @@
 import { liveModules } from "../../data/catalog";
 import {
+  AI_ACT_CONSOLIDATION_ID,
+  AI_ACT_SLUG,
+  aiActSourceRef,
+} from "../../data/ai-act/meta";
+import {
+  DEFINITIONS as AI_ACT_DEFINITIONS,
+  GPAI_ARTICLES,
+  definitionUrls as aiActDefinitionUrls,
+  formattedDefinitionText,
+} from "../../data/ai-act/source";
+import {
   CONSOLIDATION_ID,
   MACHINERY_ANNEX_I,
   MACHINERY_ARTICLES,
@@ -201,6 +212,42 @@ function buildIndex(): IndexedRecord[] {
         }
       }
     }
+    if (mod.slug === AI_ACT_SLUG) {
+      const definitionsSection = mod.sections.find((s) => s.slug === "definitions") ?? null;
+      const gpaiSection = mod.sections.find((s) => s.slug === "gpai") ?? null;
+      for (const d of AI_ACT_DEFINITIONS) {
+        const loc = aiActDefinitionUrls(d);
+        out.push(
+          record({
+            kind: "definition",
+            id: `art-3-${d.number}`,
+            slug: `art-3-${d.number}`,
+            title: d.term,
+            citation: `Article 3, point ${d.label}`,
+            text: formattedDefinitionText(d),
+            module: mod,
+            section: definitionsSection,
+            item: null,
+            loc: { html: loc.html, md: loc.md, json: loc.json },
+          }),
+        );
+      }
+      for (const a of GPAI_ARTICLES) {
+        out.push(
+          record({
+            kind: "article",
+            id: a.content.id,
+            slug: a.content.id.replace(/_/g, "-"),
+            title: `${a.content.title} — ${a.content.subtitle}`,
+            citation: a.content.title,
+            text: [a.content.verbatim, ...a.summary].join("\n"),
+            module: mod,
+            section: gpaiSection,
+            item: null,
+          }),
+        );
+      }
+    }
     if (mod.slug === MACHINERY_SLUG) {
       const articlesSection = mod.sections.find((s) => s.slug === "articles") ?? null;
       const annexSection = mod.sections.find((s) => s.slug === "annex-i") ?? null;
@@ -358,11 +405,15 @@ function hit(rec: IndexedRecord, score: number, tokens: string[], queryLower: st
   const section = rec.section;
   const loc = urls(rec.module, section ?? undefined, rec.loc);
   const machinerySource = rec.module.slug === MACHINERY_SLUG ? machinerySourceRef() : null;
+  const aiActSource = rec.module.slug === AI_ACT_SLUG ? aiActSourceRef() : null;
   const consolidationId =
     rec.module.slug === MACHINERY_SLUG
       ? CONSOLIDATION_ID
-      : section?.source.celex ?? rec.module.officialSource?.celex ?? null;
-  const officialSource = machinerySource ?? section?.source ?? rec.module.officialSource;
+      : rec.module.slug === AI_ACT_SLUG
+        ? AI_ACT_CONSOLIDATION_ID
+        : section?.source.celex ?? rec.module.officialSource?.celex ?? null;
+  const officialSource =
+    machinerySource ?? aiActSource ?? section?.source ?? rec.module.officialSource;
   return {
     kind: rec.kind,
     score,

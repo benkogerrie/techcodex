@@ -12,6 +12,17 @@ import {
   machinerySourceRef,
 } from "../../data/machinery/deepdive";
 import { MACHINERY_SLUG } from "../../data/machinery/meta";
+import {
+  AI_ACT_CONSOLIDATION_ID,
+  AI_ACT_EURLEX_CONSOLIDATED,
+  AI_ACT_SLUG,
+  aiActSourceRef,
+} from "../../data/ai-act/meta";
+import {
+  findDefinition as findAiActDefinition,
+  definitionUrls as aiActDefinitionUrls,
+  originInsertedBy,
+} from "../../data/ai-act/source";
 import { SITE } from "../../data/site";
 import { articleToJson, isLive, moduleToJson, plannedToJson, sectionToJson } from "../markdown";
 import type { ModuleDoc, PlannedModule, SectionDoc } from "../types";
@@ -297,8 +308,18 @@ function getArticle(args: Record<string, unknown>): ToolOutcome {
 }
 
 function getDefinition(args: Record<string, unknown>): ToolOutcome {
-  const resolved = resolveMachineryModule(args);
+  const resolved = resolveModule(args);
   if (isFail(resolved)) return resolved;
+  if (!isLive(resolved)) {
+    return {
+      ok: false,
+      error: {
+        code: "not_found",
+        message: `No Article 3 definitions are published for module: ${resolved.slug}`,
+        data: { module: resolved.slug },
+      },
+    };
+  }
   const defKey =
     asString(args.definition) ??
     asString(args.term) ??
@@ -313,41 +334,91 @@ function getDefinition(args: Record<string, unknown>): ToolOutcome {
       },
     };
   }
-  const def = findDefinition(defKey);
-  if (!def) {
+  if (resolved.slug === MACHINERY_SLUG) {
+    const def = findDefinition(defKey);
+    if (!def) {
+      return {
+        ok: false,
+        error: {
+          code: "not_found",
+          message: `Unknown Article 3 definition: ${defKey}`,
+          data: { module: resolved.slug, definition: defKey },
+        },
+      };
+    }
+    const urls = definitionUrls(def);
+    const source = machinerySourceRef();
     return {
-      ok: false,
-      error: {
-        code: "not_found",
-        message: `Unknown Article 3 definition: ${defKey}`,
-        data: { module: resolved.slug, definition: defKey },
+      ok: true,
+      data: {
+        techcodex: { version: SITE.version, disclaimer: SITE.disclaimer },
+        module: { id: resolved.id, slug: resolved.slug, title: resolved.title },
+        definition: {
+          number: def.number,
+          label: def.label,
+          term: def.term,
+          citation: `Article 3, point ${def.label}`,
+          verbatim: def.verbatim_text,
+          subpoints: def.subpoints,
+          inserted_by: def.inserted_by,
+          slug: urls.fragment,
+        },
+        consolidationId: CONSOLIDATION_ID,
+        officialSource: source,
+        eurlex: EURLEX_CONSOLIDATED_URL,
+        canonical: urls.canonical,
+        html: urls.html,
+        md: urls.md,
+        json: urls.json,
       },
     };
   }
-  const urls = definitionUrls(def);
-  const source = machinerySourceRef();
-  return {
-    ok: true,
-    data: {
-      techcodex: { version: SITE.version, disclaimer: SITE.disclaimer },
-      module: { id: resolved.id, slug: resolved.slug, title: resolved.title },
-      definition: {
-        number: def.number,
-        label: def.label,
-        term: def.term,
-        citation: `Article 3, point ${def.label}`,
-        verbatim: def.verbatim_text,
-        subpoints: def.subpoints,
-        inserted_by: def.inserted_by,
-        slug: urls.fragment,
+  if (resolved.slug === AI_ACT_SLUG) {
+    const def = findAiActDefinition(defKey);
+    if (!def) {
+      return {
+        ok: false,
+        error: {
+          code: "not_found",
+          message: `Unknown Article 3 definition: ${defKey}`,
+          data: { module: resolved.slug, definition: defKey },
+        },
+      };
+    }
+    const urls = aiActDefinitionUrls(def);
+    const source = aiActSourceRef();
+    return {
+      ok: true,
+      data: {
+        techcodex: { version: SITE.version, disclaimer: SITE.disclaimer },
+        module: { id: resolved.id, slug: resolved.slug, title: resolved.title },
+        definition: {
+          number: def.number,
+          label: def.label,
+          term: def.term,
+          citation: `Article 3, point ${def.label}`,
+          verbatim: def.text,
+          subpoints: def.subpoints,
+          origin: def.origin,
+          inserted_by: originInsertedBy(def.origin),
+          slug: urls.fragment,
+        },
+        consolidationId: AI_ACT_CONSOLIDATION_ID,
+        officialSource: source,
+        eurlex: AI_ACT_EURLEX_CONSOLIDATED,
+        canonical: urls.canonical,
+        html: urls.html,
+        md: urls.md,
+        json: urls.json,
       },
-      consolidationId: CONSOLIDATION_ID,
-      officialSource: source,
-      eurlex: EURLEX_CONSOLIDATED_URL,
-      canonical: urls.canonical,
-      html: urls.html,
-      md: urls.md,
-      json: urls.json,
+    };
+  }
+  return {
+    ok: false,
+    error: {
+      code: "not_found",
+      message: `No Article 3 definitions are published for module: ${resolved.slug}`,
+      data: { module: resolved.slug },
     },
   };
 }
@@ -591,7 +662,7 @@ export const TOOLS: McpTool[] = [
   {
     name: "search_codex",
     description:
-      "Keyword search across live modules, including the Machinery Regulation (59 articles, 38 Article 3 definitions, Annex I), NACE Rev. 2.1 codes and correspondence, and REACH SVHC / EU OEL records (substance name, CAS, EC). Returns ranked hits with snippets and exact source references from the published datasets only. For CN/HS/CPA code lookup use lookup_classification. For exact CAS/EC substance lookup use lookup_substance.",
+      "Keyword search across live modules, including the Machinery Regulation (59 articles, 38 Article 3 definitions, Annex I), the EU AI Act (70 Article 3 definitions, Art. 5, Annex I/III, GPAI Arts. 51–56, timeline), NACE Rev. 2.1 codes and correspondence, and REACH SVHC / EU OEL records (substance name, CAS, EC). Returns ranked hits with snippets and exact source references from the published datasets only. For CN/HS/CPA code lookup use lookup_classification. For exact CAS/EC substance lookup use lookup_substance.",
     inputSchema: {
       type: "object",
       additionalProperties: false,
@@ -641,7 +712,7 @@ export const TOOLS: McpTool[] = [
   {
     name: "get_definition",
     description:
-      "Return one verified Article 3 definition by number, term, or slug, including exact definition text, citation, consolidation ID, official EUR-Lex link, and canonical TechCodex URLs.",
+      "Return one verified Article 3 definition by number, term, or slug from a live module that publishes definitions (Machinery Regulation 2023/1230: 38 definitions; EU AI Act 2024/1689: 70 definitions including (14a) SME and (14b) SMC). Includes exact definition text, citation, consolidation ID, official EUR-Lex link, and canonical TechCodex URLs.",
     inputSchema: {
       type: "object",
       additionalProperties: false,

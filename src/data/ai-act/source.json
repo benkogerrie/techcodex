@@ -1,0 +1,2078 @@
+{
+  "module": "Module 4 - EU AI Act",
+  "verification_date": "2026-12-27",
+  "verified_by": "TechCodex Sources",
+  "metadata": {
+    "title": "Regulation (EU) 2024/1689 of the European Parliament and of the Council of 13 June 2024 laying down harmonised rules on artificial intelligence (Artificial Intelligence Act)",
+    "base_celex": "32024R1689",
+    "document_date": "2024-06-13",
+    "oj_publication": "OJ L, 2024/1689, 12.7.2024",
+    "entry_into_force": "2024-08-01",
+    "eli": "http://data.europa.eu/eli/reg/2024/1689/oj",
+    "pinned_text": "02024R1689-20260727",
+    "pinned_text_label": "02024R1689 - EN - 27.07.2026 - 001.001",
+    "pinned_text_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02024R1689-20260727",
+    "pinned_text_cellar_xhtml": "http://publications.europa.eu/resource/celex/02024R1689-20260727 (Accept: application/xhtml+xml, Accept-Language: eng)",
+    "source_sha256": {
+      "consolidation_02024R1689-20260727_EN_xhtml": "5e7719f77e8a606b257dc25958ee3222c4383300a5a34270a5b850a2ce8b8715",
+      "base_32024R1689_EN_xhtml": "8f0b656302f9864cc87e040c371f209a9d65ae1a6cecc25ca5eb737e872d721a",
+      "amending_32026R1744_EN_xhtml": "9d754652b867722807e4219c85912ce354233e58a1b4eb8c7752b4d1922993db"
+    },
+    "consolidations": [
+      {
+        "celex": "02024R1689-20240712",
+        "date": "2024-07-12",
+        "english_expression": false,
+        "note": "Initial consolidated version; CELLAR lists CES, DEU, FRA, GLE, HUN, LIT, NLD, SLK, SLV, SPA, SWE only."
+      },
+      {
+        "celex": "02024R1689-20260727",
+        "date": "2026-07-27",
+        "english_expression": true,
+        "note": "Latest consolidation; incorporates M1 = Regulation (EU) 2026/1744 (OJ L, 2026/1744, 24.7.2026). No corrigendum marker in the English text."
+      }
+    ],
+    "amending_acts": [
+      {
+        "celex": "32026R1744",
+        "marker": "M1",
+        "title": "Regulation (EU) 2026/1744 of the European Parliament and of the Council of 8 July 2026 amending Regulations (EU) 2024/1689, (EU) 2018/1139 and (EU) 2023/1230 as regards the simplification of the implementation of harmonised rules on artificial intelligence (Digital Omnibus on AI)",
+        "document_date": "2026-07-08",
+        "oj_publication": "OJ L, 2026/1744, 24.7.2026",
+        "entry_into_force": "2026-07-27 (third day following publication, Art. 4)",
+        "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026R1744",
+        "also_amends": [
+          "32018R1139",
+          "32023R1230"
+        ],
+        "corrigenda": [
+          {
+            "celex": "32026R1744R(01)",
+            "date": "2026-09-29",
+            "oj": "OJ L, 2026/90810",
+            "languages": [
+              "DEU"
+            ],
+            "english_expression": false,
+            "scope": "German wording of Art. 1, point (8) (Art. 6(1b) AI Act): 'Unbeschadet' replaced by 'Ungeachtet'. No effect on the English text."
+          }
+        ],
+        "changes_to_ai_act_article_1_points": 43,
+        "key_changes": [
+          "(4) Art. 3(14) 'safety component' replaced; Art. 3(14a) SME and (14b) SMC inserted.",
+          "(5) Art. 4 AI literacy replaced.",
+          "(6) Art. 4a inserted (processing special categories of personal data for bias detection and correction).",
+          "(7) Art. 5(1), first subparagraph, points (ba) and (bb) inserted; Art. 5(1a) and (1b) inserted.",
+          "(8) Art. 6(1a), (1b), (1c) inserted (safety component clarification).",
+          "(32) Arts. 75a-75d inserted (AI Office supervision and enforcement).",
+          "(39) Art. 111(2) replaced; Art. 111(4) added.",
+          "(40) Art. 113, third paragraph: point (a) replaced, point (c) replaced (deferred high-risk application), point (d) added.",
+          "(41) Annex I Section A point 1 deleted; Section B point 21 (Regulation (EU) 2023/1230) added.",
+          "(43) Annex XIV added.",
+          "Also inserted: Art. 60a. Articles 51-55 unchanged; Art. 56(6) replaced."
+        ]
+      }
+    ],
+    "corrigenda": [
+      {
+        "celex": "32024R1689R(01)",
+        "date": "2025-10-09",
+        "oj": "OJ L, 2025/90802",
+        "languages": [
+          "DEU",
+          "FRA",
+          "GLE",
+          "HUN",
+          "LIT",
+          "SLK",
+          "SLV",
+          "SPA",
+          "SWE"
+        ],
+        "english_expression": false
+      },
+      {
+        "celex": "32024R1689R(02)",
+        "date": "2025-12-19",
+        "oj": "OJ L, 2025/91038",
+        "languages": [
+          "NLD",
+          "SLV"
+        ],
+        "english_expression": false
+      },
+      {
+        "celex": "32024R1689R(03)",
+        "date": "2026-03-27",
+        "oj": "OJ L, 2026/90258",
+        "languages": [
+          "CES"
+        ],
+        "english_expression": false
+      },
+      {
+        "celex": "32024R1689R(04)",
+        "date": "2026-05-04",
+        "oj": "OJ L, 2026/90343",
+        "languages": [
+          "NLD",
+          "SPA"
+        ],
+        "english_expression": false
+      }
+    ],
+    "proposals_to_amend_not_adopted_as_linked": [
+      {
+        "celex": "52025PC0836",
+        "note": "Commission proposal for the Digital Omnibus on AI; adopted act is 32026R1744."
+      },
+      {
+        "celex": "52025PC1023",
+        "note": "Proposal linked in CELLAR as proposing to amend; concerns medical devices Regulations (EU) 2017/745 and (EU) 2017/746. Not an amending act."
+      },
+      {
+        "celex": "52026PC1184",
+        "note": "Proposal on product compliance, accreditation and market surveillance listing 32024R1689 among acts to be amended. Not an amending act."
+      }
+    ],
+    "implementing_acts_based_on_ai_act": [
+      {
+        "celex": "32025R0454",
+        "document_date": "2025-03-07",
+        "entry_into_force": "2025-03-30",
+        "title": "Commission Implementing Regulation (EU) 2025/454 as regards the establishment of a scientific panel of independent experts in the field of artificial intelligence"
+      },
+      {
+        "celex": "32026R1755",
+        "document_date": "2026-07-20",
+        "entry_into_force": "2026-08-10",
+        "title": "Commission Implementing Regulation (EU) 2026/1755 on detailed arrangements for the conduct of certain proceedings by the Commission pursuant to Regulation (EU) 2024/1689"
+      },
+      {
+        "celex": "32026R2487",
+        "document_date": "2026-11-10",
+        "entry_into_force": "2026-12-01",
+        "title": "Commission Implementing Regulation (EU) 2026/2487 as regards AI regulatory sandboxes"
+      }
+    ],
+    "structure": {
+      "articles_in_consolidation": 119,
+      "inserted_articles": [
+        "4a",
+        "60a",
+        "75a",
+        "75b",
+        "75c",
+        "75d"
+      ],
+      "annexes": 14,
+      "chapters": {
+        "I": "Arts. 1-4a",
+        "II": "Art. 5",
+        "III.1": "Arts. 6-7",
+        "III.2": "Arts. 8-15",
+        "III.3": "Arts. 16-27",
+        "III.4": "Arts. 28-39",
+        "III.5": "Arts. 40-49",
+        "IV": "Art. 50",
+        "V": "Arts. 51-56",
+        "VI": "Arts. 57-63",
+        "VII": "Arts. 64-70",
+        "VIII": "Art. 71",
+        "IX": "Arts. 72-94",
+        "X": "Arts. 95-96",
+        "XI": "Arts. 97-98",
+        "XII": "Arts. 99-101",
+        "XIII": "Arts. 102-113"
+      }
+    },
+    "urls_checked_http_200": [
+      "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02024R1689-20260727",
+      "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727",
+      "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024R1689",
+      "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026R1744",
+      "https://eur-lex.europa.eu/eli/reg/2024/1689/oj",
+      "https://eur-lex.europa.eu/legal-content/EN/ALL/?uri=CELEX:32024R1689"
+    ]
+  },
+  "timeline": [
+    {
+      "date": "2024-08-01",
+      "source": "Art. 113, first paragraph; CELLAR resource_legal_date_entry-into-force",
+      "event": "Entry into force",
+      "scope": "This Regulation shall enter into force on the twentieth day following that of its publication in the Official Journal of the European Union.",
+      "origin": "32024R1689"
+    },
+    {
+      "date": "2025-02-02",
+      "source": "Art. 113, third paragraph, point (a)",
+      "event": "Application",
+      "scope": "Chapters I and II (Arts. 1-4a and Art. 5), with the exception of Article 5(1), first subparagraph, points (ba) and (bb), and Article 5(1a) and (1b).",
+      "origin": "32026R1744 (replaced)"
+    },
+    {
+      "date": "2025-05-02",
+      "source": "Art. 56(9), first subparagraph",
+      "event": "Deadline",
+      "scope": "Codes of practice shall be ready at the latest by 2 May 2025.",
+      "origin": "32024R1689"
+    },
+    {
+      "date": "2025-08-02",
+      "source": "Art. 111(3)",
+      "event": "Cut-off (transitional)",
+      "scope": "GPAI models placed on the market before 2 August 2025: providers must comply by 2 August 2027.",
+      "origin": "32024R1689"
+    },
+    {
+      "date": "2025-08-02",
+      "source": "Art. 113, third paragraph, point (b)",
+      "event": "Application",
+      "scope": "Chapter III Section 4 (Arts. 28-39), Chapter V (Arts. 51-56), Chapter VII (Arts. 64-70) and Chapter XII (Arts. 99-101) and Article 78, with the exception of Article 101.",
+      "origin": "32024R1689"
+    },
+    {
+      "date": "2025-08-02",
+      "source": "Art. 56(9), second subparagraph",
+      "event": "Fallback trigger",
+      "scope": "If a code of practice cannot be finalised by 2 August 2025, or is deemed inadequate, the Commission may adopt implementing acts with common rules for Arts. 53 and 55.",
+      "origin": "32024R1689"
+    },
+    {
+      "date": "2026-02-02",
+      "source": "Art. 6(5)",
+      "event": "Deadline (guidelines)",
+      "scope": "Commission guidelines on practical implementation of Art. 6, no later than 2 February 2026. Art. 6(5) is excepted from the deferred application in Art. 113, third paragraph, point (c).",
+      "origin": "32024R1689"
+    },
+    {
+      "date": "2026-07-27",
+      "source": "Art. 113, third paragraph, point (d); 32026R1744 Art. 4",
+      "event": "Application",
+      "scope": "Articles 102 to 110 (amendments to other Union acts) apply from 27 July 2026, the entry-into-force date of Regulation (EU) 2026/1744.",
+      "origin": "32026R1744 (inserted)"
+    },
+    {
+      "date": "2026-08-02",
+      "source": "Art. 111(4)",
+      "event": "Cut-off (transitional)",
+      "scope": "Providers of AI systems, including GPAI systems, generating synthetic audio, image, video or text content placed on the market before 2 August 2026 must comply with Article 50(2) by 2 December 2026.",
+      "origin": "32026R1744 (inserted)"
+    },
+    {
+      "date": "2026-08-02",
+      "source": "Art. 113, second paragraph",
+      "event": "General application",
+      "scope": "It shall apply from 2 August 2026 (default date for provisions not otherwise listed, e.g. Chapter III Section 5, Chapter IV, VI, VIII-XI, XIII).",
+      "origin": "32024R1689"
+    },
+    {
+      "date": "2026-12-02",
+      "source": "Art. 111(4)",
+      "event": "Transitional deadline",
+      "scope": "Compliance with Article 50(2) for generative systems placed on the market before 2 August 2026.",
+      "origin": "32026R1744 (inserted)"
+    },
+    {
+      "date": "2026-12-02",
+      "source": "Art. 113, third paragraph, point (a)",
+      "event": "Application",
+      "scope": "Article 5(1), first subparagraph, points (ba) and (bb), and Article 5(1a) and (1b).",
+      "origin": "32026R1744 (replaced)"
+    },
+    {
+      "date": "2027-08-01",
+      "source": "Art. 96(1), point (g) (added by 32026R1744)",
+      "event": "Deadline (guidelines)",
+      "scope": "Guidelines on practical implementation of Article 8(2), Article 9(10) and Article 17(3) shall be published by 1 August 2027.",
+      "origin": "32026R1744"
+    },
+    {
+      "date": "2027-08-02",
+      "source": "Art. 111(1)",
+      "event": "Cut-off (transitional)",
+      "scope": "AI systems that are components of large-scale IT systems (Annex X) placed on the market or put into service before 2 August 2027 must be brought into compliance by 31 December 2030.",
+      "origin": "32024R1689"
+    },
+    {
+      "date": "2027-08-02",
+      "source": "Art. 111(3)",
+      "event": "Transitional deadline",
+      "scope": "Providers of GPAI models placed on the market before 2 August 2025.",
+      "origin": "32024R1689"
+    },
+    {
+      "date": "2027-08-02",
+      "source": "Art. 2(13) (added by 32026R1744)",
+      "event": "Deadline (delegated acts)",
+      "scope": "By 2 August 2027 the Commission shall adopt delegated acts specifying limitations for Annex I Section A high-risk AI systems under Art. 2(13).",
+      "origin": "32026R1744"
+    },
+    {
+      "date": "2027-12-02",
+      "source": "Art. 113, third paragraph, point (c)(i)",
+      "event": "Application (deferred)",
+      "scope": "Chapter III, Sections 1, 2, and 3 (Arts. 6-27), with the exception of Article 6(5), as regards AI systems classified as high-risk pursuant to Article 6(2) and Annex III.",
+      "origin": "32026R1744 (replaced)"
+    },
+    {
+      "date": "2028-08-02",
+      "source": "Art. 113, third paragraph, point (c)(ii)",
+      "event": "Application (deferred)",
+      "scope": "Chapter III, Sections 1, 2, and 3 (Arts. 6-27), with the exception of Article 6(5), as regards AI systems classified as high-risk pursuant to Article 6(1) and Annex I.",
+      "origin": "32026R1744 (replaced)"
+    },
+    {
+      "date": "2030-08-02",
+      "source": "Art. 111(2)",
+      "event": "Transitional deadline",
+      "scope": "Providers and deployers of high-risk AI systems intended to be used by public authorities shall comply by 2 August 2030. Legacy high-risk systems are otherwise covered only if subject to significant design changes after the Chapter III application date.",
+      "origin": "32026R1744 (replaced)"
+    },
+    {
+      "date": "2030-12-31",
+      "source": "Art. 111(1)",
+      "event": "Transitional deadline",
+      "scope": "Annex X large-scale IT system components placed on the market or put into service before 2 August 2027.",
+      "origin": "32024R1689"
+    }
+  ],
+  "article_113": {
+    "id": "art_113",
+    "title": "Article 113",
+    "subtitle": "Entry into force and application",
+    "intro": [
+      "This Regulation shall enter into force on the twentieth day following that of its publication in the Official Journal of the European Union.",
+      "It shall apply from 2 August 2026.",
+      "However:"
+    ],
+    "items": [
+      {
+        "label": "(a)",
+        "origin": "32026R1744 (replaced)",
+        "text": "Chapters I and II shall apply from 2 February 2025, with the exception of Article 5(1), first subparagraph, points (ba) and (bb), and Article 5(1a) and (1b) which shall apply from 2 December 2026;"
+      },
+      {
+        "label": "(b)",
+        "origin": "32024R1689 (original)",
+        "text": "Chapter III Section 4, Chapter V, Chapter VII and Chapter XII and Article 78 shall apply from 2 August 2025, with the exception of Article 101;"
+      },
+      {
+        "label": "(c)",
+        "origin": "32026R1744 (replaced)",
+        "text": "Chapter III, Sections 1, 2, and 3, with the exception of Article 6(5), shall apply from:",
+        "points": [
+          {
+            "label": "(i)",
+            "origin": "32026R1744 (replaced)",
+            "text": "2 December 2027 as regards AI systems classified as high-risk pursuant to Article 6(2) and Annex III; and"
+          },
+          {
+            "label": "(ii)",
+            "origin": "32026R1744 (replaced)",
+            "text": "2 August 2028 as regards AI systems classified as high-risk pursuant to Article 6(1) and Annex I;"
+          }
+        ]
+      },
+      {
+        "label": "(d)",
+        "origin": "32026R1744 (inserted)",
+        "text": "Articles 102 to 110 shall apply from 27 July 2026."
+      }
+    ],
+    "verbatim": "Article 113\nEntry into force and application\nThis Regulation shall enter into force on the twentieth day following that of its publication in the Official Journal of the European Union.\nIt shall apply from 2 August 2026.\nHowever:\n(a)\n  Chapters I and II shall apply from 2 February 2025, with the exception of Article 5(1), first subparagraph, points (ba) and (bb), and Article 5(1a) and (1b) which shall apply from 2 December 2026;\n(b)\n  Chapter III Section 4, Chapter V, Chapter VII and Chapter XII and Article 78 shall apply from 2 August 2025, with the exception of Article 101;\n(c)\n  Chapter III, Sections 1, 2, and 3, with the exception of Article 6(5), shall apply from:\n  (i)\n    2 December 2027 as regards AI systems classified as high-risk pursuant to Article 6(2) and Annex III; and\n  (ii)\n    2 August 2028 as regards AI systems classified as high-risk pursuant to Article 6(1) and Annex I;\n(d)\n  Articles 102 to 110 shall apply from 27 July 2026."
+  },
+  "article_111": {
+    "id": "art_111",
+    "title": "Article 111",
+    "subtitle": "AI systems already placed on the market or put into service and general-purpose AI models already placed on the marked",
+    "intro": [],
+    "items": [
+      {
+        "label": "1.",
+        "origin": "32024R1689 (original)",
+        "text": "Without prejudice to the application of Article 5 as referred to in Article 113(3), point (a), AI systems which are components of the large-scale IT systems established by the legal acts listed in Annex X that have been placed on the market or put into service before 2 August 2027 shall be brought into compliance with this Regulation by 31 December 2030.",
+        "subparagraphs_after_points": [
+          "The requirements laid down in this Regulation shall be taken into account in the evaluation of each large-scale IT system established by the legal acts listed in Annex X to be undertaken as provided for in those legal acts and where those legal acts are replaced or amended."
+        ]
+      },
+      {
+        "label": "2.",
+        "origin": "32026R1744 (replaced)",
+        "text": "Without prejudice to the application of Article 5 as referred to in Article 113, third paragraph, point (a), this Regulation shall apply to operators of high-risk AI systems, other than the systems referred to in paragraph 1 of this Article, that have been placed on the market or put into service before the date of application of Chapter III referred to in Article 113, only if, as from that date, those systems are subject to significant changes in their designs. In any case, the providers and deployers of high-risk AI systems intended to be used by public authorities shall take the necessary steps to comply with the requirements and obligations laid down in this Regulation by 2 August 2030."
+      },
+      {
+        "label": "3.",
+        "origin": "32024R1689 (original)",
+        "text": "Providers of general-purpose AI models that have been placed on the market before 2 August 2025 shall take the necessary steps in order to comply with the obligations laid down in this Regulation by 2 August 2027."
+      },
+      {
+        "label": "4.",
+        "origin": "32026R1744 (inserted)",
+        "text": "Providers of AI systems, including general-purpose AI systems, generating synthetic audio, image, video or text content, that have been placed on the market before 2 August 2026 shall take the necessary steps in order to comply with Article 50(2) by 2 December 2026."
+      }
+    ],
+    "verbatim": "Article 111\nAI systems already placed on the market or put into service and general-purpose AI models already placed on the marked\n1.\n  Without prejudice to the application of Article 5 as referred to in Article 113(3), point (a), AI systems which are components of the large-scale IT systems established by the legal acts listed in Annex X that have been placed on the market or put into service before 2 August 2027 shall be brought into compliance with this Regulation by 31 December 2030.\nThe requirements laid down in this Regulation shall be taken into account in the evaluation of each large-scale IT system established by the legal acts listed in Annex X to be undertaken as provided for in those legal acts and where those legal acts are replaced or amended.\n2.\n  Without prejudice to the application of Article 5 as referred to in Article 113, third paragraph, point (a), this Regulation shall apply to operators of high-risk AI systems, other than the systems referred to in paragraph 1 of this Article, that have been placed on the market or put into service before the date of application of Chapter III referred to in Article 113, only if, as from that date, those systems are subject to significant changes in their designs. In any case, the providers and deployers of high-risk AI systems intended to be used by public authorities shall take the necessary steps to comply with the requirements and obligations laid down in this Regulation by 2 August 2030.\n3.\n  Providers of general-purpose AI models that have been placed on the market before 2 August 2025 shall take the necessary steps in order to comply with the obligations laid down in this Regulation by 2 August 2027.\n4.\n  Providers of AI systems, including general-purpose AI systems, generating synthetic audio, image, video or text content, that have been placed on the market before 2 August 2026 shall take the necessary steps in order to comply with Article 50(2) by 2 December 2026."
+  },
+  "article_3_definitions": {
+    "count": 70,
+    "numbering": "(1) to (68), plus inserted (14a) and (14b)",
+    "intro": [
+      "For the purposes of this Regulation, the following definitions apply:"
+    ],
+    "definitions": [
+      {
+        "number": "1",
+        "label": "(1)",
+        "term": "AI system",
+        "origin": "32024R1689 (original)",
+        "text": "‘AI system’ means a machine-based system that is designed to operate with varying levels of autonomy and that may exhibit adaptiveness after deployment, and that, for explicit or implicit objectives, infers, from the input it receives, how to generate outputs such as predictions, content, recommendations, or decisions that can influence physical or virtual environments;",
+        "subpoints": []
+      },
+      {
+        "number": "2",
+        "label": "(2)",
+        "term": "risk",
+        "origin": "32024R1689 (original)",
+        "text": "‘risk’ means the combination of the probability of an occurrence of harm and the severity of that harm;",
+        "subpoints": []
+      },
+      {
+        "number": "3",
+        "label": "(3)",
+        "term": "provider",
+        "origin": "32024R1689 (original)",
+        "text": "‘provider’ means a natural or legal person, public authority, agency or other body that develops an AI system or a general-purpose AI model or that has an AI system or a general-purpose AI model developed and places it on the market or puts the AI system into service under its own name or trademark, whether for payment or free of charge;",
+        "subpoints": []
+      },
+      {
+        "number": "4",
+        "label": "(4)",
+        "term": "deployer",
+        "origin": "32024R1689 (original)",
+        "text": "‘deployer’ means a natural or legal person, public authority, agency or other body using an AI system under its authority except where the AI system is used in the course of a personal non-professional activity;",
+        "subpoints": []
+      },
+      {
+        "number": "5",
+        "label": "(5)",
+        "term": "authorised representative",
+        "origin": "32024R1689 (original)",
+        "text": "‘authorised representative’ means a natural or legal person located or established in the Union who has received and accepted a written mandate from a provider of an AI system or a general-purpose AI model to, respectively, perform and carry out on its behalf the obligations and procedures established by this Regulation;",
+        "subpoints": []
+      },
+      {
+        "number": "6",
+        "label": "(6)",
+        "term": "importer",
+        "origin": "32024R1689 (original)",
+        "text": "‘importer’ means a natural or legal person located or established in the Union that places on the market an AI system that bears the name or trademark of a natural or legal person established in a third country;",
+        "subpoints": []
+      },
+      {
+        "number": "7",
+        "label": "(7)",
+        "term": "distributor",
+        "origin": "32024R1689 (original)",
+        "text": "‘distributor’ means a natural or legal person in the supply chain, other than the provider or the importer, that makes an AI system available on the Union market;",
+        "subpoints": []
+      },
+      {
+        "number": "8",
+        "label": "(8)",
+        "term": "operator",
+        "origin": "32024R1689 (original)",
+        "text": "‘operator’ means a provider, product manufacturer, deployer, authorised representative, importer or distributor;",
+        "subpoints": []
+      },
+      {
+        "number": "9",
+        "label": "(9)",
+        "term": "placing on the market",
+        "origin": "32024R1689 (original)",
+        "text": "‘placing on the market’ means the first making available of an AI system or a general-purpose AI model on the Union market;",
+        "subpoints": []
+      },
+      {
+        "number": "10",
+        "label": "(10)",
+        "term": "making available on the market",
+        "origin": "32024R1689 (original)",
+        "text": "‘making available on the market’ means the supply of an AI system or a general-purpose AI model for distribution or use on the Union market in the course of a commercial activity, whether in return for payment or free of charge;",
+        "subpoints": []
+      },
+      {
+        "number": "11",
+        "label": "(11)",
+        "term": "putting into service",
+        "origin": "32024R1689 (original)",
+        "text": "‘putting into service’ means the supply of an AI system for first use directly to the deployer or for own use in the Union for its intended purpose;",
+        "subpoints": []
+      },
+      {
+        "number": "12",
+        "label": "(12)",
+        "term": "intended purpose",
+        "origin": "32024R1689 (original)",
+        "text": "‘intended purpose’ means the use for which an AI system is intended by the provider, including the specific context and conditions of use, as specified in the information supplied by the provider in the instructions for use, promotional or sales materials and statements, as well as in the technical documentation;",
+        "subpoints": []
+      },
+      {
+        "number": "13",
+        "label": "(13)",
+        "term": "reasonably foreseeable misuse",
+        "origin": "32024R1689 (original)",
+        "text": "‘reasonably foreseeable misuse’ means the use of an AI system in a way that is not in accordance with its intended purpose, but which may result from reasonably foreseeable human behaviour or interaction with other systems, including other AI systems;",
+        "subpoints": []
+      },
+      {
+        "number": "14",
+        "label": "(14)",
+        "term": "safety component",
+        "origin": "32026R1744 (replaced)",
+        "text": "‘safety component’ means a component of a product or of an AI system which fulfils a safety function for that product or AI system, or the failure or malfunctioning of which endangers the health and safety of persons or property; for the purposes of this definition, a component fulfils a safety function where its intended purpose is to prevent or mitigate risks to health and safety of persons or property;",
+        "subpoints": []
+      },
+      {
+        "number": "14a",
+        "label": "(14a)",
+        "term": "micro, small and medium-sized enterprise",
+        "origin": "32026R1744 (inserted)",
+        "text": "‘micro, small and medium-sized enterprise’ or ‘SME’ means a micro, small or medium-sized enterprise as defined in Article 2 of the Annex to Recommendation 2003/361/EC;",
+        "subpoints": []
+      },
+      {
+        "number": "14b",
+        "label": "(14b)",
+        "term": "small mid-cap enterprise",
+        "origin": "32026R1744 (inserted)",
+        "text": "‘small mid-cap enterprise’ or ‘SMC’ means a small mid-cap enterprise as defined in point (2) of the Annex to Recommendation (EU) 2025/1099;",
+        "subpoints": []
+      },
+      {
+        "number": "15",
+        "label": "(15)",
+        "term": "instructions for use",
+        "origin": "32024R1689 (original)",
+        "text": "‘instructions for use’ means the information provided by the provider to inform the deployer of, in particular, an AI system’s intended purpose and proper use;",
+        "subpoints": []
+      },
+      {
+        "number": "16",
+        "label": "(16)",
+        "term": "recall of an AI system",
+        "origin": "32024R1689 (original)",
+        "text": "‘recall of an AI system’ means any measure aiming to achieve the return to the provider or taking out of service or disabling the use of an AI system made available to deployers;",
+        "subpoints": []
+      },
+      {
+        "number": "17",
+        "label": "(17)",
+        "term": "withdrawal of an AI system",
+        "origin": "32024R1689 (original)",
+        "text": "‘withdrawal of an AI system’ means any measure aiming to prevent an AI system in the supply chain being made available on the market;",
+        "subpoints": []
+      },
+      {
+        "number": "18",
+        "label": "(18)",
+        "term": "performance of an AI system",
+        "origin": "32024R1689 (original)",
+        "text": "‘performance of an AI system’ means the ability of an AI system to achieve its intended purpose;",
+        "subpoints": []
+      },
+      {
+        "number": "19",
+        "label": "(19)",
+        "term": "notifying authority",
+        "origin": "32024R1689 (original)",
+        "text": "‘notifying authority’ means the national authority responsible for setting up and carrying out the necessary procedures for the assessment, designation and notification of conformity assessment bodies and for their monitoring;",
+        "subpoints": []
+      },
+      {
+        "number": "20",
+        "label": "(20)",
+        "term": "conformity assessment",
+        "origin": "32024R1689 (original)",
+        "text": "‘conformity assessment’ means the process of demonstrating whether the requirements set out in Chapter III, Section 2 relating to a high-risk AI system have been fulfilled;",
+        "subpoints": []
+      },
+      {
+        "number": "21",
+        "label": "(21)",
+        "term": "conformity assessment body",
+        "origin": "32024R1689 (original)",
+        "text": "‘conformity assessment body’ means a body that performs third-party conformity assessment activities, including testing, certification and inspection;",
+        "subpoints": []
+      },
+      {
+        "number": "22",
+        "label": "(22)",
+        "term": "notified body",
+        "origin": "32024R1689 (original)",
+        "text": "‘notified body’ means a conformity assessment body notified in accordance with this Regulation and other relevant Union harmonisation legislation;",
+        "subpoints": []
+      },
+      {
+        "number": "23",
+        "label": "(23)",
+        "term": "substantial modification",
+        "origin": "32024R1689 (original)",
+        "text": "‘substantial modification’ means a change to an AI system after its placing on the market or putting into service which is not foreseen or planned in the initial conformity assessment carried out by the provider and as a result of which the compliance of the AI system with the requirements set out in Chapter III, Section 2 is affected or results in a modification to the intended purpose for which the AI system has been assessed;",
+        "subpoints": []
+      },
+      {
+        "number": "24",
+        "label": "(24)",
+        "term": "CE marking",
+        "origin": "32024R1689 (original)",
+        "text": "‘CE marking’ means a marking by which a provider indicates that an AI system is in conformity with the requirements set out in Chapter III, Section 2 and other applicable Union harmonisation legislation providing for its affixing;",
+        "subpoints": []
+      },
+      {
+        "number": "25",
+        "label": "(25)",
+        "term": "post-market monitoring system",
+        "origin": "32024R1689 (original)",
+        "text": "‘post-market monitoring system’ means all activities carried out by providers of AI systems to collect and review experience gained from the use of AI systems they place on the market or put into service for the purpose of identifying any need to immediately apply any necessary corrective or preventive actions;",
+        "subpoints": []
+      },
+      {
+        "number": "26",
+        "label": "(26)",
+        "term": "market surveillance authority",
+        "origin": "32024R1689 (original)",
+        "text": "‘market surveillance authority’ means the national authority carrying out the activities and taking the measures pursuant to Regulation (EU) 2019/1020;",
+        "subpoints": []
+      },
+      {
+        "number": "27",
+        "label": "(27)",
+        "term": "harmonised standard",
+        "origin": "32024R1689 (original)",
+        "text": "‘harmonised standard’ means a harmonised standard as defined in Article 2(1), point (c), of Regulation (EU) No 1025/2012;",
+        "subpoints": []
+      },
+      {
+        "number": "28",
+        "label": "(28)",
+        "term": "common specification",
+        "origin": "32024R1689 (original)",
+        "text": "‘common specification’ means a set of technical specifications as defined in Article 2, point (4) of Regulation (EU) No 1025/2012, providing means to comply with certain requirements established under this Regulation;",
+        "subpoints": []
+      },
+      {
+        "number": "29",
+        "label": "(29)",
+        "term": "training data",
+        "origin": "32024R1689 (original)",
+        "text": "‘training data’ means data used for training an AI system through fitting its learnable parameters;",
+        "subpoints": []
+      },
+      {
+        "number": "30",
+        "label": "(30)",
+        "term": "validation data",
+        "origin": "32024R1689 (original)",
+        "text": "‘validation data’ means data used for providing an evaluation of the trained AI system and for tuning its non-learnable parameters and its learning process in order, inter alia, to prevent underfitting or overfitting;",
+        "subpoints": []
+      },
+      {
+        "number": "31",
+        "label": "(31)",
+        "term": "validation data set",
+        "origin": "32024R1689 (original)",
+        "text": "‘validation data set’ means a separate data set or part of the training data set, either as a fixed or variable split;",
+        "subpoints": []
+      },
+      {
+        "number": "32",
+        "label": "(32)",
+        "term": "testing data",
+        "origin": "32024R1689 (original)",
+        "text": "‘testing data’ means data used for providing an independent evaluation of the AI system in order to confirm the expected performance of that system before its placing on the market or putting into service;",
+        "subpoints": []
+      },
+      {
+        "number": "33",
+        "label": "(33)",
+        "term": "input data",
+        "origin": "32024R1689 (original)",
+        "text": "‘input data’ means data provided to or directly acquired by an AI system on the basis of which the system produces an output;",
+        "subpoints": []
+      },
+      {
+        "number": "34",
+        "label": "(34)",
+        "term": "biometric data",
+        "origin": "32024R1689 (original)",
+        "text": "‘biometric data’ means personal data resulting from specific technical processing relating to the physical, physiological or behavioural characteristics of a natural person, such as facial images or dactyloscopic data;",
+        "subpoints": []
+      },
+      {
+        "number": "35",
+        "label": "(35)",
+        "term": "biometric identification",
+        "origin": "32024R1689 (original)",
+        "text": "‘biometric identification’ means the automated recognition of physical, physiological, behavioural, or psychological human features for the purpose of establishing the identity of a natural person by comparing biometric data of that individual to biometric data of individuals stored in a database;",
+        "subpoints": []
+      },
+      {
+        "number": "36",
+        "label": "(36)",
+        "term": "biometric verification",
+        "origin": "32024R1689 (original)",
+        "text": "‘biometric verification’ means the automated, one-to-one verification, including authentication, of the identity of natural persons by comparing their biometric data to previously provided biometric data;",
+        "subpoints": []
+      },
+      {
+        "number": "37",
+        "label": "(37)",
+        "term": "special categories of personal data",
+        "origin": "32024R1689 (original)",
+        "text": "‘special categories of personal data’ means the categories of personal data referred to in Article 9(1) of Regulation (EU) 2016/679, Article 10 of Directive (EU) 2016/680 and Article 10(1) of Regulation (EU) 2018/1725;",
+        "subpoints": []
+      },
+      {
+        "number": "38",
+        "label": "(38)",
+        "term": "sensitive operational data",
+        "origin": "32024R1689 (original)",
+        "text": "‘sensitive operational data’ means operational data related to activities of prevention, detection, investigation or prosecution of criminal offences, the disclosure of which could jeopardise the integrity of criminal proceedings;",
+        "subpoints": []
+      },
+      {
+        "number": "39",
+        "label": "(39)",
+        "term": "emotion recognition system",
+        "origin": "32024R1689 (original)",
+        "text": "‘emotion recognition system’ means an AI system for the purpose of identifying or inferring emotions or intentions of natural persons on the basis of their biometric data;",
+        "subpoints": []
+      },
+      {
+        "number": "40",
+        "label": "(40)",
+        "term": "biometric categorisation system",
+        "origin": "32024R1689 (original)",
+        "text": "‘biometric categorisation system’ means an AI system for the purpose of assigning natural persons to specific categories on the basis of their biometric data, unless it is ancillary to another commercial service and strictly necessary for objective technical reasons;",
+        "subpoints": []
+      },
+      {
+        "number": "41",
+        "label": "(41)",
+        "term": "remote biometric identification system",
+        "origin": "32024R1689 (original)",
+        "text": "‘remote biometric identification system’ means an AI system for the purpose of identifying natural persons, without their active involvement, typically at a distance through the comparison of a person’s biometric data with the biometric data contained in a reference database;",
+        "subpoints": []
+      },
+      {
+        "number": "42",
+        "label": "(42)",
+        "term": "real-time remote biometric identification system",
+        "origin": "32024R1689 (original)",
+        "text": "‘real-time remote biometric identification system’ means a remote biometric identification system, whereby the capturing of biometric data, the comparison and the identification all occur without a significant delay, comprising not only instant identification, but also limited short delays in order to avoid circumvention;",
+        "subpoints": []
+      },
+      {
+        "number": "43",
+        "label": "(43)",
+        "term": "post-remote biometric identification system",
+        "origin": "32024R1689 (original)",
+        "text": "‘post-remote biometric identification system’ means a remote biometric identification system other than a real-time remote biometric identification system;",
+        "subpoints": []
+      },
+      {
+        "number": "44",
+        "label": "(44)",
+        "term": "publicly accessible space",
+        "origin": "32024R1689 (original)",
+        "text": "‘publicly accessible space’ means any publicly or privately owned physical place accessible to an undetermined number of natural persons, regardless of whether certain conditions for access may apply, and regardless of the potential capacity restrictions;",
+        "subpoints": []
+      },
+      {
+        "number": "45",
+        "label": "(45)",
+        "term": "law enforcement authority",
+        "origin": "32024R1689 (original)",
+        "text": "‘law enforcement authority’ means: (a) any public authority competent for the prevention, investigation, detection or prosecution of criminal offences or the execution of criminal penalties, including the safeguarding against and the prevention of threats to public security; or (b) any other body or entity entrusted by Member State law to exercise public authority and public powers for the purposes of the prevention, investigation, detection or prosecution of criminal offences or the execution of criminal penalties, including the safeguarding against and the prevention of threats to public security;",
+        "subpoints": [
+          {
+            "label": "(a)",
+            "text": "any public authority competent for the prevention, investigation, detection or prosecution of criminal offences or the execution of criminal penalties, including the safeguarding against and the prevention of threats to public security; or"
+          },
+          {
+            "label": "(b)",
+            "text": "any other body or entity entrusted by Member State law to exercise public authority and public powers for the purposes of the prevention, investigation, detection or prosecution of criminal offences or the execution of criminal penalties, including the safeguarding against and the prevention of threats to public security;"
+          }
+        ]
+      },
+      {
+        "number": "46",
+        "label": "(46)",
+        "term": "law enforcement",
+        "origin": "32024R1689 (original)",
+        "text": "‘law enforcement’ means activities carried out by law enforcement authorities or on their behalf for the prevention, investigation, detection or prosecution of criminal offences or the execution of criminal penalties, including safeguarding against and preventing threats to public security;",
+        "subpoints": []
+      },
+      {
+        "number": "47",
+        "label": "(47)",
+        "term": "AI Office",
+        "origin": "32024R1689 (original)",
+        "text": "‘AI Office’ means the Commission’s function of contributing to the implementation, monitoring and supervision of AI systems and general-purpose AI models, and AI governance, provided for in Commission Decision of 24 January 2024; references in this Regulation to the AI Office shall be construed as references to the Commission;",
+        "subpoints": []
+      },
+      {
+        "number": "48",
+        "label": "(48)",
+        "term": "national competent authority",
+        "origin": "32024R1689 (original)",
+        "text": "‘national competent authority’ means a notifying authority or a market surveillance authority; as regards AI systems put into service or used by Union institutions, agencies, offices and bodies, references to national competent authorities or market surveillance authorities in this Regulation shall be construed as references to the European Data Protection Supervisor;",
+        "subpoints": []
+      },
+      {
+        "number": "49",
+        "label": "(49)",
+        "term": "serious incident",
+        "origin": "32024R1689 (original)",
+        "text": "‘serious incident’ means an incident or malfunctioning of an AI system that directly or indirectly leads to any of the following: (a) the death of a person, or serious harm to a person’s health; (b) a serious and irreversible disruption of the management or operation of critical infrastructure; (c) the infringement of obligations under Union law intended to protect fundamental rights; (d) serious harm to property or the environment;",
+        "subpoints": [
+          {
+            "label": "(a)",
+            "text": "the death of a person, or serious harm to a person’s health;"
+          },
+          {
+            "label": "(b)",
+            "text": "a serious and irreversible disruption of the management or operation of critical infrastructure;"
+          },
+          {
+            "label": "(c)",
+            "text": "the infringement of obligations under Union law intended to protect fundamental rights;"
+          },
+          {
+            "label": "(d)",
+            "text": "serious harm to property or the environment;"
+          }
+        ]
+      },
+      {
+        "number": "50",
+        "label": "(50)",
+        "term": "personal data",
+        "origin": "32024R1689 (original)",
+        "text": "‘personal data’ means personal data as defined in Article 4, point (1), of Regulation (EU) 2016/679;",
+        "subpoints": []
+      },
+      {
+        "number": "51",
+        "label": "(51)",
+        "term": "non-personal data",
+        "origin": "32024R1689 (original)",
+        "text": "‘non-personal data’ means data other than personal data as defined in Article 4, point (1), of Regulation (EU) 2016/679;",
+        "subpoints": []
+      },
+      {
+        "number": "52",
+        "label": "(52)",
+        "term": "profiling",
+        "origin": "32024R1689 (original)",
+        "text": "‘profiling’ means profiling as defined in Article 4, point (4), of Regulation (EU) 2016/679;",
+        "subpoints": []
+      },
+      {
+        "number": "53",
+        "label": "(53)",
+        "term": "real-world testing plan",
+        "origin": "32024R1689 (original)",
+        "text": "‘real-world testing plan’ means a document that describes the objectives, methodology, geographical, population and temporal scope, monitoring, organisation and conduct of testing in real-world conditions;",
+        "subpoints": []
+      },
+      {
+        "number": "54",
+        "label": "(54)",
+        "term": "sandbox plan",
+        "origin": "32024R1689 (original)",
+        "text": "‘sandbox plan’ means a document agreed between the participating provider and the competent authority describing the objectives, conditions, timeframe, methodology and requirements for the activities carried out within the sandbox;",
+        "subpoints": []
+      },
+      {
+        "number": "55",
+        "label": "(55)",
+        "term": "AI regulatory sandbox",
+        "origin": "32024R1689 (original)",
+        "text": "‘AI regulatory sandbox’ means a controlled framework set up by a competent authority which offers providers or prospective providers of AI systems the possibility to develop, train, validate and test, where appropriate in real-world conditions, an innovative AI system, pursuant to a sandbox plan for a limited time under regulatory supervision;",
+        "subpoints": []
+      },
+      {
+        "number": "56",
+        "label": "(56)",
+        "term": "AI literacy",
+        "origin": "32024R1689 (original)",
+        "text": "‘AI literacy’ means skills, knowledge and understanding that allow providers, deployers and affected persons, taking into account their respective rights and obligations in the context of this Regulation, to make an informed deployment of AI systems, as well as to gain awareness about the opportunities and risks of AI and possible harm it can cause;",
+        "subpoints": []
+      },
+      {
+        "number": "57",
+        "label": "(57)",
+        "term": "testing in real-world conditions",
+        "origin": "32024R1689 (original)",
+        "text": "‘testing in real-world conditions’ means the temporary testing of an AI system for its intended purpose in real-world conditions outside a laboratory or otherwise simulated environment, with a view to gathering reliable and robust data and to assessing and verifying the conformity of the AI system with the requirements of this Regulation and it does not qualify as placing the AI system on the market or putting it into service within the meaning of this Regulation, provided that all the conditions laid down in Article 57 or 60 are fulfilled;",
+        "subpoints": []
+      },
+      {
+        "number": "58",
+        "label": "(58)",
+        "term": "subject",
+        "origin": "32024R1689 (original)",
+        "text": "‘subject’, for the purpose of real-world testing, means a natural person who participates in testing in real-world conditions;",
+        "subpoints": []
+      },
+      {
+        "number": "59",
+        "label": "(59)",
+        "term": "informed consent",
+        "origin": "32024R1689 (original)",
+        "text": "‘informed consent’ means a subject’s freely given, specific, unambiguous and voluntary expression of his or her willingness to participate in a particular testing in real-world conditions, after having been informed of all aspects of the testing that are relevant to the subject’s decision to participate;",
+        "subpoints": []
+      },
+      {
+        "number": "60",
+        "label": "(60)",
+        "term": "deep fake",
+        "origin": "32024R1689 (original)",
+        "text": "‘deep fake’ means AI-generated or manipulated image, audio or video content that resembles existing persons, objects, places, entities or events and would falsely appear to a person to be authentic or truthful;",
+        "subpoints": []
+      },
+      {
+        "number": "61",
+        "label": "(61)",
+        "term": "widespread infringement",
+        "origin": "32024R1689 (original)",
+        "text": "‘widespread infringement’ means any act or omission contrary to Union law protecting the interest of individuals, which: (a) has harmed or is likely to harm the collective interests of individuals residing in at least two Member States other than the Member State in which: (i) the act or omission originated or took place; (ii) the provider concerned, or, where applicable, its authorised representative is located or established; or (iii) the deployer is established, when the infringement is committed by the deployer; (b) has caused, causes or is likely to cause harm to the collective interests of individuals and has common features, including the same unlawful practice or the same interest being infringed, and is occurring concurrently, committed by the same operator, in at least three Member States;",
+        "subpoints": [
+          {
+            "label": "(a)",
+            "text": "has harmed or is likely to harm the collective interests of individuals residing in at least two Member States other than the Member State in which: (i) the act or omission originated or took place; (ii) the provider concerned, or, where applicable, its authorised representative is located or established; or (iii) the deployer is established, when the infringement is committed by the deployer;"
+          },
+          {
+            "label": "(b)",
+            "text": "has caused, causes or is likely to cause harm to the collective interests of individuals and has common features, including the same unlawful practice or the same interest being infringed, and is occurring concurrently, committed by the same operator, in at least three Member States;"
+          }
+        ]
+      },
+      {
+        "number": "62",
+        "label": "(62)",
+        "term": "critical infrastructure",
+        "origin": "32024R1689 (original)",
+        "text": "‘critical infrastructure’ means critical infrastructure as defined in Article 2, point (4), of Directive (EU) 2022/2557;",
+        "subpoints": []
+      },
+      {
+        "number": "63",
+        "label": "(63)",
+        "term": "general-purpose AI model",
+        "origin": "32024R1689 (original)",
+        "text": "‘general-purpose AI model’ means an AI model, including where such an AI model is trained with a large amount of data using self-supervision at scale, that displays significant generality and is capable of competently performing a wide range of distinct tasks regardless of the way the model is placed on the market and that can be integrated into a variety of downstream systems or applications, except AI models that are used for research, development or prototyping activities before they are placed on the market;",
+        "subpoints": []
+      },
+      {
+        "number": "64",
+        "label": "(64)",
+        "term": "high-impact capabilities",
+        "origin": "32024R1689 (original)",
+        "text": "‘high-impact capabilities’ means capabilities that match or exceed the capabilities recorded in the most advanced general-purpose AI models;",
+        "subpoints": []
+      },
+      {
+        "number": "65",
+        "label": "(65)",
+        "term": "systemic risk",
+        "origin": "32024R1689 (original)",
+        "text": "‘systemic risk’ means a risk that is specific to the high-impact capabilities of general-purpose AI models, having a significant impact on the Union market due to their reach, or due to actual or reasonably foreseeable negative effects on public health, safety, public security, fundamental rights, or the society as a whole, that can be propagated at scale across the value chain;",
+        "subpoints": []
+      },
+      {
+        "number": "66",
+        "label": "(66)",
+        "term": "general-purpose AI system",
+        "origin": "32024R1689 (original)",
+        "text": "‘general-purpose AI system’ means an AI system which is based on a general-purpose AI model and which has the capability to serve a variety of purposes, both for direct use as well as for integration in other AI systems;",
+        "subpoints": []
+      },
+      {
+        "number": "67",
+        "label": "(67)",
+        "term": "floating-point operation",
+        "origin": "32024R1689 (original)",
+        "text": "‘floating-point operation’ means any mathematical operation or assignment involving floating-point numbers, which are a subset of the real numbers typically represented on computers by an integer of fixed precision scaled by an integer exponent of a fixed base;",
+        "subpoints": []
+      },
+      {
+        "number": "68",
+        "label": "(68)",
+        "term": "downstream provider",
+        "origin": "32024R1689 (original)",
+        "text": "‘downstream provider’ means a provider of an AI system, including a general-purpose AI system, which integrates an AI model, regardless of whether the AI model is provided by themselves and vertically integrated or provided by another entity based on contractual relations.",
+        "subpoints": []
+      }
+    ]
+  },
+  "article_5": {
+    "paragraph_labels": [
+      "1.",
+      "1a.",
+      "1b.",
+      "2.",
+      "3.",
+      "4.",
+      "5.",
+      "6.",
+      "7.",
+      "8."
+    ],
+    "prohibition_points": [
+      "(a)",
+      "(b)",
+      "(ba)",
+      "(bb)",
+      "(c)",
+      "(d)",
+      "(e)",
+      "(f)",
+      "(g)",
+      "(h)"
+    ],
+    "content": {
+      "id": "art_5",
+      "title": "Article 5",
+      "subtitle": "Prohibited AI practices",
+      "intro": [],
+      "items": [
+        {
+          "label": "1.",
+          "origin": "32024R1689 (original)",
+          "text": "The following AI practices shall be prohibited:",
+          "points": [
+            {
+              "label": "(a)",
+              "origin": "32024R1689 (original)",
+              "text": "the placing on the market, the putting into service or the use of an AI system that deploys subliminal techniques beyond a person’s consciousness or purposefully manipulative or deceptive techniques, with the objective, or the effect of materially distorting the behaviour of a person or a group of persons by appreciably impairing their ability to make an informed decision, thereby causing them to take a decision that they would not have otherwise taken in a manner that causes or is reasonably likely to cause that person, another person or group of persons significant harm;",
+              "summary": "Subliminal techniques beyond a person's consciousness, or purposefully manipulative or deceptive techniques, that materially distort behaviour by appreciably impairing informed decision-making, causing a decision not otherwise taken, and causing or reasonably likely to cause significant harm."
+            },
+            {
+              "label": "(b)",
+              "origin": "32024R1689 (original)",
+              "text": "the placing on the market, the putting into service or the use of an AI system that exploits any of the vulnerabilities of a natural person or a specific group of persons due to their age, disability or a specific social or economic situation, with the objective, or the effect, of materially distorting the behaviour of that person or a person belonging to that group in a manner that causes or is reasonably likely to cause that person or another person significant harm;",
+              "summary": "Exploitation of vulnerabilities due to age, disability or a specific social or economic situation, materially distorting behaviour in a manner causing or reasonably likely to cause significant harm."
+            },
+            {
+              "label": "(ba)",
+              "origin": "32026R1744 (inserted)",
+              "text": "the placing on the market, the putting into service or the use of an AI system that generates or manipulates realistic images, videos, audio or similar material of an identifiable natural person’s intimate parts, or of an identifiable natural person engaged in sexually explicit activities, without that person’s freely-given, specific, informed, unambiguous and explicit consent for that generation or manipulation;",
+              "summary": "INSERTED by 32026R1744. Generating or manipulating realistic intimate/sexually explicit material of an identifiable natural person without that person's freely-given, specific, informed, unambiguous and explicit consent. Applies from 2 December 2026 (Art. 113, third paragraph, point (a)); scope limited by Art. 5(1a) and (1b)."
+            },
+            {
+              "label": "(bb)",
+              "origin": "32026R1744 (inserted)",
+              "text": "the placing on the market, the putting into service or the use of an AI system that generates or manipulates material or performance within the meaning of Article 2, points (c) and (e), of Directive 2011/93/EU, except where a ‘without right’ defence applies under national law;",
+              "summary": "INSERTED by 32026R1744. Generating or manipulating child sexual abuse material or performance within the meaning of Art. 2, points (c) and (e), of Directive 2011/93/EU, except where a 'without right' defence applies under national law. Applies from 2 December 2026; scope limited by Art. 5(1a)."
+            },
+            {
+              "label": "(c)",
+              "origin": "32024R1689 (original)",
+              "text": "the placing on the market, the putting into service or the use of AI systems for the evaluation or classification of natural persons or groups of persons over a certain period of time based on their social behaviour or known, inferred or predicted personal or personality characteristics, with the social score leading to either or both of the following:",
+              "points": [
+                {
+                  "label": "(i)",
+                  "origin": "32024R1689 (original)",
+                  "text": "detrimental or unfavourable treatment of certain natural persons or groups of persons in social contexts that are unrelated to the contexts in which the data was originally generated or collected;"
+                },
+                {
+                  "label": "(ii)",
+                  "origin": "32024R1689 (original)",
+                  "text": "detrimental or unfavourable treatment of certain natural persons or groups of persons that is unjustified or disproportionate to their social behaviour or its gravity;"
+                }
+              ],
+              "summary": "Social scoring: evaluation or classification of persons over time based on social behaviour or personal characteristics, where the social score leads to detrimental treatment in unrelated contexts or unjustified/disproportionate treatment."
+            },
+            {
+              "label": "(d)",
+              "origin": "32024R1689 (original)",
+              "text": "the placing on the market, the putting into service for this specific purpose, or the use of an AI system for making risk assessments of natural persons in order to assess or predict the risk of a natural person committing a criminal offence, based solely on the profiling of a natural person or on assessing their personality traits and characteristics; this prohibition shall not apply to AI systems used to support the human assessment of the involvement of a person in a criminal activity, which is already based on objective and verifiable facts directly linked to a criminal activity;",
+              "summary": "Predictive criminal-offence risk assessment based solely on profiling or personality traits; carve-out for AI supporting human assessment already based on objective, verifiable facts directly linked to a criminal activity."
+            },
+            {
+              "label": "(e)",
+              "origin": "32024R1689 (original)",
+              "text": "the placing on the market, the putting into service for this specific purpose, or the use of AI systems that create or expand facial recognition databases through the untargeted scraping of facial images from the internet or CCTV footage;",
+              "summary": "Creating or expanding facial recognition databases through untargeted scraping of facial images from the internet or CCTV footage."
+            },
+            {
+              "label": "(f)",
+              "origin": "32024R1689 (original)",
+              "text": "the placing on the market, the putting into service for this specific purpose, or the use of AI systems to infer emotions of a natural person in the areas of workplace and education institutions, except where the use of the AI system is intended to be put in place or into the market for medical or safety reasons;",
+              "summary": "Inferring emotions of a natural person in workplaces and education institutions, except where intended for medical or safety reasons."
+            },
+            {
+              "label": "(g)",
+              "origin": "32024R1689 (original)",
+              "text": "the placing on the market, the putting into service for this specific purpose, or the use of biometric categorisation systems that categorise individually natural persons based on their biometric data to deduce or infer their race, political opinions, trade union membership, religious or philosophical beliefs, sex life or sexual orientation; this prohibition does not cover any labelling or filtering of lawfully acquired biometric datasets, such as images, based on biometric data or categorizing of biometric data in the area of law enforcement;",
+              "summary": "Biometric categorisation deducing or inferring race, political opinions, trade union membership, religious or philosophical beliefs, sex life or sexual orientation; does not cover labelling/filtering of lawfully acquired biometric datasets or categorisation in law enforcement."
+            },
+            {
+              "label": "(h)",
+              "origin": "32024R1689 (original)",
+              "text": "the use of ‘real-time’ remote biometric identification systems in publicly accessible spaces for the purposes of law enforcement, unless and in so far as such use is strictly necessary for one of the following objectives:",
+              "points": [
+                {
+                  "label": "(i)",
+                  "origin": "32024R1689 (original)",
+                  "text": "the targeted search for specific victims of abduction, trafficking in human beings or sexual exploitation of human beings, as well as the search for missing persons;"
+                },
+                {
+                  "label": "(ii)",
+                  "origin": "32024R1689 (original)",
+                  "text": "the prevention of a specific, substantial and imminent threat to the life or physical safety of natural persons or a genuine and present or genuine and foreseeable threat of a terrorist attack;"
+                },
+                {
+                  "label": "(iii)",
+                  "origin": "32024R1689 (original)",
+                  "text": "the localisation or identification of a person suspected of having committed a criminal offence, for the purpose of conducting a criminal investigation or prosecution or executing a criminal penalty for offences referred to in Annex II and punishable in the Member State concerned by a custodial sentence or a detention order for a maximum period of at least four years."
+                }
+              ],
+              "summary": "Real-time remote biometric identification in publicly accessible spaces for law enforcement, unless strictly necessary for one of objectives (i)-(iii); subject to conditions in Art. 5(2)-(7) and national authorisation."
+            }
+          ],
+          "subparagraphs_after_points": [
+            "Point (h) of the first subparagraph is without prejudice to Article 9 of Regulation (EU) 2016/679 for the processing of biometric data for purposes other than law enforcement."
+          ]
+        },
+        {
+          "label": "1a.",
+          "origin": "32026R1744 (inserted)",
+          "text": "For the purposes of paragraph 1, first subparagraph, points (ba) and (bb):",
+          "points": [
+            {
+              "label": "(a)",
+              "origin": "32026R1744 (inserted)",
+              "text": "the placing on the market or putting into service of an AI system that generates or manipulates the material or performance referred to in paragraph 1, first subparagraph, point (ba) or (bb) is only prohibited where:",
+              "points": [
+                {
+                  "label": "(i)",
+                  "origin": "32026R1744 (inserted)",
+                  "text": "that generation or manipulation is the intended purpose of the AI system; or"
+                },
+                {
+                  "label": "(ii)",
+                  "origin": "32026R1744 (inserted)",
+                  "text": "the system’s design, training, architecture, capabilities or user-facing functionalities make that generation or manipulation a reasonably foreseeable and reproducible outcome, without requiring significant technical modification, and the system does not have reasonable and adequate technical safety measures and other safeguards to reliably prevent that generation or manipulation, taking into account reasonably foreseeable misuse, and to correct observed or reported misuse;"
+                }
+              ]
+            },
+            {
+              "label": "(b)",
+              "origin": "32026R1744 (inserted)",
+              "text": "the use of an AI system that generates or manipulates the material or performance referred to in paragraph 1, first subparagraph, points (ba) and (bb) is only prohibited where the deployer uses the system for the purpose of generating or manipulating such material or performance."
+            }
+          ]
+        },
+        {
+          "label": "1b.",
+          "origin": "32026R1744 (inserted)",
+          "text": "For the purposes of paragraph 1, first subparagraph, point (ba), an AI system that manipulates material in a way that does not increase the exposure of any depicted intimate parts or alter the nature of any depicted sexually explicit activities shall not constitute manipulation."
+        },
+        {
+          "label": "2.",
+          "origin": "32024R1689 (original)",
+          "text": "The use of ‘real-time’ remote biometric identification systems in publicly accessible spaces for the purposes of law enforcement for any of the objectives referred to in paragraph 1, first subparagraph, point (h), shall be deployed for the purposes set out in that point only to confirm the identity of the specifically targeted individual, and it shall take into account the following elements:",
+          "points": [
+            {
+              "label": "(a)",
+              "origin": "32024R1689 (original)",
+              "text": "the nature of the situation giving rise to the possible use, in particular the seriousness, probability and scale of the harm that would be caused if the system were not used;"
+            },
+            {
+              "label": "(b)",
+              "origin": "32024R1689 (original)",
+              "text": "the consequences of the use of the system for the rights and freedoms of all persons concerned, in particular the seriousness, probability and scale of those consequences."
+            }
+          ],
+          "subparagraphs_after_points": [
+            "In addition, the use of ‘real-time’ remote biometric identification systems in publicly accessible spaces for the purposes of law enforcement for any of the objectives referred to in paragraph 1, first subparagraph, point (h), of this Article shall comply with necessary and proportionate safeguards and conditions in relation to the use in accordance with the national law authorising the use thereof, in particular as regards the temporal, geographic and personal limitations. The use of the ‘real-time’ remote biometric identification system in publicly accessible spaces shall be authorised only if the law enforcement authority has completed a fundamental rights impact assessment as provided for in Article 27 and has registered the system in the EU database according to Article 49. However, in duly justified cases of urgency, the use of such systems may be commenced without the registration in the EU database, provided that such registration is completed without undue delay."
+          ]
+        },
+        {
+          "label": "3.",
+          "origin": "32024R1689 (original)",
+          "text": "For the purposes of paragraph 1, first subparagraph, point (h) and paragraph 2, each use for the purposes of law enforcement of a ‘real-time’ remote biometric identification system in publicly accessible spaces shall be subject to a prior authorisation granted by a judicial authority or an independent administrative authority whose decision is binding of the Member State in which the use is to take place, issued upon a reasoned request and in accordance with the detailed rules of national law referred to in paragraph 5. However, in a duly justified situation of urgency, the use of such system may be commenced without an authorisation provided that such authorisation is requested without undue delay, at the latest within 24 hours. If such authorisation is rejected, the use shall be stopped with immediate effect and all the data, as well as the results and outputs of that use shall be immediately discarded and deleted.",
+          "subparagraphs_after_points": [
+            "The competent judicial authority or an independent administrative authority whose decision is binding shall grant the authorisation only where it is satisfied, on the basis of objective evidence or clear indications presented to it, that the use of the ‘real-time’ remote biometric identification system concerned is necessary for, and proportionate to, achieving one of the objectives specified in paragraph 1, first subparagraph, point (h), as identified in the request and, in particular, remains limited to what is strictly necessary concerning the period of time as well as the geographic and personal scope. In deciding on the request, that authority shall take into account the elements referred to in paragraph 2. No decision that produces an adverse legal effect on a person may be taken based solely on the output of the ‘real-time’ remote biometric identification system."
+          ]
+        },
+        {
+          "label": "4.",
+          "origin": "32024R1689 (original)",
+          "text": "Without prejudice to paragraph 3, each use of a ‘real-time’ remote biometric identification system in publicly accessible spaces for law enforcement purposes shall be notified to the relevant market surveillance authority and the national data protection authority in accordance with the national rules referred to in paragraph 5. The notification shall, as a minimum, contain the information specified under paragraph 6 and shall not include sensitive operational data."
+        },
+        {
+          "label": "5.",
+          "origin": "32024R1689 (original)",
+          "text": "A Member State may decide to provide for the possibility to fully or partially authorise the use of ‘real-time’ remote biometric identification systems in publicly accessible spaces for the purposes of law enforcement within the limits and under the conditions listed in paragraph 1, first subparagraph, point (h), and paragraphs 2 and 3. Member States concerned shall lay down in their national law the necessary detailed rules for the request, issuance and exercise of, as well as supervision and reporting relating to, the authorisations referred to in paragraph 3. Those rules shall also specify in respect of which of the objectives listed in paragraph 1, first subparagraph, point (h), including which of the criminal offences referred to in point (h)(iii) thereof, the competent authorities may be authorised to use those systems for the purposes of law enforcement. Member States shall notify those rules to the Commission at the latest 30 days following the adoption thereof. Member States may introduce, in accordance with Union law, more restrictive laws on the use of remote biometric identification systems."
+        },
+        {
+          "label": "6.",
+          "origin": "32024R1689 (original)",
+          "text": "National market surveillance authorities and the national data protection authorities of Member States that have been notified of the use of ‘real-time’ remote biometric identification systems in publicly accessible spaces for law enforcement purposes pursuant to paragraph 4 shall submit to the Commission annual reports on such use. For that purpose, the Commission shall provide Member States and national market surveillance and data protection authorities with a template, including information on the number of the decisions taken by competent judicial authorities or an independent administrative authority whose decision is binding upon requests for authorisations in accordance with paragraph 3 and their result."
+        },
+        {
+          "label": "7.",
+          "origin": "32024R1689 (original)",
+          "text": "The Commission shall publish annual reports on the use of real-time remote biometric identification systems in publicly accessible spaces for law enforcement purposes, based on aggregated data in Member States on the basis of the annual reports referred to in paragraph 6. Those annual reports shall not include sensitive operational data of the related law enforcement activities."
+        },
+        {
+          "label": "8.",
+          "origin": "32024R1689 (original)",
+          "text": "This Article shall not affect the prohibitions that apply where an AI practice infringes other Union law."
+        }
+      ],
+      "verbatim": "Article 5\nProhibited AI practices\n1.\n  The following AI practices shall be prohibited:\n  (a)\n    the placing on the market, the putting into service or the use of an AI system that deploys subliminal techniques beyond a person’s consciousness or purposefully manipulative or deceptive techniques, with the objective, or the effect of materially distorting the behaviour of a person or a group of persons by appreciably impairing their ability to make an informed decision, thereby causing them to take a decision that they would not have otherwise taken in a manner that causes or is reasonably likely to cause that person, another person or group of persons significant harm;\n  (b)\n    the placing on the market, the putting into service or the use of an AI system that exploits any of the vulnerabilities of a natural person or a specific group of persons due to their age, disability or a specific social or economic situation, with the objective, or the effect, of materially distorting the behaviour of that person or a person belonging to that group in a manner that causes or is reasonably likely to cause that person or another person significant harm;\n  (ba)\n    the placing on the market, the putting into service or the use of an AI system that generates or manipulates realistic images, videos, audio or similar material of an identifiable natural person’s intimate parts, or of an identifiable natural person engaged in sexually explicit activities, without that person’s freely-given, specific, informed, unambiguous and explicit consent for that generation or manipulation;\n  (bb)\n    the placing on the market, the putting into service or the use of an AI system that generates or manipulates material or performance within the meaning of Article 2, points (c) and (e), of Directive 2011/93/EU, except where a ‘without right’ defence applies under national law;\n  (c)\n    the placing on the market, the putting into service or the use of AI systems for the evaluation or classification of natural persons or groups of persons over a certain period of time based on their social behaviour or known, inferred or predicted personal or personality characteristics, with the social score leading to either or both of the following:\n    (i)\n      detrimental or unfavourable treatment of certain natural persons or groups of persons in social contexts that are unrelated to the contexts in which the data was originally generated or collected;\n    (ii)\n      detrimental or unfavourable treatment of certain natural persons or groups of persons that is unjustified or disproportionate to their social behaviour or its gravity;\n  (d)\n    the placing on the market, the putting into service for this specific purpose, or the use of an AI system for making risk assessments of natural persons in order to assess or predict the risk of a natural person committing a criminal offence, based solely on the profiling of a natural person or on assessing their personality traits and characteristics; this prohibition shall not apply to AI systems used to support the human assessment of the involvement of a person in a criminal activity, which is already based on objective and verifiable facts directly linked to a criminal activity;\n  (e)\n    the placing on the market, the putting into service for this specific purpose, or the use of AI systems that create or expand facial recognition databases through the untargeted scraping of facial images from the internet or CCTV footage;\n  (f)\n    the placing on the market, the putting into service for this specific purpose, or the use of AI systems to infer emotions of a natural person in the areas of workplace and education institutions, except where the use of the AI system is intended to be put in place or into the market for medical or safety reasons;\n  (g)\n    the placing on the market, the putting into service for this specific purpose, or the use of biometric categorisation systems that categorise individually natural persons based on their biometric data to deduce or infer their race, political opinions, trade union membership, religious or philosophical beliefs, sex life or sexual orientation; this prohibition does not cover any labelling or filtering of lawfully acquired biometric datasets, such as images, based on biometric data or categorizing of biometric data in the area of law enforcement;\n  (h)\n    the use of ‘real-time’ remote biometric identification systems in publicly accessible spaces for the purposes of law enforcement, unless and in so far as such use is strictly necessary for one of the following objectives:\n    (i)\n      the targeted search for specific victims of abduction, trafficking in human beings or sexual exploitation of human beings, as well as the search for missing persons;\n    (ii)\n      the prevention of a specific, substantial and imminent threat to the life or physical safety of natural persons or a genuine and present or genuine and foreseeable threat of a terrorist attack;\n    (iii)\n      the localisation or identification of a person suspected of having committed a criminal offence, for the purpose of conducting a criminal investigation or prosecution or executing a criminal penalty for offences referred to in Annex II and punishable in the Member State concerned by a custodial sentence or a detention order for a maximum period of at least four years.\nPoint (h) of the first subparagraph is without prejudice to Article 9 of Regulation (EU) 2016/679 for the processing of biometric data for purposes other than law enforcement.\n1a.\n  For the purposes of paragraph 1, first subparagraph, points (ba) and (bb):\n  (a)\n    the placing on the market or putting into service of an AI system that generates or manipulates the material or performance referred to in paragraph 1, first subparagraph, point (ba) or (bb) is only prohibited where:\n    (i)\n      that generation or manipulation is the intended purpose of the AI system; or\n    (ii)\n      the system’s design, training, architecture, capabilities or user-facing functionalities make that generation or manipulation a reasonably foreseeable and reproducible outcome, without requiring significant technical modification, and the system does not have reasonable and adequate technical safety measures and other safeguards to reliably prevent that generation or manipulation, taking into account reasonably foreseeable misuse, and to correct observed or reported misuse;\n  (b)\n    the use of an AI system that generates or manipulates the material or performance referred to in paragraph 1, first subparagraph, points (ba) and (bb) is only prohibited where the deployer uses the system for the purpose of generating or manipulating such material or performance.\n1b.\n  For the purposes of paragraph 1, first subparagraph, point (ba), an AI system that manipulates material in a way that does not increase the exposure of any depicted intimate parts or alter the nature of any depicted sexually explicit activities shall not constitute manipulation.\n2.\n  The use of ‘real-time’ remote biometric identification systems in publicly accessible spaces for the purposes of law enforcement for any of the objectives referred to in paragraph 1, first subparagraph, point (h), shall be deployed for the purposes set out in that point only to confirm the identity of the specifically targeted individual, and it shall take into account the following elements:\n  (a)\n    the nature of the situation giving rise to the possible use, in particular the seriousness, probability and scale of the harm that would be caused if the system were not used;\n  (b)\n    the consequences of the use of the system for the rights and freedoms of all persons concerned, in particular the seriousness, probability and scale of those consequences.\nIn addition, the use of ‘real-time’ remote biometric identification systems in publicly accessible spaces for the purposes of law enforcement for any of the objectives referred to in paragraph 1, first subparagraph, point (h), of this Article shall comply with necessary and proportionate safeguards and conditions in relation to the use in accordance with the national law authorising the use thereof, in particular as regards the temporal, geographic and personal limitations. The use of the ‘real-time’ remote biometric identification system in publicly accessible spaces shall be authorised only if the law enforcement authority has completed a fundamental rights impact assessment as provided for in Article 27 and has registered the system in the EU database according to Article 49. However, in duly justified cases of urgency, the use of such systems may be commenced without the registration in the EU database, provided that such registration is completed without undue delay.\n3.\n  For the purposes of paragraph 1, first subparagraph, point (h) and paragraph 2, each use for the purposes of law enforcement of a ‘real-time’ remote biometric identification system in publicly accessible spaces shall be subject to a prior authorisation granted by a judicial authority or an independent administrative authority whose decision is binding of the Member State in which the use is to take place, issued upon a reasoned request and in accordance with the detailed rules of national law referred to in paragraph 5. However, in a duly justified situation of urgency, the use of such system may be commenced without an authorisation provided that such authorisation is requested without undue delay, at the latest within 24 hours. If such authorisation is rejected, the use shall be stopped with immediate effect and all the data, as well as the results and outputs of that use shall be immediately discarded and deleted.\nThe competent judicial authority or an independent administrative authority whose decision is binding shall grant the authorisation only where it is satisfied, on the basis of objective evidence or clear indications presented to it, that the use of the ‘real-time’ remote biometric identification system concerned is necessary for, and proportionate to, achieving one of the objectives specified in paragraph 1, first subparagraph, point (h), as identified in the request and, in particular, remains limited to what is strictly necessary concerning the period of time as well as the geographic and personal scope. In deciding on the request, that authority shall take into account the elements referred to in paragraph 2. No decision that produces an adverse legal effect on a person may be taken based solely on the output of the ‘real-time’ remote biometric identification system.\n4.\n  Without prejudice to paragraph 3, each use of a ‘real-time’ remote biometric identification system in publicly accessible spaces for law enforcement purposes shall be notified to the relevant market surveillance authority and the national data protection authority in accordance with the national rules referred to in paragraph 5. The notification shall, as a minimum, contain the information specified under paragraph 6 and shall not include sensitive operational data.\n5.\n  A Member State may decide to provide for the possibility to fully or partially authorise the use of ‘real-time’ remote biometric identification systems in publicly accessible spaces for the purposes of law enforcement within the limits and under the conditions listed in paragraph 1, first subparagraph, point (h), and paragraphs 2 and 3. Member States concerned shall lay down in their national law the necessary detailed rules for the request, issuance and exercise of, as well as supervision and reporting relating to, the authorisations referred to in paragraph 3. Those rules shall also specify in respect of which of the objectives listed in paragraph 1, first subparagraph, point (h), including which of the criminal offences referred to in point (h)(iii) thereof, the competent authorities may be authorised to use those systems for the purposes of law enforcement. Member States shall notify those rules to the Commission at the latest 30 days following the adoption thereof. Member States may introduce, in accordance with Union law, more restrictive laws on the use of remote biometric identification systems.\n6.\n  National market surveillance authorities and the national data protection authorities of Member States that have been notified of the use of ‘real-time’ remote biometric identification systems in publicly accessible spaces for law enforcement purposes pursuant to paragraph 4 shall submit to the Commission annual reports on such use. For that purpose, the Commission shall provide Member States and national market surveillance and data protection authorities with a template, including information on the number of the decisions taken by competent judicial authorities or an independent administrative authority whose decision is binding upon requests for authorisations in accordance with paragraph 3 and their result.\n7.\n  The Commission shall publish annual reports on the use of real-time remote biometric identification systems in publicly accessible spaces for law enforcement purposes, based on aggregated data in Member States on the basis of the annual reports referred to in paragraph 6. Those annual reports shall not include sensitive operational data of the related law enforcement activities.\n8.\n  This Article shall not affect the prohibitions that apply where an AI practice infringes other Union law."
+    }
+  },
+  "article_6": {
+    "id": "art_6",
+    "title": "Article 6",
+    "subtitle": "Classification rules for high-risk AI systems",
+    "intro": [],
+    "items": [
+      {
+        "label": "1.",
+        "origin": "32024R1689 (original)",
+        "text": "Irrespective of whether an AI system is placed on the market or put into service independently of the products referred to in points (a) and (b), that AI system shall be considered to be high-risk where both of the following conditions are fulfilled:",
+        "points": [
+          {
+            "label": "(a)",
+            "origin": "32024R1689 (original)",
+            "text": "the AI system is intended to be used as a safety component of a product, or the AI system is itself a product, covered by the Union harmonisation legislation listed in Annex I;"
+          },
+          {
+            "label": "(b)",
+            "origin": "32024R1689 (original)",
+            "text": "the product whose safety component pursuant to point (a) is the AI system, or the AI system itself as a product, is required to undergo a third-party conformity assessment, with a view to the placing on the market or the putting into service of that product pursuant to the Union harmonisation legislation listed in Annex I."
+          }
+        ]
+      },
+      {
+        "label": "1a.",
+        "origin": "32026R1744 (inserted)",
+        "text": "For the purposes of this Regulation, including paragraph 1 of this Article, AI systems that are solely used for non-safety related aspects of user assistance, performance optimisation, service efficiency, automation or convenience or quality control shall not qualify as safety components."
+      },
+      {
+        "label": "1b.",
+        "origin": "32026R1744 (inserted)",
+        "text": "Notwithstanding paragraph 1a, AI systems the failure or malfunctioning of which would endanger health and safety shall qualify as safety components."
+      },
+      {
+        "label": "1c.",
+        "origin": "32026R1744 (inserted)",
+        "text": "A product that is required to undergo a third-party conformity assessment solely due to risks other than risks to health and safety, in particular risks relating to the distribution of radio spectrum or electromagnetic interference that do not affect health and safety, shall not be considered as fulfilling the condition in paragraph 1, point (b)."
+      },
+      {
+        "label": "2.",
+        "origin": "32024R1689 (original)",
+        "text": "In addition to the high-risk AI systems referred to in paragraph 1, AI systems referred to in Annex III shall be considered to be high-risk."
+      },
+      {
+        "label": "3.",
+        "origin": "32024R1689 (original)",
+        "text": "By derogation from paragraph 2, an AI system referred to in Annex III shall not be considered to be high-risk where it does not pose a significant risk of harm to the health, safety or fundamental rights of natural persons, including by not materially influencing the outcome of decision making.",
+        "points": [
+          {
+            "label": "(a)",
+            "origin": "32024R1689 (original)",
+            "text": "the AI system is intended to perform a narrow procedural task;"
+          },
+          {
+            "label": "(b)",
+            "origin": "32024R1689 (original)",
+            "text": "the AI system is intended to improve the result of a previously completed human activity;"
+          },
+          {
+            "label": "(c)",
+            "origin": "32024R1689 (original)",
+            "text": "the AI system is intended to detect decision-making patterns or deviations from prior decision-making patterns and is not meant to replace or influence the previously completed human assessment, without proper human review; or"
+          },
+          {
+            "label": "(d)",
+            "origin": "32024R1689 (original)",
+            "text": "the AI system is intended to perform a preparatory task to an assessment relevant for the purposes of the use cases listed in Annex III."
+          }
+        ],
+        "subparagraphs_after_points": [
+          "The first subparagraph shall apply where any of the following conditions is fulfilled:",
+          "Notwithstanding the first subparagraph, an AI system referred to in Annex III shall always be considered to be high-risk where the AI system performs profiling of natural persons."
+        ]
+      },
+      {
+        "label": "4.",
+        "origin": "32024R1689 (original)",
+        "text": "A provider who considers that an AI system referred to in Annex III is not high-risk shall document its assessment before that system is placed on the market or put into service. Such provider shall be subject to the registration obligation set out in Article 49(2). Upon request of national competent authorities, the provider shall provide the documentation of the assessment."
+      },
+      {
+        "label": "5.",
+        "origin": "32024R1689 (original)",
+        "text": "The Commission shall, after consulting the European Artificial Intelligence Board (the ‘Board’), and no later than 2 February 2026, provide guidelines specifying the practical implementation of this Article in line with Article 96 together with a comprehensive list of practical examples of use cases of AI systems that are high-risk and not high-risk."
+      },
+      {
+        "label": "6.",
+        "origin": "32024R1689 (original)",
+        "text": "The Commission is empowered to adopt delegated acts in accordance with Article 97 in order to amend paragraph 3, second subparagraph, of this Article by adding new conditions to those laid down therein, or by modifying them, where there is concrete and reliable evidence of the existence of AI systems that fall under the scope of Annex III, but do not pose a significant risk of harm to the health, safety or fundamental rights of natural persons."
+      },
+      {
+        "label": "7.",
+        "origin": "32024R1689 (original)",
+        "text": "The Commission shall adopt delegated acts in accordance with Article 97 in order to amend paragraph 3, second subparagraph, of this Article by deleting any of the conditions laid down therein, where there is concrete and reliable evidence that this is necessary to maintain the level of protection of health, safety and fundamental rights provided for by this Regulation."
+      },
+      {
+        "label": "8.",
+        "origin": "32024R1689 (original)",
+        "text": "Any amendment to the conditions laid down in paragraph 3, second subparagraph, adopted in accordance with paragraphs 6 and 7 of this Article shall not decrease the overall level of protection of health, safety and fundamental rights provided for by this Regulation and shall ensure consistency with the delegated acts adopted pursuant to Article 7(1), and take account of market and technological developments."
+      }
+    ],
+    "verbatim": "Article 6\nClassification rules for high-risk AI systems\n1.\n  Irrespective of whether an AI system is placed on the market or put into service independently of the products referred to in points (a) and (b), that AI system shall be considered to be high-risk where both of the following conditions are fulfilled:\n  (a)\n    the AI system is intended to be used as a safety component of a product, or the AI system is itself a product, covered by the Union harmonisation legislation listed in Annex I;\n  (b)\n    the product whose safety component pursuant to point (a) is the AI system, or the AI system itself as a product, is required to undergo a third-party conformity assessment, with a view to the placing on the market or the putting into service of that product pursuant to the Union harmonisation legislation listed in Annex I.\n1a.\n  For the purposes of this Regulation, including paragraph 1 of this Article, AI systems that are solely used for non-safety related aspects of user assistance, performance optimisation, service efficiency, automation or convenience or quality control shall not qualify as safety components.\n1b.\n  Notwithstanding paragraph 1a, AI systems the failure or malfunctioning of which would endanger health and safety shall qualify as safety components.\n1c.\n  A product that is required to undergo a third-party conformity assessment solely due to risks other than risks to health and safety, in particular risks relating to the distribution of radio spectrum or electromagnetic interference that do not affect health and safety, shall not be considered as fulfilling the condition in paragraph 1, point (b).\n2.\n  In addition to the high-risk AI systems referred to in paragraph 1, AI systems referred to in Annex III shall be considered to be high-risk.\n3.\n  By derogation from paragraph 2, an AI system referred to in Annex III shall not be considered to be high-risk where it does not pose a significant risk of harm to the health, safety or fundamental rights of natural persons, including by not materially influencing the outcome of decision making.\nThe first subparagraph shall apply where any of the following conditions is fulfilled:\n(a)\n  the AI system is intended to perform a narrow procedural task;\n(b)\n  the AI system is intended to improve the result of a previously completed human activity;\n(c)\n  the AI system is intended to detect decision-making patterns or deviations from prior decision-making patterns and is not meant to replace or influence the previously completed human assessment, without proper human review; or\n(d)\n  the AI system is intended to perform a preparatory task to an assessment relevant for the purposes of the use cases listed in Annex III.\nNotwithstanding the first subparagraph, an AI system referred to in Annex III shall always be considered to be high-risk where the AI system performs profiling of natural persons.\n4.\n  A provider who considers that an AI system referred to in Annex III is not high-risk shall document its assessment before that system is placed on the market or put into service. Such provider shall be subject to the registration obligation set out in Article 49(2). Upon request of national competent authorities, the provider shall provide the documentation of the assessment.\n5.\n  The Commission shall, after consulting the European Artificial Intelligence Board (the ‘Board’), and no later than 2 February 2026, provide guidelines specifying the practical implementation of this Article in line with Article 96 together with a comprehensive list of practical examples of use cases of AI systems that are high-risk and not high-risk.\n6.\n  The Commission is empowered to adopt delegated acts in accordance with Article 97 in order to amend paragraph 3, second subparagraph, of this Article by adding new conditions to those laid down therein, or by modifying them, where there is concrete and reliable evidence of the existence of AI systems that fall under the scope of Annex III, but do not pose a significant risk of harm to the health, safety or fundamental rights of natural persons.\n7.\n  The Commission shall adopt delegated acts in accordance with Article 97 in order to amend paragraph 3, second subparagraph, of this Article by deleting any of the conditions laid down therein, where there is concrete and reliable evidence that this is necessary to maintain the level of protection of health, safety and fundamental rights provided for by this Regulation.\n8.\n  Any amendment to the conditions laid down in paragraph 3, second subparagraph, adopted in accordance with paragraphs 6 and 7 of this Article shall not decrease the overall level of protection of health, safety and fundamental rights provided for by this Regulation and shall ensure consistency with the delegated acts adopted pursuant to Article 7(1), and take account of market and technological developments."
+  },
+  "annex_III": {
+    "category_count": 8,
+    "lettered_subitem_count": 24,
+    "content": {
+      "id": "anx_III",
+      "title": "ANNEX III",
+      "subtitle": "High-risk AI systems referred to in Article 6(2)",
+      "intro": [
+        "High-risk AI systems pursuant to Article 6(2) are the AI systems listed in any of the following areas:"
+      ],
+      "items": [
+        {
+          "label": "1.",
+          "origin": "32024R1689 (original)",
+          "text": "Biometrics, in so far as their use is permitted under relevant Union or national law:",
+          "points": [
+            {
+              "label": "(a)",
+              "origin": "32024R1689 (original)",
+              "text": "remote biometric identification systems. This shall not include AI systems intended to be used for biometric verification the sole purpose of which is to confirm that a specific natural person is the person he or she claims to be;"
+            },
+            {
+              "label": "(b)",
+              "origin": "32024R1689 (original)",
+              "text": "AI systems intended to be used for biometric categorisation, according to sensitive or protected attributes or characteristics based on the inference of those attributes or characteristics;"
+            },
+            {
+              "label": "(c)",
+              "origin": "32024R1689 (original)",
+              "text": "AI systems intended to be used for emotion recognition."
+            }
+          ],
+          "summary": "Biometrics (where permitted by law): remote biometric identification (excluding pure verification), biometric categorisation by sensitive/protected attributes, emotion recognition."
+        },
+        {
+          "label": "2.",
+          "origin": "32024R1689 (original)",
+          "text": "Critical infrastructure: AI systems intended to be used as safety components in the management and operation of critical digital infrastructure, road traffic, or in the supply of water, gas, heating or electricity.",
+          "summary": "Critical infrastructure: safety components in management/operation of critical digital infrastructure, road traffic, or water, gas, heating or electricity supply."
+        },
+        {
+          "label": "3.",
+          "origin": "32024R1689 (original)",
+          "text": "Education and vocational training:",
+          "points": [
+            {
+              "label": "(a)",
+              "origin": "32024R1689 (original)",
+              "text": "AI systems intended to be used to determine access or admission or to assign natural persons to educational and vocational training institutions at all levels;"
+            },
+            {
+              "label": "(b)",
+              "origin": "32024R1689 (original)",
+              "text": "AI systems intended to be used to evaluate learning outcomes, including when those outcomes are used to steer the learning process of natural persons in educational and vocational training institutions at all levels;"
+            },
+            {
+              "label": "(c)",
+              "origin": "32024R1689 (original)",
+              "text": "AI systems intended to be used for the purpose of assessing the appropriate level of education that an individual will receive or will be able to access, in the context of or within educational and vocational training institutions at all levels;"
+            },
+            {
+              "label": "(d)",
+              "origin": "32024R1689 (original)",
+              "text": "AI systems intended to be used for monitoring and detecting prohibited behaviour of students during tests in the context of or within educational and vocational training institutions at all levels."
+            }
+          ],
+          "summary": "Education and vocational training: access/admission/assignment, evaluation of learning outcomes, assessing level of education, monitoring prohibited behaviour during tests."
+        },
+        {
+          "label": "4.",
+          "origin": "32024R1689 (original)",
+          "text": "Employment, workers’ management and access to self-employment:",
+          "points": [
+            {
+              "label": "(a)",
+              "origin": "32024R1689 (original)",
+              "text": "AI systems intended to be used for the recruitment or selection of natural persons, in particular to place targeted job advertisements, to analyse and filter job applications, and to evaluate candidates;"
+            },
+            {
+              "label": "(b)",
+              "origin": "32024R1689 (original)",
+              "text": "AI systems intended to be used to make decisions affecting terms of work-related relationships, the promotion or termination of work-related contractual relationships, to allocate tasks based on individual behaviour or personal traits or characteristics or to monitor and evaluate the performance and behaviour of persons in such relationships."
+            }
+          ],
+          "summary": "Employment, workers' management and access to self-employment: recruitment/selection; decisions on terms, promotion, termination, task allocation, performance monitoring."
+        },
+        {
+          "label": "5.",
+          "origin": "32024R1689 (original)",
+          "text": "Access to and enjoyment of essential private services and essential public services and benefits:",
+          "points": [
+            {
+              "label": "(a)",
+              "origin": "32024R1689 (original)",
+              "text": "AI systems intended to be used by public authorities or on behalf of public authorities to evaluate the eligibility of natural persons for essential public assistance benefits and services, including healthcare services, as well as to grant, reduce, revoke, or reclaim such benefits and services;"
+            },
+            {
+              "label": "(b)",
+              "origin": "32024R1689 (original)",
+              "text": "AI systems intended to be used to evaluate the creditworthiness of natural persons or establish their credit score, with the exception of AI systems used for the purpose of detecting financial fraud;"
+            },
+            {
+              "label": "(c)",
+              "origin": "32024R1689 (original)",
+              "text": "AI systems intended to be used for risk assessment and pricing in relation to natural persons in the case of life and health insurance;"
+            },
+            {
+              "label": "(d)",
+              "origin": "32024R1689 (original)",
+              "text": "AI systems intended to evaluate and classify emergency calls by natural persons or to be used to dispatch, or to establish priority in the dispatching of, emergency first response services, including by police, firefighters and medical aid, as well as of emergency healthcare patient triage systems."
+            }
+          ],
+          "summary": "Essential private and public services and benefits: eligibility for public benefits/services, creditworthiness/credit scoring (fraud detection excluded), life and health insurance risk assessment and pricing, emergency call evaluation/dispatch and patient triage."
+        },
+        {
+          "label": "6.",
+          "origin": "32024R1689 (original)",
+          "text": "Law enforcement, in so far as their use is permitted under relevant Union or national law:",
+          "points": [
+            {
+              "label": "(a)",
+              "origin": "32024R1689 (original)",
+              "text": "AI systems intended to be used by or on behalf of law enforcement authorities, or by Union institutions, bodies, offices or agencies in support of law enforcement authorities or on their behalf to assess the risk of a natural person becoming the victim of criminal offences;"
+            },
+            {
+              "label": "(b)",
+              "origin": "32024R1689 (original)",
+              "text": "AI systems intended to be used by or on behalf of law enforcement authorities or by Union institutions, bodies, offices or agencies in support of law enforcement authorities as polygraphs or similar tools;"
+            },
+            {
+              "label": "(c)",
+              "origin": "32024R1689 (original)",
+              "text": "AI systems intended to be used by or on behalf of law enforcement authorities, or by Union institutions, bodies, offices or agencies, in support of law enforcement authorities to evaluate the reliability of evidence in the course of the investigation or prosecution of criminal offences;"
+            },
+            {
+              "label": "(d)",
+              "origin": "32024R1689 (original)",
+              "text": "AI systems intended to be used by law enforcement authorities or on their behalf or by Union institutions, bodies, offices or agencies in support of law enforcement authorities for assessing the risk of a natural person offending or re-offending not solely on the basis of the profiling of natural persons as referred to in Article 3(4) of Directive (EU) 2016/680, or to assess personality traits and characteristics or past criminal behaviour of natural persons or groups;"
+            },
+            {
+              "label": "(e)",
+              "origin": "32024R1689 (original)",
+              "text": "AI systems intended to be used by or on behalf of law enforcement authorities or by Union institutions, bodies, offices or agencies in support of law enforcement authorities for the profiling of natural persons as referred to in Article 3(4) of Directive (EU) 2016/680 in the course of the detection, investigation or prosecution of criminal offences."
+            }
+          ],
+          "summary": "Law enforcement (where permitted by law): victim risk, polygraphs, reliability of evidence, offending/re-offending risk, profiling in detection/investigation/prosecution."
+        },
+        {
+          "label": "7.",
+          "origin": "32024R1689 (original)",
+          "text": "Migration, asylum and border control management, in so far as their use is permitted under relevant Union or national law:",
+          "points": [
+            {
+              "label": "(a)",
+              "origin": "32024R1689 (original)",
+              "text": "AI systems intended to be used by or on behalf of competent public authorities or by Union institutions, bodies, offices or agencies as polygraphs or similar tools;"
+            },
+            {
+              "label": "(b)",
+              "origin": "32024R1689 (original)",
+              "text": "AI systems intended to be used by or on behalf of competent public authorities or by Union institutions, bodies, offices or agencies to assess a risk, including a security risk, a risk of irregular migration, or a health risk, posed by a natural person who intends to enter or who has entered into the territory of a Member State;"
+            },
+            {
+              "label": "(c)",
+              "origin": "32024R1689 (original)",
+              "text": "AI systems intended to be used by or on behalf of competent public authorities or by Union institutions, bodies, offices or agencies to assist competent public authorities for the examination of applications for asylum, visa or residence permits and for associated complaints with regard to the eligibility of the natural persons applying for a status, including related assessments of the reliability of evidence;"
+            },
+            {
+              "label": "(d)",
+              "origin": "32024R1689 (original)",
+              "text": "AI systems intended to be used by or on behalf of competent public authorities, or by Union institutions, bodies, offices or agencies, in the context of migration, asylum or border control management, for the purpose of detecting, recognising or identifying natural persons, with the exception of the verification of travel documents."
+            }
+          ],
+          "summary": "Migration, asylum and border control (where permitted by law): polygraphs, risk assessment of persons entering, examination of asylum/visa/residence applications, detection/recognition/identification (travel document verification excluded)."
+        },
+        {
+          "label": "8.",
+          "origin": "32024R1689 (original)",
+          "text": "Administration of justice and democratic processes:",
+          "points": [
+            {
+              "label": "(a)",
+              "origin": "32024R1689 (original)",
+              "text": "AI systems intended to be used by a judicial authority or on their behalf to assist a judicial authority in researching and interpreting facts and the law and in applying the law to a concrete set of facts, or to be used in a similar way in alternative dispute resolution;"
+            },
+            {
+              "label": "(b)",
+              "origin": "32024R1689 (original)",
+              "text": "AI systems intended to be used for influencing the outcome of an election or referendum or the voting behaviour of natural persons in the exercise of their vote in elections or referenda. This does not include AI systems to the output of which natural persons are not directly exposed, such as tools used to organise, optimise or structure political campaigns from an administrative or logistical point of view."
+            }
+          ],
+          "summary": "Administration of justice and democratic processes: assisting judicial authorities or ADR; influencing elections/referenda or voting behaviour (administrative/logistical campaign tools excluded)."
+        }
+      ],
+      "verbatim": "ANNEX III\nHigh-risk AI systems referred to in Article 6(2)\nHigh-risk AI systems pursuant to Article 6(2) are the AI systems listed in any of the following areas:\n1.\n  Biometrics, in so far as their use is permitted under relevant Union or national law:\n  (a)\n    remote biometric identification systems.\n    This shall not include AI systems intended to be used for biometric verification the sole purpose of which is to confirm that a specific natural person is the person he or she claims to be;\n  (b)\n    AI systems intended to be used for biometric categorisation, according to sensitive or protected attributes or characteristics based on the inference of those attributes or characteristics;\n  (c)\n    AI systems intended to be used for emotion recognition.\n2.\n  Critical infrastructure: AI systems intended to be used as safety components in the management and operation of critical digital infrastructure, road traffic, or in the supply of water, gas, heating or electricity.\n3.\n  Education and vocational training:\n  (a)\n    AI systems intended to be used to determine access or admission or to assign natural persons to educational and vocational training institutions at all levels;\n  (b)\n    AI systems intended to be used to evaluate learning outcomes, including when those outcomes are used to steer the learning process of natural persons in educational and vocational training institutions at all levels;\n  (c)\n    AI systems intended to be used for the purpose of assessing the appropriate level of education that an individual will receive or will be able to access, in the context of or within educational and vocational training institutions at all levels;\n  (d)\n    AI systems intended to be used for monitoring and detecting prohibited behaviour of students during tests in the context of or within educational and vocational training institutions at all levels.\n4.\n  Employment, workers’ management and access to self-employment:\n  (a)\n    AI systems intended to be used for the recruitment or selection of natural persons, in particular to place targeted job advertisements, to analyse and filter job applications, and to evaluate candidates;\n  (b)\n    AI systems intended to be used to make decisions affecting terms of work-related relationships, the promotion or termination of work-related contractual relationships, to allocate tasks based on individual behaviour or personal traits or characteristics or to monitor and evaluate the performance and behaviour of persons in such relationships.\n5.\n  Access to and enjoyment of essential private services and essential public services and benefits:\n  (a)\n    AI systems intended to be used by public authorities or on behalf of public authorities to evaluate the eligibility of natural persons for essential public assistance benefits and services, including healthcare services, as well as to grant, reduce, revoke, or reclaim such benefits and services;\n  (b)\n    AI systems intended to be used to evaluate the creditworthiness of natural persons or establish their credit score, with the exception of AI systems used for the purpose of detecting financial fraud;\n  (c)\n    AI systems intended to be used for risk assessment and pricing in relation to natural persons in the case of life and health insurance;\n  (d)\n    AI systems intended to evaluate and classify emergency calls by natural persons or to be used to dispatch, or to establish priority in the dispatching of, emergency first response services, including by police, firefighters and medical aid, as well as of emergency healthcare patient triage systems.\n6.\n  Law enforcement, in so far as their use is permitted under relevant Union or national law:\n  (a)\n    AI systems intended to be used by or on behalf of law enforcement authorities, or by Union institutions, bodies, offices or agencies in support of law enforcement authorities or on their behalf to assess the risk of a natural person becoming the victim of criminal offences;\n  (b)\n    AI systems intended to be used by or on behalf of law enforcement authorities or by Union institutions, bodies, offices or agencies in support of law enforcement authorities as polygraphs or similar tools;\n  (c)\n    AI systems intended to be used by or on behalf of law enforcement authorities, or by Union institutions, bodies, offices or agencies, in support of law enforcement authorities to evaluate the reliability of evidence in the course of the investigation or prosecution of criminal offences;\n  (d)\n    AI systems intended to be used by law enforcement authorities or on their behalf or by Union institutions, bodies, offices or agencies in support of law enforcement authorities for assessing the risk of a natural person offending or re-offending not solely on the basis of the profiling of natural persons as referred to in Article 3(4) of Directive (EU) 2016/680, or to assess personality traits and characteristics or past criminal behaviour of natural persons or groups;\n  (e)\n    AI systems intended to be used by or on behalf of law enforcement authorities or by Union institutions, bodies, offices or agencies in support of law enforcement authorities for the profiling of natural persons as referred to in Article 3(4) of Directive (EU) 2016/680 in the course of the detection, investigation or prosecution of criminal offences.\n7.\n  Migration, asylum and border control management, in so far as their use is permitted under relevant Union or national law:\n  (a)\n    AI systems intended to be used by or on behalf of competent public authorities or by Union institutions, bodies, offices or agencies as polygraphs or similar tools;\n  (b)\n    AI systems intended to be used by or on behalf of competent public authorities or by Union institutions, bodies, offices or agencies to assess a risk, including a security risk, a risk of irregular migration, or a health risk, posed by a natural person who intends to enter or who has entered into the territory of a Member State;\n  (c)\n    AI systems intended to be used by or on behalf of competent public authorities or by Union institutions, bodies, offices or agencies to assist competent public authorities for the examination of applications for asylum, visa or residence permits and for associated complaints with regard to the eligibility of the natural persons applying for a status, including related assessments of the reliability of evidence;\n  (d)\n    AI systems intended to be used by or on behalf of competent public authorities, or by Union institutions, bodies, offices or agencies, in the context of migration, asylum or border control management, for the purpose of detecting, recognising or identifying natural persons, with the exception of the verification of travel documents.\n8.\n  Administration of justice and democratic processes:\n  (a)\n    AI systems intended to be used by a judicial authority or on their behalf to assist a judicial authority in researching and interpreting facts and the law and in applying the law to a concrete set of facts, or to be used in a similar way in alternative dispute resolution;\n  (b)\n    AI systems intended to be used for influencing the outcome of an election or referendum or the voting behaviour of natural persons in the exercise of their vote in elections or referenda. This does not include AI systems to the output of which natural persons are not directly exposed, such as tools used to organise, optimise or structure political campaigns from an administrative or logistical point of view."
+    }
+  },
+  "annex_I": {
+    "section_A": [
+      {
+        "point": "2",
+        "text": "Directive 2009/48/EC of the European Parliament and of the Council of 18 June 2009 on the safety of toys (OJ L 170, 30.6.2009, p. 1);"
+      },
+      {
+        "point": "3",
+        "text": "Directive 2013/53/EU of the European Parliament and of the Council of 20 November 2013 on recreational craft and personal watercraft and repealing Directive 94/25/EC (OJ L 354, 28.12.2013, p. 90);"
+      },
+      {
+        "point": "4",
+        "text": "Directive 2014/33/EU of the European Parliament and of the Council of 26 February 2014 on the harmonisation of the laws of the Member States relating to lifts and safety components for lifts (OJ L 96, 29.3.2014, p. 251);"
+      },
+      {
+        "point": "5",
+        "text": "Directive 2014/34/EU of the European Parliament and of the Council of 26 February 2014 on the harmonisation of the laws of the Member States relating to equipment and protective systems intended for use in potentially explosive atmospheres (OJ L 96, 29.3.2014, p. 309);"
+      },
+      {
+        "point": "6",
+        "text": "Directive 2014/53/EU of the European Parliament and of the Council of 16 April 2014 on the harmonisation of the laws of the Member States relating to the making available on the market of radio equipment and repealing Directive 1999/5/EC (OJ L 153, 22.5.2014, p. 62);"
+      },
+      {
+        "point": "7",
+        "text": "Directive 2014/68/EU of the European Parliament and of the Council of 15 May 2014 on the harmonisation of the laws of the Member States relating to the making available on the market of pressure equipment (OJ L 189, 27.6.2014, p. 164);"
+      },
+      {
+        "point": "8",
+        "text": "Regulation (EU) 2016/424 of the European Parliament and of the Council of 9 March 2016 on cableway installations and repealing Directive 2000/9/EC (OJ L 81, 31.3.2016, p. 1);"
+      },
+      {
+        "point": "9",
+        "text": "Regulation (EU) 2016/425 of the European Parliament and of the Council of 9 March 2016 on personal protective equipment and repealing Council Directive 89/686/EEC (OJ L 81, 31.3.2016, p. 51);"
+      },
+      {
+        "point": "10",
+        "text": "Regulation (EU) 2016/426 of the European Parliament and of the Council of 9 March 2016 on appliances burning gaseous fuels and repealing Directive 2009/142/EC (OJ L 81, 31.3.2016, p. 99);"
+      },
+      {
+        "point": "11",
+        "text": "Regulation (EU) 2017/745 of the European Parliament and of the Council of 5 April 2017 on medical devices, amending Directive 2001/83/EC, Regulation (EC) No 178/2002 and Regulation (EC) No 1223/2009 and repealing Council Directives 90/385/EEC and 93/42/EEC (OJ L 117, 5.5.2017, p. 1);"
+      },
+      {
+        "point": "12",
+        "text": "Regulation (EU) 2017/746 of the European Parliament and of the Council of 5 April 2017 on in vitro diagnostic medical devices and repealing Directive 98/79/EC and Commission Decision 2010/227/EU (OJ L 117, 5.5.2017, p. 176)."
+      }
+    ],
+    "section_B": [
+      {
+        "point": "13",
+        "text": "Regulation (EC) No 300/2008 of the European Parliament and of the Council of 11 March 2008 on common rules in the field of civil aviation security and repealing Regulation (EC) No 2320/2002 (OJ L 97, 9.4.2008, p. 72);"
+      },
+      {
+        "point": "14",
+        "text": "Regulation (EU) No 168/2013 of the European Parliament and of the Council of 15 January 2013 on the approval and market surveillance of two- or three-wheel vehicles and quadricycles (OJ L 60, 2.3.2013, p. 52);"
+      },
+      {
+        "point": "15",
+        "text": "Regulation (EU) No 167/2013 of the European Parliament and of the Council of 5 February 2013 on the approval and market surveillance of agricultural and forestry vehicles (OJ L 60, 2.3.2013, p. 1);"
+      },
+      {
+        "point": "16",
+        "text": "Directive 2014/90/EU of the European Parliament and of the Council of 23 July 2014 on marine equipment and repealing Council Directive 96/98/EC (OJ L 257, 28.8.2014, p. 146);"
+      },
+      {
+        "point": "17",
+        "text": "Directive (EU) 2016/797 of the European Parliament and of the Council of 11 May 2016 on the interoperability of the rail system within the European Union (OJ L 138, 26.5.2016, p. 44);"
+      },
+      {
+        "point": "18",
+        "text": "Regulation (EU) 2018/858 of the European Parliament and of the Council of 30 May 2018 on the approval and market surveillance of motor vehicles and their trailers, and of systems, components and separate technical units intended for such vehicles, amending Regulations (EC) No 715/2007 and (EC) No 595/2009 and repealing Directive 2007/46/EC (OJ L 151, 14.6.2018, p. 1);"
+      },
+      {
+        "point": "19",
+        "text": "Regulation (EU) 2019/2144 of the European Parliament and of the Council of 27 November 2019 on type-approval requirements for motor vehicles and their trailers, and systems, components and separate technical units intended for such vehicles, as regards their general safety and the protection of vehicle occupants and vulnerable road users, amending Regulation (EU) 2018/858 of the European Parliament and of the Council and repealing Regulations (EC) No 78/2009, (EC) No 79/2009 and (EC) No 661/2009 of the European Parliament and of the Council and Commission Regulations (EC) No 631/2009, (EU) No 406/2010, (EU) No 672/2010, (EU) No 1003/2010, (EU) No 1005/2010, (EU) No 1008/2010, (EU) No 1009/2010, (EU) No 19/2011, (EU) No 109/2011, (EU) No 458/2011, (EU) No 65/2012, (EU) No 130/2012, (EU) No 347/2012, (EU) No 351/2012, (EU) No 1230/2012 and (EU) 2015/166 (OJ L 325, 16.12.2019, p. 1);"
+      },
+      {
+        "point": "20",
+        "text": "Regulation (EU) 2018/1139 of the European Parliament and of the Council of 4 July 2018 on common rules in the field of civil aviation and establishing a European Union Aviation Safety Agency, and amending Regulations (EC) No 2111/2005, (EC) No 1008/2008, (EU) No 996/2010, (EU) No 376/2014 and Directives 2014/30/EU and 2014/53/EU of the European Parliament and of the Council, and repealing Regulations (EC) No 552/2004 and (EC) No 216/2008 of the European Parliament and of the Council and Council Regulation (EEC) No 3922/91 (OJ L 212, 22.8.2018, p. 1), in so far as the design, production and placing on the market of aircrafts referred to in Article 2(1), points (a) and (b) thereof, where it concerns unmanned aircraft and their engines, propellers, parts and equipment to control them remotely, are concerned;"
+      },
+      {
+        "point": "21",
+        "text": "Regulation (EU) 2023/1230 of the European Parliament and of the Council of 14 June 2023 on machinery and repealing Directive 2006/42/EC of the European Parliament and of the Council and Council Directive 73/361/EEC (OJ L 165, 29.6.2023, p. 1, ELI: http://data.europa.eu/eli/reg/2023/1230/oj)."
+      }
+    ],
+    "deleted": [
+      {
+        "section": "A",
+        "point": "1",
+        "note": "Annex I, Section A, point 1 (Directive 2006/42/EC on machinery) deleted by 32026R1744, Art. 1, point (41)(a); Machinery Regulation (EU) 2023/1230 added as Section B, point 21 by Art. 1, point (41)(b)."
+      }
+    ]
+  },
+  "gpai_articles_51_56": {
+    "art_51": {
+      "content": {
+        "id": "art_51",
+        "title": "Article 51",
+        "subtitle": "Classification of general-purpose AI models as general-purpose AI models with systemic risk",
+        "intro": [],
+        "items": [
+          {
+            "label": "1.",
+            "origin": "32024R1689 (original)",
+            "text": "A general-purpose AI model shall be classified as a general-purpose AI model with systemic risk if it meets any of the following conditions:",
+            "points": [
+              {
+                "label": "(a)",
+                "origin": "32024R1689 (original)",
+                "text": "it has high impact capabilities evaluated on the basis of appropriate technical tools and methodologies, including indicators and benchmarks;"
+              },
+              {
+                "label": "(b)",
+                "origin": "32024R1689 (original)",
+                "text": "based on a decision of the Commission, ex officio or following a qualified alert from the scientific panel, it has capabilities or an impact equivalent to those set out in point (a) having regard to the criteria set out in Annex XIII."
+              }
+            ]
+          },
+          {
+            "label": "2.",
+            "origin": "32024R1689 (original)",
+            "text": "A general-purpose AI model shall be presumed to have high impact capabilities pursuant to paragraph 1, point (a), when the cumulative amount of computation used for its training measured in floating point operations is greater than 10^25."
+          },
+          {
+            "label": "3.",
+            "origin": "32024R1689 (original)",
+            "text": "The Commission shall adopt delegated acts in accordance with Article 97 to amend the thresholds listed in paragraphs 1 and 2 of this Article, as well as to supplement benchmarks and indicators in light of evolving technological developments, such as algorithmic improvements or increased hardware efficiency, when necessary, for these thresholds to reflect the state of the art."
+          }
+        ],
+        "verbatim": "Article 51\nClassification of general-purpose AI models as general-purpose AI models with systemic risk\n1.\n  A general-purpose AI model shall be classified as a general-purpose AI model with systemic risk if it meets any of the following conditions:\n  (a)\n    it has high impact capabilities evaluated on the basis of appropriate technical tools and methodologies, including indicators and benchmarks;\n  (b)\n    based on a decision of the Commission, ex officio or following a qualified alert from the scientific panel, it has capabilities or an impact equivalent to those set out in point (a) having regard to the criteria set out in Annex XIII.\n2.\n  A general-purpose AI model shall be presumed to have high impact capabilities pursuant to paragraph 1, point (a), when the cumulative amount of computation used for its training measured in floating point operations is greater than 10^25.\n3.\n  The Commission shall adopt delegated acts in accordance with Article 97 to amend the thresholds listed in paragraphs 1 and 2 of this Article, as well as to supplement benchmarks and indicators in light of evolving technological developments, such as algorithmic improvements or increased hardware efficiency, when necessary, for these thresholds to reflect the state of the art."
+      },
+      "summary": [
+        "Art. 51(1): a GPAI model is classified as a GPAI model with systemic risk if (a) it has high-impact capabilities evaluated with appropriate technical tools, methodologies, indicators and benchmarks, or (b) the Commission decides, ex officio or after a qualified alert from the scientific panel, that it has equivalent capabilities or impact, having regard to Annex XIII.",
+        "Art. 51(2): presumption of high-impact capabilities when cumulative training compute exceeds 10^25 floating point operations.",
+        "Art. 51(3): Commission empowered to adopt delegated acts amending the thresholds in paragraphs 1 and 2 and supplementing benchmarks and indicators."
+      ]
+    },
+    "art_52": {
+      "content": {
+        "id": "art_52",
+        "title": "Article 52",
+        "subtitle": "Procedure",
+        "intro": [],
+        "items": [
+          {
+            "label": "1.",
+            "origin": "32024R1689 (original)",
+            "text": "Where a general-purpose AI model meets the condition referred to in Article 51(1), point (a), the relevant provider shall notify the Commission without delay and in any event within two weeks after that requirement is met or it becomes known that it will be met. That notification shall include the information necessary to demonstrate that the relevant requirement has been met. If the Commission becomes aware of a general-purpose AI model presenting systemic risks of which it has not been notified, it may decide to designate it as a model with systemic risk."
+          },
+          {
+            "label": "2.",
+            "origin": "32024R1689 (original)",
+            "text": "The provider of a general-purpose AI model that meets the condition referred to in Article 51(1), point (a), may present, with its notification, sufficiently substantiated arguments to demonstrate that, exceptionally, although it meets that requirement, the general-purpose AI model does not present, due to its specific characteristics, systemic risks and therefore should not be classified as a general-purpose AI model with systemic risk."
+          },
+          {
+            "label": "3.",
+            "origin": "32024R1689 (original)",
+            "text": "Where the Commission concludes that the arguments submitted pursuant to paragraph 2 are not sufficiently substantiated and the relevant provider was not able to demonstrate that the general-purpose AI model does not present, due to its specific characteristics, systemic risks, it shall reject those arguments, and the general-purpose AI model shall be considered to be a general-purpose AI model with systemic risk."
+          },
+          {
+            "label": "4.",
+            "origin": "32024R1689 (original)",
+            "text": "The Commission may designate a general-purpose AI model as presenting systemic risks, ex officio or following a qualified alert from the scientific panel pursuant to Article 90(1), point (a), on the basis of criteria set out in Annex XIII.",
+            "subparagraphs_after_points": [
+              "The Commission is empowered to adopt delegated acts in accordance with Article 97 in order to amend Annex XIII by specifying and updating the criteria set out in that Annex."
+            ]
+          },
+          {
+            "label": "5.",
+            "origin": "32024R1689 (original)",
+            "text": "Upon a reasoned request of a provider whose model has been designated as a general-purpose AI model with systemic risk pursuant to paragraph 4, the Commission shall take the request into account and may decide to reassess whether the general-purpose AI model can still be considered to present systemic risks on the basis of the criteria set out in Annex XIII. Such a request shall contain objective, detailed and new reasons that have arisen since the designation decision. Providers may request reassessment at the earliest six months after the designation decision. Where the Commission, following its reassessment, decides to maintain the designation as a general-purpose AI model with systemic risk, providers may request reassessment at the earliest six months after that decision."
+          },
+          {
+            "label": "6.",
+            "origin": "32024R1689 (original)",
+            "text": "The Commission shall ensure that a list of general-purpose AI models with systemic risk is published and shall keep that list up to date, without prejudice to the need to observe and protect intellectual property rights and confidential business information or trade secrets in accordance with Union and national law."
+          }
+        ],
+        "verbatim": "Article 52\nProcedure\n1.\n  Where a general-purpose AI model meets the condition referred to in Article 51(1), point (a), the relevant provider shall notify the Commission without delay and in any event within two weeks after that requirement is met or it becomes known that it will be met. That notification shall include the information necessary to demonstrate that the relevant requirement has been met. If the Commission becomes aware of a general-purpose AI model presenting systemic risks of which it has not been notified, it may decide to designate it as a model with systemic risk.\n2.\n  The provider of a general-purpose AI model that meets the condition referred to in Article 51(1), point (a), may present, with its notification, sufficiently substantiated arguments to demonstrate that, exceptionally, although it meets that requirement, the general-purpose AI model does not present, due to its specific characteristics, systemic risks and therefore should not be classified as a general-purpose AI model with systemic risk.\n3.\n  Where the Commission concludes that the arguments submitted pursuant to paragraph 2 are not sufficiently substantiated and the relevant provider was not able to demonstrate that the general-purpose AI model does not present, due to its specific characteristics, systemic risks, it shall reject those arguments, and the general-purpose AI model shall be considered to be a general-purpose AI model with systemic risk.\n4.\n  The Commission may designate a general-purpose AI model as presenting systemic risks, ex officio or following a qualified alert from the scientific panel pursuant to Article 90(1), point (a), on the basis of criteria set out in Annex XIII.\nThe Commission is empowered to adopt delegated acts in accordance with Article 97 in order to amend Annex XIII by specifying and updating the criteria set out in that Annex.\n5.\n  Upon a reasoned request of a provider whose model has been designated as a general-purpose AI model with systemic risk pursuant to paragraph 4, the Commission shall take the request into account and may decide to reassess whether the general-purpose AI model can still be considered to present systemic risks on the basis of the criteria set out in Annex XIII. Such a request shall contain objective, detailed and new reasons that have arisen since the designation decision. Providers may request reassessment at the earliest six months after the designation decision. Where the Commission, following its reassessment, decides to maintain the designation as a general-purpose AI model with systemic risk, providers may request reassessment at the earliest six months after that decision.\n6.\n  The Commission shall ensure that a list of general-purpose AI models with systemic risk is published and shall keep that list up to date, without prejudice to the need to observe and protect intellectual property rights and confidential business information or trade secrets in accordance with Union and national law."
+      },
+      "summary": [
+        "Art. 52(1): provider must notify the Commission without delay and within two weeks after the Art. 51(1)(a) condition is met or known to be met; Commission may designate un-notified models.",
+        "Art. 52(2)-(3): provider may argue exceptionally that the model does not present systemic risks; Commission rejects insufficiently substantiated arguments.",
+        "Art. 52(4): Commission may designate systemic-risk models ex officio or after a qualified alert (Art. 90(1)(a)) based on Annex XIII; delegated acts may amend Annex XIII.",
+        "Art. 52(5): provider may request reassessment at the earliest six months after designation.",
+        "Art. 52(6): Commission publishes and maintains a list of GPAI models with systemic risk."
+      ]
+    },
+    "art_53": {
+      "content": {
+        "id": "art_53",
+        "title": "Article 53",
+        "subtitle": "Obligations for providers of general-purpose AI models",
+        "intro": [],
+        "items": [
+          {
+            "label": "1.",
+            "origin": "32024R1689 (original)",
+            "text": "Providers of general-purpose AI models shall:",
+            "points": [
+              {
+                "label": "(a)",
+                "origin": "32024R1689 (original)",
+                "text": "draw up and keep up-to-date the technical documentation of the model, including its training and testing process and the results of its evaluation, which shall contain, at a minimum, the information set out in Annex XI for the purpose of providing it, upon request, to the AI Office and the national competent authorities;"
+              },
+              {
+                "label": "(b)",
+                "origin": "32024R1689 (original)",
+                "text": "draw up, keep up-to-date and make available information and documentation to providers of AI systems who intend to integrate the general-purpose AI model into their AI systems. Without prejudice to the need to observe and protect intellectual property rights and confidential business information or trade secrets in accordance with Union and national law, the information and documentation shall:",
+                "points": [
+                  {
+                    "label": "(i)",
+                    "origin": "32024R1689 (original)",
+                    "text": "enable providers of AI systems to have a good understanding of the capabilities and limitations of the general-purpose AI model and to comply with their obligations pursuant to this Regulation; and"
+                  },
+                  {
+                    "label": "(ii)",
+                    "origin": "32024R1689 (original)",
+                    "text": "contain, at a minimum, the elements set out in Annex XII;"
+                  }
+                ]
+              },
+              {
+                "label": "(c)",
+                "origin": "32024R1689 (original)",
+                "text": "put in place a policy to comply with Union law on copyright and related rights, and in particular to identify and comply with, including through state-of-the-art technologies, a reservation of rights expressed pursuant to Article 4(3) of Directive (EU) 2019/790;"
+              },
+              {
+                "label": "(d)",
+                "origin": "32024R1689 (original)",
+                "text": "draw up and make publicly available a sufficiently detailed summary about the content used for training of the general-purpose AI model, according to a template provided by the AI Office."
+              }
+            ]
+          },
+          {
+            "label": "2.",
+            "origin": "32024R1689 (original)",
+            "text": "The obligations set out in paragraph 1, points (a) and (b), shall not apply to providers of AI models that are released under a free and open-source licence that allows for the access, usage, modification, and distribution of the model, and whose parameters, including the weights, the information on the model architecture, and the information on model usage, are made publicly available. This exception shall not apply to general-purpose AI models with systemic risks."
+          },
+          {
+            "label": "3.",
+            "origin": "32024R1689 (original)",
+            "text": "Providers of general-purpose AI models shall cooperate as necessary with the Commission and the national competent authorities in the exercise of their competences and powers pursuant to this Regulation."
+          },
+          {
+            "label": "4.",
+            "origin": "32024R1689 (original)",
+            "text": "Providers of general-purpose AI models may rely on codes of practice within the meaning of Article 56 to demonstrate compliance with the obligations set out in paragraph 1 of this Article, until a harmonised standard is published. Compliance with European harmonised standards grants providers the presumption of conformity to the extent that those standards cover those obligations. Providers of general-purpose AI models who do not adhere to an approved code of practice or do not comply with a European harmonised standard shall demonstrate alternative adequate means of compliance for assessment by the Commission."
+          },
+          {
+            "label": "5.",
+            "origin": "32024R1689 (original)",
+            "text": "For the purpose of facilitating compliance with Annex XI, in particular points 2 (d) and (e) thereof, the Commission is empowered to adopt delegated acts in accordance with Article 97 to detail measurement and calculation methodologies with a view to allowing for comparable and verifiable documentation."
+          },
+          {
+            "label": "6.",
+            "origin": "32024R1689 (original)",
+            "text": "The Commission is empowered to adopt delegated acts in accordance with Article 97(2) to amend Annexes XI and XII in light of evolving technological developments."
+          },
+          {
+            "label": "7.",
+            "origin": "32024R1689 (original)",
+            "text": "Any information or documentation obtained pursuant to this Article, including trade secrets, shall be treated in accordance with the confidentiality obligations set out in Article 78."
+          }
+        ],
+        "verbatim": "Article 53\nObligations for providers of general-purpose AI models\n1.\n  Providers of general-purpose AI models shall:\n  (a)\n    draw up and keep up-to-date the technical documentation of the model, including its training and testing process and the results of its evaluation, which shall contain, at a minimum, the information set out in Annex XI for the purpose of providing it, upon request, to the AI Office and the national competent authorities;\n  (b)\n    draw up, keep up-to-date and make available information and documentation to providers of AI systems who intend to integrate the general-purpose AI model into their AI systems. Without prejudice to the need to observe and protect intellectual property rights and confidential business information or trade secrets in accordance with Union and national law, the information and documentation shall:\n    (i)\n      enable providers of AI systems to have a good understanding of the capabilities and limitations of the general-purpose AI model and to comply with their obligations pursuant to this Regulation; and\n    (ii)\n      contain, at a minimum, the elements set out in Annex XII;\n  (c)\n    put in place a policy to comply with Union law on copyright and related rights, and in particular to identify and comply with, including through state-of-the-art technologies, a reservation of rights expressed pursuant to Article 4(3) of Directive (EU) 2019/790;\n  (d)\n    draw up and make publicly available a sufficiently detailed summary about the content used for training of the general-purpose AI model, according to a template provided by the AI Office.\n2.\n  The obligations set out in paragraph 1, points (a) and (b), shall not apply to providers of AI models that are released under a free and open-source licence that allows for the access, usage, modification, and distribution of the model, and whose parameters, including the weights, the information on the model architecture, and the information on model usage, are made publicly available. This exception shall not apply to general-purpose AI models with systemic risks.\n3.\n  Providers of general-purpose AI models shall cooperate as necessary with the Commission and the national competent authorities in the exercise of their competences and powers pursuant to this Regulation.\n4.\n  Providers of general-purpose AI models may rely on codes of practice within the meaning of Article 56 to demonstrate compliance with the obligations set out in paragraph 1 of this Article, until a harmonised standard is published. Compliance with European harmonised standards grants providers the presumption of conformity to the extent that those standards cover those obligations. Providers of general-purpose AI models who do not adhere to an approved code of practice or do not comply with a European harmonised standard shall demonstrate alternative adequate means of compliance for assessment by the Commission.\n5.\n  For the purpose of facilitating compliance with Annex XI, in particular points 2 (d) and (e) thereof, the Commission is empowered to adopt delegated acts in accordance with Article 97 to detail measurement and calculation methodologies with a view to allowing for comparable and verifiable documentation.\n6.\n  The Commission is empowered to adopt delegated acts in accordance with Article 97(2) to amend Annexes XI and XII in light of evolving technological developments.\n7.\n  Any information or documentation obtained pursuant to this Article, including trade secrets, shall be treated in accordance with the confidentiality obligations set out in Article 78."
+      },
+      "summary": [
+        "Art. 53(1): providers of GPAI models must (a) draw up and keep technical documentation (Annex XI) for the AI Office and national competent authorities; (b) provide information and documentation to downstream AI-system providers (Annex XII); (c) put in place a copyright policy, including compliance with rights reservations under Art. 4(3) of Directive (EU) 2019/790; (d) publish a sufficiently detailed summary of training content using the AI Office template.",
+        "Art. 53(2): points (a) and (b) do not apply to free and open-source models meeting the stated conditions, unless the model has systemic risk.",
+        "Art. 53(3): duty to cooperate with the Commission and national competent authorities.",
+        "Art. 53(4): codes of practice (Art. 56) may be relied on until a harmonised standard is published; harmonised standards give presumption of conformity; otherwise alternative adequate means.",
+        "Art. 53(5)-(6): delegated acts on measurement/calculation methodologies and to amend Annexes XI and XII.",
+        "Art. 53(7): confidentiality under Art. 78."
+      ]
+    },
+    "art_54": {
+      "content": {
+        "id": "art_54",
+        "title": "Article 54",
+        "subtitle": "Authorised representatives of providers of general-purpose AI models",
+        "intro": [],
+        "items": [
+          {
+            "label": "1.",
+            "origin": "32024R1689 (original)",
+            "text": "Prior to placing a general-purpose AI model on the Union market, providers established in third countries shall, by written mandate, appoint an authorised representative which is established in the Union."
+          },
+          {
+            "label": "2.",
+            "origin": "32024R1689 (original)",
+            "text": "The provider shall enable its authorised representative to perform the tasks specified in the mandate received from the provider."
+          },
+          {
+            "label": "3.",
+            "origin": "32024R1689 (original)",
+            "text": "The authorised representative shall perform the tasks specified in the mandate received from the provider. It shall provide a copy of the mandate to the AI Office upon request, in one of the official languages of the institutions of the Union. For the purposes of this Regulation, the mandate shall empower the authorised representative to carry out the following tasks:",
+            "points": [
+              {
+                "label": "(a)",
+                "origin": "32024R1689 (original)",
+                "text": "verify that the technical documentation specified in Annex XI has been drawn up and all obligations referred to in Article 53 and, where applicable, Article 55 have been fulfilled by the provider;"
+              },
+              {
+                "label": "(b)",
+                "origin": "32024R1689 (original)",
+                "text": "keep a copy of the technical documentation specified in Annex XI at the disposal of the AI Office and national competent authorities, for a period of 10 years after the general-purpose AI model has been placed on the market, and the contact details of the provider that appointed the authorised representative;"
+              },
+              {
+                "label": "(c)",
+                "origin": "32024R1689 (original)",
+                "text": "provide the AI Office, upon a reasoned request, with all the information and documentation, including that referred to in point (b), necessary to demonstrate compliance with the obligations in this Chapter;"
+              },
+              {
+                "label": "(d)",
+                "origin": "32024R1689 (original)",
+                "text": "cooperate with the AI Office and competent authorities, upon a reasoned request, in any action they take in relation to the general-purpose AI model, including when the model is integrated into AI systems placed on the market or put into service in the Union."
+              }
+            ]
+          },
+          {
+            "label": "4.",
+            "origin": "32024R1689 (original)",
+            "text": "The mandate shall empower the authorised representative to be addressed, in addition to or instead of the provider, by the AI Office or the competent authorities, on all issues related to ensuring compliance with this Regulation."
+          },
+          {
+            "label": "5.",
+            "origin": "32024R1689 (original)",
+            "text": "The authorised representative shall terminate the mandate if it considers or has reason to consider the provider to be acting contrary to its obligations pursuant to this Regulation. In such a case, it shall also immediately inform the AI Office about the termination of the mandate and the reasons therefor."
+          },
+          {
+            "label": "6.",
+            "origin": "32024R1689 (original)",
+            "text": "The obligation set out in this Article shall not apply to providers of general-purpose AI models that are released under a free and open-source licence that allows for the access, usage, modification, and distribution of the model, and whose parameters, including the weights, the information on the model architecture, and the information on model usage, are made publicly available, unless the general-purpose AI models present systemic risks."
+          }
+        ],
+        "verbatim": "Article 54\nAuthorised representatives of providers of general-purpose AI models\n1.\n  Prior to placing a general-purpose AI model on the Union market, providers established in third countries shall, by written mandate, appoint an authorised representative which is established in the Union.\n2.\n  The provider shall enable its authorised representative to perform the tasks specified in the mandate received from the provider.\n3.\n  The authorised representative shall perform the tasks specified in the mandate received from the provider. It shall provide a copy of the mandate to the AI Office upon request, in one of the official languages of the institutions of the Union. For the purposes of this Regulation, the mandate shall empower the authorised representative to carry out the following tasks:\n  (a)\n    verify that the technical documentation specified in Annex XI has been drawn up and all obligations referred to in Article 53 and, where applicable, Article 55 have been fulfilled by the provider;\n  (b)\n    keep a copy of the technical documentation specified in Annex XI at the disposal of the AI Office and national competent authorities, for a period of 10 years after the general-purpose AI model has been placed on the market, and the contact details of the provider that appointed the authorised representative;\n  (c)\n    provide the AI Office, upon a reasoned request, with all the information and documentation, including that referred to in point (b), necessary to demonstrate compliance with the obligations in this Chapter;\n  (d)\n    cooperate with the AI Office and competent authorities, upon a reasoned request, in any action they take in relation to the general-purpose AI model, including when the model is integrated into AI systems placed on the market or put into service in the Union.\n4.\n  The mandate shall empower the authorised representative to be addressed, in addition to or instead of the provider, by the AI Office or the competent authorities, on all issues related to ensuring compliance with this Regulation.\n5.\n  The authorised representative shall terminate the mandate if it considers or has reason to consider the provider to be acting contrary to its obligations pursuant to this Regulation. In such a case, it shall also immediately inform the AI Office about the termination of the mandate and the reasons therefor.\n6.\n  The obligation set out in this Article shall not apply to providers of general-purpose AI models that are released under a free and open-source licence that allows for the access, usage, modification, and distribution of the model, and whose parameters, including the weights, the information on the model architecture, and the information on model usage, are made publicly available, unless the general-purpose AI models present systemic risks."
+      },
+      "summary": [
+        "Art. 54(1): third-country providers must appoint, by written mandate, an authorised representative established in the Union before placing the model on the Union market.",
+        "Art. 54(3): mandate tasks: verify Annex XI documentation and compliance with Arts. 53 and, where applicable, 55; keep documentation 10 years; provide information to the AI Office; cooperate with authorities.",
+        "Art. 54(4): representative may be addressed instead of or in addition to the provider.",
+        "Art. 54(5): representative must terminate the mandate if the provider acts contrary to its obligations and inform the AI Office.",
+        "Art. 54(6): exemption for qualifying free and open-source models unless systemic risk."
+      ]
+    },
+    "art_55": {
+      "content": {
+        "id": "art_55",
+        "title": "Article 55",
+        "subtitle": "Obligations of providers of general-purpose AI models with systemic risk",
+        "intro": [],
+        "items": [
+          {
+            "label": "1.",
+            "origin": "32024R1689 (original)",
+            "text": "In addition to the obligations listed in Articles 53 and 54, providers of general-purpose AI models with systemic risk shall:",
+            "points": [
+              {
+                "label": "(a)",
+                "origin": "32024R1689 (original)",
+                "text": "perform model evaluation in accordance with standardised protocols and tools reflecting the state of the art, including conducting and documenting adversarial testing of the model with a view to identifying and mitigating systemic risks;"
+              },
+              {
+                "label": "(b)",
+                "origin": "32024R1689 (original)",
+                "text": "assess and mitigate possible systemic risks at Union level, including their sources, that may stem from the development, the placing on the market, or the use of general-purpose AI models with systemic risk;"
+              },
+              {
+                "label": "(c)",
+                "origin": "32024R1689 (original)",
+                "text": "keep track of, document, and report, without undue delay, to the AI Office and, as appropriate, to national competent authorities, relevant information about serious incidents and possible corrective measures to address them;"
+              },
+              {
+                "label": "(d)",
+                "origin": "32024R1689 (original)",
+                "text": "ensure an adequate level of cybersecurity protection for the general-purpose AI model with systemic risk and the physical infrastructure of the model."
+              }
+            ]
+          },
+          {
+            "label": "2.",
+            "origin": "32024R1689 (original)",
+            "text": "Providers of general-purpose AI models with systemic risk may rely on codes of practice within the meaning of Article 56 to demonstrate compliance with the obligations set out in paragraph 1 of this Article, until a harmonised standard is published. Compliance with European harmonised standards grants providers the presumption of conformity to the extent that those standards cover those obligations. Providers of general-purpose AI models with systemic risks who do not adhere to an approved code of practice or do not comply with a European harmonised standard shall demonstrate alternative adequate means of compliance for assessment by the Commission."
+          },
+          {
+            "label": "3.",
+            "origin": "32024R1689 (original)",
+            "text": "Any information or documentation obtained pursuant to this Article, including trade secrets, shall be treated in accordance with the confidentiality obligations set out in Article 78."
+          }
+        ],
+        "verbatim": "Article 55\nObligations of providers of general-purpose AI models with systemic risk\n1.\n  In addition to the obligations listed in Articles 53 and 54, providers of general-purpose AI models with systemic risk shall:\n  (a)\n    perform model evaluation in accordance with standardised protocols and tools reflecting the state of the art, including conducting and documenting adversarial testing of the model with a view to identifying and mitigating systemic risks;\n  (b)\n    assess and mitigate possible systemic risks at Union level, including their sources, that may stem from the development, the placing on the market, or the use of general-purpose AI models with systemic risk;\n  (c)\n    keep track of, document, and report, without undue delay, to the AI Office and, as appropriate, to national competent authorities, relevant information about serious incidents and possible corrective measures to address them;\n  (d)\n    ensure an adequate level of cybersecurity protection for the general-purpose AI model with systemic risk and the physical infrastructure of the model.\n2.\n  Providers of general-purpose AI models with systemic risk may rely on codes of practice within the meaning of Article 56 to demonstrate compliance with the obligations set out in paragraph 1 of this Article, until a harmonised standard is published. Compliance with European harmonised standards grants providers the presumption of conformity to the extent that those standards cover those obligations. Providers of general-purpose AI models with systemic risks who do not adhere to an approved code of practice or do not comply with a European harmonised standard shall demonstrate alternative adequate means of compliance for assessment by the Commission.\n3.\n  Any information or documentation obtained pursuant to this Article, including trade secrets, shall be treated in accordance with the confidentiality obligations set out in Article 78."
+      },
+      "summary": [
+        "Art. 55(1): in addition to Arts. 53 and 54, providers of GPAI models with systemic risk must (a) perform model evaluation including adversarial testing; (b) assess and mitigate systemic risks at Union level; (c) track, document and report serious incidents to the AI Office; (d) ensure adequate cybersecurity.",
+        "Art. 55(2): codes of practice / harmonised standards as means of demonstrating compliance.",
+        "Art. 55(3): confidentiality under Art. 78."
+      ]
+    },
+    "art_56": {
+      "content": {
+        "id": "art_56",
+        "title": "Article 56",
+        "subtitle": "Codes of practice",
+        "intro": [],
+        "items": [
+          {
+            "label": "1.",
+            "origin": "32024R1689 (original)",
+            "text": "The AI Office shall encourage and facilitate the drawing up of codes of practice at Union level in order to contribute to the proper application of this Regulation, taking into account international approaches."
+          },
+          {
+            "label": "2.",
+            "origin": "32024R1689 (original)",
+            "text": "The AI Office and the Board shall aim to ensure that the codes of practice cover at least the obligations provided for in Articles 53 and 55, including the following issues:",
+            "points": [
+              {
+                "label": "(a)",
+                "origin": "32024R1689 (original)",
+                "text": "the means to ensure that the information referred to in Article 53(1), points (a) and (b), is kept up to date in light of market and technological developments;"
+              },
+              {
+                "label": "(b)",
+                "origin": "32024R1689 (original)",
+                "text": "the adequate level of detail for the summary about the content used for training;"
+              },
+              {
+                "label": "(c)",
+                "origin": "32024R1689 (original)",
+                "text": "the identification of the type and nature of the systemic risks at Union level, including their sources, where appropriate;"
+              },
+              {
+                "label": "(d)",
+                "origin": "32024R1689 (original)",
+                "text": "the measures, procedures and modalities for the assessment and management of the systemic risks at Union level, including the documentation thereof, which shall be proportionate to the risks, take into consideration their severity and probability and take into account the specific challenges of tackling those risks in light of the possible ways in which such risks may emerge and materialise along the AI value chain."
+              }
+            ]
+          },
+          {
+            "label": "3.",
+            "origin": "32024R1689 (original)",
+            "text": "The AI Office may invite all providers of general-purpose AI models, as well as relevant national competent authorities, to participate in the drawing-up of codes of practice. Civil society organisations, industry, academia and other relevant stakeholders, such as downstream providers and independent experts, may support the process."
+          },
+          {
+            "label": "4.",
+            "origin": "32024R1689 (original)",
+            "text": "The AI Office and the Board shall aim to ensure that the codes of practice clearly set out their specific objectives and contain commitments or measures, including key performance indicators as appropriate, to ensure the achievement of those objectives, and that they take due account of the needs and interests of all interested parties, including affected persons, at Union level."
+          },
+          {
+            "label": "5.",
+            "origin": "32024R1689 (original)",
+            "text": "The AI Office shall aim to ensure that participants to the codes of practice report regularly to the AI Office on the implementation of the commitments and the measures taken and their outcomes, including as measured against the key performance indicators as appropriate. Key performance indicators and reporting commitments shall reflect differences in size and capacity between various participants."
+          },
+          {
+            "label": "6.",
+            "origin": "32026R1744 (replaced)",
+            "text": "The Commission and the Board shall regularly monitor and evaluate the achievement of the objectives of the codes of practice by the participants and their contribution to the proper application of this Regulation. The Commission, taking utmost account of the opinion of the Board, shall assess whether the codes of practice cover the obligations provided for in Articles 53 and 55, and shall regularly monitor and evaluate the achievement of their objectives. The Commission shall publish its assessment of the adequacy of the codes of practice."
+          },
+          {
+            "label": "7.",
+            "origin": "32024R1689 (original)",
+            "text": "The AI Office may invite all providers of general-purpose AI models to adhere to the codes of practice. For providers of general-purpose AI models not presenting systemic risks this adherence may be limited to the obligations provided for in Article 53, unless they declare explicitly their interest to join the full code."
+          },
+          {
+            "label": "8.",
+            "origin": "32024R1689 (original)",
+            "text": "The AI Office shall, as appropriate, also encourage and facilitate the review and adaptation of the codes of practice, in particular in light of emerging standards. The AI Office shall assist in the assessment of available standards."
+          },
+          {
+            "label": "9.",
+            "origin": "32024R1689 (original)",
+            "text": "Codes of practice shall be ready at the latest by 2 May 2025. The AI Office shall take the necessary steps, including inviting providers pursuant to paragraph 7.",
+            "subparagraphs_after_points": [
+              "If, by 2 August 2025, a code of practice cannot be finalised, or if the AI Office deems it is not adequate following its assessment under paragraph 6 of this Article, the Commission may provide, by means of implementing acts, common rules for the implementation of the obligations provided for in Articles 53 and 55, including the issues set out in paragraph 2 of this Article. Those implementing acts shall be adopted in accordance with the examination procedure referred to in Article 98(2)."
+            ]
+          }
+        ],
+        "verbatim": "Article 56\nCodes of practice\n1.\n  The AI Office shall encourage and facilitate the drawing up of codes of practice at Union level in order to contribute to the proper application of this Regulation, taking into account international approaches.\n2.\n  The AI Office and the Board shall aim to ensure that the codes of practice cover at least the obligations provided for in Articles 53 and 55, including the following issues:\n  (a)\n    the means to ensure that the information referred to in Article 53(1), points (a) and (b), is kept up to date in light of market and technological developments;\n  (b)\n    the adequate level of detail for the summary about the content used for training;\n  (c)\n    the identification of the type and nature of the systemic risks at Union level, including their sources, where appropriate;\n  (d)\n    the measures, procedures and modalities for the assessment and management of the systemic risks at Union level, including the documentation thereof, which shall be proportionate to the risks, take into consideration their severity and probability and take into account the specific challenges of tackling those risks in light of the possible ways in which such risks may emerge and materialise along the AI value chain.\n3.\n  The AI Office may invite all providers of general-purpose AI models, as well as relevant national competent authorities, to participate in the drawing-up of codes of practice. Civil society organisations, industry, academia and other relevant stakeholders, such as downstream providers and independent experts, may support the process.\n4.\n  The AI Office and the Board shall aim to ensure that the codes of practice clearly set out their specific objectives and contain commitments or measures, including key performance indicators as appropriate, to ensure the achievement of those objectives, and that they take due account of the needs and interests of all interested parties, including affected persons, at Union level.\n5.\n  The AI Office shall aim to ensure that participants to the codes of practice report regularly to the AI Office on the implementation of the commitments and the measures taken and their outcomes, including as measured against the key performance indicators as appropriate. Key performance indicators and reporting commitments shall reflect differences in size and capacity between various participants.\n6.\n  The Commission and the Board shall regularly monitor and evaluate the achievement of the objectives of the codes of practice by the participants and their contribution to the proper application of this Regulation. The Commission, taking utmost account of the opinion of the Board, shall assess whether the codes of practice cover the obligations provided for in Articles 53 and 55, and shall regularly monitor and evaluate the achievement of their objectives. The Commission shall publish its assessment of the adequacy of the codes of practice.\n7.\n  The AI Office may invite all providers of general-purpose AI models to adhere to the codes of practice. For providers of general-purpose AI models not presenting systemic risks this adherence may be limited to the obligations provided for in Article 53, unless they declare explicitly their interest to join the full code.\n8.\n  The AI Office shall, as appropriate, also encourage and facilitate the review and adaptation of the codes of practice, in particular in light of emerging standards. The AI Office shall assist in the assessment of available standards.\n9.\n  Codes of practice shall be ready at the latest by 2 May 2025. The AI Office shall take the necessary steps, including inviting providers pursuant to paragraph 7.\nIf, by 2 August 2025, a code of practice cannot be finalised, or if the AI Office deems it is not adequate following its assessment under paragraph 6 of this Article, the Commission may provide, by means of implementing acts, common rules for the implementation of the obligations provided for in Articles 53 and 55, including the issues set out in paragraph 2 of this Article. Those implementing acts shall be adopted in accordance with the examination procedure referred to in Article 98(2)."
+      },
+      "summary": [
+        "Art. 56(1)-(5): AI Office encourages and facilitates codes of practice covering at least Arts. 53 and 55.",
+        "Art. 56(6): REPLACED by 32026R1744: Commission and Board monitor and evaluate codes; Commission assesses adequacy and publishes its assessment.",
+        "Art. 56(9): codes of practice ready by 2 May 2025; if not finalised by 2 August 2025 or deemed inadequate, Commission may adopt implementing acts with common rules."
+      ]
+    }
+  },
+  "check_sources": {
+    "endpoint": "https://publications.europa.eu/webapi/rdf/sparql",
+    "method_note": "Use HTTP GET with the query parameter and an explicit timeout (curl -m 25). POST to this endpoint timed out during verification on 2026-12-27. Prefix scans with STRSTARTS on CELEX timed out; use exact typed CELEX matches or the bounded relation queries below.",
+    "consolidations": "PREFIX cdm: <http://publications.europa.eu/ontology/cdm#>\nPREFIX xsd: <http://www.w3.org/2001/XMLSchema#>\nSELECT DISTINCT ?celex WHERE { ?c cdm:act_consolidated_based_on_resource_legal ?w . ?w cdm:resource_legal_id_celex \"32024R1689\"^^xsd:string . ?c cdm:resource_legal_id_celex ?celex . FILTER(STRSTARTS(STR(?celex), \"02024R1689-\")) } ORDER BY ?celex LIMIT 50",
+    "amended_by": "PREFIX cdm: <http://publications.europa.eu/ontology/cdm#>\nPREFIX xsd: <http://www.w3.org/2001/XMLSchema#>\nSELECT DISTINCT ?celex ?date WHERE { ?a cdm:resource_legal_amends_resource_legal ?w . ?w cdm:resource_legal_id_celex \"32024R1689\"^^xsd:string . ?a cdm:resource_legal_id_celex ?celex . OPTIONAL { ?a cdm:work_date_document ?date } } ORDER BY ?celex LIMIT 100",
+    "corrected_by_with_languages": "PREFIX cdm: <http://publications.europa.eu/ontology/cdm#>\nPREFIX xsd: <http://www.w3.org/2001/XMLSchema#>\nSELECT DISTINCT ?celex ?lang WHERE { ?c cdm:resource_legal_corrects_resource_legal ?w . ?w cdm:resource_legal_id_celex \"32024R1689\"^^xsd:string . ?c cdm:resource_legal_id_celex ?celex . OPTIONAL { ?e cdm:expression_belongs_to_work ?c . ?e cdm:expression_uses_language ?l . BIND(STRAFTER(STR(?l), \"/language/\") AS ?lang) } } ORDER BY ?celex ?lang LIMIT 200",
+    "amending_act_corrigenda": "PREFIX cdm: <http://publications.europa.eu/ontology/cdm#>\nPREFIX xsd: <http://www.w3.org/2001/XMLSchema#>\nSELECT DISTINCT ?celex ?lang WHERE { ?c cdm:resource_legal_corrects_resource_legal ?w . ?w cdm:resource_legal_id_celex \"32026R1744\"^^xsd:string . ?c cdm:resource_legal_id_celex ?celex . OPTIONAL { ?e cdm:expression_belongs_to_work ?c . ?e cdm:expression_uses_language ?l . BIND(STRAFTER(STR(?l), \"/language/\") AS ?lang) } } ORDER BY ?celex ?lang LIMIT 100",
+    "pins": {
+      "base_celex": "32024R1689",
+      "latest_consolidation": "02024R1689-20260727",
+      "consolidations": [
+        "02024R1689-20240712",
+        "02024R1689-20260727"
+      ],
+      "consolidations_without_english_expression": [
+        "02024R1689-20240712"
+      ],
+      "amending_acts": [
+        "32026R1744"
+      ],
+      "corrigenda": [
+        "32024R1689R(01)",
+        "32024R1689R(02)",
+        "32024R1689R(03)",
+        "32024R1689R(04)"
+      ],
+      "corrigenda_with_english_expression": [],
+      "amending_act_corrigenda": {
+        "32026R1744": [
+          "32026R1744R(01)"
+        ]
+      },
+      "amending_act_corrigenda_with_english_expression": []
+    },
+    "change_rules": [
+      "ALERT if consolidations result contains a CELEX 02024R1689-YYYYMMDD greater than 02024R1689-20260727.",
+      "ALERT if amended_by result contains a CELEX not in [32026R1744].",
+      "ALERT if corrected_by result contains a new corrigendum AND that corrigendum has lang ENG (English TechCodex text affected). A new non-English corrigendum is INFO only.",
+      "ALERT if 32026R1744 gains a corrigendum with lang ENG.",
+      "If any SPARQL call fails or times out, report SOURCE_UNREACHABLE; never report 'no change'."
+    ]
+  },
+  "counts": {
+    "definitions": 70,
+    "article_5_paragraphs": 10,
+    "article_5_1_points": 10,
+    "annex_III_categories": 8,
+    "annex_III_lettered_subitems": 24,
+    "timeline_entries": 20,
+    "annex_I_listed_acts": 20
+  }
+}

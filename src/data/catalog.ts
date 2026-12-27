@@ -11,6 +11,7 @@ import { annexIII } from "./machinery/annex-iii";
 import { MACHINERY_SLUG, MACHINERY_BASE_SOURCE } from "./machinery/meta";
 import { naceModule } from "./nace/module";
 import { reachModule } from "./reach/module";
+import { aiActModule } from "./ai-act/module";
 import { SOURCE_PIN } from "./site";
 
 export const machineryModule: ModuleDoc = {
@@ -44,7 +45,7 @@ export const machineryModule: ModuleDoc = {
 
 export const plannedModules: PlannedModule[] = [];
 
-export const liveModules: ModuleDoc[] = [machineryModule, naceModule, reachModule];
+export const liveModules: ModuleDoc[] = [machineryModule, naceModule, reachModule, aiActModule];
 
 export const allModules: Array<ModuleDoc | PlannedModule> = [
   ...liveModules,

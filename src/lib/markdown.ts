@@ -7,6 +7,8 @@ import {
   machinerySourceRef,
 } from "../data/machinery/deepdive";
 import { MACHINERY_SLUG } from "../data/machinery/meta";
+import { AI_ACT_CONSOLIDATION_ID, AI_ACT_SLUG } from "../data/ai-act/meta";
+import { COUNTS as AI_ACT_COUNTS } from "../data/ai-act/source";
 import naceManifest from "../data/nace/generated/manifest.json";
 import { NACE_SLUG } from "../data/nace/meta";
 import reachManifest from "../data/reach/generated/manifest.json";
@@ -244,6 +246,21 @@ export function moduleToJson(mod: ModuleDoc) {
               annexRows: reachManifest.counts.oel,
               byList: reachManifest.counts.oelByList,
               provenance: reachManifest.provenance.oel,
+            },
+          }
+        : {}),
+      ...(mod.slug === AI_ACT_SLUG
+        ? {
+            consolidationId: AI_ACT_CONSOLIDATION_ID,
+            aiAct: {
+              timelineEntries: AI_ACT_COUNTS.timeline_entries,
+              definitions: AI_ACT_COUNTS.definitions,
+              article5Points: AI_ACT_COUNTS.article_5_1_points,
+              article5Paragraphs: AI_ACT_COUNTS.article_5_paragraphs,
+              annexIiiCategories: AI_ACT_COUNTS.annex_III_categories,
+              annexIiiSubitems: AI_ACT_COUNTS.annex_III_lettered_subitems,
+              annexIActs: AI_ACT_COUNTS.annex_I_listed_acts,
+              gpaiArticles: ["51", "52", "53", "54", "55", "56"],
             },
           }
         : {}),
