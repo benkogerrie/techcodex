@@ -24,6 +24,7 @@ import {
   DATA_ACT_COUNTS,
   DATA_ACT_SLUG,
 } from "../data/data-act/meta";
+import { NANDO_COUNTS, NANDO_SLUG } from "../data/nando/meta";
 import naceManifest from "../data/nace/generated/manifest.json";
 import { NACE_SLUG } from "../data/nace/meta";
 import reachManifest from "../data/reach/generated/manifest.json";
@@ -393,6 +394,25 @@ export function moduleToJson(mod: ModuleDoc) {
               modelTerms: "32026H2394",
               vehicleGuidance: "52025XC05026",
               noEnglishConsolidation: "02023R2854-20231222",
+            },
+          }
+        : {}),
+      ...(mod.slug === NANDO_SLUG
+        ? {
+            nando: {
+              notifications: NANDO_COUNTS.notifications_total,
+              organisations: NANDO_COUNTS.distinct_organization_refe_cd,
+              officialNames: NANDO_COUNTS.distinct_official_names,
+              nbNumbers: NANDO_COUNTS.distinct_nb_numbers,
+              machineryRegulation: NANDO_COUNTS.machinery_2023_1230,
+              ped: NANDO_COUNTS.ped_2014_68_eu,
+              atex: NANDO_COUNTS.atex_2014_34_eu,
+              batteries: NANDO_COUNTS.batteries_2023_1542,
+              aiAct: NANDO_COUNTS.ai_act_2024_1689,
+              cra: NANDO_COUNTS.cra_2024_2847,
+              machineryDirective: NANDO_COUNTS.machinery_2006_42_ec,
+              nlOrganisations: NANDO_COUNTS.nl_organizations,
+              nlNotifications: NANDO_COUNTS.nl_notifications,
             },
           }
         : {}),

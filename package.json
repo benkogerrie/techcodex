@@ -1,6 +1,6 @@
 {
   "name": "techcodex",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "private": true,
   "type": "module",
   "description": "Open machine-readable European technical and regulatory reference for LLMs and AI agents.",
@@ -11,6 +11,7 @@
     "preview:astro": "astro preview --host 127.0.0.1 --port 4321",
     "build:nace": "node scripts/build-nace-crosswalk.mjs",
     "build:reach": "node scripts/build-reach-oel.mjs",
+    "build:nando": "node scripts/build-nando-index.mjs",
     "check:sources": "node scripts/check-sources.mjs",
     "verify": "node scripts/verify-routes.mjs",
     "verify:mcp": "node scripts/verify-mcp.mjs"

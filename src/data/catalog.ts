@@ -18,6 +18,7 @@ import { nis2Module } from "./nis2/module";
 import { esprModuleSlim } from "./espr/slim";
 import { rohsPpwrModuleSlim } from "./rohs-ppwr/slim";
 import { dataActModuleSlim } from "./data-act/slim";
+import { nandoModuleSlim } from "./nando/slim";
 import { SOURCE_PIN } from "./site";
 
 export const machineryModule: ModuleDoc = {
@@ -62,6 +63,7 @@ export const liveModules: ModuleDoc[] = [
   esprModuleSlim,
   rohsPpwrModuleSlim,
   dataActModuleSlim,
+  nandoModuleSlim,
 ];
 
 export const allModules: Array<ModuleDoc | PlannedModule> = [

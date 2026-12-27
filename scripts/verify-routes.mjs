@@ -682,7 +682,7 @@ async function main() {
     }
   }
 
-  if (catalog.version !== "0.4.0") fail("catalog.json version is not 0.4.0", catalog.version);
+  if (catalog.version !== "0.5.0") fail("catalog.json version is not 0.5.0", catalog.version);
   if (catalog.mcp?.get_article?.articles !== 249) {
     fail("catalog.json mcp.get_article.articles is not 249", catalog.mcp?.get_article);
   }
@@ -695,7 +695,7 @@ async function main() {
   const batteryMod = catalog.modules?.find((m) => m.slug === batterySlug);
   if (batteryMod?.status !== "live") fail("catalog battery module is not live", batteryMod?.status);
   const liveCount = (catalog.modules || []).filter((m) => m.status === "live").length;
-  expectCount("catalog live modules", liveCount, 10);
+  expectCount("catalog live modules", liveCount, 11);
 
   const batTl = await jsonAt(`/modules/${batterySlug}/timeline.json`);
   expectCount("battery timeline.json items", batTl?.items?.length, 93);
@@ -1069,6 +1069,71 @@ async function main() {
     if (md.status !== 200) fail(`module 10 ${slug}.md`, md.status);
   }
 
+  const m11Slug = "eu-nando-notified-bodies";
+  const m11Mod = catalog.modules?.find((m) => m.slug === m11Slug);
+  if (m11Mod?.status !== "live") fail("catalog module 11 is not live", m11Mod?.status);
+  if (m11Mod?.id !== "eu-nando-notified-bodies") fail("catalog module 11 id", m11Mod?.id);
+
+  const m11Over = await jsonAt(`/modules/${m11Slug}/overview.json`);
+  const m11OverText = JSON.stringify(m11Over);
+  if (!m11OverText.includes("517")) fail("module 11 overview missing 517 notifications");
+  if (!m11OverText.includes("412")) fail("module 11 overview missing 412 organisations");
+  if (!m11OverText.includes("313")) fail("module 11 overview missing 313 NB numbers");
+  if (!m11OverText.includes("NBnull")) fail("module 11 overview missing NBnull anomaly");
+  if (!m11OverText.includes("eu-machinery-regulation-2023-1230")) fail("module 11 overview missing Module 1 cross-reference");
+  if (!m11OverText.includes("eu-ai-act-2024-1689")) fail("module 11 overview missing Module 4 cross-reference");
+  if (!m11OverText.includes("eu-cra-2024-2847")) fail("module 11 overview missing Module 5 cross-reference");
+  if (!m11OverText.includes("eu-battery-regulation-2023-1542")) fail("module 11 overview missing Module 6 cross-reference");
+
+  const m11Mach = await jsonAt(`/modules/${m11Slug}/machinery-2023-1230.json`);
+  expectCount("module 11 machinery-2023-1230 items", m11Mach?.items?.length, 60);
+  const m11MachText = JSON.stringify(m11Mach);
+  if (!m11MachText.includes("1339")) fail("module 11 machinery missing NB 1339");
+  if (!m11MachText.includes("151")) fail("module 11 machinery missing 151 predecessor context");
+  if (!m11MachText.includes("2006/42")) fail("module 11 machinery missing 2006/42/EC");
+
+  const m11Ped = await jsonAt(`/modules/${m11Slug}/ped-2014-68-eu.json`);
+  expectCount("module 11 ped-2014-68-eu items", m11Ped?.items?.length, 370);
+
+  const m11Atex = await jsonAt(`/modules/${m11Slug}/atex-2014-34-eu.json`);
+  expectCount("module 11 atex-2014-34-eu items", m11Atex?.items?.length, 81);
+
+  const m11Bat = await jsonAt(`/modules/${m11Slug}/batteries-2023-1542.json`);
+  expectCount("module 11 batteries-2023-1542 items", m11Bat?.items?.length, 6);
+  const m11BatText = JSON.stringify(m11Bat);
+  if (!m11BatText.includes("0402")) fail("module 11 batteries missing NB 0402");
+  if (!m11BatText.includes("RISE")) fail("module 11 batteries missing RISE");
+
+  const m11Ai = await jsonAt(`/modules/${m11Slug}/ai-act-2024-1689.json`);
+  expectCount("module 11 ai-act-2024-1689 items", (m11Ai?.items ?? []).length, 0);
+  const m11AiText = JSON.stringify(m11Ai);
+  if (!m11AiText.includes("No entries found")) fail("module 11 AI Act missing live-tracking note");
+
+  const m11Cra = await jsonAt(`/modules/${m11Slug}/cra-2024-2847.json`);
+  expectCount("module 11 cra-2024-2847 items", (m11Cra?.items ?? []).length, 0);
+  const m11CraText = JSON.stringify(m11Cra);
+  if (!m11CraText.includes("No entries found")) fail("module 11 CRA missing live-tracking note");
+
+  const m11Nl = await jsonAt(`/modules/${m11Slug}/nl-notified-bodies.json`);
+  expectCount("module 11 nl-notified-bodies items", m11Nl?.items?.length, 21);
+  const m11NlText = JSON.stringify(m11Nl);
+  if (!m11NlText.includes("0343")) fail("module 11 NL missing NB 0343");
+
+  for (const slug of ["overview", "machinery-2023-1230", "ped-2014-68-eu", "atex-2014-34-eu", "batteries-2023-1542", "ai-act-2024-1689", "cra-2024-2847", "nl-notified-bodies"]) {
+    const html = await get(`/modules/${m11Slug}/${slug}`);
+    if (html.status !== 200) fail(`module 11 ${slug} HTML`, html.status);
+    else {
+      if (!hasLink(html.body, { rel: "alternate", type: "text/markdown" })) {
+        fail(`module 11 ${slug} HTML missing rel=alternate markdown`);
+      }
+      if (!html.body.includes("application/ld+json")) fail(`module 11 ${slug} HTML missing JSON-LD`);
+    }
+    const md = await get(`/modules/${m11Slug}/${slug}.md`);
+    if (md.status !== 200) fail(`module 11 ${slug}.md`, md.status);
+    const json = await get(`/modules/${m11Slug}/${slug}.json`);
+    if (json.status !== 200) fail(`module 11 ${slug}.json`, json.status);
+  }
+
   if (catalog.modules?.some((m) => m.status === "planned")) {
     fail("catalog still lists planned modules", catalog.modules.filter((m) => m.status === "planned").map((m) => m.slug));
   }
@@ -1389,14 +1454,14 @@ async function checkSeoAndDiscoverability(catalog) {
         }
       }
     }
-    if (spec.info?.version !== "0.4.0") fail("openapi.json info.version is not 0.4.0", spec.info?.version);
+    if (spec.info?.version !== "0.5.0") fail("openapi.json info.version is not 0.5.0", spec.info?.version);
     console.log("OK openapi.json schemas, descriptions, 404s");
   }
 
   const llms = await get("/llms.txt");
   if (llms.status !== 200) fail("/llms.txt", llms.status);
   else {
-    if (!llms.body.includes("Version: 0.4.0")) fail("/llms.txt missing Version: 0.4.0");
+    if (!llms.body.includes("Version: 0.5.0")) fail("/llms.txt missing Version: 0.5.0");
     if (!llms.body.includes("249")) fail("/llms.txt missing 249 full articles");
     if (!llms.body.includes("eu-battery-regulation-2023-1542")) {
       fail("/llms.txt missing Module 6 slug");
@@ -1412,6 +1477,9 @@ async function checkSeoAndDiscoverability(catalog) {
     }
     if (!llms.body.includes("eu-data-act-2023-2854")) {
       fail("/llms.txt missing Module 10 slug");
+    }
+    if (!llms.body.includes("eu-nando-notified-bodies")) {
+      fail("/llms.txt missing Module 11 slug");
     }
     const disclaimerHits = llms.body.split("Do not rely on this site as legal advice").length - 1;
     if (disclaimerHits !== 1) {
