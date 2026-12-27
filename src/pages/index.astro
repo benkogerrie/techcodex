@@ -3,13 +3,20 @@ import Base from "../layouts/Base.astro";
 import FormatLinks from "../components/FormatLinks.astro";
 import { SITE } from "../data/site";
 import { allModules } from "../data/catalog";
+import { homepageJsonLd } from "../lib/jsonld";
 
 function fmt(d: string | null): string {
   return d ?? "—";
 }
 ---
 
-<Base title={SITE.name} description={SITE.description} canonicalPath="/">
+<Base
+  title={SITE.name}
+  description={SITE.description}
+  canonicalPath="/"
+  includeLlmsFull
+  jsonLd={homepageJsonLd()}
+>
   <div class="wrap">
     <div class="hero">
       <div>

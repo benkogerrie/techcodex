@@ -3,6 +3,7 @@ import Base from "../../../../layouts/Base.astro";
 import FormatLinks from "../../../../components/FormatLinks.astro";
 import SourceBox from "../../../../components/SourceBox.astro";
 import { findLiveModule } from "../../../../data/catalog";
+import { articleJsonLd } from "../../../../lib/jsonld";
 import {
   MACHINERY_ARTICLES,
   articleRouteSlug,
@@ -38,6 +39,8 @@ const showMarkers =
   title={`${article.article} — ${article.title} — ${mod.shortTitle}`}
   description={article.core_obligation_or_scope}
   canonicalPath={path}
+  markdownPath={`${path}.md`}
+  jsonLd={articleJsonLd(mod, article, source)}
 >
   <div class="wrap measure">
     <p class="kicker">

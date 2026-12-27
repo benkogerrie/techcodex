@@ -497,6 +497,7 @@ async function main() {
   }
 
   await checkJsonNotFoundPages();
+  await checkSeoAndDiscoverability(catalog);
 
   if (process.exitCode) {
     console.error("Verification failed.");
@@ -515,6 +516,327 @@ function expectCount(label, actual, expected) {
 function looksLikeHtml(body) {
   const trimmed = (body || "").trimStart();
   return trimmed.startsWith("<") || /<!doctype html/i.test(trimmed);
+}
+
+function linkTags(html) {
+  return [...(html.matchAll(/<link\b[^>]*>/gi) || [])].map((m) => m[0]);
+}
+
+function attr(tag, name) {
+  const m = tag.match(new RegExp(`\\b${name}=["']([^"']+)["']`, "i"));
+  return m ? m[1] : null;
+}
+
+function metaRobots(html) {
+  for (const tag of html.matchAll(/<meta\b[^>]*>/gi)) {
+    const t = tag[0];
+    if ((attr(t, "name") || "").toLowerCase() === "robots") {
+      return (attr(t, "content") || "").toLowerCase();
+    }
+  }
+  return "";
+}
+
+function extractJsonLd(html) {
+  const blocks = [];
+  const re = /<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi;
+  let m;
+  while ((m = re.exec(html))) {
+    const raw = m[1].trim();
+    try {
+      blocks.push(JSON.parse(raw));
+    } catch (err) {
+      fail("invalid JSON-LD JSON", `${err.message}: ${raw.slice(0, 180)}`);
+      blocks.push(null);
+    }
+  }
+  return blocks.filter(Boolean);
+}
+
+function jsonLdNodes(blocks) {
+  const nodes = [];
+  for (const block of blocks) {
+    if (!block || typeof block !== "object") continue;
+    nodes.push(block);
+    if (Array.isArray(block["@graph"])) nodes.push(...block["@graph"]);
+  }
+  return nodes;
+}
+
+function jsonLdTypes(node) {
+  const t = node["@type"];
+  if (Array.isArray(t)) return t;
+  return t ? [t] : [];
+}
+
+function basedOnUrl(node) {
+  const v = node.isBasedOn;
+  if (typeof v === "string") return v;
+  if (v && typeof v === "object") return String(v.url || v["@id"] || "");
+  return "";
+}
+
+function hasLink(html, { rel, type, href, hrefIncludes }) {
+  return linkTags(html).some((tag) => {
+    if (rel && (attr(tag, "rel") || "").toLowerCase() !== rel.toLowerCase()) return false;
+    if (type && (attr(tag, "type") || "").toLowerCase() !== type.toLowerCase()) return false;
+    const linkHref = attr(tag, "href") || "";
+    if (href && linkHref !== href) return false;
+    if (hrefIncludes && !linkHref.includes(hrefIncludes)) return false;
+    return true;
+  });
+}
+
+function assertContentJsonLd(path, html, { types, requireBasedOn, requireDateModified, requireCitation }) {
+  const nodes = jsonLdNodes(extractJsonLd(html));
+  if (!nodes.length) {
+    fail(`${path} missing JSON-LD`);
+    return;
+  }
+  const have = new Set(nodes.flatMap(jsonLdTypes));
+  for (const t of types) {
+    if (!have.has(t)) fail(`${path} JSON-LD missing @type ${t}`, [...have].join(","));
+  }
+  const primary = nodes.find((n) =>
+    jsonLdTypes(n).some((t) => t === "Dataset" || t === "TechArticle"),
+  );
+  if (requireBasedOn) {
+    if (!primary) {
+      fail(`${path} JSON-LD missing Dataset/TechArticle for isBasedOn`);
+    } else {
+      const url = basedOnUrl(primary);
+      if (!url.includes("eur-lex.europa.eu") && !url.includes("CELEX")) {
+        fail(`${path} JSON-LD isBasedOn missing EUR-Lex/CELEX URL`, url || JSON.stringify(primary.isBasedOn));
+      }
+    }
+  }
+  if (requireDateModified) {
+    if (!primary || !/^\d{4}-\d{2}-\d{2}$/.test(String(primary.dateModified || ""))) {
+      fail(`${path} JSON-LD missing dateModified YYYY-MM-DD`, primary?.dateModified);
+    }
+  }
+  if (requireCitation) {
+    const citation = primary?.citation;
+    const ok =
+      typeof citation === "string"
+        ? citation.length > 0
+        : Array.isArray(citation) && citation.length > 0;
+    if (!ok) fail(`${path} JSON-LD missing citation`);
+  }
+}
+
+function stripCodeFences(text) {
+  return text.replace(/```[\s\S]*?```/g, "");
+}
+
+function bareHttpUrls(text) {
+  const withoutLinks = stripCodeFences(text).replace(/\[[^\]]*\]\([^)]+\)/g, "");
+  return withoutLinks.match(/https?:\/\/[^\s)<>"']+/g) || [];
+}
+
+async function checkSeoAndDiscoverability(catalog) {
+  const home = await get("/");
+  assertContentJsonLd("/", home.body, {
+    types: ["WebSite", "Dataset"],
+    requireBasedOn: false,
+    requireDateModified: false,
+    requireCitation: false,
+  });
+  if (!hasLink(home.body, { rel: "alternate", type: "text/plain", hrefIncludes: "/llms.txt" })) {
+    fail("/ missing <link rel=\"alternate\" … /llms.txt>");
+  }
+  console.log("OK JSON-LD + llms.txt discovery", "/");
+
+  const about = await get("/about");
+  if (about.status !== 200) fail("/about", about.status);
+  if (!hasLink(about.body, { rel: "alternate", type: "text/plain", hrefIncludes: "/llms.txt" })) {
+    fail("/about missing llms.txt alternate");
+  } else {
+    console.log("OK llms.txt discovery", "/about");
+  }
+
+  const live = (catalog.modules || []).filter((m) => m.status === "live");
+  const planned = (catalog.modules || []).filter((m) => m.status === "planned");
+  if (!live.length) fail("catalog has no live modules");
+
+  for (const m of live) {
+    const htmlPath = new URL(m.html).pathname;
+    const mdUrl = m.md;
+    const page = await get(htmlPath);
+    if (page.status !== 200) {
+      fail(`${htmlPath} → ${page.status}`);
+      continue;
+    }
+    assertContentJsonLd(htmlPath, page.body, {
+      types: ["Dataset", "BreadcrumbList"],
+      requireBasedOn: true,
+      requireDateModified: true,
+      requireCitation: true,
+    });
+    if (!hasLink(page.body, { rel: "alternate", type: "text/markdown", href: mdUrl })) {
+      fail(`${htmlPath} missing markdown alternate ${mdUrl}`);
+    }
+    if (!hasLink(page.body, { rel: "alternate", type: "text/plain", hrefIncludes: "/llms.txt" })) {
+      fail(`${htmlPath} missing llms.txt alternate`);
+    }
+    console.log("OK JSON-LD + discovery", htmlPath);
+
+    const section = (m.sections || [])[0];
+    if (section) {
+      const sPath = new URL(section.html).pathname;
+      const sPage = await get(sPath);
+      if (sPage.status !== 200) fail(`${sPath} → ${sPage.status}`);
+      else {
+        assertContentJsonLd(sPath, sPage.body, {
+          types: ["Dataset", "BreadcrumbList"],
+          requireBasedOn: true,
+          requireDateModified: true,
+          requireCitation: true,
+        });
+        if (!hasLink(sPage.body, { rel: "alternate", type: "text/markdown", href: section.md })) {
+          fail(`${sPath} missing markdown alternate ${section.md}`);
+        }
+        if (!hasLink(sPage.body, { rel: "alternate", type: "text/plain", hrefIncludes: "/llms.txt" })) {
+          fail(`${sPath} missing llms.txt alternate`);
+        }
+        console.log("OK JSON-LD + discovery", sPath);
+      }
+    }
+  }
+
+  const articlePath = "/modules/eu-machinery-regulation-2023-1230/articles/article-3";
+  const articlePage = await get(articlePath);
+  if (articlePage.status !== 200) fail(`${articlePath} → ${articlePage.status}`);
+  else {
+    assertContentJsonLd(articlePath, articlePage.body, {
+      types: ["TechArticle", "BreadcrumbList"],
+      requireBasedOn: true,
+      requireDateModified: true,
+      requireCitation: true,
+    });
+    const mdUrl = `https://techcodex.org${articlePath}.md`;
+    if (!hasLink(articlePage.body, { rel: "alternate", type: "text/markdown", href: mdUrl })) {
+      fail(`${articlePath} missing markdown alternate ${mdUrl}`);
+    }
+    if (!hasLink(articlePage.body, { rel: "alternate", type: "text/plain", hrefIncludes: "/llms.txt" })) {
+      fail(`${articlePath} missing llms.txt alternate`);
+    }
+    console.log("OK JSON-LD + discovery", articlePath);
+  }
+
+  async function assert404Hygiene(path) {
+    const r = await get(path);
+    const robots = metaRobots(r.body);
+    if (!robots.includes("noindex") || !robots.includes("nofollow")) {
+      fail(`${path} robots must be noindex, nofollow`, robots);
+    }
+    if (hasLink(r.body, { rel: "canonical" })) {
+      fail(`${path} must not emit rel=canonical`);
+    }
+    if (/rel=["']canonical["']/i.test(r.body) && /\/404/.test(r.body)) {
+      fail(`${path} must not canonicalize to /404`);
+    }
+    console.log("OK 404 hygiene", path, r.status, robots);
+  }
+
+  await assert404Hygiene("/404");
+  await assert404Hygiene("/this-path-is-not-in-the-catalog");
+
+  for (const m of planned) {
+    const htmlPath = new URL(m.html).pathname;
+    const page = await get(htmlPath);
+    if (page.status !== 200) {
+      fail(`${htmlPath} → ${page.status}`);
+      continue;
+    }
+    const robots = metaRobots(page.body);
+    if (!robots.includes("noindex")) {
+      fail(`${htmlPath} planned module must be noindex`, robots);
+    }
+    console.log("OK planned noindex", htmlPath, robots);
+  }
+
+  const sitemap = await get("/sitemap.xml");
+  if (sitemap.status !== 200) fail("/sitemap.xml", sitemap.status);
+  else {
+    const blocks = [...sitemap.body.matchAll(/<url>([\s\S]*?)<\/url>/g)].map((m) => m[1]);
+    if (!blocks.length) fail("/sitemap.xml has no <url> entries");
+    for (const block of blocks) {
+      if (!/<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/.test(block)) {
+        fail("/sitemap.xml entry missing <lastmod> YYYY-MM-DD", block.replace(/\s+/g, " ").trim());
+      }
+    }
+    for (const m of planned) {
+      const slug = m.slug;
+      if (sitemap.body.includes(`/modules/${slug}`)) {
+        fail(`/sitemap.xml must exclude planned module ${slug}`);
+      }
+    }
+    console.log("OK sitemap lastmod + planned exclusion", blocks.length, "urls");
+  }
+
+  const openapiRes = await get("/openapi.json");
+  if (openapiRes.status !== 200) fail("/openapi.json", openapiRes.status);
+  else {
+    const spec = JSON.parse(openapiRes.body);
+    for (const name of ["Module", "Section"]) {
+      const schema = spec.components?.schemas?.[name];
+      const props = schema?.properties;
+      if (!props || Object.keys(props).length < 2) {
+        fail(`/openapi.json components.schemas.${name} is not a full schema`);
+      }
+    }
+    const http = new Set(["get", "put", "post", "delete", "options", "head", "patch", "trace"]);
+    for (const [p, item] of Object.entries(spec.paths || {})) {
+      for (const [method, op] of Object.entries(item)) {
+        if (!http.has(method)) continue;
+        if (!op?.description || typeof op.description !== "string" || !op.description.trim()) {
+          fail(`/openapi.json ${method.toUpperCase()} ${p} missing description`);
+        }
+      }
+    }
+    for (const p of [
+      "/modules/{slug}.json",
+      "/modules/{slug}/{section}.json",
+      "/modules/{slug}/articles/{article}.json",
+    ]) {
+      const res404 = spec.paths?.[p]?.get?.responses?.["404"];
+      const example =
+        res404?.content?.["application/json"]?.example ||
+        res404?.content?.["application/json"]?.schema?.example;
+      if (!res404) fail(`/openapi.json ${p} missing 404 response`);
+      else if (!example || example.error !== "Not found" || example.status !== 404) {
+        const dumped = JSON.stringify(res404);
+        if (!dumped.includes('"error":"Not found"') && !dumped.includes('"error": "Not found"')) {
+          fail(`/openapi.json ${p} 404 must document {"error":"Not found","status":404}`);
+        }
+      }
+    }
+    console.log("OK openapi.json schemas, descriptions, 404s");
+  }
+
+  const llms = await get("/llms.txt");
+  if (llms.status !== 200) fail("/llms.txt", llms.status);
+  else {
+    const disclaimerHits = llms.body.split("Do not rely on this site as legal advice").length - 1;
+    if (disclaimerHits !== 1) {
+      fail("/llms.txt must contain the disclaimer exactly once", disclaimerHits);
+    }
+    const bare = bareHttpUrls(llms.body);
+    if (bare.length) fail("/llms.txt has bare URLs (expected Markdown links)", bare.slice(0, 8).join(" "));
+    console.log("OK llms.txt single disclaimer, no bare URLs");
+  }
+
+  const llmsFull = await get("/llms-full.txt");
+  if (llmsFull.status !== 200) fail("/llms-full.txt", llmsFull.status);
+  else {
+    const h1 = llmsFull.body.split(/\r?\n/).filter((line) => /^# /.test(line));
+    if (h1.length !== 1) {
+      fail("/llms-full.txt must have exactly one H1 (`^# `)", h1);
+    } else {
+      console.log("OK llms-full.txt single H1", h1[0]);
+    }
+  }
 }
 
 async function checkJsonNotFoundPages() {
