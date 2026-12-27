@@ -7,7 +7,7 @@ export const SITE = {
   description:
     "TechCodex is an independent machine-readable reference of European technical and regulatory instruments, structured for LLMs and AI agents and readable by humans. The official EUR-Lex publication is the legally binding source.",
   language: "en",
-  version: "0.2.0",
+  version: "0.2.1",
   lastVerified: "2026-12-27",
   maintainer: {
     name: "Robbie Höll",

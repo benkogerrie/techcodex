@@ -34,6 +34,17 @@ import {
   formattedDefinitionText as batteryFormattedDefinitionText,
 } from "../../data/battery/source";
 import {
+  NIS2_CONSOLIDATION_ID,
+  NIS2_SLUG,
+  nis2SourceRef,
+} from "../../data/nis2/meta";
+import {
+  DEFINITIONS as NIS2_DEFINITIONS,
+  definitionAliases as nis2DefinitionAliases,
+  definitionUrls as nis2DefinitionUrls,
+  formattedDefinitionText as nis2FormattedDefinitionText,
+} from "../../data/nis2/source";
+import {
   CONSOLIDATION_ID,
   MACHINERY_ANNEX_I,
   MACHINERY_ARTICLES,
@@ -331,6 +342,26 @@ function buildIndex(): IndexedRecord[] {
         );
       }
     }
+    if (mod.slug === NIS2_SLUG) {
+      const definitionsSection = mod.sections.find((s) => s.slug === "definitions") ?? null;
+      for (const d of NIS2_DEFINITIONS) {
+        const loc = nis2DefinitionUrls(d);
+        out.push(
+          record({
+            kind: "definition",
+            id: `art-6-${d.number}`,
+            slug: `art-6-${d.number}`,
+            title: d.term,
+            citation: `Article 6, point ${d.label}`,
+            text: [nis2FormattedDefinitionText(d), ...nis2DefinitionAliases(d)].join("\n"),
+            module: mod,
+            section: definitionsSection,
+            item: null,
+            loc: { html: loc.html, md: loc.md, json: loc.json },
+          }),
+        );
+      }
+    }
     if (mod.slug === MACHINERY_SLUG) {
       const articlesSection = mod.sections.find((s) => s.slug === "articles") ?? null;
       const annexSection = mod.sections.find((s) => s.slug === "annex-i") ?? null;
@@ -491,6 +522,7 @@ function hit(rec: IndexedRecord, score: number, tokens: string[], queryLower: st
   const aiActSource = rec.module.slug === AI_ACT_SLUG ? aiActSourceRef() : null;
   const craSource = rec.module.slug === CRA_SLUG ? craSourceRef() : null;
   const batterySource = rec.module.slug === BATTERY_SLUG ? batterySourceRef() : null;
+  const nis2Source = rec.module.slug === NIS2_SLUG ? nis2SourceRef() : null;
   const consolidationId =
     rec.module.slug === MACHINERY_SLUG
       ? CONSOLIDATION_ID
@@ -500,9 +532,11 @@ function hit(rec: IndexedRecord, score: number, tokens: string[], queryLower: st
           ? CRA_CONSOLIDATION_ID
           : rec.module.slug === BATTERY_SLUG
             ? BATTERY_CONSOLIDATION_ID
-            : section?.source.celex ?? rec.module.officialSource?.celex ?? null;
+            : rec.module.slug === NIS2_SLUG
+              ? NIS2_CONSOLIDATION_ID
+              : section?.source.celex ?? rec.module.officialSource?.celex ?? null;
   const officialSource =
-    machinerySource ?? aiActSource ?? craSource ?? batterySource ?? section?.source ?? rec.module.officialSource;
+    machinerySource ?? aiActSource ?? craSource ?? batterySource ?? nis2Source ?? section?.source ?? rec.module.officialSource;
   return {
     kind: rec.kind,
     score,

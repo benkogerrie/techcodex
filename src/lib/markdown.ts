@@ -13,6 +13,8 @@ import { CRA_CONSOLIDATION_ID, CRA_SLUG } from "../data/cra/meta";
 import { COUNTS as CRA_COUNTS } from "../data/cra/source";
 import { BATTERY_CONSOLIDATION_ID, BATTERY_SLUG } from "../data/battery/meta";
 import { COUNTS as BATTERY_COUNTS } from "../data/battery/source";
+import { NIS2_CONSOLIDATION_ID, NIS2_SLUG } from "../data/nis2/meta";
+import { COUNTS as NIS2_COUNTS } from "../data/nis2/source";
 import naceManifest from "../data/nace/generated/manifest.json";
 import { NACE_SLUG } from "../data/nace/meta";
 import reachManifest from "../data/reach/generated/manifest.json";
@@ -293,6 +295,25 @@ export function moduleToJson(mod: ModuleDoc) {
               annexISubstances: BATTERY_COUNTS.annex_I_substance_entries,
               annexXiiiItems: BATTERY_COUNTS.annex_XIII_items,
               amendingActs: BATTERY_COUNTS.amending_acts,
+            },
+          }
+        : {}),
+      ...(mod.slug === NIS2_SLUG
+        ? {
+            consolidationId: NIS2_CONSOLIDATION_ID,
+            nis2: {
+              timelineEntries: NIS2_COUNTS.timeline_entries,
+              relativeDeadlines: NIS2_COUNTS.relative_deadlines,
+              definitions: NIS2_COUNTS.article_6_definitions,
+              annexISectors: NIS2_COUNTS.annex_I_sectors,
+              annexIRows: NIS2_COUNTS.annex_I_table_rows,
+              annexIEntityTypes: NIS2_COUNTS.annex_I_entity_entries,
+              annexIISectors: NIS2_COUNTS.annex_II_sectors,
+              annexIIRows: NIS2_COUNTS.annex_II_table_rows,
+              annexIIEntityTypes: NIS2_COUNTS.annex_II_entity_entries,
+              article21Measures: NIS2_COUNTS.article_21_minimum_measures,
+              implementingRegulation: "32024R2690",
+              amendingActs: NIS2_COUNTS.amending_acts_to_32022L2555,
             },
           }
         : {}),

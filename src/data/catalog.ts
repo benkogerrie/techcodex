@@ -14,6 +14,7 @@ import { reachModule } from "./reach/module";
 import { aiActModule } from "./ai-act/module";
 import { craModule } from "./cra/module";
 import { batteryModule } from "./battery/module";
+import { nis2Module } from "./nis2/module";
 import { SOURCE_PIN } from "./site";
 
 export const machineryModule: ModuleDoc = {
@@ -54,6 +55,7 @@ export const liveModules: ModuleDoc[] = [
   aiActModule,
   craModule,
   batteryModule,
+  nis2Module,
 ];
 
 export const allModules: Array<ModuleDoc | PlannedModule> = [
