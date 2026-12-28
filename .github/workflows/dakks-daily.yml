@@ -1,8 +1,8 @@
-name: DAkkS registry integration
+name: DAkkS baseline
 on:
   push:
     branches: [codex/dakks-daily]
-    paths: ['scripts/dakks/registry.py','.github/workflows/dakks-daily.yml']
+    paths: ['.github/workflows/dakks-daily.yml']
 permissions:
   contents: write
 jobs:
@@ -11,15 +11,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: pip install requests lxml pymupdf==1.26.6
-      - run: python scripts/dakks/registry.py
+      - run: python scripts/dakks/test_monitor.py && python scripts/dakks/monitor.py --initial
       - run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add data/dakks/registry.json.gz
-          git commit -m "Import official accreditation register and status breakdown"
-          git push
-      - run: python scripts/dakks/extract.py
-      - run: |
-          git add data/dakks/part*
-          git commit -m "Index DAkkS scope vocabulary and page evidence"
+          git add data/dakks
+          git commit -m "Establish DAkkS document and status baseline"
           git push

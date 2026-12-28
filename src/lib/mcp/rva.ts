@@ -1,3 +1,4 @@
+import { german } from "./dakks";
 import { words, bucket, stride } from "../rva/terms.mjs";
 import { READ_ONLY_ANNOTATIONS } from "./protocol";
 import type { McpTool, ToolContext, ToolFail, ToolOutcome } from "./tools";
@@ -5,22 +6,23 @@ import type { McpTool, ToolContext, ToolFail, ToolOutcome } from "./tools";
 const warning =
   "Snapshot of RvA annexes. General search omits full suspensions, withdrawals and past end dates without known extensions. Check partial restrictions in events. Hits are candidates, not a determination of current accreditation. Check the linked PDF for exclusions, struck text, sites and footnotes, and the registry for status. A page keyword is weaker evidence than a table row.";
 const text = { type: "string", minLength: 1, maxLength: 120 };
-const registration = { ...text, description: "RvA number, e.g. L106" };
+const registration = { ...text, description: "RvA L106 or DAkkS D-PL-18320-01-00" };
 const paging = {
+  country: {type:"string",enum:["NL","DE"],description:"Accrediting authority. Default NL, inferred DE for German IDs."},
   limit: { type: "integer", minimum: 1, maximum: 12, default: 6 },
   offset: { type: "integer", minimum: 0, default: 0 },
   language: {
     type: "string",
-    enum: ["NL", "EN"],
+    enum: ["NL", "EN", "DE"],
     description:
-      "Default: Dutch where available, otherwise English. Explicit language selects only that edition.",
+      "Default: German for DAkkS, Dutch where available, otherwise English. Explicit language selects only that edition.",
   },
 };
 const filters = {
   query: {
     ...text,
     description:
-      "Up to eight whole words together in a scope record. Use Dutch or English as in the document.",
+      "Up to eight whole words together in a scope record. Use German, Dutch or English as in the document.",
   },
   standard: {
     ...text,
@@ -135,7 +137,7 @@ async function run(
       typeof v !== "string" ||
       v.length > 120 ||
       !words(v).length ||
-      (k === "language" && !["EN", "NL"].includes(v))
+      (k === "language" && !["EN", "NL", "DE"].includes(v)) || (k==="country" && !["NL","DE"].includes(v))
     )
       return invalid("Invalid " + k);
   }
@@ -160,6 +162,9 @@ async function run(
     (args.registrations ??
       (args.registration ? [args.registration] : [])) as string[]
   ).map(normalize);
+  if(args.country==="DE"||(!args.country&&(language==="DE"||regs.some(r=>r.startsWith("D-")))))
+    return german(kind,args,regs,ctx);
+  if(language==="DE")return invalid("German editions require country DE");
   if (
     new Set(regs).size !== regs.length ||
     regs.some((r) => !/^[A-Z]\d{3,5}$/.test(r))
@@ -363,7 +368,7 @@ async function run(
 export const rvaTools: McpTool[] = definitions.map(
   ([name, description, properties, required], kind) => ({
     name,
-    description,
+    description: description+" For DAkkS use country DE. German evidence uses page keywords and candidate numbers. General DE searches include only active registrations.",
     annotations: READ_ONLY_ANNOTATIONS,
     inputSchema: {
       type: "object",

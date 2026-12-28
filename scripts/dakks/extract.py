@@ -42,6 +42,12 @@ def extract(buf,url):
 
 def shard(key):return int(hashlib.sha256(key.encode()).hexdigest(),16)%128
 
+def due(key,checked,now):
+    # Spread the full recheck over 28 days, including after a missed run.
+    slot=int(hashlib.sha256(key.encode()).hexdigest(),16)%28
+    latest=now.toordinal()-(now.toordinal()-slot)%28
+    return datetime.date.fromisoformat(checked).toordinal()<latest
+
 def refresh(rows):
     jobs={r['reg']+'-'+lang:url for r in rows for lang,url in r['files'].items()}
     paths=[OUT/f'part-{i:03}.json.gz' for i in range(128)]
@@ -54,7 +60,7 @@ def refresh(rows):
             for key,url in jobs.items():
                 if shard(key)!=i:continue
                 doc=old.get(key)
-                if doc and doc['url']==url and (datetime.date.today()-datetime.date.fromisoformat(doc['checked'])).days<30:
+                if doc and doc['url']==url and not due(key,doc['checked'],datetime.date.today()):
                     docs[key]=doc
                 else:todo.append((key,url))
             for n in range(0,len(todo),12):
