@@ -4,9 +4,9 @@ import type { ToolContext, ToolOutcome } from "./tools";
 
 const tokenize = (s:string):string[] => words(s.toLowerCase().replaceAll("ß","ss"));
 const status = {A:"active",T:"partially suspended",R:"fully suspended",Z:"withdrawn"};
-type Entry = {ocr?:number[];reg:string;name:string;address:string;category:string;meta:string;status:keyof typeof status;
+type Entry = {preferredEditionWithheld?:boolean;withheld?:string;ocr?:number[];reg:string;name:string;address:string;category:string;meta:string;status:keyof typeof status;
   lang:string;url?:string;part?:number;pages:number;primary:boolean};
-const describe = (d:Entry)=>({...d,statusLabel:status[d.status],
+const describe = (d:Entry)=>({...d,restricted:d.status!=="A",statusLabel:status[d.status]+(d.preferredEditionWithheld?" · German edition withheld. English edition shown.":"")+(d.withheld?" · "+d.withheld:""),
   detail:"https://www.dakks.de/de/akkreditierte-stelle.html?id="+d.reg});
 
 export async function german(kind:number, args:Record<string,unknown>, regs:string[], ctx:ToolContext):Promise<ToolOutcome>{

@@ -1,5 +1,5 @@
 {
-  "observedAt": "2026-12-28T11:48:08Z",
+  "observedAt": "2026-12-28T13:05:45Z",
   "source": "https://labcoda.pl/sitemap-accreditation.xml",
   "countries": {
     "IT": {
@@ -17,10 +17,10 @@
       },
       "unit": "registration and site",
       "uniqueKeys": 1848,
-      "matchingKeys": 42,
-      "unmatchedKeys": 1806,
+      "matchingKeys": 151,
+      "unmatchedKeys": 1697,
       "distinctNumbersWithoutSite": 1402,
-      "extraIfPaddedUncounted": 10
+      "extraIfPaddedUncounted": 9
     },
     "FR": {
       "source": "https://labcoda.pl/sitemap-accreditation-fr.xml",
@@ -37,8 +37,8 @@
       },
       "unit": "registration",
       "uniqueKeys": 1393,
-      "matchingKeys": 4,
-      "unmatchedKeys": 1389
+      "matchingKeys": 104,
+      "unmatchedKeys": 1289
     },
     "ES": {
       "source": "https://labcoda.pl/sitemap-accreditation-es.xml",
@@ -55,8 +55,8 @@
       },
       "unit": "registration",
       "uniqueKeys": 1227,
-      "matchingKeys": 4,
-      "unmatchedKeys": 1223
+      "matchingKeys": 194,
+      "unmatchedKeys": 1033
     },
     "DE": {
       "source": "https://labcoda.pl/sitemap-accreditation-de.xml",
@@ -79,20 +79,20 @@
     },
     "LT": {
       "source": "https://labcoda.pl/sitemap-accreditation-lt.xml",
-      "locations": 1002,
+      "locations": 1122,
       "navigationLocations": 24,
-      "profileLocations": 978,
+      "profileLocations": 1098,
       "locales": {
-        "cs": 163,
-        "de": 163,
-        "en": 163,
-        "fr": 163,
-        "pl": 163,
-        "zh": 163
+        "cs": 183,
+        "de": 183,
+        "en": 183,
+        "fr": 183,
+        "pl": 183,
+        "zh": 183
       },
       "unit": "registration",
-      "uniqueKeys": 163,
-      "matchingKeys": 157,
+      "uniqueKeys": 183,
+      "matchingKeys": 177,
       "unmatchedKeys": 6,
       "normalizedDisplayPrefixes": 2,
       "matchingRestricted": 1
@@ -150,18 +150,18 @@
       },
       "unit": "registration",
       "uniqueKeys": 219,
-      "matchingKeys": 2,
-      "unmatchedKeys": 217
+      "matchingKeys": 213,
+      "unmatchedKeys": 6
     }
   },
   "totals": {
-    "locations": 54473,
+    "locations": 54593,
     "navigationLocations": 1086,
-    "profileLocations": 53387,
-    "uniqueKeys": 8919,
-    "matchingKeys": 4219,
-    "unmatchedKeys": 4700,
-    "matchingKeysOutsideDE": 2564
+    "profileLocations": 53507,
+    "uniqueKeys": 8939,
+    "matchingKeys": 4849,
+    "unmatchedKeys": 4090,
+    "matchingKeysOutsideDE": 3194
   },
   "limits": [
     "Count all language versions once per country-specific key. Exclude directories and page-number routes.",

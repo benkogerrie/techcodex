@@ -1,0 +1,213 @@
+{
+  "rechecked": {
+    "krr8pH3J3xw_v-EYjDMZ2L": "2026-12-28T12:56:53Z",
+    "fOr4FitnQcVf3I3wdFq7h3": "2026-12-28T12:56:53Z",
+    "Apg_RrNhUPKd66plIyLM3N": "2026-12-28T12:56:53Z",
+    "VvyhfPOcBfNpONlhiVDZWy": "2026-12-28T12:56:53Z",
+    "n6Fh56Dk5CdpIgh0bmGvv_": "2026-12-28T12:56:53Z",
+    "QRmeQ-WRf7P9_PunZRkXQc": "2026-12-28T12:14:00Z",
+    "NmYcQzdbXLqT5sA11JhPmT": "2026-12-28T12:14:00Z",
+    "tHo2hQts0LXToNKOkkqs5O": "2026-12-28T12:14:00Z",
+    "zTIunYSlAbWq6zj2MBAOeN": "2026-12-28T12:14:00Z",
+    "CuRRpQWekTzJoxiScjOYTl": "2026-12-28T12:14:00Z",
+    "cI_yIPswUy_ZpKQhyUfAy5": "2026-12-28T12:14:00Z",
+    "tY9Q39KyYbQu09HYMdBWJ4": "2026-12-28T12:14:00Z",
+    "Ov5OhkyESqxbhdTqVgu6lQ": "2026-12-28T12:14:00Z",
+    "SJyhgonrjQ4luTNZ7Rxnyk": "2026-12-28T12:13:28Z",
+    "4G7snaZRaWR88xZW-yHcE-": "2026-12-28T12:03:31Z",
+    "tqNjgJnh3KO2uF5QB26Dbv": "2026-12-28T12:03:31Z"
+  },
+  "countryDates": {
+    "SE": "2026-12-28T12:22:51+00:00",
+    "NL": "2026-12-28T13:36:57+00:00",
+    "DE": "2026-12-28T13:24:20+00:00"
+  },
+  "asOf": "2026-12-28",
+  "baseline": {
+    "links": 18877,
+    "fileSHA256": "7108213089af182016c8e0aeacd3ed90602d19c9bf5f25d103e0cc6104e2c4f8",
+    "revision": "652a23cbd039f312d8d0c1dcb7b8373a6438e81b",
+    "source": "https://techcodex.org/eu-data/source-links.json"
+  },
+  "legend": {
+    "D": {
+      "label": "PDF checked",
+      "meaning": "Compared the registration and holder evidence in a certificate, annex or decision with its listing. For Dutch PDFs the file hash binds the original to the extracted table, pages and dates."
+    },
+    "P": {
+      "label": "Profile checked",
+      "meaning": "Checked the number and holder against the publisher’s profile or its underlying public data. A profile alone does not establish a method."
+    },
+    "S": {
+      "label": "Scope data checked",
+      "meaning": "Checked the linked Swedish rows or the selected Danish methods in the official method list."
+    },
+    "F": {
+      "label": "Official fields checked",
+      "meaning": "Compared the Belgian certification number and published product fields in the data behind the listing."
+    },
+    "R": {
+      "label": "Restriction or end date",
+      "meaning": "The authority disclosed a notice or past end date. Excluded from ordinary results. Check the exact registration.",
+      "hidden": true
+    },
+    "Y": {
+      "label": "Replaced link",
+      "meaning": "The authority published a new URL. We checked the replacement and updated the directory. A URL may change without a new PDF.",
+      "hidden": true
+    },
+    "X": {
+      "label": "Annex withheld",
+      "meaning": "The printed identifier could not be reconciled with the register entry. No evidence from this edition is served.",
+      "hidden": true
+    },
+    "L": {
+      "label": "Source listing only",
+      "meaning": "The publisher lists this link. Its content could not be confirmed independently."
+    },
+    "U": {
+      "label": "Further review",
+      "meaning": "Content or identity not fully reconciled. Use the authority’s original before relying on this result."
+    }
+  },
+  "counts": {
+    "D": 11239,
+    "F": 613,
+    "P": 5668,
+    "R": 43,
+    "S": 1240,
+    "X": 72,
+    "Y": 2
+  },
+  "countries": {
+    "BE": {
+      "F": 613
+    },
+    "CZ": {
+      "D": 3,
+      "P": 1088
+    },
+    "DE": {
+      "D": 9644,
+      "X": 72,
+      "Y": 2
+    },
+    "DK": {
+      "P": 205,
+      "S": 4
+    },
+    "ES": {
+      "D": 12
+    },
+    "FI": {
+      "D": 149
+    },
+    "FR": {
+      "D": 17,
+      "P": 4
+    },
+    "HU": {
+      "D": 2,
+      "P": 577,
+      "R": 24
+    },
+    "IE": {
+      "D": 3,
+      "P": 1
+    },
+    "IT": {
+      "P": 2
+    },
+    "LT": {
+      "D": 394,
+      "P": 292
+    },
+    "NL": {
+      "D": 1010,
+      "P": 806
+    },
+    "PL": {
+      "D": 3,
+      "P": 1457,
+      "R": 19
+    },
+    "SE": {
+      "P": 1236,
+      "S": 1236
+    },
+    "SK": {
+      "D": 2
+    }
+  },
+  "differences": {
+    "total": 4700,
+    "counts": {
+      "added": 606,
+      "historical": 73,
+      "limited": 4,
+      "notice": 11,
+      "partial": 309,
+      "unresolved": 3697
+    },
+    "countries": {
+      "IT": {
+        "baseline": 1806,
+        "added": 109,
+        "historical": 11,
+        "partial": 300,
+        "unresolved": 1386
+      },
+      "FR": {
+        "baseline": 1389,
+        "added": 100,
+        "historical": 7,
+        "notice": 1,
+        "unresolved": 1281
+      },
+      "ES": {
+        "baseline": 1223,
+        "added": 190,
+        "historical": 3,
+        "partial": 5,
+        "unresolved": 1025
+      },
+      "DE": {
+        "baseline": 29,
+        "historical": 26,
+        "partial": 2,
+        "unresolved": 1
+      },
+      "LT": {
+        "baseline": 6,
+        "historical": 5,
+        "notice": 1
+      },
+      "PL": {
+        "baseline": 21,
+        "historical": 13,
+        "notice": 7,
+        "partial": 1
+      },
+      "CZ": {
+        "baseline": 9,
+        "historical": 5,
+        "notice": 2,
+        "partial": 1,
+        "unresolved": 1
+      },
+      "SK": {
+        "baseline": 217,
+        "added": 207,
+        "historical": 3,
+        "limited": 4,
+        "unresolved": 3
+      }
+    }
+  },
+  "limits": [
+    "Automated checks with targeted manual review. A link check is not an accreditation determination or a line-by-line validation of all scope text.",
+    "A number found in an agency decision may be historical. A site, scope, method, edition or current legal status requires separate confirmation.",
+    "The comparison uses public sitemap identifiers only. No commercial laboratory directory was imported. Unresolved identifiers are not proof of missing or expired accreditations.",
+    "PL and HU annexes found during this review are additional links. They are outside the original denominator."
+  ]
+}

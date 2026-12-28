@@ -72,6 +72,7 @@ async function search(args:Record<string,unknown>,ctx:ToolContext):Promise<ToolO
      if(!outcome.ok)return {country,error:outcome.error.message};
      const d=outcome.data as any;
      return {country,localTerm,checkedAt:d.checkedAt??d.snapshot,total:d.total,nextOffset:d.nextOffset,
+       withheld:d.registration?.withheld,authorityLink:d.registration?.withheld?d.registration.detail:undefined,
        status:filters.registration ? statusOf(d.registration ?? d.results[0]?.registration) : undefined,warning:d.warning,unverifiedPart:d.unverifiedPart,
        results:d.results.map((r:any)=>({name:r.registration.name,reg:r.registration.reg,
          kind:r.kind,columns:r.columns,values:r.values,site:r.site,locationBasis:r.locationBasis,
@@ -85,6 +86,21 @@ async function search(args:Record<string,unknown>,ctx:ToolContext):Promise<ToolO
    }
    const key=country.toLowerCase();
    const {list,attribution,checkedAt}=await load(key);
+   // An exact number may expose the publisher's status, never a method
+   // inferred from a restricted or inactive row or its scheme prefix.
+   const current=(status:string)=>status==="Active" || status==="Listed";
+   const exact=filters.registration && list.find((r:{reg:string})=>r.reg===filters.registration);
+   if(exact && !current(exact.status)){
+     const {name,reg,city,status}=exact;
+     const link=exact.link || c.authorityLink || c.directory;
+     const show=!terms.length && !concept &&
+       (!filters.company || normalize(name).includes(normalize(filters.company))) &&
+       (!filters.location || normalize(city).includes(normalize(filters.location)));
+     return {country,localTerm,attribution,checkedAt,total:show?1:0,nextOffset:null,
+       statusNotice:{reg,status,source:link,checkedAt},
+       results:show && offset===0?[{reg,name,office:city,kind:"register_entry",status,checkedAt,
+         link,restricted:true,checkStatus:true}]:[]};
+   }
    const sets=await Promise.all(localTerms.map(async w=>{
      const postings=await load(key+"-terms-"+bucket(w));
      return Object.hasOwn(postings,w)?postings[w]:[];
@@ -96,7 +112,7 @@ async function search(args:Record<string,unknown>,ctx:ToolContext):Promise<ToolO
    for(const n of postings){const id=Math.floor(n/100000);if(!first.has(id))first.set(id,n%100000)}
    const ids=list.map((_:unknown,id:number)=>id).filter((id:number)=>{
       const r=list[id];
-      return (!terms.length||first.has(id))&&(!filters.registration?["Active","Listed"].includes(r.status)&&r.size:r.reg===filters.registration)&&
+      return (!terms.length||first.has(id))&&current(r.status)&&(!filters.registration?r.size:r.reg===filters.registration)&&
         (!filters.company||normalize(r.name).includes(normalize(filters.company)))&&(!filters.location||normalize(r.city).includes(normalize(filters.location)));
    });
    const results=await Promise.all(ids.slice(offset,offset+limit).map(async (id:number)=>{

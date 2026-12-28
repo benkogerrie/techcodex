@@ -1,6 +1,7 @@
 import unittest
 from monitor import compare, due, datetime, vocabulary_delta
-from registry import parse
+from registry import parse, registry
+from unittest.mock import patch
 from lxml import html
 
 def entry(status='A',digest='a'):
@@ -10,6 +11,24 @@ def entry(status='A',digest='a'):
 class Monitor(unittest.TestCase):
     def events(self,before,after):
         return [e['kind'] for e in compare({'r':before} if before else {},{'r':after} if after else {},'now')]
+
+    def test_separate_register_pages(self):
+        labels=dict(A="Gültig seit",T="Teilweise ausgesetzt seit",
+                    R="Vollständig ausgesetzt seit",Z="Zurückgezogen seit")
+        def simulate(duplicate=False, drift=False):
+            def group(status="all", *, totals_only=False):
+                if totals_only:
+                    return {k:2 if drift and k=="A" else 1 for k in labels}
+                row=dict(reg="A" if duplicate and status=="R" else status,meta=labels[status],
+                         files={"DE":"example.pdf"} if status in "AT" else {})
+                return [row],{status:1}
+            return group
+        with patch("registry.search",side_effect=simulate()):
+            self.assertEqual([x["status"] for x in registry()],list(labels))
+        for failure in [simulate(duplicate=True),simulate(drift=True)]:
+            with patch("registry.search",side_effect=failure):
+                with self.assertRaises(ValueError):
+                    registry()
 
     def test_decisions(self):
         for old,new,event in [('A','T','partial_suspension'),('T','R','suspension'),('R','A','active_again'),('A','Z','withdrawal')]:

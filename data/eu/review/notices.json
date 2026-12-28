@@ -1,0 +1,433 @@
+{
+  "checkedAt": "2026-12-28T12:26:00Z",
+  "authorities": {
+    "PL": [
+      {
+        "reg": "AB 052",
+        "source": "https://bip.pca.gov.pl/wykazy-i-archiwa/akredytacje-nieaktywne/akredytacje-nieaktywne",
+        "status": "PCA BIP withdrawal notice effective 2026-03-02. Current status unconfirmed."
+      },
+      {
+        "reg": "AB 069",
+        "source": "https://bip.pca.gov.pl/wykazy-i-archiwa/akredytacje-nieaktywne/akredytacje-nieaktywne",
+        "status": "PCA BIP withdrawal notice effective 2025-08-01. Current status unconfirmed."
+      },
+      {
+        "reg": "AB 080",
+        "source": "https://bip.pca.gov.pl/wykazy-i-archiwa/akredytacje-nieaktywne/akredytacje-nieaktywne",
+        "status": "PCA BIP withdrawal notice effective 2025-08-13. Current status unconfirmed."
+      },
+      {
+        "reg": "AB 086",
+        "source": "https://bip.pca.gov.pl/wykazy-i-archiwa/akredytacje-nieaktywne/akredytacje-nieaktywne",
+        "status": "PCA BIP withdrawal notice effective 2025-02-10. Current status unconfirmed."
+      },
+      {
+        "reg": "AB 113",
+        "source": "https://bip.pca.gov.pl/wykazy-i-archiwa/akredytacje-nieaktywne/akredytacje-nieaktywne",
+        "status": "PCA BIP suspension notice from 2025-01-07 through 2025-07-06. Current status unconfirmed."
+      },
+      {
+        "reg": "AB 137",
+        "source": "https://bip.pca.gov.pl/wykazy-i-archiwa/akredytacje-nieaktywne/akredytacje-nieaktywne",
+        "status": "PCA BIP withdrawal notice effective 2026-09-24. Current status unconfirmed."
+      },
+      {
+        "reg": "AB 145",
+        "source": "https://bip.pca.gov.pl/wykazy-i-archiwa/akredytacje-nieaktywne/akredytacje-nieaktywne",
+        "status": "PCA BIP withdrawal notice effective 2025-08-01. Current status unconfirmed."
+      },
+      {
+        "reg": "AB 212",
+        "source": "https://bip.pca.gov.pl/wykazy-i-archiwa/akredytacje-nieaktywne/akredytacje-nieaktywne",
+        "status": "PCA BIP withdrawal notice effective 2025-10-30. Current status unconfirmed."
+      },
+      {
+        "reg": "AB 272",
+        "source": "https://bip.pca.gov.pl/wykazy-i-archiwa/akredytacje-nieaktywne/akredytacje-nieaktywne",
+        "status": "PCA BIP withdrawal notice effective 2025-08-07. Current status unconfirmed."
+      },
+      {
+        "reg": "AB 280",
+        "source": "https://bip.pca.gov.pl/wykazy-i-archiwa/akredytacje-nieaktywne/akredytacje-nieaktywne",
+        "status": "PCA BIP withdrawal notice effective 2025-05-05. Current status unconfirmed."
+      },
+      {
+        "reg": "AB 368",
+        "source": "https://bip.pca.gov.pl/wykazy-i-archiwa/akredytacje-nieaktywne/akredytacje-nieaktywne",
+        "status": "PCA BIP withdrawal notice effective 2025-01-31. Current status unconfirmed."
+      },
+      {
+        "reg": "AB 375",
+        "source": "https://bip.pca.gov.pl/wykazy-i-archiwa/akredytacje-nieaktywne/akredytacje-nieaktywne",
+        "status": "PCA BIP suspension notice from 2026-11-16 through 2027-05-15. Current status unconfirmed."
+      },
+      {
+        "reg": "AB 425",
+        "source": "https://bip.pca.gov.pl/wykazy-i-archiwa/akredytacje-nieaktywne/akredytacje-nieaktywne",
+        "status": "PCA BIP withdrawal notice effective 2025-12-01. Current status unconfirmed."
+      },
+      {
+        "reg": "AB 463",
+        "source": "https://bip.pca.gov.pl/wykazy-i-archiwa/akredytacje-nieaktywne/akredytacje-nieaktywne",
+        "status": "PCA BIP withdrawal notice effective 2025-07-09. Current status unconfirmed."
+      },
+      {
+        "reg": "AB 474",
+        "source": "https://bip.pca.gov.pl/wykazy-i-archiwa/akredytacje-nieaktywne/akredytacje-nieaktywne",
+        "status": "PCA BIP withdrawal notice effective 2026-10-01. Current status unconfirmed."
+      },
+      {
+        "reg": "AB 493",
+        "source": "https://bip.pca.gov.pl/wykazy-i-archiwa/akredytacje-nieaktywne/akredytacje-nieaktywne",
+        "status": "PCA BIP withdrawal notice effective 2026-01-22. Current status unconfirmed."
+      },
+      {
+        "reg": "AB 498",
+        "source": "https://bip.pca.gov.pl/wykazy-i-archiwa/akredytacje-nieaktywne/akredytacje-nieaktywne",
+        "status": "PCA BIP withdrawal notice effective 2026-01-31. Current status unconfirmed."
+      },
+      {
+        "reg": "AB 505",
+        "source": "https://bip.pca.gov.pl/wykazy-i-archiwa/akredytacje-nieaktywne/akredytacje-nieaktywne",
+        "status": "PCA BIP suspension notice from 2026-06-01 through 2027-05-30. Current status unconfirmed."
+      },
+      {
+        "reg": "AB 541",
+        "source": "https://bip.pca.gov.pl/wykazy-i-archiwa/akredytacje-nieaktywne/akredytacje-nieaktywne",
+        "status": "PCA BIP withdrawal notice effective 2026-03-03. Current status unconfirmed."
+      },
+      {
+        "reg": "AB 553",
+        "source": "https://bip.pca.gov.pl/wykazy-i-archiwa/akredytacje-nieaktywne/akredytacje-nieaktywne",
+        "status": "PCA BIP withdrawal notice effective 2025-10-30. Current status unconfirmed."
+      },
+      {
+        "reg": "AB 563",
+        "source": "https://bip.pca.gov.pl/wykazy-i-archiwa/akredytacje-nieaktywne/akredytacje-nieaktywne",
+        "status": "PCA BIP withdrawal notice effective 2025-03-18. Current status unconfirmed."
+      },
+      {
+        "reg": "AB 633",
+        "source": "https://bip.pca.gov.pl/wykazy-i-archiwa/akredytacje-nieaktywne/akredytacje-nieaktywne",
+        "status": "PCA BIP withdrawal notice effective 2025-03-18. Current status unconfirmed."
+      },
+      {
+        "reg": "AB 760",
+        "source": "https://bip.pca.gov.pl/wykazy-i-archiwa/akredytacje-nieaktywne/akredytacje-nieaktywne",
+        "status": "PCA BIP suspension notice from 2026-04-01 through 2027-04-30. Current status unconfirmed."
+      },
+      {
+        "reg": "AB 766",
+        "source": "https://bip.pca.gov.pl/wykazy-i-archiwa/akredytacje-nieaktywne/akredytacje-nieaktywne",
+        "status": "PCA BIP withdrawal notice effective 2026-12-17. Current status unconfirmed."
+      },
+      {
+        "reg": "AB 780",
+        "source": "https://bip.pca.gov.pl/wykazy-i-archiwa/akredytacje-nieaktywne/akredytacje-nieaktywne",
+        "status": "PCA BIP withdrawal notice effective 2025-12-31. Current status unconfirmed."
+      },
+      {
+        "reg": "AB 915",
+        "source": "https://bip.pca.gov.pl/wykazy-i-archiwa/akredytacje-nieaktywne/akredytacje-nieaktywne",
+        "status": "PCA BIP withdrawal notice effective 2025-06-16. Current status unconfirmed."
+      },
+      {
+        "reg": "AB 947",
+        "source": "https://bip.pca.gov.pl/wykazy-i-archiwa/akredytacje-nieaktywne/akredytacje-nieaktywne",
+        "status": "PCA BIP withdrawal notice effective 2026-07-28. Current status unconfirmed."
+      },
+      {
+        "reg": "AB 957",
+        "source": "https://bip.pca.gov.pl/wykazy-i-archiwa/akredytacje-nieaktywne/akredytacje-nieaktywne",
+        "status": "PCA BIP withdrawal notice effective 2025-03-18. Current status unconfirmed."
+      },
+      {
+        "reg": "AB 1013",
+        "source": "https://bip.pca.gov.pl/wykazy-i-archiwa/akredytacje-nieaktywne/akredytacje-nieaktywne",
+        "status": "PCA BIP withdrawal notice effective 2026-07-07. Current status unconfirmed."
+      },
+      {
+        "reg": "AB 1049",
+        "source": "https://bip.pca.gov.pl/wykazy-i-archiwa/akredytacje-nieaktywne/akredytacje-nieaktywne",
+        "status": "PCA BIP withdrawal notice effective 2025-06-24. Current status unconfirmed."
+      },
+      {
+        "reg": "AB 1058",
+        "source": "https://bip.pca.gov.pl/wykazy-i-archiwa/akredytacje-nieaktywne/akredytacje-nieaktywne",
+        "status": "PCA BIP withdrawal notice effective 2025-06-23. Current status unconfirmed."
+      },
+      {
+        "reg": "AB 1085",
+        "source": "https://bip.pca.gov.pl/wykazy-i-archiwa/akredytacje-nieaktywne/akredytacje-nieaktywne",
+        "status": "PCA BIP withdrawal notice effective 2026-03-31. Current status unconfirmed."
+      },
+      {
+        "reg": "AB 1129",
+        "source": "https://bip.pca.gov.pl/wykazy-i-archiwa/akredytacje-nieaktywne/akredytacje-nieaktywne",
+        "status": "PCA BIP withdrawal notice effective 2025-12-31. Current status unconfirmed."
+      },
+      {
+        "reg": "AB 1154",
+        "source": "https://bip.pca.gov.pl/wykazy-i-archiwa/akredytacje-nieaktywne/akredytacje-nieaktywne",
+        "status": "PCA BIP withdrawal notice effective 2026-12-01. Current status unconfirmed."
+      },
+      {
+        "reg": "AB 1161",
+        "source": "https://bip.pca.gov.pl/wykazy-i-archiwa/akredytacje-nieaktywne/akredytacje-nieaktywne",
+        "status": "PCA BIP withdrawal notice effective 2026-01-01. Current status unconfirmed."
+      },
+      {
+        "reg": "AB 1171",
+        "source": "https://bip.pca.gov.pl/wykazy-i-archiwa/akredytacje-nieaktywne/akredytacje-nieaktywne",
+        "status": "PCA BIP withdrawal notice effective 2025-12-31. Current status unconfirmed."
+      },
+      {
+        "reg": "AB 1212",
+        "source": "https://bip.pca.gov.pl/wykazy-i-archiwa/akredytacje-nieaktywne/akredytacje-nieaktywne",
+        "status": "PCA BIP withdrawal notice effective 2025-01-02. Current status unconfirmed."
+      },
+      {
+        "reg": "AB 1213",
+        "source": "https://bip.pca.gov.pl/wykazy-i-archiwa/akredytacje-nieaktywne/akredytacje-nieaktywne",
+        "status": "PCA BIP withdrawal notice effective 2025-07-30. Current status unconfirmed."
+      },
+      {
+        "reg": "AB 1236",
+        "source": "https://bip.pca.gov.pl/wykazy-i-archiwa/akredytacje-nieaktywne/akredytacje-nieaktywne",
+        "status": "PCA BIP withdrawal notice effective 2026-08-04. Current status unconfirmed."
+      },
+      {
+        "reg": "AB 1311",
+        "source": "https://bip.pca.gov.pl/wykazy-i-archiwa/akredytacje-nieaktywne/akredytacje-nieaktywne",
+        "status": "PCA BIP suspension notice from 2026-03-16 through 2027-03-15. Current status unconfirmed."
+      },
+      {
+        "reg": "AB 1313",
+        "source": "https://bip.pca.gov.pl/wykazy-i-archiwa/akredytacje-nieaktywne/akredytacje-nieaktywne",
+        "status": "PCA BIP withdrawal notice effective 2025-06-25. Current status unconfirmed."
+      },
+      {
+        "reg": "AB 1319",
+        "source": "https://bip.pca.gov.pl/wykazy-i-archiwa/akredytacje-nieaktywne/akredytacje-nieaktywne",
+        "status": "PCA BIP withdrawal notice effective 2025-09-01. Current status unconfirmed."
+      },
+      {
+        "reg": "AB 1345",
+        "source": "https://bip.pca.gov.pl/wykazy-i-archiwa/akredytacje-nieaktywne/akredytacje-nieaktywne",
+        "status": "PCA BIP withdrawal notice effective 2026-02-10. Current status unconfirmed."
+      },
+      {
+        "reg": "AB 1393",
+        "source": "https://bip.pca.gov.pl/wykazy-i-archiwa/akredytacje-nieaktywne/akredytacje-nieaktywne",
+        "status": "PCA BIP withdrawal notice effective 2026-08-31. Current status unconfirmed."
+      },
+      {
+        "reg": "AB 1479",
+        "source": "https://bip.pca.gov.pl/wykazy-i-archiwa/akredytacje-nieaktywne/akredytacje-nieaktywne",
+        "status": "PCA BIP withdrawal notice effective 2025-03-17. Current status unconfirmed."
+      },
+      {
+        "reg": "AB 1537",
+        "source": "https://bip.pca.gov.pl/wykazy-i-archiwa/akredytacje-nieaktywne/akredytacje-nieaktywne",
+        "status": "PCA BIP withdrawal notice effective 2025-11-03. Current status unconfirmed."
+      },
+      {
+        "reg": "AB 1580",
+        "source": "https://bip.pca.gov.pl/wykazy-i-archiwa/akredytacje-nieaktywne/akredytacje-nieaktywne",
+        "status": "PCA BIP withdrawal notice effective 2026-05-05. Current status unconfirmed."
+      },
+      {
+        "reg": "AB 1582",
+        "source": "https://bip.pca.gov.pl/wykazy-i-archiwa/akredytacje-nieaktywne/akredytacje-nieaktywne",
+        "status": "PCA BIP withdrawal notice effective 2025-05-27. Current status unconfirmed."
+      },
+      {
+        "reg": "AB 1585",
+        "source": "https://bip.pca.gov.pl/wykazy-i-archiwa/akredytacje-nieaktywne/akredytacje-nieaktywne",
+        "status": "PCA BIP suspension notice from 2025-11-06 through 2027-05-05. Current status unconfirmed."
+      },
+      {
+        "reg": "AB 1661",
+        "source": "https://bip.pca.gov.pl/wykazy-i-archiwa/akredytacje-nieaktywne/akredytacje-nieaktywne",
+        "status": "PCA BIP withdrawal notice effective 2026-09-15. Current status unconfirmed."
+      },
+      {
+        "reg": "AB 1671",
+        "source": "https://bip.pca.gov.pl/wykazy-i-archiwa/akredytacje-nieaktywne/akredytacje-nieaktywne",
+        "status": "PCA BIP withdrawal notice effective 2026-11-09. Current status unconfirmed."
+      },
+      {
+        "reg": "AB 1673",
+        "source": "https://bip.pca.gov.pl/wykazy-i-archiwa/akredytacje-nieaktywne/akredytacje-nieaktywne",
+        "status": "PCA BIP withdrawal notice effective 2026-04-21. Current status unconfirmed."
+      },
+      {
+        "reg": "AB 1680",
+        "source": "https://bip.pca.gov.pl/wykazy-i-archiwa/akredytacje-nieaktywne/akredytacje-nieaktywne",
+        "status": "PCA BIP withdrawal notice effective 2025-07-01. Current status unconfirmed."
+      },
+      {
+        "reg": "AB 1683",
+        "source": "https://bip.pca.gov.pl/wykazy-i-archiwa/akredytacje-nieaktywne/akredytacje-nieaktywne",
+        "status": "PCA BIP withdrawal notice effective 2025-04-01. Current status unconfirmed."
+      },
+      {
+        "reg": "AB 1697",
+        "source": "https://bip.pca.gov.pl/wykazy-i-archiwa/akredytacje-nieaktywne/akredytacje-nieaktywne",
+        "status": "PCA BIP suspension notice from 2025-11-03 through 2026-12-02. Current status unconfirmed."
+      },
+      {
+        "reg": "AB 1729",
+        "source": "https://bip.pca.gov.pl/wykazy-i-archiwa/akredytacje-nieaktywne/akredytacje-nieaktywne",
+        "status": "PCA BIP withdrawal notice effective 2025-07-01. Current status unconfirmed."
+      },
+      {
+        "reg": "AB 1730",
+        "source": "https://bip.pca.gov.pl/wykazy-i-archiwa/akredytacje-nieaktywne/akredytacje-nieaktywne",
+        "status": "PCA BIP withdrawal notice effective 2026-07-30. Current status unconfirmed."
+      },
+      {
+        "reg": "AB 1781",
+        "source": "https://bip.pca.gov.pl/wykazy-i-archiwa/akredytacje-nieaktywne/akredytacje-nieaktywne",
+        "status": "PCA BIP suspension notice from 2026-07-01 through 2026-12-31. Current status unconfirmed."
+      },
+      {
+        "reg": "AB 1838",
+        "source": "https://bip.pca.gov.pl/wykazy-i-archiwa/akredytacje-nieaktywne/akredytacje-nieaktywne",
+        "status": "PCA BIP withdrawal notice effective 2026-01-01. Current status unconfirmed."
+      },
+      {
+        "reg": "AB 1841",
+        "source": "https://bip.pca.gov.pl/wykazy-i-archiwa/akredytacje-nieaktywne/akredytacje-nieaktywne",
+        "status": "PCA BIP withdrawal notice effective 2025-08-27. Current status unconfirmed."
+      },
+      {
+        "reg": "AB 1842",
+        "source": "https://bip.pca.gov.pl/wykazy-i-archiwa/akredytacje-nieaktywne/akredytacje-nieaktywne",
+        "status": "PCA BIP withdrawal notice effective 2025-08-29. Current status unconfirmed."
+      },
+      {
+        "reg": "AB 1843",
+        "source": "https://bip.pca.gov.pl/wykazy-i-archiwa/akredytacje-nieaktywne/akredytacje-nieaktywne",
+        "status": "PCA BIP withdrawal notice effective 2026-09-30. Current status unconfirmed."
+      },
+      {
+        "reg": "AB 1846",
+        "source": "https://bip.pca.gov.pl/wykazy-i-archiwa/akredytacje-nieaktywne/akredytacje-nieaktywne",
+        "status": "PCA BIP withdrawal notice effective 2026-09-04. Current status unconfirmed."
+      },
+      {
+        "reg": "AB 1852",
+        "source": "https://bip.pca.gov.pl/wykazy-i-archiwa/akredytacje-nieaktywne/akredytacje-nieaktywne",
+        "status": "PCA BIP withdrawal notice effective 2026-10-16. Current status unconfirmed."
+      },
+      {
+        "reg": "AB 1853",
+        "source": "https://bip.pca.gov.pl/wykazy-i-archiwa/akredytacje-nieaktywne/akredytacje-nieaktywne",
+        "status": "PCA BIP suspension notice from 2026-10-01 through 2027-03-31. Current status unconfirmed."
+      },
+      {
+        "reg": "AB 1956",
+        "source": "https://bip.pca.gov.pl/wykazy-i-archiwa/akredytacje-nieaktywne/akredytacje-nieaktywne",
+        "status": "PCA BIP suspension notice from 2026-10-20 through 2027-04-18. Current status unconfirmed."
+      },
+      {
+        "reg": "AP 025",
+        "source": "https://bip.pca.gov.pl/wykazy-i-archiwa/akredytacje-nieaktywne/akredytacje-nieaktywne",
+        "status": "PCA BIP withdrawal notice effective 2026-03-06. Current status unconfirmed."
+      },
+      {
+        "reg": "AP 198",
+        "source": "https://bip.pca.gov.pl/wykazy-i-archiwa/akredytacje-nieaktywne/akredytacje-nieaktywne",
+        "status": "PCA BIP withdrawal notice effective 2025-04-24. Current status unconfirmed."
+      }
+    ],
+    "CZ": [
+      {
+        "reg": "1367",
+        "source": "https://www.cai.cz/en/?page_id=4499&kategorie_subjektu=pozastavene&per_page=50&paged=1",
+        "status": "ČIA suspended certificate list contains this exact facility number. Current status unconfirmed."
+      },
+      {
+        "reg": "1435",
+        "source": "https://www.cai.cz/en/?page_id=4499&kategorie_subjektu=zrusene&per_page=50&paged=1",
+        "status": "ČIA withdrawn certificate list contains this exact facility number. Current status unconfirmed."
+      },
+      {
+        "reg": "1656",
+        "source": "https://www.cai.cz/OA/pdf/P195_2023_CS.pdf#page=1",
+        "status": "ČIA annex 195/2023 identifies this facility. No current listing confirmed. Current status unconfirmed."
+      },
+      {
+        "reg": "1757",
+        "source": "https://www.cai.cz/en/?page_id=4499&kategorie_subjektu=zrusene&per_page=50&paged=1",
+        "status": "ČIA withdrawn certificate list contains this exact facility number. Current status unconfirmed."
+      },
+      {
+        "reg": "1808",
+        "source": "https://www.cai.cz/en/?page_id=4499&kategorie_subjektu=zrusene&per_page=50&paged=1",
+        "status": "ČIA withdrawn certificate list contains this exact facility number. Current status unconfirmed."
+      },
+      {
+        "reg": "2269",
+        "source": "https://www.cai.cz/?subjekt=2269-dekra-cz-a-s",
+        "status": "ČIA lists this facility certificate as invalid. Current status unconfirmed."
+      },
+      {
+        "reg": "8307",
+        "source": "https://www.cai.cz/en/?page_id=4499&kategorie_subjektu=pozastavene&per_page=50&paged=1",
+        "status": "ČIA suspended certificate list contains this exact facility number. Current status unconfirmed."
+      }
+    ],
+    "LT": [
+      {
+        "reg": "LA.01.103",
+        "source": "https://data.gov.lt/datasets/417/resource/7371",
+        "status": "LASA suspension listed for 2026-11-03 to 2027-05-02. Current status unconfirmed."
+      },
+      {
+        "reg": "LA.01.146",
+        "source": "https://data.gov.lt/datasets/417/resource/7371",
+        "status": "LASA withdrawal listed for 2026-12-10. Current status unconfirmed."
+      },
+      {
+        "reg": "LA.01.150",
+        "source": "https://data.gov.lt/datasets/417/resource/7371",
+        "status": "LASA withdrawal listed for 2026-08-17. Current status unconfirmed."
+      },
+      {
+        "reg": "LA.01.152",
+        "source": "https://data.gov.lt/datasets/417/resource/7371",
+        "status": "LASA withdrawal listed for 2026-11-24. Current status unconfirmed."
+      },
+      {
+        "reg": "LA.01.166",
+        "source": "https://data.gov.lt/datasets/417/resource/7371",
+        "status": "LASA withdrawal listed for 2026-12-14. Current status unconfirmed."
+      },
+      {
+        "reg": "LA.194-01",
+        "source": "https://data.gov.lt/datasets/417/resource/7371",
+        "status": "LASA withdrawal listed for 2026-10-04. Current status unconfirmed."
+      }
+    ],
+    "SK": [
+      {
+        "reg": "S-084",
+        "source": "https://ais.snas.sk/web-report?lang=sk&type=expired",
+        "status": "SNAS expired list shows end date 2026-11-29. Current status unconfirmed."
+      },
+      {
+        "reg": "S-260",
+        "source": "https://ais.snas.sk/web-report?lang=sk&type=expired",
+        "status": "SNAS expired list shows end date 2026-10-15. Current status unconfirmed."
+      },
+      {
+        "reg": "S-407",
+        "source": "https://ais.snas.sk/web-report?lang=sk&type=expired",
+        "status": "SNAS expired list shows end date 2026-05-23. Current status unconfirmed."
+      }
+    ]
+  }
+}

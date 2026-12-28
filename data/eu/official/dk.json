@@ -6,7 +6,7 @@
   "checkedAt": "2026-12-28T11:46:00Z",
   "extent": "directory",
   "attribution": "DANAK · general register search · Danish government data catalogue · CC0 1.0",
-  "scope": "205 distinct case numbers from DANAK’s sector searches (Prøvning 127, Kalibrering 38, Medicinsk undersøgelse 55). 2 blank results omitted. Other sectors excluded. Selected methods from 4 earlier reviews only. DANAK warns of gaps in detailed searches. Check the current method table, site and status. Row 28921 of 04-0445 leaves the site unspecified. A cited standard may form part of an in-house procedure.",
+  "scope": "205 distinct case numbers from DANAK’s sector searches (Prøvning 127, Kalibrering 38, Medicinsk undersøgelse 55). 2 blank results omitted. Other sectors excluded. Selected methods from 4 reviewed method lists only. DANAK warns of gaps in detailed searches. Check the current method table, site and status. The tensile test for 04-0445 leaves the site unspecified. A cited standard may form part of an in-house procedure.",
   "records": [
     {
       "reg": "04-0002",
@@ -31,10 +31,11 @@
       "category": "Accreditation for testing",
       "link": "https://registry.danak.dk/registry/8",
       "rows": [
-        "ISO 13833:2013 · Flue gas carbon-14 by M12.001, row 14510"
+        "ISO 13833:2013 · Flue gas carbon-14 by M12.001 · Brøndby",
+        "EN ISO 6892-1:2019 · Metallic materials · ambient tensile test · Brøndby and Esbjerg"
       ],
       "evidence": "https://registry.danak.dk/registry/8/TEST8",
-      "checkedAt": "2026-12-28T10:39:32Z"
+      "checkedAt": "2026-12-28T12:14:00Z"
     },
     {
       "reg": "04-0009",
@@ -203,11 +204,12 @@
       "category": "Accreditation for testing",
       "link": "https://registry.danak.dk/registry/300",
       "rows": [
-        "DS/EN ISO 12048:2001 · Compression of filled packaging, row 7011",
-        "DS/EN ISO 8318:2002 · Package vibration at variable frequency, row 7042"
+        "DS/EN ISO 12048:2001 · Compression and stacking of filled packaging · Taastrup",
+        "DS/EN ISO 8318:2002 · Package vibration at variable frequency · Taastrup",
+        "DS/ISO 6892-1:2019 · Metals · tensile properties up to 1000 kN · Aarhus"
       ],
       "evidence": "https://registry.danak.dk/registry/300/TEST300",
-      "checkedAt": "2026-12-28T10:39:32Z"
+      "checkedAt": "2026-12-28T12:14:00Z"
     },
     {
       "reg": "04-0307",
@@ -312,10 +314,10 @@
       "category": "Accreditation for testing",
       "link": "https://registry.danak.dk/registry/445",
       "rows": [
-        "DS/EN ISO 6892-1:2019 · Ambient tensile test on metals, row 28921, site unspecified"
+        "DS/EN ISO 6892-1:2019 · Ambient tensile test on metals · site unspecified"
       ],
       "evidence": "https://registry.danak.dk/registry/445/TEST445",
-      "checkedAt": "2026-12-28T10:39:32Z"
+      "checkedAt": "2026-12-28T12:14:00Z"
     },
     {
       "reg": "04-0446",
@@ -444,11 +446,11 @@
       "category": "Accreditation for testing",
       "link": "https://registry.danak.dk/registry/541",
       "rows": [
-        "AI-QCLAB-010 references ISO 6892-1:2019 · Steel wire and strip for flexible subsea oil pipes, up to 400 kN, row 20887",
-        "AI-QCLAB-020 references ASTM E92:2023 · Vickers HV1, HV5 and HV10 on flexible subsea oil pipe materials, row 20889"
+        "AI-QCLAB-010 references ISO 6892-1:2019 · Steel wire and strip for flexible subsea oil pipes, up to 400 kN · Kalundborg",
+        "AI-QCLAB-020 references ASTM E92:2023 · Vickers HV1, HV5 and HV10 on flexible subsea oil pipe materials · Kalundborg"
       ],
       "evidence": "https://registry.danak.dk/registry/541/TEST541",
-      "checkedAt": "2026-12-28T10:39:32Z"
+      "checkedAt": "2026-12-28T12:14:00Z"
     },
     {
       "reg": "04-0563",
