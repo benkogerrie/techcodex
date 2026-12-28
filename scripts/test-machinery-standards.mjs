@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { verifyRule } from "../src/lib/verification/rules.js";
-import { machineryStandards, parseReference, LIST_FROM, LIST_REPEALED } from "../src/lib/verification/machinery-standards.js";
+import { machineryStandards, parseReference, versionShowing, LIST_FROM, LIST_REPEALED } from "../src/lib/verification/machinery-standards.js";
 
 const ask = (standard, asOf) => verifyRule({ rule: "machinery-standard", standard, asOf });
 const check = (standard, asOf, expected) => {
@@ -39,7 +39,7 @@ test("type C standards report restrictions and the day they start", () => {
   check("EN 15194:2017", "2026-05-15", "contradicted");
   check("EN ISO 10218-1:2025", "2026-09-06", "contradicted");
   check("EN ISO 10218-1:2025", "2026-09-07", "verified");
-  check("EN ISO/IEC 80079-38:2016", "2026-12-28", "verified");
+  check("EN ISO/IEC 80079-38:2016/A1:2018", "2026-12-28", "verified");
 });
 
 test("the repeal ends EN ISO 13849-1:2015 before its scheduled deletion", () => {
@@ -90,4 +90,57 @@ test("arguments stay tied to their rule", () => {
     { rule: "machinery-application", asOf: "2026-12-28", standard: "EN ISO 12100:2010" },
     { rule: "data-act-switching", asOf: "2026-12-28", standard: "EN ISO 12100:2010" }])
     assert.throws(() => verifyRule(bad));
+});
+
+test("an edition cited only with an amendment is not confirmed on its own", () => {
+  for (const [bare, whole] of [
+    ["EN ISO 11202:2010", "EN ISO 11202:2010/A1:2021"],
+    ["EN 60335-1:2012/A13:2017", null], ["EN ISO 4254-1:2015", null], ["EN 62841-1:2015/AC:2015", null],
+  ]) {
+    const x = check(bare, "2026-12-28", "conditional");
+    assert.deepEqual(x.missing, ["amendments applied"]);
+    assert.ok(x.publishedWith.some(a => /^A\d/.test(a)));
+    if (whole) check(whole, "2026-12-28", "verified");
+  }
+  // A corrigendum alone does not make the edition conditional, but is named.
+  const x = check("EN 14439:2025", "2026-12-28", "verified");
+  assert.deepEqual(x.publishedWith, ["AC:2026"]);
+  const earlier = check("EN 13155:2020+A1:2025", "2026-05-01", "verified");
+  assert.match(earlier.reason, /From 2026-09-07 the entry also names AC:2026/);
+});
+
+test("every listed citation is confirmed when repeated in full, and only then", () => {
+  let conditional = 0;
+  for (const r of machineryStandards) {
+    const whole = [r.reference, ...r.publishedWith].join(" with ");
+    const x = ask(whole, r.from);
+    assert.equal(x.result, "verified", whole + ": " + x.reason);
+    assert.equal(x.restricted, r.restrictions.length > 0, whole);
+    assert.ok(x.listedUntil >= r.until);
+    assert.equal(ask(whole, LIST_REPEALED).result, "insufficient_evidence");
+    const amendments = r.publishedWith.map(a => parseReference(a).amendment);
+    const alone = machineryStandards.some(o => o.reference === r.reference && o.from <= r.from && o.until > r.from &&
+      o.publishedWith.every(a => parseReference(a).amendment.startsWith("AC")));
+    const expected = alone ? "verified" : "conditional";
+    if (amendments.some(a => a.startsWith("A") && !a.startsWith("AC"))) { conditional++; assert.equal(ask(r.reference, r.from).result, expected, r.reference); }
+  }
+  assert.ok(conditional > 100);
+});
+
+test("evidence shows the row, type and version on the date", () => {
+  const ended = check("EN 16590-1:2014", "2025-01-01", "verified");
+  assert.equal(ended.evidence[1].celex, "02023D1586-20240916");
+  const early = check("EN 1127-2:2014", "2024-01-01", "verified");
+  assert.equal(early.type, "A");
+  assert.equal(early.evidence[1].citation, "Annex I, Part One");
+  assert.match(check("EN ISO 11554:2017", "2024-01-01", "verified").evidence[1].citation, /Part Three, row 259/);
+  assert.equal(check("EN 1127-2:2014", "2024-05-15", "verified").type, "B");
+  for (const r of machineryStandards) assert.ok(versionShowing(r, r.from));
+});
+
+test("spelling variants and printed short forms", () => {
+  for (const s of ["EN12100:2010", "ENISO12100:2010"]) check(s, "2026-12-28", s === "EN12100:2010" ? "not_covered" : "verified");
+  check("EN ISO 14119/A11:2026", "2026-09-07", "verified");
+  check("EN 16590-1", "2026-01-01", "insufficient_evidence");
+  check("EN ISO 13849-1:2023 with EN ISO 12100:2010", "2026-12-28", "insufficient_evidence");
 });

@@ -123,7 +123,7 @@ def main():
         same = next((o for o in out if o["until"] == r["from"] and all(o[k] == r[k] for k in ("reference", "publishedWith", "restrictions"))), None)
         if same:
             if same["type"] != r["type"]:
-                same["typeCorrected"] = {"from": r["from"], "previously": same["type"], "by": r["addedBy"]}
+                same["typeCorrected"] = {"from": r["from"], "previously": same["type"], "previousRow": same["row"], "by": r["addedBy"]}
             same.update({k: r[k] for k in ("type", "row", "until", "endedBy")})
         else:
             out.append(r)
