@@ -38,6 +38,22 @@ export const GET: APIRoute = () => {
       { name: "sections", description: "Query sections of a live module" },
     ],
     paths: {
+      "/verification.json": {
+        get: {
+          tags: ["catalog"],
+          summary: "Verification coverage",
+          description: "Selected NL/DE evidence rows, revision matches, observation dates and rule IDs. Check the actual claim through MCP.",
+          operationId: "getVerificationCoverage",
+          responses: {
+            "200": {description:"Public verification index",content:{"application/json":{schema:{
+              type:"object",required:["version","snapshot","rules","records"],
+              properties:{version:{type:"integer"},snapshot:{type:"object"},rules:{type:"array",items:{type:"string"}},
+                records:{type:"array",items:{type:"object",required:["registration","standard","source","reviewedRevisionMatches"]}}}
+            }}}},
+            "404": notFoundResponse,
+          },
+        },
+      },
       "/.well-known/mcp.json": {
         get: {
           tags: ["mcp"],

@@ -25,6 +25,7 @@ const info=policies as Record<string,string[]>;
 </form>
 <p>Choose one translated topic or enter literal local words. Translation uses one term per authority and may miss variants. Results can include exclusions or separate rows on a page. Check the original scope, site and status before relying on a match.</p>
 <p role="status"></p><div id="results"></div>
+<p><a href="/verification">Verify a reviewed method or site</a> · <a href="/verification.json">View supported annex rows</a></p>
 <h2>Coverage and changes</h2>
 <p>Independent service. Source: Swedac · {se.withScope} registrations with scope rows. Source: Hrvatska akreditacijska agencija (HAA) · {hr.withScope} with scope summaries. Source: LATAK (CC0) · {lv.withScope} scope summaries. Source: FOD Economie / BELAC · {be.withScope} registrations from nine categories with listed fields and products. Scheme labels come from the <a href="https://economie.fgov.be/sites/default/files/Files/Publications/files/Belac-EN/2-002-EN.pdf#page=7">BELAC</a> and <a href="https://www.latak.gov.lv/lv/speka-esosas-akreditacijas">LATAK</a> registration codes. Swedish data covers active scope rows. A disappearance alone does not establish a suspension or withdrawal.</p>
 <ul>{[["Sweden","eu-data/se",se],["Croatia","eu-data/hr",hr],["Latvia","eu-data/lv",lv],["Belgium","eu-data/be",be]].map(([label,key,feed]:any)=><li><a href={`/${key}-changes.json`}>{label}</a> · {feed.checkedAt} · {feed.newEvents} new events</li>)}

@@ -1,0 +1,57 @@
+# Verification for agents
+
+[Run examples](https://techcodex.org/verification) · [Coverage JSON](https://techcodex.org/verification.json) · [Reviewed sources](verification-sources.md) · [Report a correction](https://github.com/benkogerrie/techcodex/issues/34)
+
+Use JSON-RPC 2.0 at [the public MCP endpoint](https://techcodex.org/mcp). Discover current schemas with `tools/list`. Request only public facts. Read `result.structuredContent`. The top-level claim describes the precise proposition. Never substitute a nested status result for the overall decision.
+
+| Decision | Interpretation |
+| --- | --- |
+| verified | The cited version supports the narrow proposition on the supplied facts. Read restrictions and unchecked dimensions. |
+| contradicted | A direct conflict exists, such as a frequency over the row ceiling. A single row cannot disqualify an entire organisation. |
+| conditional | A missing condition can change the decision. Resolve the listed inputs or check the procedure. |
+| insufficient_evidence | Evidence is missing, ambiguous, stale or inconsistent. Check the authority directly. |
+| not_covered | This method, source, selector or date lies outside the supported evidence. Absence implies no negative finding. |
+
+## Accreditation
+
+1. Use `search_eu_accreditations`, `find_accredited_companies` or `get_accreditation_scope` to discover candidates. A keyword can come from an adjacent row or the name of the laboratory.
+2. Use `get_verification_coverage` with optional exact `country`, `registration` and `standard` filters. Check the reviewed edition. A matching revision is only one prerequisite.
+3. Use `verify_accreditation_scope` for one listed reference. The question concerns the reviewed row, its printed edition and the supplied criteria. For a German flexible scope confirm the laboratory's current method list. For a Dutch undated reference confirm the current standard edition and material separately. A company address cannot establish the activity site.
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"verify_accreditation_scope","arguments":{"country":"DE","registration":"D-PL-14119-01-02","standard":"EN 50413","site":"Planegg","frequency":40,"unit":"GHz","operation":"measurement","quantity":"field_strength"}}}
+```
+
+Change 40 to 60 to test a ceiling violation. For an interval pass the lower endpoint in `fromFrequency` and the upper endpoint in `frequency`, both in the same unit. The reviewed German rows only specify upper limits. Units are Hz, kHz, MHz and GHz. For specific editions use `edition` alongside the undated standard. Unreviewed clauses and quantities cannot yield confirmation.
+
+```json
+{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"verify_accreditation_scope","arguments":{"country":"NL","registration":"I019","standard":"EN 10307","site":"Beverwijk"}}}
+```
+
+`get_accreditation_status` takes country and registration. It checks active status in the DAkkS snapshot or the absence of indexed RvA suspension and withdrawal notices. Read the actual proposition. NL activity dates and document flags are checked separately in the scope tool. The register freshness policy for both authorities is 72 hours after observation. This allows for two missed daily observations. German PDF rechecks rotate over 28 days and have a 30-day cutoff. Dutch PDF hashes are checked during the national refresh. A changed document, unresolved restriction or stale status prevents an affirmative row finding. `asOf` on these two tools accepts only the indexed day. Register timestamps describe observations, with NL dates in Amsterdam and DE dates in UTC.
+
+`get_accreditation_changes` accepts country, optional registration, inclusive UTC observation days `from` and `to`, offset and limit (1–30). It returns observed, none_observed or unknown within retained history. Check retention and current notices independently. An empty initial feed cannot reconstruct historic status.
+
+## Legal propositions
+
+`verify_claim` accepts a rule and a date. Its schedule follows the cited source edition. A date after review projects that edition forward. Recheck amendments before acting. Supply known facts only.
+
+```json
+{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"verify_claim","arguments":{"rule":"data-act-switching","asOf":"2027-01-12","switchingCharge":true,"limitedTest":false,"customBuilt":true}}}
+```
+
+This tests the Article 29(1) prohibition on an otherwise in-scope service. Determine whether the provider distributes it broadly through its catalogue. Set `broadCatalogue` only if known. `limitedTest` requires all the conditions in Article 31(2). Read the separate information duty in Article 31(3). A result before the prohibition starts does not authorise an unlimited fee. Request `get_article` with module `eu-data-act-2023-2854` and article `29` or `31` to see the paired excerpts.
+
+```json
+{"jsonrpc":"2.0","id":4,"method":"tools/call","params":{"name":"verify_claim","arguments":{"rule":"machinery-application","article":"50(1)","asOf":"2026-10-20"}}}
+```
+
+Omit article for the general Machinery Regulation Article 54 date. Specify paragraphs of 6, 50 and 53 to resolve split dates. Check product scope, transitional cases and individual deadlines separately.
+
+## Batches and reproducibility
+
+```json
+{"jsonrpc":"2.0","id":5,"method":"tools/call","params":{"name":"verify_batch","arguments":{"claims":[{"country":"NL","registration":"I019","standard":"EN 10307","site":"Beverwijk"},{"rule":"machinery-application","asOf":"2027-01-14"}]}}}
+```
+
+Supply 1–20 argument objects in input order. Rule objects have a rule. Scope objects require a standard. Country and registration alone request a status check. Invalid input rejects the batch with an index. Larger sets can be split into groups. Retain the request, exact claim, checkedAt, returned evidence and outcome. Report suspected errors with a public reproducer and the source revision. Do not include customer information.

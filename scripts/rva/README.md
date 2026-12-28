@@ -24,6 +24,29 @@ The manifest pairs documents in order with gzip-compressed JSON lines. Each entr
 
 The build checks part hashes, registration-language pairs and full page coverage. Static /rva-data/ contains a catalogue, a file per edition and term postings. The Worker reads assets on demand. Site filters use a mapped activity location when present and otherwise the registration city. Queries use whole words, not machine translation. Comparison matches extracted reference labels only. The optional query narrows evidence and counts, while the reference comparison spans both annexes.
 
+### Site evidence
+
+The extractor retains unambiguous Dutch postcode and town entries with their
+code and legend page on new or changed PDFs. The previous snapshot discarded
+these keys. A reviewed key for [I019, page 1](https://www.rva.nl/wp-content/uploads/scopes_files/home/rva-ftp/I019-sce.pdf#page=1)
+is bound to the exact registration, language and PDF digest in `sites.mjs`.
+No other edition inherits that key. The build groups rows sharing a list of
+recognised location codes. It does not interpret incomplete codes, footnotes,
+empty cells or activity continuations across page breaks.
+
+For `I019` and `EN 10307`, the Beverwijk filter should return page 5,
+row 65, with `siteEvidence` linking code Bev back to page 1. All location
+tokens must match one site. Unmapped rows can still surface by registered
+city only, labelled `registration_city_only`. A missing match does not prove
+exclusion. Test using `node --test scripts/rva/test-sites.mjs` and, after
+building the site, `npm run verify:rva`.
+
+The `standard` filter also searches compact designations such as
+`EN-ISO3452-1` when asked for `EN ISO 3452-1` or `ISO 3452-1`. Extra
+postings preserve the full numeric label and part within a single cell.
+The existing whole-word search also returns candidates. Neither kind
+establishes technical equivalence, method applicability or edition.
+
 ## Daily monitoring
 
 The rva-daily workflow starts at 04:23 UTC and can also be started in GitHub Actions. It checks the public search index, sitemap and official suspension/withdrawal tables, resolves exceptions against detail pages and hashes each PDF. It extracts changed editions only. Temporary source failures, unidentified removals, malformed PDFs, conflicting totals and non-fast-forward pushes stop publication. The last published dataset remains available. Check the timestamp in the feed and rerun the workflow after correcting the source issue.

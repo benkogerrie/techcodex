@@ -61,6 +61,31 @@ const sample=docs.find(d=>d.primary && d.entries>1).reg;
 const first=await get({registration:sample,limit:1});
 assert.equal(first.nextOffset,1);
 assert.ok((await get({registration:sample,offset:first.nextOffset,limit:1})).results.length);
+if (docs.some(d => d.reg === "I019" && d.lang === "EN" &&
+    d.sha256 === "c01121dcd91f142a843da1a55f8e0af599d8a18df39c5c57d5a40a99ad1a1cb2")) {
+  const search = location => call("search_accredited_activities", {
+    country: "NL", registration: "I019", language: "EN", standard: "EN 10307", location,
+  });
+  const found = await search("Beverwijk");
+  assert.equal(found.total, 1);
+  const [hit] = found.results;
+  assert.equal(hit.page, 5);
+  assert.equal(hit.values[0], "65");
+  assert.equal(hit.locationBasis, "row_site");
+  assert.deepEqual(hit.siteEvidence, [
+    { code: "Bev", place: "1948 RJ Beverwijk", page: 1, link: hit.registration.url + "#page=1" },
+  ]);
+  assert.equal((await search("1948 RJ Beverwijk")).total, 1);
+  assert.equal((await search("2984 BM Beverwijk")).total, 0);
+  assert.equal((await search("Utrecht")).total, 0);
+  const byMethod = (standard, query) => get({
+    registration: "I019", language: "EN", standard, location: "Beverwijk", query,
+  });
+  assert.equal((await byMethod("EN ISO 3452-1")).results[0].values[0], "40");
+  assert.equal((await byMethod("EN ISO 3452-1", "ultrasonic")).total, 0);
+  assert.equal((await byMethod("EN ISO 3452-10")).total, 0);
+  assert.equal((await byMethod("EN 13814")).total, 0); // Din only.
+}
 console.log(
   "MCP checked",
   docs.length,

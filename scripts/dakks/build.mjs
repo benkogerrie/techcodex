@@ -30,6 +30,8 @@ for(let i=0;i<128;i++){
     const id=ids.get(key), entry=catalog[id];
     if(!entry||entry.pages||entry.url!==url||!pages.length||pages.length>=5000)throw Error(key);
     entry.pages=pages.length;
+    entry.sha256=docs[key].sha;
+    entry.documentChecked=docs[key].checked;
     if(docs[key].ocr?.length)entry.ocr=docs[key].ocr;
     count++; total+=pages.length;
     entry.part=16*i+id%16;

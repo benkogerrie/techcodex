@@ -1,3 +1,4 @@
+import { TOOL_NAMES } from "../lib/mcp/tools";
 import type { APIRoute } from "astro";
 import { SITE } from "../data/site";
 import { allModules, liveModules } from "../data/catalog";
@@ -17,6 +18,11 @@ export const GET: APIRoute = () => {
     `Version: ${SITE.version}`,
     `Last verified: ${SITE.lastVerified}`,
     `Maintainer: [${SITE.maintainer.name}](${SITE.maintainer.url}) — ${SITE.maintainer.role}`,
+    "",
+    "## Verification",
+    "",
+    "- [Coverage and reviewed annex entries](https://techcodex.org/verification.json). Use get_verification_coverage before verify_accreditation_scope. get_accreditation_status and get_accreditation_changes separate register snapshots from observations.",
+    "- verify_claim evaluates Data Act switching charges with exceptions or Machinery application dates. verify_batch accepts up to 20 checks. Read the claim, missing facts, restrictions and sources together.",
     "",
     "## Indexes",
     "",
@@ -38,7 +44,7 @@ export const GET: APIRoute = () => {
     "",
     "No login. CORS `Access-Control-Allow-Origin: *`. Tools are read-only and return published TechCodex records only.",
     "",
-    "Tools: `list_modules`, `get_module`, `get_section`, `search_codex`, `get_article`, `get_definition`, `lookup_classification`, `lookup_inspection_requirements`, `lookup_substance`, `search_accredited_activities`, `find_accredited_companies`, `get_accreditation_scope`, `compare_accreditation_scopes`, `search_eu_accreditations`.",
+    "Tools: " + TOOL_NAMES.map(name => "`" + name + "`").join(", ") + ".",
     "",
     "`get_article` returns one of **249** full articles: Module 1 EU Machinery Regulation (59), Module 4 EU AI Act (119, including `4a`, `60a`, `75a`–`75d`), Module 5 EU Cyber Resilience Act (71, with unconsolidated EHDS `32025R0327` Art. 104 on Articles 13, 31 and 32).",
     "",

@@ -1,3 +1,5 @@
+import { verificationTools } from "./verification";
+import { dataArticle } from "../verification/data-articles.js";
 import { countries, equipment, inspectionSlug } from "../../data/inspections";
 import { euTool } from "./eu";
 import { rvaTools } from "./rva";
@@ -424,6 +426,14 @@ function resolveArticleModule(raw: Record<string, unknown>): ModuleDoc | ToolFai
 }
 
 async function getArticle(args: Record<string, unknown>, ctx: ToolContext): Promise<ToolOutcome> {
+  const mod = resolveModule(args);
+  const number = (asString(args.article) ?? asString(args.number) ?? asString(args.id))?.replace(/^article[ -]+/i, "");
+  if (!isFail(mod) && mod.slug === DATA_ACT_SLUG && (number === "29" || number === "31")) {
+    const section = await getSection({module:mod.slug,section:"cloud-switching"},ctx);
+    if (!section.ok) return section;
+    const pair = dataArticle(section.data,number);
+    return pair ? {ok:true,data:pair} : {ok:false,error:{code:"not_found",message:"Incomplete Data Act exception pair. Check EUR-Lex."}};
+  }
   const resolved = resolveArticleModule(args);
   if (isFail(resolved)) return resolved;
   const articleKey =
@@ -1063,6 +1073,7 @@ function lookupSubstanceTool(args: Record<string, unknown>): ToolOutcome {
 }
 
 export const TOOLS: McpTool[] = [
+  ...verificationTools,
   ...rvaTools,
   euTool,
   {
@@ -1177,7 +1188,7 @@ export const TOOLS: McpTool[] = [
   {
     name: "get_article",
     description:
-      `Return one verified article of a live module that publishes a per-article dataset: EU Machinery Regulation 2023/1230 (59 articles), EU AI Act 2024/1689 (119 articles including 4a, 60a, 75a–75d), and EU Cyber Resilience Act 2024/2847 (71 articles, with unconsolidated EHDS 32025R0327 Art. 104 on Articles 13, 31 and 32). ${ARTICLE_TOTAL} full articles total. Accepts numbers such as "3", "4a", "Article 4a", "75a", "25a", or "article-54". Includes verbatim consolidated text, citations, consolidation ID, official EUR-Lex link, and canonical TechCodex HTML / Markdown / JSON URLs.`,
+      `Return one verified article of a live module that publishes a per-article dataset: EU Machinery Regulation 2023/1230 (59 articles), EU AI Act 2024/1689 (119 articles including 4a, 60a, 75a–75d), and EU Cyber Resilience Act 2024/2847 (71 articles, with unconsolidated EHDS 32025R0327 Art. 104 on Articles 13, 31 and 32). ${ARTICLE_TOTAL} full articles total. For eu-data-act-2023-2854 articles 29 and 31, returns linked section excerpts and a verify_claim hint. Accepts numbers such as "3", "4a", "Article 4a", "75a", "25a", or "article-54". Includes verbatim consolidated text, citations, consolidation ID, official EUR-Lex link, and canonical TechCodex HTML / Markdown / JSON URLs.`,
     inputSchema: {
       type: "object",
       additionalProperties: false,

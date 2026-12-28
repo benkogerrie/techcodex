@@ -18,6 +18,21 @@ def date(s):
     try:return datetime.datetime.strptime(s,'%d-%m-%Y').date().isoformat()
     except ValueError:return None
 
+def site_legend(sites, pages):
+    """Keep only unambiguous Dutch postcode and town facts for code lookups."""
+    legend=[]
+    for code,address in sites.items():
+        if not address or not re.fullmatch(r'[A-Za-z0-9._-]{1,32}',code):
+            continue
+        # Reject truncated addresses, footnotes and combined addresses.
+        if len(re.findall(r'\b[1-9]\d{3}\s*[A-Z]{2}\b', address))!=1:
+            continue
+        value=re.sub(r'(?i)\s+(?:the netherlands|netherlands|nederland)$','',address)
+        m=re.search(r"\b([1-9]\d{3})\s*([A-Z]{2})\s+((?:[^\W\d_]|[ .’'()-])+)$",value)
+        if m and any(c.isalpha() for c in m[3]):
+            legend.append([code, f'{m[1]} {m[2]} {m[3]}',pages[code]])
+    return legend
+
 def extract(path):
     path=Path(path)
     reg,lang=path.stem.split('-')
@@ -30,7 +45,7 @@ def extract(path):
               standard=norm.group(1)[:90] if norm else None,
               start=date(dates[1]) if dates else None,end=date(dates[2]) if dates else None,
               sha256=hashlib.sha256(path.read_bytes()).hexdigest(),pages=len(pdf))
-    rows=[]; sites={}; headers={}; fallback=[]; empty=[]
+    rows=[]; sites={}; site_pages={}; headers={}; fallback=[]; empty=[]
     for page in pdf:
         num=page.number+1
         raw=page.get_text()
@@ -53,7 +68,9 @@ def extract(path):
                     continue
                 if addr:
                     if len(cells[-1])<=32 and cells[-1] and cells[0]:
-                        sites[cells[-1]]=fact(cells[0])
+                        code,address=cells[-1],fact(cells[0])
+                        site_pages.setdefault(code,num)
+                        sites[code]=address if sites.get(code,address)==address else ''
                     continue
                 if (re.match(r'^(nr\.?|no\.?|code|nummer|number|volgnr\.?)$',h) or
                     re.search(r'(?i)^(product1? / productgroep|norm / normatief document|product1? / product group|materiaal of product|material or product|werkveld|gebied van inspectie|inspection field|field of inspection)',h) or
@@ -66,10 +83,8 @@ def extract(path):
                     if c is None and prev[i] and table.rows[line_index].cells[i] is None:cells[i]=prev[i]
                 prev=cells
                 fields=[fact(c) for c in cells]
-                loc=cells[-1] if labels and re.match('(?i)locati',labels[-1]) else ''
-                address=sites.get(loc,'')
                 flags=terms(' '.join(c for c in cells if len(c)>150))
-                rows.append([num,labels,fields,address,flags])
+                rows.append([num,labels,fields,'',flags])
         if len(rows)==before:
             body=re.split(r'(?i)(?:vervangt bijlage|replaces annex)[^\n]*',raw)[-1]
             body=re.split(r'(?i)(?:dutch accreditation council|raad voor accreditatie)',body)[0]
@@ -77,7 +92,12 @@ def extract(path):
             if tokens:
                 fallback.append(num)
                 rows.append([num,[],[], '',tokens])
-    return dict(**info,sites=sites,rows=rows,keywordPages=fallback,emptyPages=empty)
+    # Resolve exact single-code addresses only after seeing all legends.
+    for row in rows:
+        if row[1] and re.match('(?i)locati',row[1][-1]):
+            row[3]=sites.get(row[2][-1],'')
+    return dict(**info,sites=sites,siteLegend=site_legend(sites,site_pages),
+                rows=rows,keywordPages=fallback,emptyPages=empty)
 
 if __name__=='__main__':
     data=extract(sys.argv[1])

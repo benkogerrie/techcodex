@@ -50,7 +50,11 @@ Maintained by [Robbie Höll](https://robbie.es) — AI Architect. [LinkedIn](htt
 
 Every live section also exists at `{path}.md` and `{path}.json`. Per-article lookup (`get_article` / static routes) covers **249** articles: `/modules/eu-machinery-regulation-2023-1230/articles/article-{n}`, `/modules/eu-ai-act-2024-1689/articles/article-{n}` (including `4a`, `60a`, `75a`–`75d`), and `/modules/eu-cra-2024-2847/articles/article-{n}`.
 
-MCP tools: `list_modules`, `get_module`, `get_section`, `search_codex`, `get_article`, `get_definition`, `lookup_classification`, `lookup_substance`, `search_accredited_activities`, `find_accredited_companies`, `get_accreditation_scope`, `compare_accreditation_scopes`.
+## Evidence and verification
+
+[Examples](https://techcodex.org/verification) · [Coverage JSON](https://techcodex.org/verification.json) · [Agent guide](docs/verification.md) · [Source register](docs/verification-sources.md) · [Execution plan](docs/verification-plan.md) · [Review ledger](https://github.com/benkogerrie/techcodex/issues/34)
+
+Run specific checks with `verify_accreditation_scope`, `verify_claim` and `verify_batch`. Discover the reviewed subset through `get_verification_coverage`. Inspect register observations separately with `get_accreditation_status` and `get_accreditation_changes`. The two Data Act excerpts in `get_article` pair Articles 29 and 31. See [MCP discovery](https://techcodex.org/.well-known/mcp.json) for the full list and call `tools/list` for current schemas.
 
 ### MCP edge telemetry (`MCP_METRICS`)
 
