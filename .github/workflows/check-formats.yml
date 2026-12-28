@@ -12,13 +12,9 @@ jobs:
       - run: |
           python - <<'PY'
           import requests,lxml.html
-          for u in ['https://www.latak.gov.lv/lv/speka-esosas-akreditacijas','https://ai.latak.gov.lv/index.php?lang=lv','https://akreditacija.gov.hr/','https://akreditacija.hr/en/registry/']:
+          for n in (2060,2084):
               try:
-                  r=requests.get(u,timeout=22)
-                  d=lxml.html.fromstring(r.content)
-                  print('URL',u,r.status_code,len(r.content),d.xpath('string(//title)')[:100])
-                  print('LINKS',d.xpath('//iframe/@src|//script[@src]/@src')[-9:])
-                  print('TEXT',len(d.xpath('//tr')),[' '.join(x.text_content().split())[:110] for x in d.xpath('//tr')[:4]])
-                  print('FILES',[x for x in d.xpath('//a/@href') if any(t in x for t in ('.xls','latak','regist','pdf'))][-8:])
-              except Exception as e: print('Failed',str(e)[:100])
+                  r=requests.get('https://www.latak.gov.lv/lv/ajax/interactive-table/'+str(n),timeout=45)
+                  print('Table',n,len(r.json()['body']))
+              except Exception as e: print('Failed',str(e)[:150])
           PY
