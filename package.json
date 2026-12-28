@@ -6,7 +6,7 @@
   "description": "Open machine-readable European technical and regulatory reference for LLMs and AI agents.",
   "scripts": {
     "dev": "node scripts/rva/build.mjs && node scripts/dakks/build.mjs && node scripts/eu/build.mjs && astro dev --host 127.0.0.1 --port 4321",
-    "build": "node scripts/rva/build.mjs && node scripts/dakks/build.mjs && node scripts/eu/build.mjs && astro build",
+    "build": "node scripts/rva/build.mjs && node scripts/dakks/build.mjs && node scripts/eu/build.mjs && node scripts/r2/pack.mjs && astro build",
     "preview": "node scripts/serve.mjs",
     "preview:astro": "astro preview --host 127.0.0.1 --port 4321",
     "build:nace": "node scripts/build-nace-crosswalk.mjs",
