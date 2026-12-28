@@ -57,7 +57,15 @@ FILTER(?d >= "2026-01-01"^^xsd:date) ?e cdm:expression_belongs_to_work ?a ; cdm:
   const known = readFileSync(script, "utf8");
   const found = rows.filter(r => pattern.test(r.t.value));
   if (rows.length < 15 || !found.some(r => known.includes(r.c.value))) throw Error("Incomplete list of standardisation decisions");
-  return found.filter(r => /^3\d{4}D/.test(r.c.value) && !known.includes(r.c.value)).map(r => "New act " + r.c.value + ": " + r.t.value.slice(0, 200));
+  // A corrigendum has no legal basis of its own. Ask for it by the acts in the script.
+  const acts = [...new Set(known.match(/\b3\d{4}D\d{4}\b/g))];
+  const corrections = JSON.parse(await get("https://publications.europa.eu/webapi/rdf/sparql?query=" + encodeURIComponent(`PREFIX cdm: <http://publications.europa.eu/ontology/cdm#>
+SELECT DISTINCT ?b ?c WHERE { VALUES ?n { ${acts.map(a => `"${a}"^^<http://www.w3.org/2001/XMLSchema#string>`).join(" ")} } ?w cdm:resource_legal_id_celex ?n . BIND(?n AS ?b)
+OPTIONAL { ?a cdm:resource_legal_corrects_resource_legal ?w ; cdm:resource_legal_id_celex ?c . ?e cdm:expression_belongs_to_work ?a ; cdm:expression_uses_language <http://publications.europa.eu/resource/authority/language/ENG> } }`), { headers: { Accept: "application/sparql-results+json" } })).results.bindings;
+  if (new Set(corrections.map(r => r.b.value)).size !== acts.length) throw Error("Incomplete list of corrected decisions");
+  return [...found.map(r => r.c.value), ...corrections.flatMap(r => r.c ? [r.c.value] : [])]
+    .filter((c, i, all) => /^3\d{4}D/.test(c) && !known.includes(c) && all.indexOf(c) === i)
+    .map(c => "New act " + c + ": " + (found.find(r => r.c.value === c)?.t.value.slice(0, 200) ?? "corrigendum"));
 }
 await check("standards-machinery", () => decisions(/2006\/42|2023\/1230|2023\/1586|\bmachinery\b/i, "scripts/machinery/import.py"));
 await check("standards-ppe", () => decisions(/2016\/425|2023\/941\b|2026\/1279|protective equipment/i, "scripts/ppe/import.py"));

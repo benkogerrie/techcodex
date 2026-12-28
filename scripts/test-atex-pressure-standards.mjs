@@ -51,6 +51,7 @@ test("an amendment can be required", () => {
 
 test("the corrigendum decides how EN 14373 is cited", () => {
   check("EN 14373:2021+A1:2025", "2025-09-12", "verified");
+  assert.match(check("EN 14373:2021/A1:2025", "2026-12-29", "insufficient_evidence").reason, /corrigendum/);
   check("EN 14373:2021", "2027-03-11", "verified");
   check("EN 14373:2021", "2027-03-12", "contradicted");
 });
@@ -85,6 +86,8 @@ test("a number under several laws shows each answer", () => {
   assert.ok(shared.length > 5);
   const x = check("EN 1127-1:2019", "2026-12-29", "conditional");
   assert.deepEqual(x.byLaw.map(l => l.law).sort(), ["atex", "machinery"]);
+  assert.ok(ask("EN 1127-1", "2026-12-29").byLaw.every(l => l.listedEditions.length));
+  assert.ok(ask("EN 13852-3:2021", "2026-12-29").byLaw.find(l => l.law === "atex").evidence.some(e => e.restrictions));
   for (const l of x.byLaw) assert.equal(l.result, ask("EN 1127-1:2019", "2026-12-29", l.law).result);
   assert.equal(verifyRule({ rule: "machinery-standard", standard: "EN 1127-1:2019", asOf: "2026-12-29" }).byLaw, undefined);
 });

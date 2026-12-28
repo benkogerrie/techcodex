@@ -66,6 +66,7 @@ export const LAWS = {
     law: "Directive 2014/34/EU", records: fill(atex), from: "2022-09-29", base: "32022D1668",
     list: "Implementing Decision (EU) 2022/1668, Annexes I and II",
     source: evidence("02022D1668-20261110", "Annexes I and II", "List since 2022-09-29, as amended up to (EU) 2026/2480."),
+    corrected: { "EN 14373:2021/A1:2025": { to: "EN 14373:2021+A1:2025", by: "32025D1810R(01)" } },
     before: "Before Implementing Decision (EU) 2022/1668. Earlier lists are not indexed.", ...plain,
   },
   pressure: {
@@ -98,11 +99,12 @@ export function harmonisedStandard({ asOf, standard, law }) {
       reason: "No reference with this number in the indexed lists (" + Object.values(LAWS).map(l => l.law).join(", ") + "). Lists under other laws are not indexed." };
     if (found.length > 1) {
       const byLaw = found.map(key => {
-        const { result, reason, listedUntil, restricted } = check(LAWS[key], ref, unread, scope, asOf, standard);
-        return { law: key, act: LAWS[key].law, result, reason, ...(listedUntil !== undefined ? { listedUntil } : {}), ...(restricted ? { restricted } : {}) };
+        const answer = check(LAWS[key], ref, unread, scope, asOf, standard);
+        const kept = ["result", "reason", "listedUntil", "restricted", "listedEditions", "publishedWith", "missing", "evidence"].filter(k => answer[k] !== undefined);
+        return { law: key, act: LAWS[key].law, ...Object.fromEntries(kept.map(k => [k, answer[k]])) };
       });
       return { claim, scope, evidence: found.map(key => LAWS[key].source), lawsFound: found, byLaw, result: "conditional", missing: ["law"],
-        reason: "This number is listed under more than one law. byLaw shows each answer. Specify law for the sources." };
+        reason: "This number is listed under more than one law. byLaw shows each answer with its sources." };
     }
     law = found[0];
   }
@@ -137,6 +139,9 @@ function check(list, ref, unread, scope, asOf, standard) {
     ? { ...known, result: "conditional", missing: ["edition"], reason: "The answer depends on the edition. Compare listedEditions." }
     : { ...known, result: "insufficient_evidence", missing: ["listing on this date"], reason: "The list cites no edition of this number on this date." + gaps };
   const rows = named.filter(r => parseReference(r.reference).edition === edition);
+  const misprint = list.corrected?.[ref.family + ":" + ref.edition + ref.amendments.map(a => "/" + a).join("")];
+  if (misprint) return { ...known, result: "insufficient_evidence", missing: ["corrected reference"], evidence: [evidence(misprint.by, "Corrigendum", "Replaces this form by " + misprint.to + "."), ...known.evidence],
+    reason: "The act first printed this form. A corrigendum changed it to " + misprint.to + ". Repeat the check with that reference." };
   if (!rows.length) return { ...known, result: "insufficient_evidence", missing: ["listing of this edition"],
     reason: "This edition or amendment is not among the indexed references." + gaps + " Compare listedEditions." };
 

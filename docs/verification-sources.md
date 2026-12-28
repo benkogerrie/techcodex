@@ -37,6 +37,12 @@ The [data](../src/lib/verification/machinery-standards-data.js) covers all of An
 
 The 113 type A and B entries were first transcribed by hand from EUR-Lex. The import produced the same references, rows, amendments and dates. Annexes II and III and lists before 2 August 2023 are not indexed. A query of the Publications Office on 28 December 2026 returned no list with Regulation (EU) 2023/1230 as its legal basis. Do not index a preliminary list as published evidence. A second Claude agent rebuilt all 941 periods from the amending acts with a separate parser and found no wrong record. It confirmed the reading of the repeal and found that editions cited in Annex I only with an amendment were confirmed too broadly, which is corrected. No human expert or lawyer has reviewed this set.
 
+## Explosive atmospheres and pressure equipment standards, reviewed on 28 December 2026
+
+The [ATEX data](../src/lib/verification/atex-standards-data.js) covers Annexes I and II to [Implementing Decision (EU) 2022/1668](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022D1668) from 29 September 2022: 112 listing periods, eight amending decisions and corrigendum 32025D1810R(01). The [pressure data](../src/lib/verification/pressure-standards-data.js) covers Annexes I to III to [Implementing Decision (EU) 2025/165](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32025D0165) from 1 February 2025: 240 listing periods and two amending decisions. [import.py](../scripts/standards/import.py) derives both from the numbered points of the acts and must match every consolidated version. Run `npm run build:standards` to reproduce them.
+
+A second Claude agent rebuilt both lists with its own parser and found no difference. No human expert has reviewed them. Transitional rows that print a date of withdrawal are treated as withdrawn on that date, as in the list for personal protective equipment.
+
 ## Personal protective equipment standards, reviewed on 28 December 2026
 
 The [data](../src/lib/verification/ppe-standards-data.js) covers Annexes I and II to [Implementing Decision (EU) 2023/941](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32023D0941) from 11 May 2023 and to its successor [(EU) 2026/1279](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026D1279) from 16 June 2026: 246 references in 255 listing periods. [import.py](../scripts/ppe/import.py) reads both decisions, the consolidated versions and the amending decisions. Run `npm run build:ppe` to reproduce it. An unexplained row stops the import.

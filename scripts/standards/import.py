@@ -22,7 +22,7 @@ LISTS = {
         # The corrigendum replaces the printed form of one reference.
         "corrected": {"28a": ("EN 14373:2021/A1:2025", "EN 14373:2021+A1:2025", "32025D1810R(01)")}},
     "pressure": {"base": "32025D0165", "from": "2025-02-01", "published": "31.1.2025", "force": "on the day following that of its publication", "rows": (195, {"II": 7, "III": 3}),
-        "amendments": {"32026D0079": "2026-01-13", "32026D2211": "2026-10-02"}, "consolidated": [], "corrected": {}},
+        "amendments": {"32026D0079": "2026-01-13", "32026D2211": "2026-10-02"}, "consolidated": ["20260113", "20261002", "20280402"], "corrected": {}},
 }
 REF = r"EN (?:ISO/IEC |ISO |IEC )?\d+(?:-\d+)*:\d{4}(?:\+A\d+:\d{4})*(?:/(?:AC|A)\d*:\d{4}(?:-\d{2})?)*"
 LABEL = re.compile(r"[‘']?(\d+[a-z]?)\.")
@@ -80,7 +80,7 @@ def tables(root):
 
 def annexes(celex):
     """Annex -> label -> (entry, withdrawal date)."""
-    result = {}
+    result, last = {}, None
     for annex, cells in tables(fetch(celex)):
         if len(cells) >= 2 and (m := LABEL.fullmatch(cells[0])):
             rows = result.setdefault(annex, {})
@@ -88,6 +88,11 @@ def annexes(celex):
             withdrawal = iso(*re.fullmatch(r"(\d+)\.(\d+)\.(\d{4})", cells[2]).groups()) if len(cells) > 2 else None
             assert (annex != "I") == bool(withdrawal), (celex, cells)
             rows[m[1]] = (entry(cells[1]), withdrawal)
+            last = (rows, m[1], cells[1])
+        elif last and len(cells) == 2 and not cells[0] and cells[1].startswith("Restriction:"):
+            # A restriction can stand in a line of its own under its reference.
+            rows, label, text = last
+            rows[label] = (entry(text + " " + cells[1]), rows[label][1])
         elif result and any(re.search(REF, c) for c in cells): raise SystemExit(f"Unread row in {celex}: {cells}")
     return result
 
