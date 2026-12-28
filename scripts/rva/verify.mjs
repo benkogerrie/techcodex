@@ -10,6 +10,10 @@ const catalog = JSON.parse(await readFile(join(dir, "rva-data/catalog.json")));
 const docs = catalog.documents;
 const report=JSON.parse(await readFile(join(dir,"rva-data/changes.json")));
 const register=JSON.parse(await readFile("data/rva/register.json"));
+// Production checks compare both the feed and the MCP history with
+// the stored change events, including the original extracted examples.
+const history=JSON.parse(await readFile("data/rva/changes.json"));
+assert.deepEqual(report.changes,history,"Published RvA events must reproduce the monitor history");
 assert.equal(docs.length,report.editions);
 assert.equal(new Set(docs.filter(d=>d.primary).map(d=>d.reg)).size,report.withAnnex);
 assert.equal(docs.length,register.reduce((n,r)=>n+r.scope_pdf_urls.length,0));
@@ -31,6 +35,8 @@ async function call(name, args) {
   assert.ok(!rpc.error, JSON.stringify(rpc.error));
   return rpc.result.structuredContent;
 }
+const section=await call("get_section",{module:"nl-rva-scopes",section:"changes"});
+assert.deepEqual(section.dataset.recent,history.slice(0,50),"MCP must return the original recent events");
 const get = (args) => call("get_accreditation_scope", args);
 for (const d of docs) {
   const data = await get({
