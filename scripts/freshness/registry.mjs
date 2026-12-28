@@ -3,6 +3,9 @@
 import { readFileSync } from "node:fs";
 const read = p => JSON.parse(readFileSync(p, "utf8"));
 
+const directory = read("specs/v0.5/module-13-ea-rva.json").ea_directory.bodies;
+const routes = ["AT","BG","CY","EE","GR","LU","MT","PT","RO","SI"];
+const food = { modules:["food", "eu-food-law"], snapshotAt:"2026-12-28", maxAgeHours:48 };
 // published: a successful check replaces the snapshot. Otherwise a check only compares.
 export const SOURCES = [
   { id: "nl-rva", covers: "Dutch accreditations (RvA)", country: "NL", modules: ["nl-rva-scopes"], feed: "data/rva/summary.json", maxAgeHours: 48, workflow: "rva-daily.yml", official: "https://www.rva.nl/alle-geaccrediteerden/" },
@@ -12,8 +15,15 @@ export const SOURCES = [
     .map(([country, covers, file, official]) => ({ id: country.toLowerCase() + "-register", covers, country, feed: "data/eu/" + file, maxAgeHours: 48, workflow: "eu-scopes.yml", official })),
   ...[["CZ", "Czech", true], ["DK", "Danish", true], ["FI", "Finnish", true], ["LT", "Lithuanian", true], ["SK", "Slovak", true],
     ["PL", "Polish", false], ["HU", "Hungarian", false], ["FR", "French", false], ["ES", "Spanish", false], ["IT", "Italian", false], ["IE", "Irish", false]]
-    .map(([country, name, published]) => ({ id: country.toLowerCase() + "-register", covers: name + " accreditation references", country, published,
-      snapshot: "data/eu/official/" + country.toLowerCase() + ".json", ...(country === "IE" ? { result: "not_monitored" } : { maxAgeHours: 192 }) })),
+    .map(([country, name, published]) => ({ id: country.toLowerCase() + "-register", covers: country === "PL" ? "PCA directory and three pinned method registrations" : name + " accreditation references", country, published,
+      snapshot: "data/eu/official/" + country.toLowerCase() + ".json", maxAgeHours: country === "IE" ? 72 : 192 })),
+  ...routes.map(country => {
+    const body = directory.find(b => b.country_iso2 === country);
+    return { id: country.toLowerCase() + "-directory", country, official: body.ea_annuaire_url,
+      covers: body.acronym + " (" + country + ") · EA links only", snapshotAt: "2026-12-27" };
+  }),
+  { ...food, id:"food-editions", covers:"Food law · reviewed EN and NL documents", official:"https://eur-lex.europa.eu/eli/reg/2011/1169/oj" },
+  { ...food, id:"food-publications", covers:"Food law · EU publication and correction history", official:"https://publications.europa.eu/webapi/rdf/sparql" },
   { id: "machinery", covers: "Machinery Regulation (EU) 2023/1230", check: "M1", modules: ["eu-machinery-regulation-2023-1230", "eu-machinery-2023-1230"], celex: "32023R1230" },
   { id: "reach-oel", covers: "REACH and occupational exposure limit legislation", check: "M2", modules: ["eu-reach-svhc-oel"], celex: "32006R1907" },
   { id: "reach-candidate-list", covers: "ECHA Candidate List (SVHC)", modules: ["eu-reach-svhc-oel"], official: "https://echa.europa.eu/candidate-list-table", snapshotAt: "2026-05-09" },
@@ -27,14 +37,16 @@ export const SOURCES = [
   { id: "data-act", covers: "Data Act (EU) 2023/2854", check: "M10", modules: ["eu-data-act-2023-2854"], celex: "32023R2854" },
   { id: "standards-machinery", covers: "Harmonised standards for machinery, Directive 2006/42/EC", snapshotAt: "2026-12-28", celex: "32023D1586" },
   { id: "standards-ppe", covers: "Harmonised standards for personal protective equipment", snapshotAt: "2026-12-28", celex: "32026D1279" },
-  { id: "nando", covers: "Notified bodies (NANDO)", modules: ["eu-nando-notified-bodies"], snapshotAt: "2026-12-27", official: "https://webgate.ec.europa.eu/single-market-compliance-space/notified-bodies" },
+  { id: "nando", covers: "Notified bodies (NANDO) · seven RSS feeds", modules: ["eu-nando-notified-bodies"], snapshotAt: "2026-12-28", official: "https://webgate.ec.europa.eu/single-market-compliance-space/notified-bodies" },
   { id: "nl-bbl-bal", covers: "Dutch Bbl and Bal decrees", modules: ["nl-bbl-bal-eu-crosswalk"], snapshotAt: "2026-12-27", official: "https://wetten.overheid.nl/BWBR0041297" },
   { id: "ea-directory", covers: "Directory of European accreditation bodies (EA)", modules: ["eu-accreditation-ea-rva"], snapshotAt: "2026-12-27", official: "https://european-accreditation.org/ea-members/directory-of-ea-members-and-mla-signatories/" },
-  { id: "workplace-inspections", covers: "Workplace inspection duties in NL and DE", modules: ["workplace-inspections"], snapshotAt: "2026-12-28", result: "not_monitored", official: "https://techcodex.org/modules/workplace-inspections" },
+  { id: "workplace-inspections", covers: "Workplace inspection duties in NL and DE", modules: ["workplace-inspections"], snapshotAt: "2026-12-28", official: "https://wetten.overheid.nl/BWBR0008498/" },
 ];
 
 /** Static facts only. Status is computed when the file is read. */
-export function collect(state = read("data/freshness/status.json")) {
+// First verified checks until the scheduled publisher writes the new keys.
+// Expiry is tied to the original comparison, never to the build time.
+export function collect(state = { ...read("data/freshness/initial-checks.json"), ...read("data/freshness/status.json") }) {
   return SOURCES.map(({ feed, snapshot, published, check, celex, workflow, ...s }) => {
     const seen = state[s.id] ?? {};
     if (feed) {
@@ -47,7 +59,7 @@ export function collect(state = read("data/freshness/status.json")) {
       s.official = data.source;
     }
     return { maxAgeHours: 72, official: celex && "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:" + celex,
-      ...(s.result === "not_monitored" ? {} : { workflow: "source-check.yml" }),
-      snapshotAt: "2026-12-27", ...s, ...(s.result === "not_monitored" ? { maxAgeHours: null } : { result: "unverified", ...seen }) };
+      workflow: "source-check.yml",
+      snapshotAt: "2026-12-27", ...s, result: "unverified", ...seen };
   });
 }

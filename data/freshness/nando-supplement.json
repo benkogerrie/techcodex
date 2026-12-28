@@ -1,0 +1,302 @@
+{
+  "checkedAt": "2026-12-28T15:20:48Z",
+  "legislation_id": 162400,
+  "legislation_celex": "32023R1230",
+  "evidence": {
+    "rss": {
+      "id": "nando-rss-162400",
+      "url": "https://api.tech.ec.europa.eu/nando-prod/files?repo=nando&name=Regulation%202023%2F1230.xml&group=RSS",
+      "retrieved_at": "2026-12-28T15:15:42Z",
+      "baseline_guids": [
+        "https://webgate.ec.europa.eu/single-market-compliance-space/#/notified-bodies/notifications/1029550",
+        "https://webgate.ec.europa.eu/single-market-compliance-space/#/notified-bodies/notifications/1029549",
+        "https://webgate.ec.europa.eu/single-market-compliance-space/#/notified-bodies/notifications/1029553",
+        "https://webgate.ec.europa.eu/single-market-compliance-space/#/notified-bodies/notifications/1028570",
+        "https://webgate.ec.europa.eu/single-market-compliance-space/#/notified-bodies/notifications/1029323",
+        "https://webgate.ec.europa.eu/single-market-compliance-space/#/notified-bodies/notifications/1029331",
+        "https://webgate.ec.europa.eu/single-market-compliance-space/#/notified-bodies/notifications/1029329",
+        "https://webgate.ec.europa.eu/single-market-compliance-space/#/notified-bodies/notifications/1029328",
+        "https://webgate.ec.europa.eu/single-market-compliance-space/#/notified-bodies/notifications/1029325",
+        "https://webgate.ec.europa.eu/single-market-compliance-space/#/notified-bodies/notifications/1029327"
+      ],
+      "baseline_sha256": "09545acf4d1383f424453590b5301961169505dd72fd46ea6a8e9578a90fce1f",
+      "baseline_items": 10,
+      "baseline_newest_pubDate": "Mon, 28 Dec 2026 00:00:00 GMT"
+    },
+    "pdf_list": {
+      "url": "https://api.tech.ec.europa.eu/nando-prod/files?repo=nando&name=Regulation%202023%2F1230.pdf&group=PDF_LIST&download=true",
+      "retrieved_at": "2026-12-28T15:15:54Z",
+      "sha256": "0ab8b842aea70c208c1b41cb6b9d6ef4accc8e9badfbf9be56b251454871016e",
+      "creation_date": "2026-12-28",
+      "entry_count": 63
+    },
+    "method": "Matched all 60 previously listed NB numbers and three additions in the official machinery PDF. Checked the three new RSS identifiers against their SMCS detail pages and individual notification PDFs.",
+    "limitations": "Published means listed on 28 December 2026. Verify current status and scope with the official source. Fields exclusive to the search API are null. PDF entry numbers in this supplement refer to the 28 December list. The original snapshot retains its own numbering."
+  },
+  "notified_bodies": [
+    {
+      "nb_number": "NB 0400",
+      "nb_number_numeric": 400,
+      "display_type_and_number": "NB 0400",
+      "official_name": "LIFTINSTITUUT B.V.",
+      "country_iso2": "NL",
+      "country_name": "Netherlands",
+      "country_numeric_iso3166": 528,
+      "body_type": "NB",
+      "status": "published",
+      "notification_status_id": null,
+      "notification_if_latest_version": null,
+      "notification_version": 1,
+      "notification_id": 1029549,
+      "cs_id": "0d0aaf0fd8d4896daebd24898abaed55185c2134",
+      "organization_refe_cd": null,
+      "organization_version": 2,
+      "legislation_id": 162400,
+      "legislation_celex": "32023R1230",
+      "techcodex_module_id": "module-1",
+      "notification_date": null,
+      "valid_from": null,
+      "valid_to": "2030-01-01T00:00:00Z",
+      "notification_end_date": "2030-01-01T00:00:00Z",
+      "notification_last_approval_date": "2026-12-28T00:00:00Z",
+      "notification_update_date": null,
+      "notification_accreditation_flag": null,
+      "notification_accreditation_expiry_date": null,
+      "notification_monitoring_review_date": null,
+      "body_end_date": null,
+      "address": {
+        "street_and_number": "Postbus 36027",
+        "zip_and_city": "1020 MA Amsterdam",
+        "phone": "+31:20:435 0606",
+        "fax": "+31 :20:435 0626",
+        "email": "info@Liftinstituut.nl",
+        "website": "www.Liftinstituut.nl"
+      },
+      "scope": {
+        "source": "SMCS public notification details and individual PDF, page 2. Compared with the official machinery list.",
+        "items": [
+          {
+            "item_id": null,
+            "product_id": null,
+            "product": [
+              "A.03. Vehicle servicing lifts"
+            ],
+            "procedures": [
+              "EU-type examination (Module B)"
+            ],
+            "annexes": [
+              "Annex I, Article 25(2) (a)"
+            ],
+            "association_ids": null
+          },
+          {
+            "item_id": null,
+            "product_id": null,
+            "product": [
+              "B.14. Devices for the lifting of persons or of persons and goods involving a hazard of falling from a vertical height of more than 3 m"
+            ],
+            "procedures": [
+              "EU-type examination (Module B)"
+            ],
+            "annexes": [
+              "Annex I, Article 25(3) (b)"
+            ],
+            "association_ids": null
+          },
+          {
+            "item_id": null,
+            "product_id": null,
+            "product": [
+              "B.17. Logic units to ensure safety functions"
+            ],
+            "procedures": [
+              "EU-type examination (Module B)"
+            ],
+            "annexes": [
+              "Annex I, Article 25(3) (b)"
+            ],
+            "association_ids": null
+          }
+        ],
+        "products_keywords_notification_record": null,
+        "procedures_keywords_notification_record": null,
+        "annexes_keywords_notification_record": null,
+        "keyword_vs_items_consistent": null
+      },
+      "smcs_url": "https://webgate.ec.europa.eu/single-market-compliance-space/#/notified-bodies/notifications/1029549",
+      "scope_pdf_url": "https://api.tech.ec.europa.eu/nando-prod/files?repo=nando&id=0d0aaf0fd8d4896daebd24898abaed55185c2134&group=NOTIFICATION&download=true",
+      "scope_pdf_url_note": "Individual notification linked by the public SMCS detail page. Dates appear on page 1 and scope on page 2.",
+      "pdf_list_entry": 35,
+      "evidence": {
+        "rss_guid": "https://webgate.ec.europa.eu/single-market-compliance-space/#/notified-bodies/notifications/1029549",
+        "rss_pubDate": "Mon, 28 Dec 2026 00:00:00 GMT",
+        "rss_label": "Active",
+        "pdf_sha256": "b3d89f07f2aede0243d7d94a48ae1d1c3db887dabbe1e04dee1bfb7cb7a69ebf",
+        "pdf_retrieved_at": "2026-12-28T15:19:00Z",
+        "pdf_list_page": 42,
+        "accreditation_standard": "EN ISO/IEC 17065",
+        "national_accreditation_body": "RVA (RvA)",
+        "accreditation_covers_notification": true,
+        "warning": null
+      }
+    },
+    {
+      "nb_number": "NB 1231",
+      "nb_number_numeric": 1231,
+      "display_type_and_number": "NB 1231",
+      "official_name": "TÜV NORD NEDERLAND B.V.",
+      "country_iso2": "NL",
+      "country_name": "Netherlands",
+      "country_numeric_iso3166": 528,
+      "body_type": "NB",
+      "status": "published",
+      "notification_status_id": null,
+      "notification_if_latest_version": null,
+      "notification_version": 1,
+      "notification_id": 1029550,
+      "cs_id": "12d1bee09108a21a486a16b7e931a9384c72302f",
+      "organization_refe_cd": null,
+      "organization_version": 14,
+      "legislation_id": 162400,
+      "legislation_celex": "32023R1230",
+      "techcodex_module_id": "module-1",
+      "notification_date": null,
+      "valid_from": null,
+      "valid_to": "2028-11-01T00:00:00Z",
+      "notification_end_date": "2028-11-01T00:00:00Z",
+      "notification_last_approval_date": "2026-12-28T00:00:00Z",
+      "notification_update_date": null,
+      "notification_accreditation_flag": null,
+      "notification_accreditation_expiry_date": null,
+      "notification_monitoring_review_date": null,
+      "body_end_date": null,
+      "address": {
+        "street_and_number": "Ekkersrijt 4401",
+        "zip_and_city": "5692 DL Son en Breugel",
+        "phone": "+31:499:339500",
+        "fax": "+31:499:339509",
+        "email": "info@tuv.nl",
+        "website": "www.tuv.nl"
+      },
+      "scope": {
+        "source": "SMCS public notification details and individual PDF, page 2. Compared with the official machinery list.",
+        "items": [
+          {
+            "item_id": null,
+            "product_id": null,
+            "product": [
+              "B.14. Devices for the lifting of persons or of persons and goods involving a hazard of falling from a vertical height of more than 3 m"
+            ],
+            "procedures": [
+              "EU-type examination (Module B)",
+              "Conformity based on unit verification (Module G)"
+            ],
+            "annexes": [
+              "Annex I, Article 25(3) (b)",
+              "Annex I, Article 25(3) (d)"
+            ],
+            "association_ids": null
+          }
+        ],
+        "products_keywords_notification_record": null,
+        "procedures_keywords_notification_record": null,
+        "annexes_keywords_notification_record": null,
+        "keyword_vs_items_consistent": null
+      },
+      "smcs_url": "https://webgate.ec.europa.eu/single-market-compliance-space/#/notified-bodies/notifications/1029550",
+      "scope_pdf_url": "https://api.tech.ec.europa.eu/nando-prod/files?repo=nando&id=12d1bee09108a21a486a16b7e931a9384c72302f&group=NOTIFICATION&download=true",
+      "scope_pdf_url_note": "Individual notification linked by the public SMCS detail page. Dates appear on page 1 and scope on page 2.",
+      "pdf_list_entry": 52,
+      "evidence": {
+        "rss_guid": "https://webgate.ec.europa.eu/single-market-compliance-space/#/notified-bodies/notifications/1029550",
+        "rss_pubDate": "Mon, 28 Dec 2026 00:00:00 GMT",
+        "rss_label": "Active",
+        "pdf_sha256": "13085987a5306b037469d55c78fb513d1621640c0a27d99fe484e0185769b4e3",
+        "pdf_retrieved_at": "2026-12-28T15:19:05Z",
+        "pdf_list_page": 67,
+        "accreditation_standard": "EN ISO/IEC 17065",
+        "national_accreditation_body": "RVA (RvA)",
+        "accreditation_covers_notification": true,
+        "warning": null
+      }
+    },
+    {
+      "nb_number": "NB 1869",
+      "nb_number_numeric": 1869,
+      "display_type_and_number": "NB 1869",
+      "official_name": "CERTIFER HHC/DRS B.V.",
+      "country_iso2": "NL",
+      "country_name": "Netherlands",
+      "country_numeric_iso3166": 528,
+      "body_type": "NB",
+      "status": "published",
+      "notification_status_id": null,
+      "notification_if_latest_version": null,
+      "notification_version": 1,
+      "notification_id": 1029553,
+      "cs_id": "9488ab0ad114fd06507c0e12ec76338070d4cdf8",
+      "organization_refe_cd": null,
+      "organization_version": 12,
+      "legislation_id": 162400,
+      "legislation_celex": "32023R1230",
+      "techcodex_module_id": "module-1",
+      "notification_date": null,
+      "valid_from": null,
+      "valid_to": "2027-10-14T00:00:00Z",
+      "notification_end_date": "2027-10-14T00:00:00Z",
+      "notification_last_approval_date": "2026-12-28T00:00:00Z",
+      "notification_update_date": null,
+      "notification_accreditation_flag": null,
+      "notification_accreditation_expiry_date": null,
+      "notification_monitoring_review_date": null,
+      "body_end_date": null,
+      "address": {
+        "street_and_number": "De Kokkel 4a",
+        "zip_and_city": "1723 HX Noord-Scharwoude",
+        "phone": "+31 226 321229",
+        "fax": null,
+        "email": "info.nl@certifer.eu",
+        "website": "www.hhcdrs.nl"
+      },
+      "scope": {
+        "source": "SMCS public notification details and individual PDF, page 2. Compared with the official machinery list.",
+        "items": [
+          {
+            "item_id": null,
+            "product_id": null,
+            "product": [
+              "B.14. Devices for the lifting of persons or of persons and goods involving a hazard of falling from a vertical height of more than 3 m"
+            ],
+            "procedures": [
+              "EU-type examination (Module B)"
+            ],
+            "annexes": [
+              "Annex I, Article 25(3) (b)"
+            ],
+            "association_ids": null
+          }
+        ],
+        "products_keywords_notification_record": null,
+        "procedures_keywords_notification_record": null,
+        "annexes_keywords_notification_record": null,
+        "keyword_vs_items_consistent": null
+      },
+      "smcs_url": "https://webgate.ec.europa.eu/single-market-compliance-space/#/notified-bodies/notifications/1029553",
+      "scope_pdf_url": "https://api.tech.ec.europa.eu/nando-prod/files?repo=nando&id=9488ab0ad114fd06507c0e12ec76338070d4cdf8&group=NOTIFICATION&download=true",
+      "scope_pdf_url_note": "Individual notification linked by the public SMCS detail page. Dates appear on page 1 and scope on page 2.",
+      "pdf_list_entry": 8,
+      "evidence": {
+        "rss_guid": "https://webgate.ec.europa.eu/single-market-compliance-space/#/notified-bodies/notifications/1029553",
+        "rss_pubDate": "Mon, 28 Dec 2026 00:00:00 GMT",
+        "rss_label": "Expired",
+        "pdf_sha256": "f527d979aabf9b85319d7c7e5684effc6f2e8d62b77ee3f3825e1f86aa0adde2",
+        "pdf_retrieved_at": "2026-12-28T15:18:56Z",
+        "pdf_list_page": 8,
+        "accreditation_standard": "EN ISO/IEC 17065",
+        "national_accreditation_body": "RVA (RvA)",
+        "accreditation_covers_notification": true,
+        "warning": "RSS labels this notification Expired. The 28 December 2026 list includes NB 1869. Both the SMCS detail page and the individual PDF give an end date of 14 October 2027. Verify status before relying on this notification."
+      }
+    }
+  ]
+}

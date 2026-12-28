@@ -16,7 +16,7 @@
     "build:reach": "node scripts/build-reach-oel.mjs",
     "build:machinery": "python3 scripts/machinery/import.py",
     "build:ppe": "python3 scripts/ppe/import.py",
-    "check:freshness": "node scripts/freshness/laws.mjs",
+    "check:freshness": "python3 scripts/freshness/monitor.py",
     "check:sources": "node scripts/check-sources.mjs",
     "verify": "node scripts/verify-routes.mjs",
     "test:verification": "node --test scripts/test-rules.mjs scripts/test-scope.mjs scripts/test-data-articles.mjs scripts/test-changes.mjs scripts/rva/test-sites.mjs scripts/test-coverage.mjs scripts/test-machinery-standards.mjs scripts/test-ppe-standards.mjs scripts/test-freshness.mjs",

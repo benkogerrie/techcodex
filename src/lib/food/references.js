@@ -32,7 +32,7 @@ export const references = [
   },
   {
     id: "distance-selling", title: "Food sold online and information due before purchase",
-    keywords: ["online food", "food online", "online levensmiddelen", "distance selling", "online labelling", "online verkoop", "verkoop op afstand", "webshop", "voorverpakt", "non-prepacked", "niet-voorverpakt", "best before", "use by", "houdbaarheidsdatum"],
+    keywords: ["online food", "food online", "online levensmiddelen", "distance selling", "online labelling", "online verkoop", "verkoop op afstand", "webshop", "voorverpakt", "non-prepacked", "niet-voorverpakt"],
     summary: "For prepacked food sold at a distance, provide mandatory food information before purchase, except the best-before or use-by date. All mandatory particulars must be available at delivery. The date exception does not cover allergens.",
     caveat: "For loose food, food packed on request at the point of sale or prepacked for direct sale, check Article 44 and national rules. Article 14(3) excludes vending machines and automated shops from the pre-purchase rule.",
     sources: [

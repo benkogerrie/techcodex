@@ -1,0 +1,297 @@
+{
+  "workplace": {
+    "reviewed": "2026-12-28",
+    "moduleSha256": "b13bacddb98fba9e05511ede13adf88c1a830e817ff9518f482fdfadcd815397",
+    "sources": [
+      {
+        "id": "directive-2009-104",
+        "url": "https://publications.europa.eu/resource/celex/32009L0104",
+        "selector": "body",
+        "minimum": 14110,
+        "marker": "2009/104/EC",
+        "sha256": "376ec6481013a72dc0254c932ed9c9de27903f92be304938998c785547f7b6c4"
+      },
+      {
+        "id": "dguv-112-198",
+        "url": "https://publikationen.dguv.de/widgets/pdf/download/article/1013",
+        "selector": "pdf",
+        "minimum": 32335,
+        "marker": "112-198",
+        "sha256": "59346c2afb4acd18cd25322443d037df724352d3ae490ad85b207b43ed7200b3"
+      },
+      {
+        "id": "dguv-3",
+        "url": "https://publikationen.dguv.de/widgets/pdf/download/article/1052",
+        "selector": "pdf",
+        "minimum": 3569,
+        "marker": "DGUV Vorschrift 3",
+        "sha256": "3f310158c9dc2487aecea1a769e576eedd4077bde7b71126177a48af87e2c3f1"
+      },
+      {
+        "id": "dguv-68",
+        "url": "https://publikationen.dguv.de/widgets/pdf/download/article/1123",
+        "selector": "pdf",
+        "minimum": 12376,
+        "marker": "DGUV Vorschrift 68",
+        "sha256": "d778e4fc36ec336530fbb58f86652edc711cad36fec810119635931cb3c12d72"
+      },
+      {
+        "id": "dguv-205-001",
+        "url": "https://publikationen.dguv.de/widgets/pdf/download/article/324",
+        "selector": "pdf",
+        "minimum": 54351,
+        "marker": "205-001",
+        "sha256": "c50c7a58c40c26695f611973858d7ed0aa66caf45352b9a3ac24e9d5f14f7770"
+      },
+      {
+        "id": "dguv-308-002",
+        "url": "https://publikationen.dguv.de/widgets/pdf/download/article/64",
+        "selector": "pdf",
+        "minimum": 18462,
+        "marker": "308-002",
+        "sha256": "d5a79cb3db5c2f1f87b7295b5752e230a8f7ada32367096fe0d16280c258baf0"
+      },
+      {
+        "id": "arbo-3-4",
+        "url": "https://www.arboportaal.nl/externe-bronnen/wetgeving/arbobesluit-artikel-3.4",
+        "selector": "main",
+        "minimum": 35,
+        "marker": "Artikel 3.4",
+        "sha256": "6e2c5d81aa49640cb8879a7b0d37c4874f7f24eccc7ea2f9f2a0296be653333a"
+      },
+      {
+        "id": "arbo-ppe",
+        "url": "https://www.arboportaal.nl/onderwerpen/persoonlijke-beschermingsmiddelen/gebruik-van-persoonlijke-beschermingsmiddelen",
+        "selector": "main",
+        "minimum": 1702,
+        "marker": "beschermingsmiddel",
+        "sha256": "6dd61fee63415b5e6c625b413887e5cac0f60e836bbd97218c607757b62b63f2"
+      },
+      {
+        "id": "arbo-fall",
+        "url": "https://www.arboportaal.nl/onderwerpen/persoonlijke-beschermingsmiddelen/verschillende-soorten-persoonlijke-beschermingsmiddelen/valbeveiliging",
+        "selector": "main",
+        "minimum": 1566,
+        "marker": "valgevaar",
+        "sha256": "b6276342aaa7941a0ffbadc10924c209f0193ecf041a29654cd87aba4810b3e3"
+      },
+      {
+        "id": "arbo-checks",
+        "url": "https://www.arboportaal.nl/onderwerpen/veiligheid-op-het-werk/arbeidsmiddelen/keuring-van-arbeidsmiddelen",
+        "selector": "main",
+        "minimum": 1154,
+        "marker": "arbeidsmiddelen",
+        "sha256": "812f58c0b7367103907a4425fd6e6779d2723bf46b55a74717a2ca163c8b0d96"
+      },
+      {
+        "id": "arbstattv-4",
+        "url": "https://www.gesetze-im-internet.de/arbst_ttv_2004/__4.html",
+        "selector": ".jnhtml",
+        "minimum": 567,
+        "marker": "Arbeitsstätte",
+        "sha256": "a2774015ca6d607f575fbdf7b4b0e5ef31b31188f273b0051eb7d03f84311897",
+        "xml": {
+          "url": "https://www.gesetze-im-internet.de/arbst_ttv_2004/xml.zip",
+          "decree": "BJNR217910004",
+          "section": "§ 4",
+          "sha256": "7b88ecdea6fe9a24e788b7c3938d3b12ffbc4d47444b285c437c4b586f1d2dce"
+        }
+      },
+      {
+        "id": "betrsichv-14",
+        "url": "https://www.gesetze-im-internet.de/betrsichv_2015/__14.html",
+        "selector": ".jnhtml",
+        "minimum": 1428,
+        "marker": "Montagebedingungen",
+        "sha256": "ac02568d5175c91a38cbe513c6b10a8fd7137337ae00ba93e26a31ce7e23e999",
+        "xml": {
+          "url": "https://www.gesetze-im-internet.de/betrsichv_2015/xml.zip",
+          "decree": "BJNR004910015",
+          "section": "§ 14",
+          "sha256": "4d85be0837c3fadc277e0a2176eb3dd05b595db4bd65a4fd4178ec66ff94237f"
+        }
+      },
+      {
+        "id": "betrsichv-2",
+        "url": "https://www.gesetze-im-internet.de/betrsichv_2015/__2.html",
+        "selector": ".jnhtml",
+        "minimum": 1301,
+        "marker": "Arbeitsmittel",
+        "sha256": "d2f5f6be08b6910e8892231ab79dba921e2c3642ee45ec3bdbc6eff2cd814ba3",
+        "xml": {
+          "url": "https://www.gesetze-im-internet.de/betrsichv_2015/xml.zip",
+          "decree": "BJNR004910015",
+          "section": "§ 2",
+          "sha256": "76dd482e85c2292b671e6a7b55237c58755c22ee73550ee041af609ce7e6b08c"
+        }
+      },
+      {
+        "id": "betrsichv-3",
+        "url": "https://www.gesetze-im-internet.de/betrsichv_2015/__3.html",
+        "selector": ".jnhtml",
+        "minimum": 1994,
+        "marker": "Gefährdungsbeurteilung",
+        "sha256": "8002977c2c26590efc13fb173120e06144e1f47d0c0da14159546ef936f8bdf1",
+        "xml": {
+          "url": "https://www.gesetze-im-internet.de/betrsichv_2015/xml.zip",
+          "decree": "BJNR004910015",
+          "section": "§ 3",
+          "sha256": "545baca089b8ef7a1070fda78afe92ad7ec53aa8fde8f50f22b763e68795eaf9"
+        }
+      },
+      {
+        "id": "betrsichv-annex-2",
+        "url": "https://www.gesetze-im-internet.de/betrsichv_2015/anhang_2.html",
+        "selector": ".jnhtml",
+        "minimum": 22259,
+        "marker": "Überwachungsstellen",
+        "sha256": "98a7f4f672d4597e74c0f6fc810c1338563368f317a815bb1347d9c7f19a19ed",
+        "xml": {
+          "url": "https://www.gesetze-im-internet.de/betrsichv_2015/xml.zip",
+          "decree": "BJNR004910015",
+          "section": "Anhang 2",
+          "sha256": "c67c4b3af8f56a21fbc4be347ac191c5e721f13a9c72e8e96a621648ce578e72"
+        }
+      },
+      {
+        "id": "betrsichv-annex-3",
+        "url": "https://www.gesetze-im-internet.de/betrsichv_2015/anhang_3.html",
+        "selector": ".jnhtml",
+        "minimum": 4243,
+        "marker": "Krane",
+        "sha256": "b9ae88cc23def4ce41f2c18d2432ddfad414aec5e497851887f34bfb267cfa14",
+        "xml": {
+          "url": "https://www.gesetze-im-internet.de/betrsichv_2015/xml.zip",
+          "decree": "BJNR004910015",
+          "section": "Anhang 3",
+          "sha256": "3cad01e902bede5256a5c16a86344d47d3c4835db9ec9c87ae58936817a85798"
+        }
+      },
+      {
+        "id": "psa-bv-2",
+        "url": "https://www.gesetze-im-internet.de/psa-bv/__2.html",
+        "selector": ".jnhtml",
+        "minimum": 536,
+        "marker": "Schutzausrüstungen",
+        "sha256": "66ea536efd71aa026493322bb944f10c802832c2658a716380b72fa8353f3044",
+        "xml": {
+          "url": "https://www.gesetze-im-internet.de/psa-bv/xml.zip",
+          "decree": "BJNR184110996",
+          "section": "§ 2",
+          "sha256": "696905d4fc300df6f83815db1ad9b7d763d2aede1455715a38b68d55d6b0a1f7"
+        }
+      },
+      {
+        "id": "nla-pressure",
+        "url": "https://www.nlarbeidsinspectie.nl/onderwerpen/warenwet/drukapparatuur",
+        "selector": "main",
+        "minimum": 1087,
+        "marker": "Drukapparatuur",
+        "sha256": "9c37b244916b9f8599ce10d820b7a288dc39712e375af323abda1c09af89e994"
+      },
+      {
+        "id": "nla-cranes",
+        "url": "https://www.nlarbeidsinspectie.nl/onderwerpen/warenwet/hijskranen",
+        "selector": "main",
+        "minimum": 756,
+        "marker": "Hijskranen",
+        "sha256": "d333940d0e133e491919d316ee2c8dc691d8f342571b19d68d8b27b8f478f27a"
+      },
+      {
+        "id": "stb-2016-81",
+        "url": "https://zoek.officielebekendmakingen.nl/stb-2016-81.html",
+        "selector": ".broodtekst-container",
+        "minimum": 42604,
+        "marker": "Warenwetbesluit liften",
+        "sha256": "46a85862014ec9c786b380e89805dbfb85d8155bf30ae727a271fce4be0c0156"
+      },
+      {
+        "id": "stcrt-2016-37419",
+        "url": "https://zoek.officielebekendmakingen.nl/stcrt-2016-37419.html",
+        "selector": ".broodtekst-container",
+        "minimum": 21819,
+        "marker": "Warenwetregeling drukapparatuur",
+        "sha256": "02cf7898762568626c11f248ab9d0b3b76ffb41ca2a68034335ab94536e683b9"
+      },
+      {
+        "id": "iplo-fire",
+        "url": "https://iplo.nl/regelgeving/regels-voor-activiteiten/gebruiken-bouwwerk/rijksregels/brandveiligheidsinstallaties/",
+        "selector": "main",
+        "minimum": 2315,
+        "marker": "Brandveiligheidsinstallaties",
+        "sha256": "866f01d484bcf1ddd5ac85f968d5c695c1fa60ff5b6fe4eb4978b21e914496c6"
+      },
+      {
+        "id": "BWBR0008498",
+        "url": "https://wetten.overheid.nl/BWBR0008498/",
+        "selector": "articles",
+        "articles": [
+          "3.2",
+          "3.4",
+          "3.5",
+          "7.4a",
+          "8.3"
+        ],
+        "marker": "BWBR0008498",
+        "sha256": "fa8eb4aa23938cff2ac5338cd9a6016a5d38988c2c3c1dfadac46446816ba426",
+        "xml": {
+          "sru": "https://zoekservice.overheid.nl/sru/Search?x-connection=BWB&operation=searchRetrieve&version=1.2&query=dcterms.identifier==BWBR0008498%20AND%20overheidbwb.geldigheidsdatum=",
+          "url": "https://repository.officiele-overheidspublicaties.nl/bwb/BWBR0008498/2026-08-01_0/xml/BWBR0008498_2026-08-01_0.xml",
+          "sha256": "36d0e8ae3a2887cedaa70d3cc68c252ae10926e87f5e92d508cd7fe6992bb709"
+        }
+      },
+      {
+        "id": "BWBR0041297",
+        "url": "https://wetten.overheid.nl/BWBR0041297/",
+        "selector": "articles",
+        "articles": [
+          "6.32",
+          "6.33",
+          "6.34",
+          "6.35",
+          "6.36"
+        ],
+        "marker": "BWBR0041297",
+        "sha256": "5c608228a8703f2bef13a5054b862329ce8f012e3936e50d9cd7d252b8a9134c",
+        "xml": {
+          "sru": "https://zoekservice.overheid.nl/sru/Search?x-connection=BWB&operation=searchRetrieve&version=1.2&query=dcterms.identifier==BWBR0041297%20AND%20overheidbwb.geldigheidsdatum=",
+          "url": "https://repository.officiele-overheidspublicaties.nl/bwb/BWBR0041297/2026-12-18_0/xml/BWBR0041297_2026-12-18_0.xml",
+          "sha256": "2ecdfb0345cead4b0f1fa66ba3ec95166a860611fcc1d45866ac5cc79c0af4d7"
+        }
+      }
+    ]
+  },
+  "ireland": {
+    "source": "https://www.inab.ie/inab-directory/laboratory-accreditation/testing-laboratories/",
+    "records": "7fb76973093124ee0dbe3b8a653b3b76adca3e4b81ded94964a7025fc258ae8e",
+    "5T": {
+      "listing": "07c0f0f734db3803e0acd4e50b4ac0dbca8ac18081a72c92d317c307b2487c17",
+      "schedule": "78a80b30e4e70bf4a23b3d1677e633512de336b1f11b7853d9623dab8ff9f2dc",
+      "issued": "2026-11-19",
+      "edition": 29,
+      "markers": [
+        "EN ISO 6892-1:2019",
+        "EN ISO 6507-1:2023",
+        "Vickers",
+        "0.5Kn to 600Kn"
+      ]
+    },
+    "394T": {
+      "listing": "364c957874183bf77a183c82f7818a14963dda837120d95cc72e003d459144f3",
+      "schedule": "250386617a0988bccd6ecc19aefd07866ec48a26133aeefca9e7e3e4bc4e0da6",
+      "issued": "2022-12-13",
+      "edition": 3,
+      "markers": [
+        "ISO 18227:2014",
+        "Services available to the public1 No",
+        "Aluminium"
+      ],
+      "certificate": "ef48140ebba91e0bad0489a7f80f7339283e63a40527f4bd006d425e652c7de8"
+    }
+  },
+  "eaSource": "https://european-accreditation.org/wp-json/wp/v2/pages?slug=directory-of-ea-members-and-mla-signatories/",
+  "luxembourg": {
+    "url": "https://portail-qualite.public.lu/fr/accreditation-notification/organismes-accredites.html",
+    "form": "466226b2354ac17ecbd488d6e2e02686c12963af2b52b8039554ce28b3998ebe"
+  }
+}

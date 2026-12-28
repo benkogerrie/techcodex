@@ -10,7 +10,7 @@ from pathlib import Path
 import re
 import subprocess
 
-import requests
+from fetch_public import fetch_public
 from bs4 import BeautifulSoup
 
 TARGET = Path(__file__).resolve().parents[3] / "data/eu/official/it.json"
@@ -207,10 +207,7 @@ TRENTINO_CREDIT = ("APPA Trento · adapted profile facts · CC BY 3.0 IT. "
 
 
 def publisher(url):
-    response = requests.get(url, timeout=40, allow_redirects=False)
-    if response.status_code != 200:
-        raise ValueError(f"Check publisher {url} ({response.status_code})")
-    return response.content
+    return fetch_public(url).content
 
 
 def pdf_pages(raw, digest):
@@ -318,8 +315,7 @@ def main():
         raise ValueError("Check manually verified Italian examples")
     items = []
     for sector, url, digest, count in DOCUMENTS:
-        response = requests.get(url, timeout=40)
-        response.raise_for_status()
+        response = fetch_public(url)
         if sha256(response.content).hexdigest() != digest:
             raise ValueError("Review new MASAF document for " + sector)
         items.extend(extract(response.content, sector, url, count))
@@ -333,8 +329,7 @@ def main():
     credit = "MASAF · Italian olive oil and wine laboratory lists, 2026-09-23 · selected, adapted facts · CC BY 3.0 IT"
     previous = data.get("dataset", {})
     stamp = now.isoformat(timespec="seconds").replace("+00:00", "Z")
-    region = requests.get(PIEMONTE, timeout=40)
-    region.raise_for_status()
+    region = fetch_public(PIEMONTE)
     regional_stamp = data.get("piemonte", {}).get("checkedAt", stamp)
     regional = list(regional_sites(region.content, regional_stamp))
     if [r for r in data["records"] if r["link"] == SOURCE] == records and previous.get("updatedAt") == "2026-09-23":

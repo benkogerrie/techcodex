@@ -118,7 +118,7 @@ DOCUMENT_HOSTS = {
 
 
 def check_holders(records):
-    import requests
+    from fetch_public import fetch_public
     from bs4 import BeautifulSoup
 
     def folded(text):
@@ -134,9 +134,7 @@ def check_holders(records):
         if parts.scheme != "https" or (not listing and parts.netloc not in allowed):
             raise ValueError("Check source for " + row["reg"])
         if url not in pages:
-            response = requests.get(url, allow_redirects=False, timeout=(12, 35))
-            if response.status_code != 200:
-                raise ValueError("Check holder page " + url)
+            response = fetch_public(url)
             if pdf:
                 if not response.content.startswith(b"%PDF"):
                     raise ValueError("Check published PDF " + url)

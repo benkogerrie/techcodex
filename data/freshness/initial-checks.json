@@ -1,0 +1,129 @@
+{
+ "at-directory": {
+  "attemptedAt": "2026-12-28T15:08:40Z",
+  "checkedAt": "2026-12-28T15:08:40Z",
+  "counts": {
+   "scopeLinks": 10
+  },
+  "note": "EA authority identity and directory links only. No national register entries or individual scopes verified.",
+  "result": "unchanged"
+ },
+ "bg-directory": {
+  "attemptedAt": "2026-12-28T15:08:43Z",
+  "checkedAt": "2026-12-28T15:08:43Z",
+  "counts": {
+   "scopeLinks": 8
+  },
+  "note": "EA authority identity and directory links only. No national register entries or individual scopes verified.",
+  "result": "unchanged"
+ },
+ "cy-directory": {
+  "attemptedAt": "2026-12-28T15:08:47Z",
+  "checkedAt": "2026-12-28T15:08:47Z",
+  "counts": {
+   "scopeLinks": 5
+  },
+  "note": "EA authority identity and directory links only. No national register entries or individual scopes verified. A malformed EA link is excluded by TechCodex.",
+  "result": "unchanged"
+ },
+ "ee-directory": {
+  "attemptedAt": "2026-12-28T15:08:51Z",
+  "checkedAt": "2026-12-28T15:08:51Z",
+  "counts": {
+   "scopeLinks": 8
+  },
+  "note": "EA authority identity and directory links only. No national register entries or individual scopes verified.",
+  "result": "unchanged"
+ },
+ "gr-directory": {
+  "attemptedAt": "2026-12-28T15:08:56Z",
+  "checkedAt": "2026-12-28T15:08:56Z",
+  "counts": {
+   "scopeLinks": 9
+  },
+  "note": "EA authority identity and directory links only. No national register entries or individual scopes verified.",
+  "result": "unchanged"
+ },
+ "ie-register": {
+  "attemptedAt": "2026-12-28T15:08:51Z",
+  "checkedAt": "2026-12-28T15:08:51Z",
+  "note": "Only the 5T and 394T references and schedules are compared. 394T is marked unavailable to the public.",
+  "result": "unchanged"
+ },
+ "lu-directory": {
+  "attemptedAt": "2026-12-28T15:09:05Z",
+  "checkedAt": "2026-12-28T15:09:05Z",
+  "counts": {
+   "scopeLinks": 6
+  },
+  "note": "EA authority identity and directory links only. No national register entries or individual scopes verified.",
+  "result": "unchanged"
+ },
+ "mt-directory": {
+  "attemptedAt": "2026-12-28T15:09:08Z",
+  "checkedAt": "2026-12-28T15:09:08Z",
+  "counts": {
+   "scopeLinks": 3
+  },
+  "note": "EA authority identity and directory links only. No national register entries or individual scopes verified.",
+  "result": "unchanged"
+ },
+ "pt-directory": {
+  "attemptedAt": "2026-12-28T15:09:12Z",
+  "checkedAt": "2026-12-28T15:09:12Z",
+  "counts": {
+   "scopeLinks": 8
+  },
+  "note": "EA authority identity and directory links only. No national register entries or individual scopes verified.",
+  "result": "unchanged"
+ },
+ "reach-candidate-list": {
+  "attemptedAt": "2026-12-28T15:08:34Z",
+  "note": "Could not compare the official source (HTTP 403). Check the ECHA Candidate List directly before relying on the snapshot.",
+  "result": "unverified"
+ },
+ "ro-directory": {
+  "attemptedAt": "2026-12-28T15:09:15Z",
+  "checkedAt": "2026-12-28T15:09:15Z",
+  "counts": {
+   "scopeLinks": 9
+  },
+  "note": "EA authority identity and directory links only. No national register entries or individual scopes verified.",
+  "result": "unchanged"
+ },
+ "si-directory": {
+  "attemptedAt": "2026-12-28T15:09:18Z",
+  "checkedAt": "2026-12-28T15:09:18Z",
+  "counts": {
+   "scopeLinks": 8
+  },
+  "note": "EA authority identity and directory links only. No national register entries or individual scopes verified.",
+  "result": "unchanged"
+ },
+ "workplace-inspections": {
+  "attemptedAt": "2026-12-28T15:23:55Z",
+  "checkedAt": "2026-12-28T15:23:55Z",
+  "counts": {
+   "unchanged": 24
+  },
+  "note": "24/24 inspection sources match. Includes ten cited Dutch articles. Legal applicability requires review.",
+  "result": "unchanged"
+ },
+ "food-publications": {
+  "result": "unchanged",
+  "added": [],
+  "missing": [],
+  "attemptedAt": "2026-12-28T15:10:15Z",
+  "note": "CELLAR returned 229 publication links for 15 EU food acts.",
+  "checkedAt": "2026-12-28T15:10:15Z"
+ },
+ "food-editions": {
+  "result": "unchanged",
+  "note": "60/60 language editions matched the reviewed text or PDF.",
+  "editions": 60,
+  "different": [],
+  "unreadable": {},
+  "attemptedAt": "2026-12-28T15:14:11Z",
+  "checkedAt": "2026-12-28T15:14:11Z"
+ }
+}

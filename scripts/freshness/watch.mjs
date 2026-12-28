@@ -3,16 +3,17 @@
 import { pathToFileURL } from "node:url";
 import { evaluate } from "../../src/lib/freshness.js";
 
-// Limits that no run can solve. Users see them in every affected answer.
-const PERMANENT = new Set(["reach-candidate-list"]);
+// Blocked endpoints still appear in the report. Wait for the next daily attempt.
+const NO_RETRY = new Set(["reach-candidate-list"]);
 const TITLE = "Data freshness: sources that need attention";
 
 export function plan(sources, now = Date.now()) {
   const seen = sources.map(s => ({ ...evaluate(s, now), workflow: s.workflow, daily: s.maxAgeHours <= 72 }));
   // Daily jobs are restarted after 26 hours, well before users see "overdue".
-  const restart = [...new Set(seen.filter(s => s.workflow && !PERMANENT.has(s.id) && s.status !== "not_monitored" &&
-    (s.ageHours === null || s.ageHours > (s.daily ? 26 : 168))).map(s => s.workflow))];
-  const problems = seen.filter(s => !["current", "not_monitored"].includes(s.status) && !PERMANENT.has(s.id));
+  const restart = [...new Set(seen.filter(s => s.workflow && !NO_RETRY.has(s.id) && s.status !== "not_monitored" &&
+    (!Number.isFinite(Date.parse(s.attemptedAt)) || Date.parse(s.attemptedAt) > now + 3600000 ||
+      now - Date.parse(s.attemptedAt) > (s.daily ? 26 : 168) * 3600000)).map(s => s.workflow))];
+  const problems = seen.filter(s => !["current", "not_monitored"].includes(s.status));
   return { restart, problems };
 }
 export function issueBody(problems, extra = []) {

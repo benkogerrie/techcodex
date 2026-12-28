@@ -7,7 +7,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { SOURCES } from "./registry.mjs";
 
-const FILE = "data/freshness/status.json";
+const FILE = process.env.COMPARISON_FILE || "data/freshness/status.json";
 const state = JSON.parse(readFileSync(FILE, "utf8"));
 const spec = name => JSON.parse(readFileSync("specs/v0.5/" + name + ".json", "utf8"));
 const now = () => new Date().toISOString().slice(0, 19) + "Z";
@@ -45,11 +45,7 @@ for (const s of SOURCES.filter(s => s.check)) {
   if (!m || m.result === "error") failed(s.id, m?.failures.at(-1) ?? "No result from check-sources");
   else record(s.id, m.failures);
 }
-const echa = modules.M2?.warnings.find(w => w.startsWith("ECHA_BLOCKED"));
-if (modules.M2?.result === "unchanged" && !echa) record("reach-candidate-list", []);
-else if (modules.M2?.result === "changed" && !echa) record("reach-candidate-list", modules.M2.failures);
-else state["reach-candidate-list"] = { ...state["reach-candidate-list"], result: "unverified", note: "ECHA refuses automated requests. Check the Candidate List itself for substances added after the snapshot." };
-
+// The dedicated Python comparison records Candidate List availability separately.
 // Harmonised standards. Every decision that lists standards rests on Regulation
 // (EU) No 1025/2012. Amendment links alone miss acts that correct an amendment.
 async function decisions(pattern, script) {
@@ -68,12 +64,19 @@ await check("standards-ppe", () => decisions(/2016\/425|2023\/941\b|2026\/1279|p
 
 await check("nando", async () => {
   const differences = [];
-  for (const c of spec("module-11-nando").check_sources.rss_checks) {
+  const update = JSON.parse(readFileSync("data/freshness/nando-supplement.json","utf8"));
+  for (const base of spec("module-11-nando").check_sources.rss_checks) {
+    const c = base.legislation_id === update.legislation_id ? { ...base, ...update.evidence.rss } : base;
+    if (c.url !== base.url) throw Error("Unexpected NANDO feed URL");
     const xml = await get(c.url);
     if (!/<rss|<channel/.test(xml)) throw Error("Unexpected NANDO feed " + c.legislation_id);
     const known = new Set(c.baseline_guids ?? []);
     const fresh = [...xml.matchAll(/<guid[^>]*>([^<]+)<\/guid>/g)].map(m => m[1].trim()).filter(g => !known.has(g));
-    if (fresh.length) differences.push(decodeURIComponent(new URL(c.url).searchParams.get("name")).replace(".xml", "") + ": " + fresh.length + (fresh.length === 10 ? " or more" : "") + " newer notifications");
+    const title = new URL(c.url).searchParams.get("name").replace(".xml", "");
+    if (fresh.length) differences.push(title + ": " + fresh.length + (fresh.length === 10 ? " or more" : "") + " newer notifications");
+    else if ((xml.match(/<item[\s>]/g) || []).length !== c.baseline_items ||
+             createHash("sha256").update(xml).digest("hex") !== c.baseline_sha256)
+      differences.push(title + ": feed changed without a new notification ID. Review the existing entries.");
   }
   return differences;
 });
@@ -93,7 +96,7 @@ await check("ea-directory", async () => {
   const page = JSON.parse(await get(expected.url))[0]?.content?.rendered ?? "";
   const cards = page.split('<div class="ea-members-container">').slice(1);
   if (cards.length < 30) throw Error("Unexpected EA directory page");
-  const text = (card, tag) => card.match(new RegExp("<" + tag + "[^>]*>([\\s\\S]*?)</" + tag + ">"))?.[1].replace(/<[^>]+>/g, "").replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(n)).replace(/&amp;/g, "&").trim();
+  const text = (card, tag) => card.match(new RegExp("<" + tag + "[^>]*>([\\s\\S]*?)</" + tag + ">"))?.[1].replace(/<[^>]+>/g, "").replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(n)).replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16))).replace(/&amp;/g, "&").trim();
   const list = cards.map(c => text(c, "h5") + "|" + text(c, "h4")).sort().join("\n") + "\n";
   const same = createHash("sha256").update(list).digest("hex") === expected.expect.nab_list_sha256;
   if (cards.length === expected.expect.nab_card_count && same) return [];

@@ -16,20 +16,23 @@ export function evaluate(source, now = Date.now()) {
   let status;
   if (result === "not_monitored") status = "not_monitored";
   else if (result === "changed") status = "changed_at_source";
-  else if (!Number.isFinite(age) || result === "unverified") status = "unverified";
+  else if (!["published","unchanged"].includes(result) || !Number.isFinite(age) ||
+           !Number.isFinite(maxAgeHours) || maxAgeHours <= 0 ||
+           (lastError && !(Date.parse(lastError.at) < Date.parse(checkedAt)))) status = "unverified";
   // Small clock differences are harmless. A future date is not evidence.
   else if (age < -1) status = "unverified";
   else if (age > maxAgeHours) status = "overdue";
   else status = "current";
   return { id, covers, status, snapshotAt, checkedAt: checkedAt ?? null,
     ageHours: Number.isFinite(age) ? Math.max(0, Math.round(age)) : null, maxAgeHours: maxAgeHours ?? null,
-    official, ...(note && { note }), ...(drift && { drift }), ...(lastError && { lastError }) };
+    official, attemptedAt: source.attemptedAt ?? lastError?.at ?? checkedAt ?? null, ...(note && { note }), ...(drift && { drift }), ...(lastError && { lastError }) };
 }
 export const worst = list => list.reduce((a, b) => rank.indexOf(b.status) > rank.indexOf(a) ? b.status : a, "current");
 
 /** Short form attached to other answers. Registrations stay in get_data_freshness. */
-export function brief({ id, status, snapshotAt, checkedAt, ageHours, note, drift }) {
+export function brief({ id, status, snapshotAt, checkedAt, ageHours, note, drift, lastError }) {
   return { source: id, status, snapshotAt, checkedAt, ageHours, ...(note && { note }),
+    ...(lastError && { lastError }),
     ...(drift && { drift: { added: drift.added.count, removed: drift.removed.count, changed: drift.changed.count } }),
     ...(status !== "current" && { advice: STATUSES[status] }) };
 }
@@ -37,7 +40,9 @@ export function driftOf(source, registration) {
   const key = s => s.replace(/\s/g, "").toUpperCase();
   return ["removed", "changed", "added"].find(k => source.drift?.[k].registrations.some(r => key(r) === key(registration)));
 }
+export const foodSources = ["food-editions","food-publications"];
 const byTool = {
+  lookup_food_law: foodSources, lookup_inspection_requirements: ["workplace-inspections"],
   lookup_substance: ["reach-oel", "reach-candidate-list"], lookup_classification: ["nace"],
 };
 const byRule = {
@@ -53,6 +58,8 @@ export function sourcesFor(sources, tool, args = {}) {
   const module = [args.module, args.slug, args.id].find(v => typeof v === "string");
   // The Dutch tools default to NL when no country is given.
   const registerTool = /accredit/.test(tool) && tool !== "search_eu_accreditations";
-  const country = registerTool ? args.country ?? "NL" : undefined;
+  const german = args.language === "DE" || [args.registration, ...(Array.isArray(args.registrations) ? args.registrations : [])]
+    .some(r => typeof r === "string" && r.replace(/\s/g,"").toUpperCase().startsWith("D-"));
+  const country = registerTool ? args.country ?? (german ? "DE" : "NL") : undefined;
   return sources.filter(s => wanted.has(s.id) || (module && s.modules?.includes(module)) || (country && s.country === country));
 }

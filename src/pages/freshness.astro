@@ -1,0 +1,221 @@
+---
+import Base from "../layouts/Base.astro";
+const description = "See when TechCodex last checked each source and where the original has changed.";
+const states = [
+  ["all", "All sources"], ["changed_at_source", "Changed at source"], ["overdue", "Overdue"],
+  ["unverified", "Unverified"], ["not_monitored", "Manual only"], ["current", "Current"],
+];
+---
+<Base title="Source checks" description={description} canonicalPath="/freshness">
+  <div class="wrap checks">
+    <p class="kicker"><a href="/">TechCodex</a> / Data quality</p>
+    <h1>Source checks</h1>
+    <p class="lede">{description}</p>
+    <p class="meta-row">
+      <a href="/freshness.json">Source data (JSON)</a>
+      <a href="/mcp"><code>get_data_freshness</code></a>
+      <span id="as-of"></span>
+    </p>
+    <noscript>Enable JavaScript to calculate the status from the dates in the source data.</noscript>
+    <div id="pending" hidden role="status">Checking comparison dates…</div>
+    <div id="failure" hidden role="alert">
+      No reliable status is available. Check the original publications.
+      <button type="button" id="retry">Try again</button>
+    </div>
+    <div id="overview" hidden>
+      <div role="group" aria-label="Filter by status" class="totals">
+        {states.map(([key, label]) => <button type="button" data-state={key} aria-pressed={key === "all" ? "true" : "false"}>
+          <strong></strong><span>{label}</span>
+        </button>)}
+      </div>
+      <aside id="food" aria-labelledby="food-title">
+        <h2 id="food-title"><a href="/food">EU food law</a></h2>
+        {["food-editions", "food-publications"].map((id, i) => <div data-food={id}>
+          <span>{i ? "New publications" : "Reviewed editions"}</span>
+          <strong></strong><small></small>
+        </div>)}
+        <button type="button" id="focus-food">Show food checks</button>
+      </aside>
+      <section aria-labelledby="sources-title">
+        <h2 id="sources-title">Sources and coverage</h2>
+        <p>A current check covers only the material listed. Confirm individual accreditations and legal conclusions with the publisher. Open a row for details.</p>
+        <div class="tools">
+          <label>Find a source<input type="search" id="query" placeholder="Country code, publisher or topic" /></label>
+          <label>Area<select id="area">
+            <option value="">All areas</option><option>Food law</option>
+            <option>National accreditations</option><option>Authority links only</option><option>Other sources</option>
+          </select></label>
+          <button type="button" id="clear">Clear filters</button>
+        </div>
+        <p role="status" id="count"></p>
+        <div id="rows"></div>
+      </section>
+    </div>
+    <template id="entry">
+      <details>
+        <summary><span class="title"></span><strong class="status"></strong><small class="date"></small></summary>
+        <div class="info">
+          <code></code>
+          <p class="meaning"></p><p class="scope"></p><p class="change"></p><p class="error"></p>
+          <p class="dates"></p>
+          <a hidden>Open source ↗</a>
+        </div>
+      </details>
+    </template>
+  </div>
+</Base>
+
+<script>
+  import { evaluate, STATUSES } from "../lib/freshness.js";
+
+  type Source = ReturnType<typeof evaluate> & {country?: string; modules?: string[]};
+  const get = (id: string) => document.getElementById(id)!;
+  const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>(".totals button"));
+  const labels = new Map(buttons.map(b => [b.dataset.state!, b.querySelector("span")!.textContent]));
+  const order = Array.from(labels.keys());
+  const food = Array.from(document.querySelectorAll<HTMLElement>("[data-food]"));
+  const query = get("query") as HTMLInputElement;
+  const area = get("area") as HTMLSelectElement;
+  const template = get("entry") as HTMLTemplateElement;
+  const date = (value: string) => Number.isFinite(Date.parse(value))
+    ? new Date(value).toLocaleString("en-GB", { dateStyle: "medium", ...(value.length > 10 && {timeStyle: "short"}), timeZone: "UTC" })
+    : "No date recorded";
+  function group(s: Source) {
+    if (food.some(f => f.dataset.food === s.id)) return "Food law";
+    if (!s.country) return "Other sources";
+    return s.id.endsWith("-directory") ? "Authority links only" : "National accreditations";
+  }
+  let selected = "all";
+  let sources: Source[] = [];
+
+  function draw() {
+    const term = query.value.trim().toLowerCase();
+    const country = sources.some(s => s.country === term.toUpperCase());
+    const matching = sources.filter(s => {
+      if (area.value && group(s) !== area.value) return false;
+      if (country) return s.country === term.toUpperCase();
+      return [s.id, s.covers, group(s), s.official, ...(s.modules ?? [])].join(" ").toLowerCase().includes(term);
+    });
+    for (const button of buttons) {
+      const key = button.dataset.state;
+      button.setAttribute("aria-pressed", String(key === selected));
+      button.querySelector("strong")!.textContent = String(matching.filter(s => key === "all" || key === s.status).length);
+    }
+    const shown = matching.filter(s => selected === "all" || selected === s.status);
+    get("count").textContent = shown.length
+      ? `Showing ${shown.length} of ${sources.length} sources · ${labels.get(selected)} · Last comparison in UTC`
+      : "No sources match these filters.";
+    get("rows").replaceChildren(...shown.map(s => {
+      const row = template.content.cloneNode(true) as DocumentFragment;
+      const field = (selector: string) => row.querySelector<HTMLElement>(selector)!;
+      field(".title").textContent = s.covers;
+      field(".status").textContent = labels.get(s.status)!;
+      field(".status").dataset.state = s.status;
+      field(".date").textContent = s.checkedAt ? date(s.checkedAt) : "No comparison recorded";
+      field("code").textContent = s.id;
+      field(".meaning").textContent = STATUSES[s.status as keyof typeof STATUSES];
+      field(".scope").textContent = s.note ?? "";
+      if (s.drift?.added && s.drift.removed && s.drift.changed) field(".change").textContent = ["added", "removed", "changed"]
+        .map(k => `${s.drift[k].count} ${k}`).join(" · ");
+      if (s.lastError) field(".error").textContent = `Last attempt failed on ${date(s.lastError.at)}.`;
+      const limit = s.maxAgeHours ? `Comparison interval of ${s.maxAgeHours} hours` : "No automatic comparison";
+      field(".dates").textContent = `Snapshot · ${date(s.snapshotAt)} · ${limit}`;
+      if (/^https?:\/\//i.test(s.official)) {
+        field("a").setAttribute("href", s.official);
+        field("a").hidden = false;
+      }
+      return row;
+    }));
+  }
+
+  async function load() {
+    get("pending").hidden = false;
+    get("failure").hidden = true;
+    try {
+      const response = await fetch("/freshness.json", {cache: "no-store", signal: AbortSignal.timeout(15000)});
+      if (!response.ok) throw Error();
+      const { sources: facts } = await response.json();
+      const now = Date.now();
+      if (!Array.isArray(facts) || !facts.length) throw Error();
+      sources = facts.map(s => ({ ...s, ...evaluate(s, now) })).sort((a,b) =>
+        order.indexOf(a.status) - order.indexOf(b.status) || a.covers.localeCompare(b.covers, "en"));
+      for (const item of food) {
+        const s = sources.find(x => x.id === item.dataset.food);
+        const state = s?.status ?? "unverified";
+        item.querySelector("strong")!.textContent = labels.get(state)!;
+        item.querySelector("strong")!.dataset.state = state;
+        item.querySelector("small")!.textContent = s?.checkedAt ? `${date(s.checkedAt)} UTC` : "No comparison recorded";
+      }
+      draw();
+      get("as-of").textContent = `Evaluated ${date(new Date(now).toISOString())} UTC`;
+      get("overview").hidden = false;
+      if (location.hash === "#food") get("food").scrollIntoView();
+    } catch {
+      get("overview").hidden = true;
+      get("failure").hidden = false;
+    } finally { get("pending").hidden = true; }
+  }
+
+  for (const b of buttons) b.addEventListener("click", () => { selected = b.dataset.state!; draw(); });
+  query.addEventListener("input", draw);
+  area.addEventListener("change", draw);
+  function reset(value: string) {
+    selected = "all";
+    query.value = "";
+    area.value = value;
+    draw();
+  }
+  get("clear").addEventListener("click", () => reset(""));
+  get("focus-food").addEventListener("click", () => { reset("Food law"); get("sources-title").scrollIntoView(); });
+  get("retry").addEventListener("click", load);
+  load();
+</script>
+
+<style>
+  button, input, select { font: inherit; color: var(--navy); background: var(--excerpt); padding: .5rem .75rem; border: 1px solid var(--rule); border-radius: 0; }
+  button, summary { cursor: pointer; }
+  button:hover, button:focus-visible { border-color: var(--navy); }
+  .totals { display: grid; grid-template-columns: repeat(6,1fr); gap: 1px; background: var(--rule); border: 1px solid var(--rule); }
+  .totals button { text-align: left; font-size: .85rem; line-height: 1.3; }
+  .totals strong { font: 500 1.65rem var(--mono); display: block; }
+  [data-state] { color: var(--oxblood); }
+  [data-state="current"] { color: var(--live); }
+  [data-state="all"], [data-state="not_monitored"] { color: var(--navy); }
+  button[aria-pressed="true"] { color: var(--excerpt); background: var(--navy); border-color: var(--navy); }
+  aside { display: grid; grid-template-columns: 1fr 1fr 1fr auto; align-items: center; gap: .8rem; padding: 1.1rem; background: var(--paper-2); scroll-margin-top: 1rem; }
+  aside h2 { margin: 0; }
+  aside span, aside strong, small { display: block; }
+  aside span, small, #count, .dates { color: var(--muted); font-size: .85rem; }
+  section > p { max-width: 52rem; }
+  .tools { display: flex; align-items: flex-end; gap: .8rem; }
+  label { font-size: .88rem; font-weight: 500; }
+  label:first-child { flex: 1; }
+  input, select { width: 100%; display: block; margin-top: .25rem; font-size: 1rem; font-weight: 400; }
+  details { border-top: 1px solid var(--rule); }
+  details:last-child { border-bottom: 1px solid var(--rule); }
+  summary { display: grid; gap: .5rem; grid-template-columns: 1rem 1fr 10rem 12rem; align-items: center; padding: .85rem .55rem; }
+  summary::before { content: "+"; color: var(--navy); font: 500 1.1rem var(--mono); }
+  details[open] summary::before { content: "−"; }
+  details[open], summary:hover { background: var(--excerpt); }
+  .title { color: var(--navy); font-weight: 600; }
+  .status { font-size: .88rem; }
+  .info { padding: 0 1rem 1.1rem 2rem; max-width: 52rem; overflow-wrap: anywhere; }
+  .info p { margin: .4rem 0; }
+  .info p:empty { display: none; }
+  .error { color: var(--oxblood); }
+  @media(max-width: 800px) {
+    .totals { grid-template-columns: repeat(3,1fr); }
+    aside { grid-template-columns: 1fr 1fr; }
+    aside h2, aside button { grid-column: 1/-1; }
+    .tools { flex-wrap: wrap; }
+    label:first-child { flex: 1 0 100%; }
+    summary { grid-template-columns: 1rem 1fr auto; }
+    .title { grid-column: 2/-1; }
+    .status { grid-column: 2; }
+  }
+  @media(max-width: 480px) {
+    .totals { grid-template-columns: repeat(2,1fr); }
+    .date { grid-column: 2/-1; }
+    .tools > * { width: 100%; }
+  }
+</style>

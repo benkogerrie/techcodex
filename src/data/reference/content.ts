@@ -3,6 +3,7 @@ import type { CatalogItem, ModuleDoc } from "../../lib/types";
 import decrees from "../../../specs/v0.5/module-12-nl-bbl-bal.json";
 import accreditation from "../../../specs/v0.5/module-13-ea-rva.json";
 import { dakks, scopes, ea, dutch, nando } from "./index";
+import supplement from "../../../data/freshness/nando-supplement.json";
 import notifications from "../../../specs/v0.5/module-11-nando.json";
 
 type Content = { dataset: unknown; items: CatalogItem[] };
@@ -21,10 +22,26 @@ function publish(mod: ModuleDoc, sections: Record<string, Content>): ModuleDoc {
   };
 }
 
-const { notified_bodies, legislations, cross_references, anomalies, ...overview } = notifications;
+// Preserve the original API census. The subsequent public portal review
+// supplies three notifications, without inferring any private API fields.
+const { notified_bodies: original, legislations, cross_references, anomalies, reference_legislations, ...overview } = notifications;
+const notified_bodies = [...original,...supplement.notified_bodies];
+const machinery = new Set(notified_bodies.filter(r=>r.legislation_id===162400).map(r=>r.nb_number));
+if (machinery.size !== supplement.evidence.pdf_list.entry_count ||
+    supplement.notified_bodies.some(r => r.legislation_id !== 162400 || r.legislation_celex !== "32023R1230" ||
+      !r.nb_number || !/^[0-9a-f]{64}$/.test(r.evidence.pdf_sha256) ||
+      !r.smcs_url.endsWith("/"+r.notification_id))) throw Error("Check supplementary NANDO evidence");
+const predecessors = reference_legislations.map(law=>{
+  const bodies=law.bodies.map(r=>({...r,also_notified_under_2023_1230:machinery.has(r.nb_number)}));
+  const overlap=bodies.filter(r=>r.also_notified_under_2023_1230).length;
+  return {...law,bodies,nb_numbers_in_both_2006_42_and_2023_1230:overlap,nb_numbers_only_in_2006_42:bodies.length-overlap};
+});
 const nandoContent = publish(nando, {
   overview: {
-    dataset: { ...overview, legislations },
+    dataset: { ...overview, legislations, reference_legislations:predecessors,
+      public_update:{ checkedAt:supplement.checkedAt, total_notifications:notified_bodies.length, machinery:machinery.size,
+        evidence:supplement.evidence, notification_ids:supplement.notified_bodies.map(r=>r.notification_id),
+        note:"The API counts, internal fields and original PDF positions refer to the 27 December census. The new portal entries and the predecessor overlap use the 28 December list. Verify current scope and expiry at source." } },
     items: legislations.map(law => ({
       id: String(law.legislation_id), citation: law.celex, title: law.official_title_nando,
       text: law.legislation_status + " · " +
@@ -36,7 +53,8 @@ const nandoContent = publish(nando, {
     items: notified_bodies.map(row => ({
       id: String(row.notification_id), title: row.official_name, href: row.smcs_url,
       citation: [row.nb_number, row.legislation_celex].filter(Boolean).join(" · "),
-      text: [row.country_name, row.status, row.valid_from, row.valid_to].filter(Boolean).join(" · "),
+      text: [row.country_name, row.status, row.valid_from, row.valid_to,
+        "evidence" in row ? row.evidence.warning : null].filter(Boolean).join(" · "),
     })),
   },
   "cross-references": {
