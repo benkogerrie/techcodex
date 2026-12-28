@@ -1165,6 +1165,17 @@ function hasLink(html, { rel, type, href, hrefIncludes }) {
 }
 
 const inspectionSources = {
+  "nl-crane": "https://www.nlarbeidsinspectie.nl/onderwerpen/warenwet/hijskranen",
+  "de-crane": "https://www.gesetze-im-internet.de/betrsichv_2015/anhang_3.html",
+  "nl-electrical": "https://www.arboportaal.nl/externe-bronnen/wetgeving/arbobesluit-artikel-3.4",
+  "de-electrical": "https://publikationen.dguv.de/widgets/pdf/download/article/1052#page=6",
+  "nl-fire-protection": "https://iplo.nl/regelgeving/regels-voor-activiteiten/gebruiken-bouwwerk/rijksregels/brandveiligheidsinstallaties/",
+  "de-fire-protection": "https://www.gesetze-im-internet.de/arbst_ttv_2004/__4.html",
+  "nl-mewp": "https://www.arboportaal.nl/onderwerpen/veiligheid-op-het-werk/arbeidsmiddelen/keuring-van-arbeidsmiddelen",
+  "de-mewp": "https://www.gesetze-im-internet.de/betrsichv_2015/__14.html",
+  "nl-fall-protection": "https://www.arboportaal.nl/onderwerpen/persoonlijke-beschermingsmiddelen/gebruik-van-persoonlijke-beschermingsmiddelen",
+  "de-fall-protection": "https://www.gesetze-im-internet.de/psa-bv/__2.html",
+
   "nl-lift": "https://zoek.officielebekendmakingen.nl/stb-2016-81.html",
   "de-lift": "https://www.gesetze-im-internet.de/betrsichv_2015/anhang_2.html",
   "nl-forklift": "https://www.arboportaal.nl/onderwerpen/veiligheid-op-het-werk/arbeidsmiddelen/keuring-van-arbeidsmiddelen",

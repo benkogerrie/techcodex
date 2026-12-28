@@ -161,7 +161,7 @@ async function runSuite(call, label) {
     return toolPayload(reply.json?.result);
   };
   for (const country of ["NL", "DE"]) {
-    for (const equipment of ["lift", "forklift", "air-receiver", "work-equipment"]) {
+    for (const equipment of ["lift", "forklift", "air-receiver", "work-equipment", "crane", "electrical", "fire-protection", "mewp", "fall-protection"]) {
       const {dataset} = await scopeCall("lookup_inspection_requirements", {country, equipment});
       expect(dataset.country === country && dataset.equipment === equipment &&
         dataset.timing && dataset.inspector && dataset.url, label + " inspection " + country + equipment);

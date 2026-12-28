@@ -1067,7 +1067,7 @@ export const TOOLS: McpTool[] = [
   euTool,
   {
     name: "lookup_inspection_requirements",
-    description: "Screen workplace inspection duties in NL or DE for a passenger lift, forklift, compressor air receiver or general work equipment. Returns applicability, timing, inspector qualifications, verification steps and sources.",
+    description: "Screen workplace inspection duties in NL or DE for cranes, electrical installations, fire protection, mobile elevating work platforms (mewp), personal fall protection, passenger lifts, forklifts, compressor air receivers or general work equipment. Returns applicability, timing, inspector qualifications, verification steps and sources.",
     inputSchema: {
       type: "object", additionalProperties: false, required: ["country", "equipment"],
       properties: {
