@@ -83,6 +83,7 @@ const info=german?de:status;
         if(d.country==="DE"){
           add("p",[r.category,r.statusLabel,r.meta,r.lang].filter(Boolean).join(" · "));
           add("p",r.address);
+          if(row.ocr)add("p","OCR page. Verify the original scan.");
           add("p","Page keywords · "+row.keywords.join(" · "));
           if(row.referenceNumbers.length)add("p","Possible references · "+row.referenceNumbers.join(", "));
         }else{

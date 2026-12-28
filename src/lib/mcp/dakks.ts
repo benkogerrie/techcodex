@@ -3,7 +3,7 @@ import type { ToolContext, ToolOutcome } from "./tools";
 
 const tokenize = (s:string):string[] => words(s.toLowerCase().replaceAll("ß","ss"));
 const status = {A:"active",T:"partially suspended",R:"fully suspended",Z:"withdrawn"};
-type Entry = {reg:string;name:string;address:string;category:string;meta:string;status:keyof typeof status;
+type Entry = {ocr?:number[];reg:string;name:string;address:string;category:string;meta:string;status:keyof typeof status;
   lang:string;url?:string;part?:number;pages:number;primary:boolean};
 const describe = (d:Entry)=>({...d,statusLabel:status[d.status],
   detail:"https://www.dakks.de/de/akkreditierte-stelle.html?id="+d.reg});
@@ -58,7 +58,7 @@ export async function german(kind:number, args:Record<string,unknown>, regs:stri
       if(!cache.has(d.part))cache.set(d.part,load("part-"+d.part));
       return (await cache.get(d.part)!)[d.reg+"-"+d.lang];
     }
-    const evidence=(d:Entry,page:number,text:string)=>({page,link:d.url+"#page="+page,matched:terms,
+    const evidence=(d:Entry,page:number,text:string)=>({page,ocr:d.ocr?.includes(page)??false,link:d.url+"#page="+page,matched:terms,
       keywords:text.split(" ").filter(t=>t.length>=6&&!/^\d+$/.test(t)).slice(0,32),
       referenceNumbers:text.split(" ").filter(t=>/^\d{4,6}$/.test(t)&&!(+t>=1900&&+t<=2100)).slice(0,40)});
     if(kind===3){

@@ -167,7 +167,7 @@ const dakksContent=publish(dakks,{
   ]},
   overview:{dataset:{...de,manifest:"/dakks-data/catalog.json"},items:[
     {id:"register",title:"DAkkS register",citation:de.checkedAt,text:`${de.registrations} registrations including partial certificates and holders outside Germany. ${de.states.A} active. Counts are registrations, not companies.`},
-    {id:"annexes",title:"Annex coverage",citation:de.checkedAt,text:`${de.withAnnex} registrations with indexed documents. ${de.indexed} of ${de.linked} linked editions indexed. ${de.emptyPages} pages without searchable terms. Scans, diagrams and tables may be incomplete.`},
+    {id:"annexes",title:"Annex coverage",citation:de.checkedAt,text:`${de.withAnnex} registrations with indexed documents. ${de.indexed} of ${de.linked} linked editions indexed. ${de.ocrPages} pages sent to OCR. ${de.emptyPages} pages without searchable terms. Scans, diagrams and tables may be incomplete.`},
   ]},
   method:{dataset:{publisher:"DAkkS",index:"TechCodex"},items:[
     {id:"search",title:"Search",citation:"TechCodex",text:"Use German or English whole words of two or more characters. Terms on one page may occur in different rows, footnotes or exclusions. Registered address does not establish a testing site."},

@@ -1,4 +1,5 @@
 """Keep unordered page vocabulary, never the annex or original passages."""
+import subprocess
 import fitz, threading, time, hashlib, re, unicodedata, gzip, json, datetime, collections
 from concurrent.futures import ThreadPoolExecutor
 from registry import OUT, BASE, session, require
@@ -29,16 +30,23 @@ def download(job):
 
 def extract(buf,url):
     pages=[]
+    ocr=[]
     with fitz.open(stream=buf,filetype='pdf') as pdf:
         require(0<len(pdf)<5000,'pages')
         for p in pdf:
             text=p.get_text()
+            if not re.search(r'[a-zA-Z0-9]{2}',text):
+                scale=min(2.5,3400/max(p.rect.width,p.rect.height))
+                img=p.get_pixmap(matrix=fitz.Matrix(scale,scale),colorspace=fitz.csGRAY)
+                text=subprocess.run(['tesseract','stdin','stdout','-l','deu+eng'],input=img.tobytes('png'),
+                                    stdout=subprocess.PIPE,timeout=60,check=True).stdout.decode()
+                ocr.append(len(pages)+1)
             text=re.sub(r'\S+@\S+|https?://\S+|www\.\S+',' ',text)
             text=re.sub(r'(?<=[a-zäöü])-\n(?=[a-zäöü])','',text)
             text=unicodedata.normalize('NFKD',text.lower().replace('ß','ss')).encode('ascii','ignore').decode()
             terms=sorted({w for w in re.findall('[a-z0-9]+',text) if 1<len(w)<=60})
             pages.append(' '.join(terms))
-    return dict(url=url,sha=hashlib.sha256(buf).hexdigest(),checked=today,pages=pages)
+    return dict(url=url,sha=hashlib.sha256(buf).hexdigest(),checked=today,pages=pages,ocr=ocr)
 
 def shard(key):return int(hashlib.sha256(key.encode()).hexdigest(),16)%128
 
@@ -60,7 +68,7 @@ def refresh(rows):
             for key,url in jobs.items():
                 if shard(key)!=i:continue
                 doc=old.get(key)
-                if doc and doc['url']==url and not due(key,doc['checked'],datetime.date.today()):
+                if doc and (all(doc['pages']) or 'ocr' in doc) and doc['url']==url and not due(key,doc['checked'],datetime.date.today()):
                     docs[key]=doc
                 else:todo.append((key,url))
             for n in range(0,len(todo),12):

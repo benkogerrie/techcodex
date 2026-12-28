@@ -35,7 +35,7 @@ def snapshot(rows,previous,initial=False):
     byreg={r['reg']:r for r in rows}
     require(len(byreg)==len(rows)>8000 and len(rows)>=.97*len(previous),'Unexpected register size')
     for r in rows:r['digests']={}
-    indexed=pages=empty=0
+    indexed=pages=empty=ocr=0
     for part in sorted(OUT.glob('part-*.json.gz')):
         for key,d in read(part,{}).items():
             reg,lang=key.rsplit('-',1)
@@ -43,6 +43,7 @@ def snapshot(rows,previous,initial=False):
             byreg[reg]['digests'][lang]=dict(sha=d['sha'],pages=len(d['pages']))
             indexed+=1
             pages+=len(d['pages'])
+            ocr+=len(d.get('ocr',[]))
             empty+=sum(not p for p in d['pages'])
     linked=sum(len(r['files']) for r in rows)
     require(indexed>linked*.99 and linked>7000 and pages>indexed,'Annex coverage')
@@ -51,7 +52,7 @@ def snapshot(rows,previous,initial=False):
     require(len(events)<2000,'Unexpected number of changes')
     notices=[dict(registration=r['reg'],company=r['name'],status=r['status'],source=r['detail']) for r in rows if r['status']!='A']
     summary=dict(checkedAt=stamp,registrations=len(rows),withAnnex=sum(bool(r['digests']) for r in rows),
-                 linked=linked,indexed=indexed,pages=pages,emptyPages=empty,states=collections.Counter(r['status'] for r in rows),
+                 linked=linked,indexed=indexed,pages=pages,emptyPages=empty,ocrPages=ocr,states=collections.Counter(r['status'] for r in rows),
                  editions=collections.Counter(l for r in rows for l in r['digests']),newEvents=len(events),recent=min(len(events+history),50),notices=len(notices))
     print(summary)
     for name,value in [('changes',events+history),('summary',summary),('notices',notices)]:
