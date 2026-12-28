@@ -26,13 +26,74 @@ The build checks part hashes, registration-language pairs and full page coverage
 
 ### Site evidence
 
-The extractor retains unambiguous Dutch postcode and town entries with their
-code and legend page on new or changed PDFs. The previous snapshot discarded
-these keys. A reviewed key for [I019, page 1](https://www.rva.nl/wp-content/uploads/scopes_files/home/rva-ftp/I019-sce.pdf#page=1)
-is bound to the exact registration, language and PDF digest in `sites.mjs`.
-No other edition inherits that key. The build groups rows sharing a list of
-recognised location codes. It does not interpret incomplete codes, footnotes,
-empty cells or activity continuations across page breaks.
+Each edition has its own location legend. The extractor retains a code, the
+printed legend page and either a Dutch postcode and town or a recognised
+description of work on site or in a mobile facility. The latter entries
+keep the source wording with `mode: "on_site"` or `mode: "mobile"` in
+`siteEvidence`. Neither setting establishes a customer address. A separate
+edition of the same annex can use different keys. On page 3 of I251 the code
+`Hoe` appears in both languages, but only the [Dutch legend](https://www.rva.nl/wp-content/uploads/scopes_files/home/rva-ftp/I251-scn.pdf#page=2)
+maps it. The [English legend](https://www.rva.nl/wp-content/uploads/scopes_files/home/rva-ftp/I251-sce.pdf#page=2)
+lists `Ter` instead. A location list containing `Hoe` stays unresolved there.
+
+The build requires every component of a comma, semicolon or whitespace list
+to match a distinct code exactly. It rejects footnotes, wrapped fragments,
+partial matches and empty cells. `siteMerged` holds zero-based table-row
+ordinals, excluding keyword records, where the previous extractor carried
+a location across a merged cell. These rows receive no new mapping. The
+Dutch scope search flags them with `locationCell: "merged_continuation"`
+so clients can check the original span even for older address matches. The
+existing [I019 key](https://www.rva.nl/wp-content/uploads/scopes_files/home/rva-ftp/I019-sce.pdf#page=1)
+and its row 40 control remain pinned to the reviewed digest and language.
+Keyword evidence, document dates, source addresses, registry status and
+the original compressed scope records are unchanged by this backfill.
+
+To reproduce the offline backfill, use Python 3.12 with PyMuPDF 1.26.6
+and lxml 6.0.2. Keep the matching official editions outside the web root.
+The script checks every digest, page count and extracted table position
+before replacing the manifest. A revised edition requires the normal
+refresh and a new review. The optional prior manifest must have identical
+data parts and source editions.
+
+```sh
+cp data/rva/manifest.json "$WORK/prior.json"
+python scripts/rva/backfill.py "$WORK/pdf"
+node scripts/rva/site-audit.mjs "$WORK/prior.json"
+```
+
+#### Review on 28 December 2026
+
+The two language editions count separately. As in [#40](https://github.com/benkogerrie/techcodex/issues/40),
+the denominator is a row with a column label beginning with `Locati` or
+`Site`. The current snapshot includes two extra resolved L099 rows since
+the original measurement.
+
+| Stage | Rows | Resolved | Code present, unresolved | Empty |
+| --- | ---: | ---: | ---: | ---: |
+| Raw extraction | 25,958 | 18,373 | 2,487 | 5,098 |
+| Previous build including I019 | 25,958 | 18,424 | 2,436 | 5,098 |
+| Backfilled build | 25,958 | 19,948 | 912 | 5,098 |
+
+Across 138 registrations, 1,524 additional rows map to at least one
+legend entry. Of these, 958 name only fixed sites, 554 combine fixed
+sites with a work setting, and 12 describe work settings alone. Of the
+912 non-empty unresolved rows, 336 contain carried values, 35 repeat a
+code, 9 have unsuitable column labels or positions and 532 lack a complete
+match under these rules. No result here establishes accreditation status.
+
+An independent reviewer checked 60 newly mapped rows in 45 PDFs against the
+printed cells and legend pages. Of 134 links, 112 were fixed, 18 on-site and
+4 mobile. There were no incorrect or unresolved mappings within the sample.
+An extended comparison using Poppler checked all 1,524 added rows.
+Of these, 1,473 passed automatically and 51 required further review.
+All 462 distinct edition, code and legend-page combinations were checked.
+No incorrect mapping was found. A printed code may start a merged area.
+Following rows that only inherit it received no new mapping.
+To reproduce the selection on this snapshot, pass the manifest from
+`de61ed5` to `site-audit.mjs`. Sort the added rows by ascending SHA-256
+of UTF-8 `de61ed5+sample45|registration|language|index` and take the
+first 60 without replacement. The index is zero-based in the packed
+edition, including keyword records. Run without arguments for current totals.
 
 For `I019` and `EN 10307`, the Beverwijk filter should return page 5,
 row 65, with `siteEvidence` linking code Bev back to page 1. All location

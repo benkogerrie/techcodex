@@ -15,24 +15,37 @@ const reviewed = {
 // A code has meaning only within its own language edition. Never fill blanks
 // across pages, split footnotes or infer a code from a substring.
 export function resolveSites(doc, rows) {
-  const legend = doc.siteLegend ?? reviewed[[doc.reg, doc.lang, doc.sha256].join("-")];
+  const manual = reviewed[[doc.reg, doc.lang, doc.sha256].join("-")];
+  const legend = doc.siteLegend ?? manual;
+  const keptReview = manual && JSON.stringify(legend) === JSON.stringify(manual);
   const groups = new Map();
   const byRow = new Map();
   if (legend?.length) {
     const sites = new Map();
-    for (const [code, place, page] of legend) {
-      if (!Number.isInteger(page) || page < 1 || page > doc.pages || !code || !place)
+    for (const [code, place, page, mode] of legend) {
+      if (!Number.isInteger(page) || page < 1 || page > doc.pages || !code || !place ||
+          (mode !== undefined && !["on_site", "mobile"].includes(mode)))
         throw Error("Invalid RvA site legend " + doc.reg);
       // Even if only one member of a repeated code is shown, stay conservative.
-      sites.set(code, sites.has(code) ? null : { code, place, page });
+      sites.set(code, sites.has(code) ? null : { code, place, page, ...(mode && { mode }) });
     }
+    // Preserve the existing I019 mapping and its reviewed controls (row
+    // 40 uses a merged site cell). No other edition inherits that exception.
+    const merged = new Set(keptReview ? [] : doc.siteMerged ?? []);
+    let tableIndex = -1;
     rows.forEach(([, labels, values, resolved], i) => {
-      if (resolved || !values.length || labels.length !== values.length ||
+      if (!values.length) return;
+      tableIndex++;
+      if (resolved || merged.has(tableIndex) || labels.length !== values.length ||
           !/^locati(?:e|on)(?:s|\(s\))?$/i.test(labels.at(-1))) return;
       const field = values.at(-1);
       if (!field || field.includes("…")) return;
       if (!groups.has(field)) {
-        const codes = [...new Set(field.split(/\s*[,;]\s*/))];
+        // A space may separate codes. Match *every* part in this edition.
+        // Repeated codes can be several stacked rows merged by the PDF reader.
+        const codes = field.split(/\s*[,;]\s*|\s+/);
+        if (codes.length !== new Set(codes).size ||
+            codes.some(c => !/^[A-Za-z0-9._-]{1,32}$/.test(c))) return;
         const entries = codes.map(c => sites.get(c));
         if (!entries.every(Boolean)) return; // Ambiguous or partly unreadable.
         groups.set(field, { rows: [], sites: entries });

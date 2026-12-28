@@ -15,6 +15,7 @@ export const GET: APIRoute = () => {
     disclaimer: SITE.disclaimer,
     maintainer: SITE.maintainer,
     endpoints: {
+      foodLabelling: SITE.url + "/food.json",
       accreditationCoverage: `${SITE.url}/accreditations/coverage.json`,
       mcp: `${SITE.url}/mcp`,
       mcpWellKnown: `${SITE.url}/.well-known/mcp.json`,

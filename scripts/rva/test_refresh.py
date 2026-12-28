@@ -1,6 +1,9 @@
 """Offline regression tests. All synthetic changes stay in memory."""
 import unittest
 from extract import site_legend
+from backfill import enrich, save_manifest
+from pathlib import Path
+from tempfile import TemporaryDirectory
 from check_live import matches
 from unittest.mock import patch
 from refresh import compare, previous, read, DATA
@@ -15,6 +18,39 @@ class Refresh(unittest.TestCase):
                     "E": "1948 RJ Beverw…", "F": "Unknown"}
         self.assertEqual(site_legend(examples, dict.fromkeys(examples, 1)),
                          [["A", "1948 RJ Beverwijk", 1], ["B", "2984 BM Ridderkerk", 1]])
+    def test_mobile_and_compound_keys(self):
+        examples = {"A": "Op locatie bij de klant", "B": "Mobile laboratory",
+                    "C": "A road 1 NL-3046 NC Rotterdam, The Netherlands",
+                    "D": "On-site except certain methods", "E F": "Op locatie",
+                    "E": "Somewhere 1011 AA Amsterdam", "G*": "Mobile lab"}
+        self.assertEqual(site_legend(examples,dict.fromkeys(examples,2)), [
+            ["A","Op locatie bij de klant",2,"on_site"], ["B","Mobile laboratory",2,"mobile"],
+            ["C","3046 NC Rotterdam",2]])
+    def test_backfill_requires_original_edition_and_rows(self):
+        doc=dict(reg='I999', lang='NL', sha256='same', pages=3)
+        row=[2,['Code','Locatie'],['1','A'],'',[]]
+        source=dict(doc, rows=[row], siteLegend=[['A','1234 AA Eerste',1]], siteMerged=[0])
+        path=Path('I999-NL.pdf')
+        with patch('backfill.extract',return_value=source):
+            saved=enrich(path,doc,[[1,[],[],'',['term']],row])
+            self.assertEqual(saved['siteLegend'],source['siteLegend'])
+            self.assertEqual(saved['siteMerged'],[0])
+            for change in [dict(sha256='other'),dict(reg='I998'),dict(lang='EN'),dict(pages=2)]:
+                with self.assertRaises(ValueError):enrich(path,{**doc,**change},[row])
+            with self.assertRaises(ValueError):enrich(path,doc,[])
+    def test_backfill_is_atomic_and_changes_only_evidence(self):
+        with TemporaryDirectory() as folder:
+            path=Path(folder)/'manifest.json'
+            doc=dict(reg='I999',lang='NL',pages=3,sha256='same')
+            old=dict(documents=[doc],parts=[['part-000.gz','unchanged']])
+            path.write_text(json.dumps(old))
+            new=dict(doc,siteLegend=[['A','1234 AA Eerste',1]],siteMerged=[])
+            with self.assertRaises(ValueError):save_manifest(path,old,[])
+            with self.assertRaises(ValueError):save_manifest(path,old,[dict(new,pages=4)])
+            self.assertEqual(read(path),old)
+            save_manifest(path,old,[new.copy()])
+            self.assertEqual(read(path),dict(old,documents=[dict(doc,siteLegend=new['siteLegend'])]))
+            with self.assertRaises(ValueError):save_manifest(path,old,[new.copy()])
     def setUp(self):
         self.old = dict(registration_number='L999',organization_name='Example',rva_detail_url='https://www.rva.nl/alle-geaccrediteerden/l999/',status_events=[],scope_pdf_urls=[{'lang':'NL'}])
     def test_production_contract(self):

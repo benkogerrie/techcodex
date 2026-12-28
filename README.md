@@ -31,6 +31,8 @@ Maintained by [Robbie Höll](https://robbie.es) — AI Architect. [LinkedIn](htt
 - **Dutch RvA accreditation scopes** — activity and method lookup across 808 registrations, with direct page links. See [the scope build notes](scripts/rva/README.md).
 - **German DAkkS accreditation scopes** — search page keywords and check status by registration. Use country DE with the four accreditation tools. See [source and monitoring notes](scripts/dakks/README.md).
 
+- **[EU food labelling](https://techcodex.org/food)** — twelve topics with Dutch and English publication references and an interactive stock check for honey, fruit juice, jam and preserved milk. See [the evidence notes](docs/food.md).
+
 ## Planned
 
 - (none in this version)
@@ -44,12 +46,15 @@ Maintained by [Robbie Höll](https://robbie.es) — AI Architect. [LinkedIn](htt
 | `/llms.txt` | Concise structured index |
 | `/llms-full.txt` | Expanded section summaries |
 | `/catalog.json` | Catalog metadata |
+| `/food.json`, `/food.md` | Food law topics, dated amendments and language corrections |
 | `/openapi.json` | OpenAPI 3.1 for the read-only JSON surface |
 | `/standards/{law}` (`.md`, `.json`) | Harmonised standards by date: `machinery`, `ppe` |
 | `/sitemap.xml` | URL list |
 | `/robots.txt` | Allows search and AI crawlers |
 
 Every live section also exists at `{path}.md` and `{path}.json`. Per-article lookup (`get_article` / static routes) covers **249** articles: `/modules/eu-machinery-regulation-2023-1230/articles/article-{n}`, `/modules/eu-ai-act-2024-1689/articles/article-{n}` (including `4a`, `60a`, `75a`–`75d`), and `/modules/eu-cra-2024-2847/articles/article-{n}`.
+
+The MCP tool `get_article` accepts `compact: true` to omit the parallel marked text and identical aliases while retaining the clean text, source links and amendment notes. Omit the option for the original full shape.
 
 ## Evidence and verification
 

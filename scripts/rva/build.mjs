@@ -87,7 +87,7 @@ for (const [file, hash] of parts) {
         }
     });
     save(tag, { ...d, rows, standards: [...standards].sort() });
-    const { keywordPages, emptyPages, reviewPages, siteLegend, ...meta } = d;
+    const { keywordPages, emptyPages, reviewPages, siteLegend, siteMerged, ...meta } = d;
     const extensions = r.status_events
       .flatMap((event) => event.lines)
       .map((s) => s.match(/verlengd tot (\d{2})-(\d{2})-(\d{4})/i))

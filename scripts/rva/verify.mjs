@@ -67,6 +67,39 @@ const sample=docs.find(d=>d.primary && d.entries>1).reg;
 const first=await get({registration:sample,limit:1});
 assert.equal(first.nextOffset,1);
 assert.ok((await get({registration:sample,offset:first.nextOffset,limit:1})).results.length);
+const edition = (reg,lang,sha256) => docs.some(d => d.reg === reg && d.lang === lang && d.sha256 === sha256);
+if (edition("I369","EN","02a59e195abcce89c4e76ee6fe6002c1adb99c972ad587443f757bf942f9f705")) {
+  const search = location => get({registration:"I369", language:"EN", location});
+  const [hit] = (await search("9723 TV Groningen")).results;
+  assert.equal(hit.values.at(-1), "Ro Gr-N");
+  assert.equal(hit.page, 2);
+  assert.deepEqual(hit.siteEvidence.map(s => [s.code,s.page]), [["Gr-N",1]]);
+  assert.equal((await search("3087 BM Groningen")).total, 0);
+}
+if (edition("K033","NL","fc67651f4df96406bbf0fa0d779f3967ba5a333cf16b714eef1360bcd321fcbb")) {
+  const {results} = await get({registration:"K033", language:"NL", limit:12});
+  assert.equal(results[0].locationBasis, "registration_city_only");
+  assert.equal(results[0].siteEvidence, undefined);
+  assert.equal(results[2].siteEvidence[0].code, "KLZ"); // existing single-site address
+  assert.match(results[2].site, /Doorndistel/);
+  assert.deepEqual(results[11].siteEvidence.map(s => [s.code,s.page,s.mode]),
+    [["KLZ",1,undefined],["OS-KLZ",1,"on_site"]]);
+}
+// Page 3 mentions Hoe in both editions. Only the Dutch key on page 2
+// defines Hoe. Never borrow the Dutch mapping to complete the English list.
+if (edition("I251","NL","aa4c817e00e179bc681d4c33ba656b7593f792f7c03abd2ec7d42ebcd97e0cc7") &&
+    edition("I251","EN","dab4928b6d99427cd9027c4cdb8f191ddda0a54bee1055d38f08952c31855c42")) {
+  const firstRows = async language => (await get({registration:"I251",language,limit:8}))
+    .results.filter(r => r.kind === "table");
+  const [nl, inherited] = await firstRows("NL");
+  const [en] = await firstRows("EN");
+  assert.equal(nl.values[0], "1");
+  assert.equal(en.values[0], "1");
+  assert.equal(nl.siteEvidence.find(s => s.code === "Hoe").page, 2);
+  assert.equal(inherited.siteEvidence, undefined);
+  assert.equal(inherited.locationCell, "merged_continuation");
+  assert.equal(en.siteEvidence, undefined);
+}
 if (docs.some(d => d.reg === "I019" && d.lang === "EN" &&
     d.sha256 === "c01121dcd91f142a843da1a55f8e0af599d8a18df39c5c57d5a40a99ad1a1cb2")) {
   const search = location => call("search_accredited_activities", {

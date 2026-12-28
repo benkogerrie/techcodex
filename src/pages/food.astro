@@ -1,0 +1,177 @@
+---
+import Base from "../layouts/Base.astro";
+import { limits, topics } from "../lib/food/index.js";
+import { breakfast, milestones } from "../lib/food/breakfast.js";
+import { reviewed } from "../lib/food/transition.js";
+const description = "Trace EU food labelling rules across languages and editions. Check the stock transition for honey, fruit juice, jam and preserved milk.";
+const groups = ["Information on the label", "Product rules"];
+const questions = [
+  ["prior_compliant", "Compliant under the earlier rules?"],
+  ["stock_remaining", "Stock of that lot still available?"],
+];
+const link = (day: string) => new Date(day).toLocaleDateString("en-GB", {day:"numeric",month:"short",year:"numeric",timeZone:"UTC"});
+---
+<Base title="EU food labelling" description={description} canonicalPath="/food" markdownPath="/food.md">
+<div class="wrap food">
+  <p class="kicker"><a href="/">TechCodex</a> / Food law</p>
+  <h1>EU food labelling</h1>
+  <p class="lede">{description}</p>
+  <p class="meta-row">
+    <span>Reviewed {link(reviewed)}</span>
+    <a href="/food.md">Markdown</a><a href="/food.json">JSON</a>
+    <a href="/mcp"><code>lookup_food_law</code></a>
+  </p>
+  <div class="columns">
+    <nav aria-label="Food topics">
+      <a class="jump" href="#stock">Check existing stock ↓</a>
+      {groups.map((group,i) => <div>
+        <h2>{group}</h2>
+        {topics.filter(t => Boolean(t.milestones) === Boolean(i)).map(t => <a href={"#" + t.id}>{t.title}</a>)}
+      </div>)}
+    </nav>
+    <div>
+      <aside class="notice">
+        <p class="kicker">Reading two editions</p>
+        <h2>One date, two different revisions</h2>
+        <p>The English and Dutch readings of Regulation 1169/2011 both carry the date 1 April 2025.
+          The Dutch text includes two corrections from 2026. Compare the language, provision and Official Journal date.</p>
+        <div class="revisions">
+          <span>EN <strong>004.001</strong></span><span>NL <strong>004.004</strong></span>
+        </div>
+        <p><a href="#after-opening">After opening</a> · <a href="#caffeine-drinks">Caffeinated drinks</a></p>
+      </aside>
+      <p class="muted">{limits}</p>
+      {topics.map(t =>
+        <article id={t.id}>
+          <div class="label"><code>{t.id}</code>{t.later_corrections && <span>Correction after consolidation date</span>}</div>
+          <h2><a href={"#" + t.id}>{t.title}</a></h2>
+          <p>{t.summary}</p>
+          <p class="consider">{t.caveat}</p>
+          <details>
+            <summary>Compare {t.sources.length} sources and provisions</summary>
+            <ol>
+            {t.sources.map(s => <li>
+              <div class="label"><span>{link(s.date)} · {s.kind}</span><code>{s.celex ?? s.identifier}</code></div>
+              <strong>{s.provision}</strong>
+              <p>{s.note}</p>
+              <div class="links">
+                {Object.entries(s.links ?? { NL:s.url }).map(([language, url]) =>
+                  <a href={String(url)} hreflang={language.toLowerCase()}>{language === "NL" ? "Nederlands" : "English"} {s.versions?.[language] ?? ""} ↗</a>)}
+              </div>
+            </li>)}
+            </ol>
+          </details>
+          {t.milestones && <a class="lot" href="#stock" data-lot={t.id}>Check this product’s stock transition →</a>}
+        </article>)}
+    </div>
+  </div>
+  <section id="stock">
+    <p class="kicker">Directive (EU) 2024/1438 · Articles 5–7</p>
+    <h2>Can existing stock still be sold?</h2>
+    <p class="measure">Check one lot of honey, fruit juice, jam or preserved milk. Under Article 6, either labelling or placing on the market must predate 14 June 2026. The lot must have complied with the earlier rules and stock must remain.</p>
+    <ol class="timeline">{milestones.map(m => <li><strong>{link(m.date)}</strong>{m.event}</li>)}</ol>
+    <noscript>Use the timeline and the source below, or enable JavaScript for the interactive check.</noscript>
+    <form hidden id="lot">
+      <div class="fields">
+        <label>Product<select name="topic">{breakfast.filter(t => t.id !== "honey-correction").map((t,i) => <option value={t.id}>{["Honey","Fruit juice","Jam","Preserved milk"][i]}</option>)}</select></label>
+        <label>Market date under review<input name="as_of" type="date" required min={milestones[0].date} max={reviewed} value={reviewed}/></label>
+        <label>Labelled on, if known<input name="labelled_on" type="date" max={reviewed}/></label>
+        <label>Placed on the market, if known<input name="placed_on" type="date" max={reviewed}/></label>
+        {questions.map(([name, text]) => <label>{text}<select name={name}>
+          <option value="">Unknown</option><option value="yes">Yes</option><option value="no">No</option>
+        </select></label>)}
+      </div>
+      <fieldset id="blend">
+        <legend>Optional check for honey blends</legend>
+        <p class="muted">Test the new percentage rule separately. Enter one share per country, using spaces between shares and a decimal point. Leave blank to skip.</p>
+        <div class="fields">
+          <label>Market<select name="market"><option value="">Unknown</option><option value="NL">Netherlands</option><option value="other-EU">Other EU country</option></select></label>
+          <label>Weight percentages<input name="origin_shares" placeholder="35 25 20 15 5" maxlength="1600"/></label>
+        </div>
+      </fieldset>
+      <button>Check this lot</button>
+      <output aria-live="polite"></output>
+    </form>
+    <p class="muted"><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024L1438">Read Articles 5–7 in the Official Journal ↗</a> · <a href="#honey">Check the Dutch honey exception</a></p>
+  </section>
+</div>
+</Base>
+
+<script>
+  import { assess, reviewed } from "../lib/food/transition.js";
+  import { cutover } from "../lib/food/breakfast.js";
+  const form = document.querySelector<HTMLFormElement>("#lot")!;
+  const field = (name:string) => (form.elements.namedItem(name) as HTMLInputElement | HTMLSelectElement);
+  const output = form.querySelector("output")!;
+  const blend = form.querySelector("fieldset")!;
+  function resetResult() {
+    output.textContent = "";
+    blend.disabled = blend.hidden = field("topic").value !== "honey" || field("as_of").value < cutover;
+    for (const k of ["labelled_on", "placed_on"]) (field(k) as HTMLInputElement).max = field("as_of").value || reviewed;
+  }
+  form.hidden = false;
+  form.addEventListener("input", resetResult);
+  document.querySelectorAll<HTMLAnchorElement>("[data-lot]").forEach(a => a.addEventListener("click", () => {
+    field("topic").value = a.dataset.lot === "honey-correction" ? "honey" : a.dataset.lot!;
+    resetResult();
+  }));
+  form.addEventListener("submit", e => {
+    e.preventDefault();
+    const args:Record<string,unknown> = { topic:field("topic").value, as_of:field("as_of").value };
+    for (const k of ["labelled_on", "placed_on"]) if (field(k).value) args[k] = field(k).value;
+    for (const k of ["prior_compliant", "stock_remaining"]) if (field(k).value) args[k] = field(k).value === "yes";
+    if (!blend.disabled && field("origin_shares").value.trim()) {
+      args.origin_shares = field("origin_shares").value.trim().split(/\s+/).map(v => /^\d+(?:\.\d{1,2})?$/.test(v) ? Number(v) : NaN);
+      if (field("market").value) args.market = field("market").value;
+    }
+    try {
+      const result = assess(args);
+      const stock = result.stock_check!;
+      const option = result.new_rule_only;
+      const lines = [stock.reason.replace("labelled_on","labelling").replace("placed_on","placing on the market")];
+      if (stock.missing.length) lines.push("Still needed — " + stock.missing.join(", ").replaceAll("_"," ") + ".");
+      if (option) lines.push("New honey rule — " + option.reason);
+      lines.push("Check national implementation and all other label requirements separately.");
+      output.textContent = lines.join("\n\n");
+    } catch (error) {
+      output.textContent = error instanceof Error ? error.message : "Check the supplied facts.";
+    }
+  });
+  resetResult();
+</script>
+
+<style>
+  .food { overflow-wrap: anywhere; }
+  .columns { display:grid; grid-template-columns: minmax(14rem, 1fr) minmax(0, 2.45fr); gap:clamp(1.6rem, 5vw, 4.5rem); }
+  nav { align-self:start; }
+  nav a, .lot { display:block; font-size:.94rem; padding:.38rem 0; }
+  nav h2 { font-size:1.04rem; margin-top:1.5rem; }
+  .jump { font-weight:600; }
+  .notice, section { background:var(--excerpt); padding:clamp(1rem, 3vw, 2rem); border:1px solid var(--rule); border-top:3px solid var(--navy); }
+  .notice p:last-child { margin-bottom:0; }
+  .notice h2, article h2, section h2 { margin-top:.4rem; }
+  .revisions, .links, .label { display:flex; flex-wrap:wrap; gap:.3rem 1rem; align-items:baseline; }
+  .revisions span { background:var(--paper-2); padding:.3rem .6rem; font: .9rem var(--mono); }
+  article, section { scroll-margin-top:1rem; }
+  article { padding:1.65rem 0; border-top:1px solid var(--rule); }
+  article:target { border-color:var(--oxblood); }
+  article h2 a { color:inherit; text-decoration:none; }
+  .label { justify-content:space-between; color:var(--oxblood); font-size:.85rem; margin-bottom:.3rem; }
+  .muted, .consider { color:var(--muted); font-size:.93rem; }
+  summary { color:var(--navy); cursor:pointer; font-weight:600; }
+  ol { padding:0; list-style:none; }
+  details li { background:var(--excerpt); padding:1rem; border-top:1px solid var(--rule); font-size:.95rem; }
+  details p { margin:.3rem 0; }
+  section { margin-top:1rem; }
+  .timeline, .fields { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; }
+  .timeline { margin:1.8rem 0; grid-template-columns:repeat(4,minmax(0,1fr)); }
+  .timeline li { font-size:.9rem; border-top:2px solid var(--rule); padding:.5rem 0; }
+  .timeline strong { display:block; color:var(--oxblood); }
+  label, legend { display:block; font-weight:600; font-size:.93rem; }
+  input, select, button { display:block; margin-top:.3rem; font:1rem var(--sans); background:white; color:var(--ink); padding:.6rem; border:1px solid #827a6e; border-radius:.25rem; width:100%; min-width:0; }
+  fieldset { margin:1.4rem 0; min-width:0; border:1px solid var(--rule); padding:1rem; }
+  button { width:auto; color:white; background:var(--navy); border:0; padding:.7rem 1.4rem; font-weight:600; cursor:pointer; margin:1rem 0; }
+  output:not(:empty) { display:block; white-space:pre-line; background:var(--paper-2); padding:1rem; }
+  @media(min-width:881px) and (min-height:870px) { nav { position:sticky; top:1rem; max-height:95vh; overflow:auto; } }
+  @media(max-width:770px) { .columns, .fields { grid-template-columns:minmax(0,1fr); } .timeline { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+</style>

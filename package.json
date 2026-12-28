@@ -7,6 +7,7 @@
   "scripts": {
     "dev": "node scripts/rva/build.mjs && node scripts/dakks/build.mjs && node scripts/eu/build.mjs && node scripts/build-verification.mjs && astro dev --host 127.0.0.1 --port 4321",
     "prebuild": "npm run test:verification",
+    "pretest:verification": "node --test scripts/test-food.mjs scripts/test-search-intent.mjs",
     "postbuild": "node scripts/test-numbered-parts.mjs",
     "build": "node scripts/rva/build.mjs && node scripts/dakks/build.mjs && node scripts/eu/build.mjs && node scripts/build-verification.mjs && node scripts/r2/pack.mjs && astro build",
     "preview": "node scripts/serve.mjs",

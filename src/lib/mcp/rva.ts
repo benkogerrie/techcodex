@@ -5,7 +5,7 @@ import { READ_ONLY_ANNOTATIONS } from "./protocol";
 import type { McpTool, ToolContext, ToolFail, ToolOutcome } from "./tools";
 
 const warning =
-  "Snapshot of RvA annexes. General search omits full suspensions, withdrawals and past end dates without known extensions. Check partial restrictions in events. Hits are candidates, not a determination of current accreditation. Check the linked PDF for exclusions, struck text, sites and footnotes, and the registry for status. A page keyword is weaker evidence than a table row.";
+  "Snapshot of RvA annexes. General search omits full suspensions, withdrawals and past end dates without known extensions. Check partial restrictions in events. Hits are candidates, not a determination of current accreditation. Check the linked PDF for exclusions, struck text, sites and footnotes, and the registry for status. A page keyword is weaker evidence than a table row. Site modes on_site and mobile identify a work setting only. For merged_continuation check the span in the original PDF.";
 const text = { type: "string", minLength: 1, maxLength: 120 };
 const registration = { ...text, description: "RvA L106 or DAkkS D-PL-18320-01-00" };
 const paging = {
@@ -93,8 +93,12 @@ type Doc = {
   events: unknown[];
 };
 type RecordRow = [number, string[], string[], string, string[]];
-type SiteGroup = { rows: number[]; sites: { code: string; place: string; page: number }[] };
-type Annex = { rows: RecordRow[]; standards: string[]; reviewPages: number[] };
+type Mode = "on_site" | "mobile";
+type SiteGroup = { rows: number[]; sites: { code: string; place: string; page: number; mode?: Mode }[] };
+type Annex = {
+  rows: RecordRow[]; standards: string[]; reviewPages: number[];
+  siteLegend?: [string, string, number, Mode?][]; siteMerged?: number[];
+};
 const invalid = (message: string): ToolFail => ({
   ok: false,
   error: { code: "invalid_params", message },
@@ -273,8 +277,21 @@ async function run(
     function evidence(id: number, a: Annex, i: number) {
       const d = documents[id];
       const [page, columns, values, site, extra] = a.rows[i];
-      const mapped = siteGroups[id]?.find(g => g.rows.includes(i))?.sites
+      const merged = values.length > 0 && a.siteMerged?.includes(
+        a.rows.slice(0, i).filter(r => r[2].length).length,
+      );
+      let mapped = siteGroups[id]?.find(g => g.rows.includes(i))?.sites
         .filter(s => !location || contains(s.place, location));
+      // An existing single-site address keeps its full street and search
+      // terms. Add the source key only when printed in this exact edition.
+      if (site && !merged && a.siteLegend && columns.length === values.length &&
+          /^locati(?:e|on)(?:s|\(s\))?$/i.test(columns.at(-1) ?? "")) {
+        const keys = a.siteLegend.filter(([code]) => code === values.at(-1));
+        if (keys.length === 1) {
+          const [code, place, page, mode] = keys[0];
+          mapped = [{ code, place, page, ...(mode && { mode }) }];
+        }
+      }
       const address = site || mapped?.map(s => s.place).join("; ");
       return {
         page,
@@ -284,6 +301,7 @@ async function run(
         columns,
         values,
         locationBasis: address ? "row_site" : "registration_city_only",
+        locationCell: merged ? "merged_continuation" : undefined,
         site: address || undefined,
         siteEvidence: mapped?.map(s => ({ ...s, link: d.url + "#page=" + s.page })),
         pageTerms: !values.length ? extra.slice(0, 40) : undefined,

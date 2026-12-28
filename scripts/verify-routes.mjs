@@ -24,6 +24,9 @@ const STATIC_PATHS = [
   "/verification",
   "/verification.json",
   "/verification-data/machinery-standards.json",
+  "/food",
+  "/food.md",
+  "/food.json",
   "/standards",
   "/standards/ppe",
   "/standards/ppe.md",
@@ -51,6 +54,9 @@ const HEADER_PROBE_PATHS = [
   "/verification",
   "/verification.json",
   "/verification-data/machinery-standards.json",
+  "/food",
+  "/food.md",
+  "/food.json",
   "/standards",
   "/standards/ppe",
   "/standards/ppe.md",
@@ -411,7 +417,7 @@ async function main() {
           }));
         }
         const tools = Array.isArray(doc.tools) ? doc.tools : [];
-        for (const name of ["list_modules", "get_module", "get_section", "search_codex", "get_article", "get_definition", "lookup_classification", "lookup_substance", "search_accredited_activities", "find_accredited_companies", "get_accreditation_scope", "compare_accreditation_scopes"]) {
+        for (const name of ["list_modules", "get_module", "get_section", "search_codex", "get_article", "get_definition", "lookup_classification", "lookup_food_law", "lookup_substance", "search_accredited_activities", "find_accredited_companies", "get_accreditation_scope", "compare_accreditation_scopes"]) {
           if (!tools.includes(name)) fail(`/.well-known/mcp.json missing tool ${name}`);
         }
       } catch {
@@ -721,7 +727,7 @@ async function main() {
   const batteryMod = catalog.modules?.find((m) => m.slug === batterySlug);
   if (batteryMod?.status !== "live") fail("catalog battery module is not live", batteryMod?.status);
   const liveCount = (catalog.modules || []).filter((m) => m.status === "live").length;
-  expectCount("catalog live modules", liveCount, 16);
+  expectCount("catalog live modules", liveCount, 17);
 
   const batTl = await jsonAt(`/modules/${batterySlug}/timeline.json`);
   expectCount("battery timeline.json items", batTl?.items?.length, 93);

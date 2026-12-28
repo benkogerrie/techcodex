@@ -62,3 +62,32 @@ test("do not expand incomplete or ambiguous evidence", () => {
   assert.equal(resolveSites({ ...doc, siteLegend: duplicate }, [row("Bev")]).groups.length, 0);
   assert.throws(() => resolveSites({ ...doc, siteLegend: [["X", "Unknown", 8]] }, [row("X")]));
 });
+
+test("spaces separate complete codes, preserving hyphens, case, page and mobile settings", () => {
+  const current = {
+    ...doc, reg: "I999", siteLegend: [
+      ["H", "5216 TV ’s-Hertogenbosch", 1], ["Oplo", "Op locatie", 1, "on_site"],
+      ["Ro", "3087 BM Rotterdam", 1], ["Gr-N", "9723 TV Groningen", 2],
+      ["M", "Mobile laboratory", 2, "mobile"],
+    ],
+  };
+  const fields = ["H Oplo", "Ro Gr-N", "Ro, Gr-N M", "Ro gr-N", "Ro Gr N",
+    "H Oplo*", "Ro, missing", "Ro,,M", "Ro M M", "M / Ro", "M;", "Ro 1", ""];
+  const { byRow } = resolveSites(current, fields.map(f => row(f)));
+  assert.deepEqual([...byRow.keys()], [0, 1, 2]);
+  assert.deepEqual(byRow.get(0)[1], { code: "Oplo", place: "Op locatie", page: 1, mode: "on_site" });
+  assert.deepEqual(byRow.get(1)[1], { code: "Gr-N", place: "9723 TV Groningen", page: 2 });
+  assert.equal(byRow.get(2)[2].mode, "mobile");
+  assert.throws(() => resolveSites({ ...current, siteLegend: [["X", "Unknown", 2, "assumed"]] }, []));
+});
+
+test("an inherited cell or a code printed only in another edition supplies no new key", () => {
+  const current = {
+    ...doc, reg: "I999", siteMerged: [1],
+    siteLegend: [["R", "1000 AA Eerste", 1], ["Hoe", "2000 BB Tweede", 2]],
+  };
+  const rows = [row("R Hoe"), [5, [], [], "", ["keywords"]], row("R Hoe"), row("")];
+  assert.deepEqual([...resolveSites(current, rows).byRow.keys()], [0]);
+  const other = { ...current, lang: "NL", siteLegend: [["R","1000 AA Eerste",1], ["Ter","3000 CC Derde",1]] };
+  assert.equal(resolveSites(other, rows).byRow.size, 0);
+});
