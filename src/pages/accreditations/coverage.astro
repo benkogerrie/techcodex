@@ -1,5 +1,6 @@
 ---
 import Base from "../../layouts/Base.astro";
+import study from "../../../data/eu/link-comparison.json";
 import { registerCoverage } from "../../lib/register-coverage.mjs";
 const { comparison, countries, totals, readingGuide } = registerCoverage();
 const { indexed, listed, overlap, gaps, selected, searchable } = totals;
@@ -17,6 +18,8 @@ const filters = [
   <h1>EU register coverage</h1>
   <p class="lede">Search records from {searchable.length} EU authorities. We have {indexed.length} national indexes and selected records for {selected.length} more countries. The comparison counts only national indexes as shared coverage.</p>
   <nav class="meta-row" aria-label="Coverage resources">
+    <a href="/accreditations/links">Find a source link</a>
+    <a href="#link-study">Link comparison</a>
     <a href="#new">New sources</a>
     <a href="#depth">What the indexes contain</a>
     <a href="#example">One method, two limits</a>
@@ -112,6 +115,21 @@ const filters = [
     <p class="note measure">This example compares one query across three endpoints. A force check alone cannot establish accreditation for a job. Verify the current method, location, restrictions and status with the authority.</p>
     <a href="/accreditations#l208">Compare these two entries →</a> · <a href="https://www.rva.nl/alle-geaccrediteerden/l208/">Current RvA record</a>
   </section>
+  <section id="link-study">
+    <h2>Which references can we match?</h2>
+    <p class="measure">On {study.observedAt.slice(0,10)} we compared {count(study.totals.locations)} URL entries from eight <a href={study.source}>LabCoda sitemaps</a> with our national records. We removed navigation links and counted language versions once. Only the identifiers in the URLs were compared. No profiles were imported.</p>
+    <div class="study-table" role="region" aria-label="Identifiers by country" tabindex="0">
+      <table>
+        <thead><tr><th>Authority</th><th>Unit compared</th><th>Listed</th><th>Matched</th><th>Unmatched</th></tr></thead>
+        <tbody>{Object.entries(study.countries).map(([code,d])=>
+          <tr><td><a href={d.source}>{code} ↗</a></td><td>{d.unit}</td><td>{count(d.uniqueKeys)}</td><td>{count(d.matchingKeys)}</td><td>{count(d.unmatchedKeys)}</td></tr>
+        )}</tbody>
+      </table>
+    </div>
+    <p class="measure">Outside Germany, {count(study.totals.matchingKeysOutsideDE)} of {count(study.totals.uniqueKeys-study.countries.DE.uniqueKeys)} identifiers matched. Italy requires an exact number and site letter. The German entries identify groups of registrations only. An unmatched identifier may reflect an older record, a numbering difference or a coverage gap. No match count establishes the validity of an accreditation.</p>
+    <p class="measure">We also tested the public MCP services of <a href="https://scopematch.eu/">ScopeMatch</a> and <a href="https://findtestinglabs.com/for-ai-agents">FindTestingLabs</a> with two questions about the same laboratory. Both found evidence for ISO 6892-1 and none for part 2. The <a href="https://tools.cofrac.fr/annexes/sect1/1-7209.pdf#page=4">Cofrac annex for 1-7209</a> identifies revision 2 and the applicable tensile methods. This was an individual check. The two services were excluded from the sitemap comparison.</p>
+    <a href="/accreditations/links?country=FR&reg=1-7209">Find the source links →</a> · <a href="/eu-data/link-comparison.json">Comparison JSON</a>
+  </section>
   <section id="sources">
     <h2>How we compared coverage</h2>
     <p class="measure">Our register list starts with the <a href="https://european-accreditation.org/ea-members/directory-of-ea-members-and-mla-signatories/">European co-operation for Accreditation directory</a>. Our search indexes use national sources. We reviewed the services below separately on {comparison.observedOn} and recorded which EU authorities they name. A register may be partially covered. The figures measure reach across authorities. They cannot tell us the share of all laboratories or methods found.</p>
@@ -155,6 +173,9 @@ const filters = [
 </script>
 
 <style>
+  .study-table {overflow:auto; max-width:100%}
+  .study-table table {min-width:36rem;margin:.5rem 0}
+  .study-table tr > :nth-child(n+3) {text-align:right;font-variant-numeric:tabular-nums}
   [hidden] {display:none!important}
   .controls,.controls div,.controls label {display:flex;align-items:center;gap:.45rem;flex-wrap:wrap}
   .controls {row-gap:.8rem;justify-content:space-between;border-top:1px solid var(--rule);padding-top:1rem}

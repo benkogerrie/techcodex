@@ -60,3 +60,26 @@ test("Every added country has dated source evidence and explicit population limi
     assert.throws(()=>validateSource(code,{...data,records:[{...one,link:"http://example.org/"}]}));
   }
 });
+
+import { matchLinks } from "../src/lib/link-match.mjs";
+test("Document matching retains the edition and ignores the page number",()=>{
+  const rows=[{country:"FR",reg:"1-7209",url:"https://tools.cofrac.fr/annexes/sect1/1-7209.pdf#page=4"}];
+  const base=rows[0].url.split("#")[0];
+  const result=matchLinks(rows,"FR",[base,base+"#page=1","1-7209","1-72090",base+"?v=1","https://tools.cofrac.fr.example.com/1-7209.pdf"].join("\n"));
+  assert.deepEqual(result.results,rows);
+  assert.equal(result.total,5);
+  assert.equal(result.missing.length,3);
+  assert.equal(matchLinks(rows,"IT","1-7209").results.length,0);
+  assert.equal(matchLinks(rows,"","javascript:alert(1)").results.length,0);
+});
+test("A reviewed link cannot be moved to an unrelated holder or arbitrary host",()=>{
+  for(const code of ["FR","ES","LT","CZ"]){
+    const data=readNational(code),entry=data.records.find(r=>r.officialLinks?.length);
+    const first=entry.officialLinks[0];
+    const reject=url=>assert.throws(()=>validateSource(code,{...data,records:[{...entry,officialLinks:[{...first,url}]}]}));
+    reject("https://invalid.example/certificate.pdf");
+    reject(first.url.replace(/:\/\//,"://account@"));
+    if(code==="LT")reject("http://db.nab.lt/ais/accreditation/11111111-1111-1111-1111-111111111111");
+    if(code==="FR")reject("https://tools.cofrac.fr/annexes/sect4/4-9999.pdf");
+  }
+});

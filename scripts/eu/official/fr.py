@@ -81,14 +81,14 @@ def main():
     now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     dataset["checkedAt"] = old.get("checkedAt", now) if old.get("updatedAt") == dataset["updatedAt"] else now
     data["basis"] = (
-        "Individual checks of three Cofrac annexes under its personal-use terms. "
-        "The separate ministry directory is published under Licence Ouverte 2.0. "
-        "Only distinct Organisme and Org Cofrac pairs are retained."
+        "Individual checks of Cofrac documents. "
+        "The ministry directory is published under Licence Ouverte 2.0. "
+        "Only organisational identifiers and names are retained from it."
     )
     data["scope"] = (
-        "Selected metal tensile testing references from three French laboratories. "
-        f'{len(bodies)} certification bodies named in the ministry’s building diagnostics directory '
-        f'of {dataset["updatedAt"][:10]} have identifiers only. Verify each scope, edition and current status with Cofrac.'
+        "Selected metal tests from four laboratory annexes. "
+        f'The ministry’s building diagnostics list of {dataset["updatedAt"][:10]} adds {len(bodies)} certification bodies. '
+        "Certificate links alone establish no test methods. Check revisions and restrictions with Cofrac."
     )
     data["attribution"] = "Cofrac · selected annexes. " + dataset["attribution"]
     data["dataset"] = dataset
@@ -96,6 +96,14 @@ def main():
         {"reg": reg, "name": name, "kind": "register_entry", "city": "", "link": SOURCE, "rows": []}
         for reg, name in sorted(bodies.items())
     ]
+    # Reviewed links are pinned to the original holder. Do not generate PDF guesses.
+    prior = json.loads(OUTPUT.read_text(encoding="utf-8"))
+    keep = {(r["reg"], r["name"]): r["officialLinks"] for r in prior["records"]
+            if r["link"] == SOURCE and r.get("officialLinks")}
+    for row in data["records"]:
+        key = (row["reg"], row["name"])
+        if row["link"] == SOURCE and key in keep:
+            row["officialLinks"] = keep[key]
     text = json.dumps(data, ensure_ascii=False, indent=2) + "\n"
     temporary = OUTPUT.with_suffix(".json.tmp")
     temporary.write_text(text, encoding="utf-8")

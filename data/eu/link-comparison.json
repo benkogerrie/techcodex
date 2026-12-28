@@ -1,0 +1,175 @@
+{
+  "observedAt": "2026-12-28T11:48:08Z",
+  "source": "https://labcoda.pl/sitemap-accreditation.xml",
+  "countries": {
+    "IT": {
+      "source": "https://labcoda.pl/sitemap-accreditation-it.xml",
+      "locations": 11310,
+      "navigationLocations": 222,
+      "profileLocations": 11088,
+      "locales": {
+        "cs": 1848,
+        "de": 1848,
+        "en": 1848,
+        "fr": 1848,
+        "pl": 1848,
+        "zh": 1848
+      },
+      "unit": "registration and site",
+      "uniqueKeys": 1848,
+      "matchingKeys": 42,
+      "unmatchedKeys": 1806,
+      "distinctNumbersWithoutSite": 1402,
+      "extraIfPaddedUncounted": 10
+    },
+    "FR": {
+      "source": "https://labcoda.pl/sitemap-accreditation-fr.xml",
+      "locations": 8526,
+      "navigationLocations": 168,
+      "profileLocations": 8358,
+      "locales": {
+        "cs": 1393,
+        "de": 1393,
+        "en": 1393,
+        "fr": 1393,
+        "pl": 1393,
+        "zh": 1393
+      },
+      "unit": "registration",
+      "uniqueKeys": 1393,
+      "matchingKeys": 4,
+      "unmatchedKeys": 1389
+    },
+    "ES": {
+      "source": "https://labcoda.pl/sitemap-accreditation-es.xml",
+      "locations": 7512,
+      "navigationLocations": 150,
+      "profileLocations": 7362,
+      "locales": {
+        "cs": 1227,
+        "de": 1227,
+        "en": 1227,
+        "fr": 1227,
+        "pl": 1227,
+        "zh": 1227
+      },
+      "unit": "registration",
+      "uniqueKeys": 1227,
+      "matchingKeys": 4,
+      "unmatchedKeys": 1223
+    },
+    "DE": {
+      "source": "https://labcoda.pl/sitemap-accreditation-de.xml",
+      "locations": 10308,
+      "navigationLocations": 204,
+      "profileLocations": 10104,
+      "locales": {
+        "cs": 1684,
+        "de": 1684,
+        "en": 1684,
+        "fr": 1684,
+        "pl": 1684,
+        "zh": 1684
+      },
+      "unit": "D-PL family prefix only",
+      "uniqueKeys": 1684,
+      "matchingKeys": 1655,
+      "unmatchedKeys": 29,
+      "matchingFamiliesWithStatusA": 1626
+    },
+    "LT": {
+      "source": "https://labcoda.pl/sitemap-accreditation-lt.xml",
+      "locations": 1002,
+      "navigationLocations": 24,
+      "profileLocations": 978,
+      "locales": {
+        "cs": 163,
+        "de": 163,
+        "en": 163,
+        "fr": 163,
+        "pl": 163,
+        "zh": 163
+      },
+      "unit": "registration",
+      "uniqueKeys": 163,
+      "matchingKeys": 157,
+      "unmatchedKeys": 6,
+      "normalizedDisplayPrefixes": 2,
+      "matchingRestricted": 1
+    },
+    "PL": {
+      "source": "https://labcoda.pl/sitemap-accreditation-pl.xml",
+      "locations": 9017,
+      "navigationLocations": 180,
+      "profileLocations": 8837,
+      "locales": {
+        "cs": 1494,
+        "de": 1494,
+        "en": 1494,
+        "fr": 1367,
+        "pl": 1494,
+        "zh": 1494
+      },
+      "unit": "registration",
+      "uniqueKeys": 1494,
+      "matchingKeys": 1473,
+      "unmatchedKeys": 21,
+      "unmatchedAB": 21,
+      "unmatchedAP": 0
+    },
+    "CZ": {
+      "source": "https://labcoda.pl/sitemap-accreditation-cz.xml",
+      "locations": 5454,
+      "navigationLocations": 108,
+      "profileLocations": 5346,
+      "locales": {
+        "cs": 891,
+        "de": 891,
+        "en": 891,
+        "fr": 891,
+        "pl": 891,
+        "zh": 891
+      },
+      "unit": "registration",
+      "uniqueKeys": 891,
+      "matchingKeys": 882,
+      "unmatchedKeys": 9
+    },
+    "SK": {
+      "source": "https://labcoda.pl/sitemap-accreditation-sk.xml",
+      "locations": 1344,
+      "navigationLocations": 30,
+      "profileLocations": 1314,
+      "locales": {
+        "cs": 219,
+        "de": 219,
+        "en": 219,
+        "fr": 219,
+        "pl": 219,
+        "zh": 219
+      },
+      "unit": "registration",
+      "uniqueKeys": 219,
+      "matchingKeys": 2,
+      "unmatchedKeys": 217
+    }
+  },
+  "totals": {
+    "locations": 54473,
+    "navigationLocations": 1086,
+    "profileLocations": 53387,
+    "uniqueKeys": 8919,
+    "matchingKeys": 4219,
+    "unmatchedKeys": 4700,
+    "matchingKeysOutsideDE": 2564
+  },
+  "limits": [
+    "Count all language versions once per country-specific key. Exclude directories and page-number routes.",
+    "The URL key comparison establishes neither validity nor method coverage. No LabCoda profiles were fetched.",
+    "DE groups registration suffixes under one D-PL family. Family overlap cannot identify a certificate.",
+    "IT requires matching site letter and printed number, preserving leading zeros. Site missing means no match.",
+    "LT removes a display prefix Nr.-. ES uses underscore for slash. PL uses a dash for the printed space.",
+    "PL compares testing (AB) and calibration (AP) under their own registration prefixes.",
+    "TechCodex includes broader populations in some countries and samples in others. Dates can differ."
+  ]
+}

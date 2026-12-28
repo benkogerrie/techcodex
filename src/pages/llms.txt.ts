@@ -27,6 +27,7 @@ export const GET: APIRoute = () => {
     "## Indexes",
     "",
     `- [Workplace inspections](${SITE.url}/modules/workplace-inspections) — NL and DE. Use lookup_inspection_requirements with country and equipment.`,
+    "- [Registration source links](https://techcodex.org/eu-data/source-links.json) · [Find a document](https://techcodex.org/accreditations/links). Match country and registration. Links can be listed or individually opened. Verify the edition and status directly before relying on them.",
     `- [EU register coverage](${SITE.url}/accreditations/coverage.json) — national sources, dates, evidence depth and a dated service comparison. For search_eu_accreditations, references mode is a sample. Use browse=true with one references or register country. Check the original authority for omissions, restrictions and current status.`,
     `- [EU accreditation search](${SITE.url}/accreditations) — check country coverage first.`,
     `- [MCP](${SITE.url}/mcp): public read-only MCP server (Streamable HTTP / JSON-RPC 2.0, no auth)`,

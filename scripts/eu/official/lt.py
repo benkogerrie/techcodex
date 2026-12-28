@@ -56,6 +56,16 @@ def project(row, examples):
         raise ValueError("Check changed directory format")
     result = dict(reg=reg, name=name, city="", link=CATALOG, rows=[],
                   category=CATEGORIES[row["type"]["name"]], authorityId=str(UUID(row["id"])))
+    # Same public profile and document routes as the government's table.
+    # Preserve the government HTTPS catalogue as the canonical source.
+    urls = [("profile", BASE + "accreditation/" + result["authorityId"])]
+    if not result.get("authorityId"):
+        raise ValueError("Missing LASA registration link")
+    for doc in row.get("documents") or []:
+        if doc.get("contentType") != "application/pdf":
+            continue
+        urls.append(("document", BASE + "document/" + str(UUID(doc["id"]))))
+    result["officialLinks"] = [dict(kind=kind, url=url, check="listed") for kind,url in dict.fromkeys(urls)]
     notices = []
     for field, label in [("suspensionDate","Suspension"), ("cancellationDate","Withdrawal")]:
         period = (row[field] or "").strip()
@@ -93,6 +103,9 @@ def main():
     if len(records) < len(old["records"]) * .9:
         raise ValueError("Review drop in public register count")
     stamp = datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00","Z")
+    for record in records:
+        for link in record["officialLinks"]:
+            link["checkedAt"] = stamp
     tests = sum(r["category"] == "Testing laboratory" for r in records)
     n = sum(bool(r["rows"]) for r in records)
     out = dict(code="LT", checkedAt=stamp, extent="directory", source=CATALOG,

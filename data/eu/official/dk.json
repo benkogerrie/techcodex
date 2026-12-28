@@ -1,53 +1,1670 @@
 {
   "code": "DK",
-  "source": "https://registry.danak.dk/",
-  "terms": "https://danak.dk/find-en-akkrediteret-virksomhed",
-  "basis": "DANAK publishes public registration pages and method tables. Its search notice flags limitations in detailed searches. No permission for bulk reuse was verified. The individual references point to selected records only.",
-  "checkedAt": "2026-12-28T10:39:32Z",
-  "extent": "sample",
-  "scope": "Selected method references for four Danish testing registrations. DANAK case numbers identify the registrations. The method table for 04-0445 leaves the site blank for row 28921. A cited reference standard can be part of an in-house procedure.",
+  "source": "https://danak.dk/find-en-akkrediteret-virksomhed",
+  "terms": "https://datavejviser-indtastning.digst.govcloud.dk/dataset/danak-register-over-akkrediterede-virksomheder/resource/684f10de-f073-4304-963c-a13c8f9cdb33",
+  "basis": "The Danish government catalogue marks the DANAK register HTML distribution as CC0 1.0. Only organisation names, case numbers, categories, cities and public profile links are indexed. Technical documents remain with DANAK.",
+  "checkedAt": "2026-12-28T11:46:00Z",
+  "extent": "directory",
+  "attribution": "DANAK · general register search · Danish government data catalogue · CC0 1.0",
+  "scope": "205 distinct case numbers from DANAK’s sector searches (Prøvning 127, Kalibrering 38, Medicinsk undersøgelse 55). 2 blank results omitted. Other sectors excluded. Selected methods from 4 earlier reviews only. DANAK warns of gaps in detailed searches. Check the current method table, site and status. Row 28921 of 04-0445 leaves the site unspecified. A cited standard may form part of an in-house procedure.",
   "records": [
+    {
+      "reg": "04-0002",
+      "name": "Teknologisk Institut",
+      "city": "Taastrup",
+      "category": "Accreditation for testing",
+      "link": "https://registry.danak.dk/registry/2",
+      "rows": []
+    },
+    {
+      "reg": "04-0007",
+      "name": "Aalborg Portland A/S Cement- og Betonlaboratoriet",
+      "city": "Aalborg",
+      "category": "Accreditation for testing",
+      "link": "https://registry.danak.dk/registry/7",
+      "rows": []
+    },
     {
       "reg": "04-0008",
       "name": "FORCE Technology",
       "city": "Brøndby",
+      "category": "Accreditation for testing",
       "link": "https://registry.danak.dk/registry/8",
-      "evidence": "https://registry.danak.dk/registry/8/TEST8",
       "rows": [
         "ISO 13833:2013 · Flue gas carbon-14 by M12.001, row 14510"
-      ]
+      ],
+      "evidence": "https://registry.danak.dk/registry/8/TEST8",
+      "checkedAt": "2026-12-28T10:39:32Z"
+    },
+    {
+      "reg": "04-0009",
+      "name": "FORCE Technology",
+      "city": "Brøndby",
+      "category": "Accreditation for testing and calibration",
+      "link": "https://registry.danak.dk/registry/9",
+      "rows": []
+    },
+    {
+      "reg": "04-0012",
+      "name": "Dansk Brand- og Sikringsteknisk Institut",
+      "city": "Hvidovre",
+      "category": "Accreditation for testing",
+      "link": "https://registry.danak.dk/registry/12",
+      "rows": []
+    },
+    {
+      "reg": "04-0019",
+      "name": "FORCE Technology",
+      "city": "Hørsholm",
+      "category": "Accreditation for testing and calibration",
+      "link": "https://registry.danak.dk/registry/19",
+      "rows": []
+    },
+    {
+      "reg": "04-0022",
+      "name": "TRESCAL A/S",
+      "city": "Silkeborg",
+      "category": "Accreditation for calibration",
+      "link": "https://registry.danak.dk/registry/22",
+      "rows": []
+    },
+    {
+      "reg": "04-0030",
+      "name": "FORCE Technology",
+      "city": "Brøndby",
+      "category": "Accreditation for testing",
+      "link": "https://registry.danak.dk/registry/30",
+      "rows": []
+    },
+    {
+      "reg": "04-0073",
+      "name": "FORCE Technology",
+      "city": "Hørsholm",
+      "category": "Accreditation for testing and calibration",
+      "link": "https://registry.danak.dk/registry/73",
+      "rows": []
+    },
+    {
+      "reg": "04-0091",
+      "name": "dk-akustik aps",
+      "city": "Kgs. Lyngby",
+      "category": "Accreditation for testing",
+      "link": "https://registry.danak.dk/registry/91",
+      "rows": []
+    },
+    {
+      "reg": "04-0100",
+      "name": "FORCE Technology",
+      "city": "Hørsholm",
+      "category": "Accreditation for testing",
+      "link": "https://registry.danak.dk/registry/100",
+      "rows": []
+    },
+    {
+      "reg": "04-0134",
+      "name": "Sweco Danmark A/S",
+      "city": "København S",
+      "category": "Accreditation for testing",
+      "link": "https://registry.danak.dk/registry/134",
+      "rows": []
+    },
+    {
+      "reg": "04-0142",
+      "name": "Buhl & Bønsøe A/S",
+      "city": "Smørum",
+      "category": "Accreditation for testing and calibration",
+      "link": "https://registry.danak.dk/registry/142",
+      "rows": []
+    },
+    {
+      "reg": "04-0179",
+      "name": "Eurofins - VBM Laboratoriet",
+      "city": "Aabybro",
+      "category": "Accreditation for testing",
+      "link": "https://registry.danak.dk/registry/179",
+      "rows": []
+    },
+    {
+      "reg": "04-0200",
+      "name": "Teknologisk Institut",
+      "city": "Aarhus C",
+      "category": "Accreditation for testing and calibration",
+      "link": "https://registry.danak.dk/registry/200",
+      "rows": []
+    },
+    {
+      "reg": "04-0209",
+      "name": "Dansk Vægtkalibrering A/S",
+      "city": "Hinnerup",
+      "category": "Accreditation for calibration",
+      "link": "https://registry.danak.dk/registry/209",
+      "rows": []
+    },
+    {
+      "reg": "04-0210",
+      "name": "DTU Vindenergi Danmarks Tekniske Universitet",
+      "city": "Roskilde",
+      "category": "Accreditation for testing",
+      "link": "https://registry.danak.dk/registry/210",
+      "rows": []
+    },
+    {
+      "reg": "04-0223",
+      "name": "Scanvaegt Systems A/S",
+      "city": "Århus N",
+      "category": "Accreditation for calibration",
+      "link": "https://registry.danak.dk/registry/223",
+      "rows": []
+    },
+    {
+      "reg": "04-0255",
+      "name": "Dansk Fundamental Metrologi A/S",
+      "city": "Hørsholm",
+      "category": "Accreditation for testing and calibration",
+      "link": "https://registry.danak.dk/registry/255",
+      "rows": []
+    },
+    {
+      "reg": "04-0266",
+      "name": "DTU Dosimetry Reference Laboratory",
+      "city": "Roskilde",
+      "category": "Accreditation for testing and calibration",
+      "link": "https://registry.danak.dk/registry/266",
+      "rows": []
+    },
+    {
+      "reg": "04-0268",
+      "name": "Kamstrup A/S",
+      "city": "Skanderborg",
+      "category": "Accreditation for testing and calibration",
+      "link": "https://registry.danak.dk/registry/268",
+      "rows": []
+    },
+    {
+      "reg": "04-0271",
+      "name": "NCC Industry A/S",
+      "city": "Trige",
+      "category": "Accreditation for testing",
+      "link": "https://registry.danak.dk/registry/271",
+      "rows": []
+    },
+    {
+      "reg": "04-0277",
+      "name": "Hottinger Brüel & Kjær A/S",
+      "city": "Virum",
+      "category": "Accreditation for calibration",
+      "link": "https://registry.danak.dk/registry/277",
+      "rows": []
     },
     {
       "reg": "04-0300",
       "name": "Teknologisk Institut",
       "city": "Taastrup",
+      "category": "Accreditation for testing",
       "link": "https://registry.danak.dk/registry/300",
-      "evidence": "https://registry.danak.dk/registry/300/TEST300",
       "rows": [
         "DS/EN ISO 12048:2001 · Compression of filled packaging, row 7011",
         "DS/EN ISO 8318:2002 · Package vibration at variable frequency, row 7042"
-      ]
+      ],
+      "evidence": "https://registry.danak.dk/registry/300/TEST300",
+      "checkedAt": "2026-12-28T10:39:32Z"
+    },
+    {
+      "reg": "04-0307",
+      "name": "Hottinger Brüel & Kjær A/S",
+      "city": "Virum",
+      "category": "Accreditation for calibration",
+      "link": "https://registry.danak.dk/registry/307",
+      "rows": []
+    },
+    {
+      "reg": "04-0328",
+      "name": "DSB Vedligehold",
+      "city": "Århus C",
+      "category": "Accreditation for calibration",
+      "link": "https://registry.danak.dk/registry/328",
+      "rows": []
+    },
+    {
+      "reg": "04-0333",
+      "name": "Element Metech A/S",
+      "city": "Herning",
+      "category": "Accreditation for calibration",
+      "link": "https://registry.danak.dk/registry/333",
+      "rows": []
+    },
+    {
+      "reg": "04-0341",
+      "name": "DIN Forsyning A/S",
+      "city": "Esbjerg N",
+      "category": "Accreditation for testing and calibration",
+      "link": "https://registry.danak.dk/registry/341",
+      "rows": []
+    },
+    {
+      "reg": "04-0352",
+      "name": "UL International Demko A/S",
+      "city": "Ballerup",
+      "category": "Accreditation for testing",
+      "link": "https://registry.danak.dk/registry/352",
+      "rows": []
+    },
+    {
+      "reg": "04-0353",
+      "name": "Kyocera Unimerco Tooling A/S",
+      "city": "Sunds",
+      "category": "Accreditation for calibration",
+      "link": "https://registry.danak.dk/registry/353",
+      "rows": []
+    },
+    {
+      "reg": "04-0363",
+      "name": "Danmarks Tekniske Universitet - Institut for Vindenergi",
+      "city": "Roskilde",
+      "category": "Accreditation for testing and calibration",
+      "link": "https://registry.danak.dk/registry/363",
+      "rows": []
+    },
+    {
+      "reg": "04-0369",
+      "name": "Mettler-Toledo A/S",
+      "city": "Glostrup",
+      "category": "Accreditation for calibration",
+      "link": "https://registry.danak.dk/registry/369",
+      "rows": []
+    },
+    {
+      "reg": "04-0394",
+      "name": "TSG Solutions ApS",
+      "city": "Birkerød",
+      "category": "Accreditation for calibration",
+      "link": "https://registry.danak.dk/registry/394",
+      "rows": []
+    },
+    {
+      "reg": "04-0427",
+      "name": "Blaest A/S",
+      "city": "Aalborg Ø",
+      "category": "Accreditation for testing",
+      "link": "https://registry.danak.dk/registry/427",
+      "rows": []
+    },
+    {
+      "reg": "04-0431",
+      "name": "ROCKWOOL A/S",
+      "city": "Hedehusene",
+      "category": "Accreditation for testing",
+      "link": "https://registry.danak.dk/registry/431",
+      "rows": []
+    },
+    {
+      "reg": "04-0441",
+      "name": "C&P Inspection A/S",
+      "city": "Korsør",
+      "category": "Accreditation for testing",
+      "link": "https://registry.danak.dk/registry/441",
+      "rows": []
     },
     {
       "reg": "04-0445",
       "name": "Nordisk Svejse Kontrol A/S",
       "city": "",
+      "category": "Accreditation for testing",
       "link": "https://registry.danak.dk/registry/445",
-      "evidence": "https://registry.danak.dk/registry/445/TEST445",
       "rows": [
         "DS/EN ISO 6892-1:2019 · Ambient tensile test on metals, row 28921, site unspecified"
-      ]
+      ],
+      "evidence": "https://registry.danak.dk/registry/445/TEST445",
+      "checkedAt": "2026-12-28T10:39:32Z"
+    },
+    {
+      "reg": "04-0446",
+      "name": "Energinet Gastransmission A/S",
+      "city": "Ballerup",
+      "category": "Accreditation for calibration",
+      "link": "https://registry.danak.dk/registry/446",
+      "rows": []
+    },
+    {
+      "reg": "04-0452",
+      "name": "Svend Ole Hansen ApS",
+      "city": "København V.",
+      "category": "Accreditation for testing",
+      "link": "https://registry.danak.dk/registry/452",
+      "rows": []
+    },
+    {
+      "reg": "04-0473",
+      "name": "DBI Cable Testing ApS",
+      "city": "Hvidovre",
+      "category": "Accreditation for testing",
+      "link": "https://registry.danak.dk/registry/473",
+      "rows": []
+    },
+    {
+      "reg": "04-0482",
+      "name": "Biolab A/S",
+      "city": "Risskov",
+      "category": "Accreditation for calibration",
+      "link": "https://registry.danak.dk/registry/482",
+      "rows": []
+    },
+    {
+      "reg": "04-0484",
+      "name": "Insatech A/S - Insatech Calibration Laboratory",
+      "city": "Præstø (Bårse)",
+      "category": "Accreditation for calibration",
+      "link": "https://registry.danak.dk/registry/484",
+      "rows": []
+    },
+    {
+      "reg": "04-0487",
+      "name": "Danish Fire Laboratories ApS",
+      "city": "Svendborg",
+      "category": "Accreditation for testing",
+      "link": "https://registry.danak.dk/registry/487",
+      "rows": []
+    },
+    {
+      "reg": "04-0488",
+      "name": "Dansk Dekommissionering",
+      "city": "Roskilde",
+      "category": "Accreditation for testing",
+      "link": "https://registry.danak.dk/registry/488",
+      "rows": []
+    },
+    {
+      "reg": "04-0490",
+      "name": "Dandiag A/S",
+      "city": "Hedehusene",
+      "category": "Accreditation for calibration",
+      "link": "https://registry.danak.dk/registry/490",
+      "rows": []
+    },
+    {
+      "reg": "04-0491",
+      "name": "Medico Support A/S",
+      "city": "Herlev",
+      "category": "Accreditation for testing and calibration",
+      "link": "https://registry.danak.dk/registry/491",
+      "rows": []
+    },
+    {
+      "reg": "04-0494",
+      "name": "AMETEK Denmark A/S",
+      "city": "Allerød",
+      "category": "Accreditation for calibration",
+      "link": "https://registry.danak.dk/registry/494",
+      "rows": []
+    },
+    {
+      "reg": "04-0503",
+      "name": "Sundhedsstyrelsen, Strålebeskyttelse",
+      "city": "Herlev",
+      "category": "Accreditation for testing and calibration",
+      "link": "https://registry.danak.dk/registry/503",
+      "rows": []
+    },
+    {
+      "reg": "04-0520",
+      "name": "ELLAB A/S",
+      "city": "Hillerød",
+      "category": "Accreditation for calibration",
+      "link": "https://registry.danak.dk/registry/520",
+      "rows": []
+    },
+    {
+      "reg": "04-0537",
+      "name": "Danmarks Tekniske Universitet",
+      "city": "Roskilde",
+      "category": "Accreditation to testing",
+      "link": "https://registry.danak.dk/registry/537",
+      "rows": []
+    },
+    {
+      "reg": "04-0538",
+      "name": "National Enhed for Særlig Kriminalitet (NSK)",
+      "city": "Glostrup",
+      "category": "Accreditation for testing",
+      "link": "https://registry.danak.dk/registry/538",
+      "rows": []
+    },
+    {
+      "reg": "04-0539",
+      "name": "Intertek Denmark A/S",
+      "city": "Kalundborg",
+      "category": "Accreditation for testing and calibration",
+      "link": "https://registry.danak.dk/registry/539",
+      "rows": []
     },
     {
       "reg": "04-0541",
       "name": "National Oilwell Varco Denmark",
       "city": "Kalundborg",
+      "category": "Accreditation for testing",
       "link": "https://registry.danak.dk/registry/541",
-      "evidence": "https://registry.danak.dk/registry/541/TEST541",
       "rows": [
         "AI-QCLAB-010 references ISO 6892-1:2019 · Steel wire and strip for flexible subsea oil pipes, up to 400 kN, row 20887",
         "AI-QCLAB-020 references ASTM E92:2023 · Vickers HV1, HV5 and HV10 on flexible subsea oil pipe materials, row 20889"
-      ]
+      ],
+      "evidence": "https://registry.danak.dk/registry/541/TEST541",
+      "checkedAt": "2026-12-28T10:39:32Z"
+    },
+    {
+      "reg": "04-0563",
+      "name": "EKTOS Testing & Reliability Services A/S",
+      "city": "Hvidovre",
+      "category": "Accreditation for testing",
+      "link": "https://registry.danak.dk/registry/563",
+      "rows": []
+    },
+    {
+      "reg": "04-0564",
+      "name": "GRAS Sound & Vibration ApS, Calibration Laboratory",
+      "city": "Holte",
+      "category": "Accreditation for calibration",
+      "link": "https://registry.danak.dk/registry/564",
+      "rows": []
+    },
+    {
+      "reg": "04-0565",
+      "name": "GN Store Nord A/S",
+      "city": "Ballerup",
+      "category": "Accreditation for testing",
+      "link": "https://registry.danak.dk/registry/565",
+      "rows": []
+    },
+    {
+      "reg": "04-0567",
+      "name": "Polytech A/S",
+      "city": "Bramming",
+      "category": "Accreditation for testing",
+      "link": "https://registry.danak.dk/registry/567",
+      "rows": []
+    },
+    {
+      "reg": "04-0568",
+      "name": "Danfoss A/S",
+      "city": "Nordborg",
+      "category": "Accreditation for test and calibration",
+      "link": "https://registry.danak.dk/registry/568",
+      "rows": []
+    },
+    {
+      "reg": "04-0571",
+      "name": "SAXE Hansen A/S",
+      "city": "Værløse",
+      "category": "Accreditation for calibration",
+      "link": "https://registry.danak.dk/registry/571",
+      "rows": []
+    },
+    {
+      "reg": "04-0572",
+      "name": "Pelcon Materials & Testing ApS",
+      "city": "Ballerup",
+      "category": "Accreditation for testing",
+      "link": "https://registry.danak.dk/registry/572",
+      "rows": []
+    },
+    {
+      "reg": "04-0577",
+      "name": "Grundfos Holding A/S",
+      "city": "Bjerringbro",
+      "category": "Accreditation for testing and calibration",
+      "link": "https://registry.danak.dk/registry/577",
+      "rows": []
+    },
+    {
+      "reg": "04-0579",
+      "name": "MoseTechnology NDT & Welding ApS",
+      "city": "Vojens",
+      "category": "Accreditation for testing",
+      "link": "https://registry.danak.dk/registry/579",
+      "rows": []
+    },
+    {
+      "reg": "04-0587",
+      "name": "Danfoss Drives A/S",
+      "city": "Graasten",
+      "category": "Accreditation for Testing",
+      "link": "https://registry.danak.dk/registry/587",
+      "rows": []
+    },
+    {
+      "reg": "04-0589",
+      "name": "Eupry ApS",
+      "city": "København NV",
+      "category": "Accreditation for calibration",
+      "link": "https://registry.danak.dk/registry/589",
+      "rows": []
+    },
+    {
+      "reg": "04-0596",
+      "name": "Omterra A/S",
+      "city": "Aalborg Øst",
+      "category": "Accreditation for testing",
+      "link": "https://registry.danak.dk/registry/596",
+      "rows": []
+    },
+    {
+      "reg": "04-0599",
+      "name": "Eniso Nordic ApS",
+      "city": "Karlslunde",
+      "category": "Accreditation for testing",
+      "link": "https://registry.danak.dk/registry/599",
+      "rows": []
+    },
+    {
+      "reg": "04-0603",
+      "name": "Nationalt ID-center",
+      "city": "Birkerød",
+      "category": "Accreditation for testing",
+      "link": "https://registry.danak.dk/registry/603",
+      "rows": []
+    },
+    {
+      "reg": "04-0613",
+      "name": "Danisense A/S",
+      "city": "Taastrup",
+      "category": "Accreditation for calibration",
+      "link": "https://registry.danak.dk/registry/613",
+      "rows": []
+    },
+    {
+      "reg": "04-0617",
+      "name": "Calidan ApS",
+      "city": "Esbjerg",
+      "category": "Accreditation for calibration",
+      "link": "https://registry.danak.dk/registry/617",
+      "rows": []
+    },
+    {
+      "reg": "04-0618",
+      "name": "Lindø Offshore Renewables Center",
+      "city": "Munkebo",
+      "category": "Accreditation for testing",
+      "link": "https://registry.danak.dk/registry/618",
+      "rows": []
+    },
+    {
+      "reg": "04-0620",
+      "name": "103 Rådgivende ingeniører ApS",
+      "city": "Tommerup",
+      "category": "Accreditation for testing",
+      "link": "https://registry.danak.dk/registry/620",
+      "rows": []
+    },
+    {
+      "reg": "04-0622",
+      "name": "Geo",
+      "city": "Kongens Lyngby",
+      "category": "Accreditation for testing",
+      "link": "https://registry.danak.dk/registry/622",
+      "rows": []
+    },
+    {
+      "reg": "04-0626",
+      "name": "Bilfinger Danmark A/S",
+      "city": "Esbjerg",
+      "category": "Accreditation for testing",
+      "link": "https://registry.danak.dk/registry/626",
+      "rows": []
+    },
+    {
+      "reg": "04-0631",
+      "name": "Global Aviation Data A/S",
+      "city": "Værløse",
+      "category": "Accreditation for testing",
+      "link": "https://registry.danak.dk/registry/631",
+      "rows": []
+    },
+    {
+      "reg": "04-0632",
+      "name": "HYTEK",
+      "city": "Aalborg",
+      "category": "Accreditation for testing",
+      "link": "https://registry.danak.dk/registry/632",
+      "rows": []
+    },
+    {
+      "reg": "04-0636",
+      "name": "DEKRA INDUSTRIAL A/S",
+      "city": "Brøndby",
+      "category": "Accreditation for testing",
+      "link": "https://registry.danak.dk/registry/636",
+      "rows": []
+    },
+    {
+      "reg": "04-0637",
+      "name": "Bruun Inspektion A/S",
+      "city": "Nr. Nebel",
+      "category": "Accreditation for testing",
+      "link": "https://registry.danak.dk/registry/637",
+      "rows": []
+    },
+    {
+      "reg": "04-0638",
+      "name": "SafetyCert.AI ApS",
+      "city": "Odense",
+      "category": "Accreditation for testing",
+      "link": "https://registry.danak.dk/registry/638",
+      "rows": []
+    },
+    {
+      "reg": "04-0639",
+      "name": "NIRAS A/S",
+      "city": "Allerød",
+      "category": "Accreditation for testing",
+      "link": "https://registry.danak.dk/registry/639",
+      "rows": []
+    },
+    {
+      "reg": "04-0641",
+      "name": "Gemina Termix A/S",
+      "city": "Sunds",
+      "category": "Accreditation for testing",
+      "link": "https://registry.danak.dk/registry/641",
+      "rows": []
+    },
+    {
+      "reg": "04-0642",
+      "name": "ALX A/S",
+      "city": "Aarhus N",
+      "category": "Accreditation for testing",
+      "link": "https://registry.danak.dk/registry/642",
+      "rows": []
+    },
+    {
+      "reg": "04-0644",
+      "name": "Kistler Nordic AB Denmark",
+      "city": "Herfølge",
+      "category": "Accreditation for calibration",
+      "link": "https://registry.danak.dk/registry/644",
+      "rows": []
+    },
+    {
+      "reg": "05-0026",
+      "name": "SGS Denmark A/S",
+      "city": "Hørsholm",
+      "category": "Accreditation for testing",
+      "link": "https://registry.danak.dk/registry/26",
+      "rows": []
+    },
+    {
+      "reg": "05-0048",
+      "name": "R. Dons' Vandanalytisk Laboratorium",
+      "city": "Birkerød",
+      "category": "Accreditation for testing",
+      "link": "https://registry.danak.dk/registry/48",
+      "rows": []
+    },
+    {
+      "reg": "05-0051",
+      "name": "FORCE Technology",
+      "city": "Brøndby",
+      "category": "Accreditation for testing",
+      "link": "https://registry.danak.dk/registry/51",
+      "rows": []
+    },
+    {
+      "reg": "05-0090",
+      "name": "Teknologisk Institut",
+      "city": "Aarhus C",
+      "category": "Accreditation for testing",
+      "link": "https://registry.danak.dk/registry/90",
+      "rows": []
+    },
+    {
+      "reg": "05-0168",
+      "name": "Eurofins Miljø A/S",
+      "city": "Galten",
+      "category": "Accreditation for testing",
+      "link": "https://registry.danak.dk/registry/168",
+      "rows": []
+    },
+    {
+      "reg": "05-0172",
+      "name": "NORDLAB A/S",
+      "city": "Skagen",
+      "category": "Accreditation for testing",
+      "link": "https://registry.danak.dk/registry/172",
+      "rows": []
+    },
+    {
+      "reg": "05-0222",
+      "name": "Eurofins Steins Laboratorium A/S",
+      "city": "Vejen",
+      "category": "Accreditation for testing",
+      "link": "https://registry.danak.dk/registry/222",
+      "rows": []
+    },
+    {
+      "reg": "05-0303",
+      "name": "Heilsufrødiliga Starvsstovan",
+      "city": "Tórshavn, Færøerne",
+      "category": "Accreditation for testing",
+      "link": "https://registry.danak.dk/registry/303",
+      "rows": []
+    },
+    {
+      "reg": "05-0310",
+      "name": "Evida Service A/S",
+      "city": "Hørsholm",
+      "category": "Accreditation for testing",
+      "link": "https://registry.danak.dk/registry/310",
+      "rows": []
+    },
+    {
+      "reg": "05-0350",
+      "name": "Danmarks Tekniske Universitet",
+      "city": "Kgs. Lyngby",
+      "category": "Accreditation for testing",
+      "link": "https://registry.danak.dk/registry/350",
+      "rows": []
+    },
+    {
+      "reg": "05-0361",
+      "name": "ALS Denmark A/S",
+      "city": "Humlebæk",
+      "category": "Accreditation for testing",
+      "link": "https://registry.danak.dk/registry/361",
+      "rows": []
+    },
+    {
+      "reg": "05-0362",
+      "name": "Enhed for Virksomheder og Kontrol",
+      "city": "København S",
+      "category": "Accreditation for testing",
+      "link": "https://registry.danak.dk/registry/362",
+      "rows": []
+    },
+    {
+      "reg": "05-0392",
+      "name": "Teknologisk Institut",
+      "city": "Taastrup",
+      "category": "Accreditation for testing",
+      "link": "https://registry.danak.dk/registry/392",
+      "rows": []
+    },
+    {
+      "reg": "05-0393",
+      "name": "Retsgenetisk Afdeling",
+      "city": "København Ø",
+      "category": "Accreditation for testing",
+      "link": "https://registry.danak.dk/registry/393",
+      "rows": []
+    },
+    {
+      "reg": "05-0397",
+      "name": "Statens Serum Institut",
+      "city": "København S",
+      "category": "Accreditation for testing",
+      "link": "https://registry.danak.dk/registry/397",
+      "rows": []
+    },
+    {
+      "reg": "05-0401",
+      "name": "SGS Denmark A/S",
+      "city": "Nørresundby",
+      "category": "Accreditation for testing",
+      "link": "https://registry.danak.dk/registry/401",
+      "rows": []
+    },
+    {
+      "reg": "05-0405",
+      "name": "Fødevarestyrelsen, Laboratoriet i Ringsted",
+      "city": "Ringsted",
+      "category": "Accreditation for testing",
+      "link": "https://registry.danak.dk/registry/405",
+      "rows": []
+    },
+    {
+      "reg": "05-0411",
+      "name": "Aarhus Universitet",
+      "city": "Roskilde",
+      "category": "Accreditation for testing",
+      "link": "https://registry.danak.dk/registry/411",
+      "rows": []
+    },
+    {
+      "reg": "05-0423",
+      "name": "HOFOR A/S",
+      "city": "København SV.",
+      "category": "Accreditation for testing",
+      "link": "https://registry.danak.dk/registry/423",
+      "rows": []
+    },
+    {
+      "reg": "05-0424",
+      "name": "Fødevarestyrelsen",
+      "city": "Aalborg",
+      "category": "Accreditation for testing",
+      "link": "https://registry.danak.dk/registry/424",
+      "rows": []
+    },
+    {
+      "reg": "05-0428",
+      "name": "Højvang Laboratorier A/S",
+      "city": "Dianalund",
+      "category": "Accreditation for testing",
+      "link": "https://registry.danak.dk/registry/428",
+      "rows": []
+    },
+    {
+      "reg": "05-0430",
+      "name": "Bergen Engines Denmark A/S",
+      "city": "Nørresundby",
+      "category": "Accreditation for testing",
+      "link": "https://registry.danak.dk/registry/430",
+      "rows": []
+    },
+    {
+      "reg": "05-0461",
+      "name": "Institut for Retsmedicin, Aarhus Universitet",
+      "city": "Århus N",
+      "category": "Accreditation for testing",
+      "link": "https://registry.danak.dk/registry/461",
+      "rows": []
+    },
+    {
+      "reg": "05-0466",
+      "name": "Danish Crown's Laboratorier",
+      "city": "Randers SV",
+      "category": "Accreditation for testing",
+      "link": "https://registry.danak.dk/registry/466",
+      "rows": []
+    },
+    {
+      "reg": "05-0467",
+      "name": "Retskemisk Afdeling, Retsmedicinsk Institut, Københavns Universitet",
+      "city": "København Ø",
+      "category": "Accreditation for testing",
+      "link": "https://registry.danak.dk/registry/467",
+      "rows": []
+    },
+    {
+      "reg": "05-0470",
+      "name": "Veterinært Laboratorium, Kjellerup, Landbrug & Fødevarer F.m.b.A.",
+      "city": "Kjellerup",
+      "category": "Accreditation for testing",
+      "link": "https://registry.danak.dk/registry/470",
+      "rows": []
+    },
+    {
+      "reg": "05-0471",
+      "name": "Afd. for Retspatologi og Klinisk Retsmedicin, Retsmedicinsk Institut, Syddansk Universitet",
+      "city": "Odense M",
+      "category": "Accreditation for testing",
+      "link": "https://registry.danak.dk/registry/471",
+      "rows": []
+    },
+    {
+      "reg": "05-0474",
+      "name": "Crossbridge Energy Fredericia",
+      "city": "Fredericia",
+      "category": "Accreditation for testing",
+      "link": "https://registry.danak.dk/registry/474",
+      "rows": []
+    },
+    {
+      "reg": "05-0483",
+      "name": "Dansk Biologisk Laboratorium",
+      "city": "Nærum",
+      "category": "Accreditation for testing",
+      "link": "https://registry.danak.dk/registry/483",
+      "rows": []
+    },
+    {
+      "reg": "05-0486",
+      "name": "DGtek A/S",
+      "city": "Fredericia",
+      "category": "Accreditation for testing",
+      "link": "https://registry.danak.dk/registry/486",
+      "rows": []
+    },
+    {
+      "reg": "05-0489",
+      "name": "HOFOR Energiproduktion A/S",
+      "city": "København S",
+      "category": "Accreditation for testing",
+      "link": "https://registry.danak.dk/registry/489",
+      "rows": []
+    },
+    {
+      "reg": "05-0507",
+      "name": "Arla Foods Amba, Lab. på HOCO",
+      "city": "Holstebro",
+      "category": "Accreditation for testing",
+      "link": "https://registry.danak.dk/registry/507",
+      "rows": []
+    },
+    {
+      "reg": "05-0508",
+      "name": "Novafos A/S",
+      "city": "Birkerød",
+      "category": "Accreditation for testing",
+      "link": "https://registry.danak.dk/registry/508",
+      "rows": []
+    },
+    {
+      "reg": "05-0522",
+      "name": "Eurofins Product Testing Denmark A/S",
+      "city": "Galten",
+      "category": "Accreditation for testing",
+      "link": "https://registry.danak.dk/registry/522",
+      "rows": []
+    },
+    {
+      "reg": "05-0530",
+      "name": "NG Nordic Denmark A/S",
+      "city": "Nyborg",
+      "category": "Accreditation to testing",
+      "link": "https://registry.danak.dk/registry/530",
+      "rows": []
+    },
+    {
+      "reg": "05-0536",
+      "name": "Danmarks Tekniske Universitet",
+      "city": "Kgs. Lyngby",
+      "category": "Accreditation to testing",
+      "link": "https://registry.danak.dk/registry/536",
+      "rows": []
+    },
+    {
+      "reg": "05-0540",
+      "name": "Laboratoriet v/Tican Fresh Meat A/S",
+      "city": "Thisted",
+      "category": "Accreditation for testing",
+      "link": "https://registry.danak.dk/registry/540",
+      "rows": []
+    },
+    {
+      "reg": "05-0543",
+      "name": "Eurofins ISI Food Protection ApS",
+      "city": "Aarhus N",
+      "category": "Accreditation for testing",
+      "link": "https://registry.danak.dk/registry/543",
+      "rows": []
+    },
+    {
+      "reg": "05-0549",
+      "name": "Medico Kemiske Laboratorium ApS",
+      "city": "Vedbæk",
+      "category": "Accreditation to testing",
+      "link": "https://registry.danak.dk/registry/549",
+      "rows": []
+    },
+    {
+      "reg": "05-0552",
+      "name": "Danish Agro",
+      "city": "Kolding",
+      "category": "Accreditation for testing",
+      "link": "https://registry.danak.dk/registry/552",
+      "rows": []
+    },
+    {
+      "reg": "05-0554",
+      "name": "Eurofins Miljø Luft A/S",
+      "city": "Galten",
+      "category": "Accreditation to testing",
+      "link": "https://registry.danak.dk/registry/554",
+      "rows": []
+    },
+    {
+      "reg": "05-0555",
+      "name": "Eurofins Miljø Vand A/S",
+      "city": "Galten",
+      "category": "Accreditation to testing",
+      "link": "https://registry.danak.dk/registry/555",
+      "rows": []
+    },
+    {
+      "reg": "05-0556",
+      "name": "Laboratoriet SGAV Sjælland",
+      "city": "Odense SØ",
+      "category": "Accreditation to testing",
+      "link": "https://registry.danak.dk/registry/556",
+      "rows": []
+    },
+    {
+      "reg": "05-0558",
+      "name": "Cheminova A/S, Quality Control Department",
+      "city": "Harboøre",
+      "category": "Accreditation to testing",
+      "link": "https://registry.danak.dk/registry/558",
+      "rows": []
+    },
+    {
+      "reg": "05-0559",
+      "name": "WSP Danmark A/S",
+      "city": "Viby J",
+      "category": "Accreditation for testing",
+      "link": "https://registry.danak.dk/registry/559",
+      "rows": []
+    },
+    {
+      "reg": "05-0560",
+      "name": "Eurofins Agro Testing A/S",
+      "city": "Vejen",
+      "category": "Accreditation for testing",
+      "link": "https://registry.danak.dk/registry/560",
+      "rows": []
+    },
+    {
+      "reg": "05-0569",
+      "name": "Thetis Sp/f",
+      "city": "Saltangará",
+      "category": "Accreditation for testing",
+      "link": "https://registry.danak.dk/registry/569",
+      "rows": []
+    },
+    {
+      "reg": "05-0573",
+      "name": "ARLA Foods Ingredients Group P/S, Danmark Protein",
+      "city": "Videbæk",
+      "category": "Accreditation for testing",
+      "link": "https://registry.danak.dk/registry/573",
+      "rows": []
+    },
+    {
+      "reg": "05-0578",
+      "name": "Fishlab/Hestelaboratoriet",
+      "city": "Højbjerg",
+      "category": "Accreditation for testing",
+      "link": "https://registry.danak.dk/registry/578",
+      "rows": []
+    },
+    {
+      "reg": "05-0580",
+      "name": "Eurofins Milk Testing A/S",
+      "city": "Vejen",
+      "category": "Accreditation for testing",
+      "link": "https://registry.danak.dk/registry/580",
+      "rows": []
+    },
+    {
+      "reg": "05-0581",
+      "name": "Eurofins Vitamin Testing A/S",
+      "city": "Vejen",
+      "category": "Accreditation for testing",
+      "link": "https://registry.danak.dk/registry/581",
+      "rows": []
+    },
+    {
+      "reg": "05-0588",
+      "name": "Danmarks Tekniske Universitet",
+      "city": "Kgs. Lyngby",
+      "category": "Accreditation for testing",
+      "link": "https://registry.danak.dk/registry/588",
+      "rows": []
+    },
+    {
+      "reg": "05-0593",
+      "name": "Eurofins Genomics Denmark A/S",
+      "city": "Galten",
+      "category": "Accreditation for testing",
+      "link": "https://registry.danak.dk/registry/593",
+      "rows": []
+    },
+    {
+      "reg": "05-0595",
+      "name": "FCMTesting ApS",
+      "city": "Odder",
+      "category": "Accreditation for testing",
+      "link": "https://registry.danak.dk/registry/595",
+      "rows": []
+    },
+    {
+      "reg": "05-0598",
+      "name": "International N&H Denmark ApS",
+      "city": "Grindsted",
+      "category": "Accreditation for testing",
+      "link": "https://registry.danak.dk/registry/598",
+      "rows": []
+    },
+    {
+      "reg": "05-0601",
+      "name": "AeroCollect A/S",
+      "city": "Brøndby",
+      "category": "Accreditation for testing",
+      "link": "https://registry.danak.dk/registry/601",
+      "rows": []
+    },
+    {
+      "reg": "05-0608",
+      "name": "OBH Rådgivende Ingeniører",
+      "city": "Odense SØ",
+      "category": "Accreditation for testing",
+      "link": "https://registry.danak.dk/registry/608",
+      "rows": []
+    },
+    {
+      "reg": "05-0612",
+      "name": "Control Union Laboratory Denmark A/S",
+      "city": "Randers sø",
+      "category": "Accreditation for testing",
+      "link": "https://registry.danak.dk/registry/612",
+      "rows": []
+    },
+    {
+      "reg": "05-0619",
+      "name": "Explicit ApS",
+      "city": "Virum",
+      "category": "Accreditation for testing",
+      "link": "https://registry.danak.dk/registry/619",
+      "rows": []
+    },
+    {
+      "reg": "05-0623",
+      "name": "Københavns Universitet, Institut for Veterinær og Husdyrvidenskab",
+      "city": "Frederiksberg C",
+      "category": "Accreditation for testing",
+      "link": "https://registry.danak.dk/registry/623",
+      "rows": []
+    },
+    {
+      "reg": "05-0628",
+      "name": "Dania Miljølaboratorium ApS",
+      "city": "Mariager",
+      "category": "Accreditation for testing",
+      "link": "https://registry.danak.dk/registry/628",
+      "rows": []
+    },
+    {
+      "reg": "05-0629",
+      "name": "Weel & Sandvig Energi og Procesinnovation ApS",
+      "city": "Kongens Lyngby",
+      "category": "Accreditation for testing",
+      "link": "https://registry.danak.dk/registry/629",
+      "rows": []
+    },
+    {
+      "reg": "05-0630",
+      "name": "Bøgh & Helstrup A/S",
+      "city": "Frederiksberg",
+      "category": "Accreditation for testing",
+      "link": "https://registry.danak.dk/registry/630",
+      "rows": []
+    },
+    {
+      "reg": "05-0634",
+      "name": "Hussvamp Laboratoriet ApS",
+      "city": "Birkerød",
+      "category": "Accreditation for testing",
+      "link": "https://registry.danak.dk/registry/634",
+      "rows": []
+    },
+    {
+      "reg": "05-0635",
+      "name": "EFI Global",
+      "city": "Kolding",
+      "category": "Accreditation for testing",
+      "link": "https://registry.danak.dk/registry/635",
+      "rows": []
+    },
+    {
+      "reg": "05-0640",
+      "name": "Institut for Bygningsmiljø A/S",
+      "city": "Odense SØ",
+      "category": "Accreditation for testing",
+      "link": "https://registry.danak.dk/registry/640",
+      "rows": []
+    },
+    {
+      "reg": "05-0648",
+      "name": "Værløse Dyreklinik",
+      "city": "Værløse",
+      "category": "Accreditation for testing",
+      "link": "https://registry.danak.dk/registry/648",
+      "rows": []
+    },
+    {
+      "reg": "05-0651",
+      "name": "DMR A/S",
+      "city": "Silkeborg",
+      "category": "Accreditation for testing",
+      "link": "https://registry.danak.dk/registry/651",
+      "rows": []
+    },
+    {
+      "reg": "06-0160",
+      "name": "Unilabs a.s.",
+      "city": "København Ø",
+      "category": "Accreditation for medical examination",
+      "link": "https://registry.danak.dk/registry/160",
+      "rows": []
+    },
+    {
+      "reg": "06-0221",
+      "name": "Odense Universitetshospital",
+      "city": "Odense C",
+      "category": "Accreditation for medical examination",
+      "link": "https://registry.danak.dk/registry/221",
+      "rows": []
+    },
+    {
+      "reg": "06-0439",
+      "name": "Amager og Hvidovre Hospital",
+      "city": "Hvidovre",
+      "category": "Accreditation for medical examination",
+      "link": "https://registry.danak.dk/registry/439",
+      "rows": []
+    },
+    {
+      "reg": "06-0442",
+      "name": "Rigshospitalet",
+      "city": "København Ø",
+      "category": "Accreditation for medical examination",
+      "link": "https://registry.danak.dk/registry/442",
+      "rows": []
+    },
+    {
+      "reg": "06-0450",
+      "name": "Århus Universitetshospital",
+      "city": "Århus N",
+      "category": "Accreditation for medical examination",
+      "link": "https://registry.danak.dk/registry/450",
+      "rows": []
+    },
+    {
+      "reg": "06-0456",
+      "name": "Odense Universitetshospital",
+      "city": "Odense C.",
+      "category": "Accreditation for medical examination",
+      "link": "https://registry.danak.dk/registry/456",
+      "rows": []
+    },
+    {
+      "reg": "06-0472",
+      "name": "RefLab ApS",
+      "city": "Hvidovre",
+      "category": "Accreditation for medical examination",
+      "link": "https://registry.danak.dk/registry/472",
+      "rows": []
+    },
+    {
+      "reg": "06-1001",
+      "name": "Herlev og Gentofte Hospital",
+      "city": "Herlev",
+      "category": "Accreditation for medical examination",
+      "link": "https://registry.danak.dk/registry/1001",
+      "rows": []
+    },
+    {
+      "reg": "06-1003",
+      "name": "Hospitalsenhed Midt",
+      "city": "Viborg",
+      "category": "Accreditation for medical examination",
+      "link": "https://registry.danak.dk/registry/1003",
+      "rows": []
+    },
+    {
+      "reg": "06-1004",
+      "name": "Regionshospitalet Randers",
+      "city": "Randers NØ",
+      "category": "Accreditation for medical examination",
+      "link": "https://registry.danak.dk/registry/1004",
+      "rows": []
+    },
+    {
+      "reg": "06-1005",
+      "name": "Blodprøver og Biokemi - Regionshospitalet Gødstrup",
+      "city": "Herning",
+      "category": "Accreditation for medical examination",
+      "link": "https://registry.danak.dk/registry/1005",
+      "rows": []
+    },
+    {
+      "reg": "06-1006",
+      "name": "Bispebjerg og Frederiksberg Hospital",
+      "city": "København NV",
+      "category": "Accreditation for medical examination",
+      "link": "https://registry.danak.dk/registry/1006",
+      "rows": []
+    },
+    {
+      "reg": "06-1007",
+      "name": "Biokemi og immunologi",
+      "city": "Vejle",
+      "category": "Accreditation for medical examination",
+      "link": "https://registry.danak.dk/registry/1007",
+      "rows": []
+    },
+    {
+      "reg": "06-1008",
+      "name": "Steno Diabetes Center Copenhagen",
+      "city": "Herlev",
+      "category": "Accreditation for medical examination",
+      "link": "https://registry.danak.dk/registry/1008",
+      "rows": []
+    },
+    {
+      "reg": "06-1012",
+      "name": "Rigshospitalet",
+      "city": "København Ø",
+      "category": "Accreditation for medical examination",
+      "link": "https://registry.danak.dk/registry/1012",
+      "rows": []
+    },
+    {
+      "reg": "06-1013",
+      "name": "Rigshospitalet",
+      "city": "København Ø",
+      "category": "Accreditation for medical examination",
+      "link": "https://registry.danak.dk/registry/1013",
+      "rows": []
+    },
+    {
+      "reg": "06-1014",
+      "name": "MOMA / Molekylær Medicinsk Afdeling",
+      "city": "Aarhus N",
+      "category": "Accreditation for medical examination",
+      "link": "https://registry.danak.dk/registry/1014",
+      "rows": []
+    },
+    {
+      "reg": "06-1015",
+      "name": "Esbjerg og Grindsted Sygehus",
+      "city": "Esbjerg",
+      "category": "Accreditation for medical examination",
+      "link": "https://registry.danak.dk/registry/1015",
+      "rows": []
+    },
+    {
+      "reg": "06-1016",
+      "name": "Nordsjællands Hospital",
+      "city": "Hillerød",
+      "category": "Accreditation for medical examination",
+      "link": "https://registry.danak.dk/registry/1016",
+      "rows": []
+    },
+    {
+      "reg": "06-1017",
+      "name": "IN-LAB ApS",
+      "city": "Virum",
+      "category": "Accreditation for medical examination",
+      "link": "https://registry.danak.dk/registry/1017",
+      "rows": []
+    },
+    {
+      "reg": "06-1018",
+      "name": "Rigshospitalet",
+      "city": "København Ø",
+      "category": "Accreditation for medical examination",
+      "link": "https://registry.danak.dk/registry/1018",
+      "rows": []
+    },
+    {
+      "reg": "06-1019",
+      "name": "Odense Universitets Hospital",
+      "city": "Odense",
+      "category": "Accreditation for medical examination",
+      "link": "https://registry.danak.dk/registry/1019",
+      "rows": []
+    },
+    {
+      "reg": "06-1021",
+      "name": "Aarhus Universitets Hospital",
+      "city": "Aarhus N",
+      "category": "Accreditation for medical examination",
+      "link": "https://registry.danak.dk/registry/1021",
+      "rows": []
+    },
+    {
+      "reg": "06-1022",
+      "name": "Regionshospital Nordjylland",
+      "city": "Hjørring",
+      "category": "Accreditation for medical examination",
+      "link": "https://registry.danak.dk/registry/1022",
+      "rows": []
+    },
+    {
+      "reg": "06-1023",
+      "name": "Amplexa Genetics A/S",
+      "city": "Odense",
+      "category": "Accreditation for medical examination",
+      "link": "https://registry.danak.dk/registry/1023",
+      "rows": []
+    },
+    {
+      "reg": "06-1024",
+      "name": "Odense Universitets Hospital",
+      "city": "Odense C",
+      "category": "Accreditation for medical examination",
+      "link": "https://registry.danak.dk/registry/1024",
+      "rows": []
+    },
+    {
+      "reg": "06-1025",
+      "name": "Aalborg Universitetshospital",
+      "city": "Aalborg",
+      "category": "Accreditation for medical examination",
+      "link": "https://registry.danak.dk/registry/1025",
+      "rows": []
+    },
+    {
+      "reg": "06-1026",
+      "name": "Rigshospitalet, Glostrup",
+      "city": "Glostrup",
+      "category": "Accreditation for medical examination",
+      "link": "https://registry.danak.dk/registry/1026",
+      "rows": []
+    },
+    {
+      "reg": "06-1027",
+      "name": "Midt- og Vestsjællands Hospital",
+      "city": "Slagelse",
+      "category": "Accreditation for medical examination",
+      "link": "https://registry.danak.dk/registry/1027",
+      "rows": []
+    },
+    {
+      "reg": "06-1029",
+      "name": "Holbæk Sygehus, Region Sjælland",
+      "city": "Holbæk",
+      "category": "Accreditation for medical examination",
+      "link": "https://registry.danak.dk/registry/1029",
+      "rows": []
+    },
+    {
+      "reg": "06-1030",
+      "name": "Klinisk Biokemisk Afdeling, Sjællands Universitetshospital",
+      "city": "Køge",
+      "category": "Accreditation for medical examination",
+      "link": "https://registry.danak.dk/registry/1030",
+      "rows": []
+    },
+    {
+      "reg": "06-1031",
+      "name": "Aalborg Universitetshospital",
+      "city": "Aalborg",
+      "category": "Accreditation for medical examination",
+      "link": "https://registry.danak.dk/registry/1031",
+      "rows": []
+    },
+    {
+      "reg": "06-1033",
+      "name": "Klinisk Mikrobiologi Sjællands Universitets Hospital (SUH)",
+      "city": "Køge",
+      "category": "Accreditation for medical examination",
+      "link": "https://registry.danak.dk/registry/1033",
+      "rows": []
+    },
+    {
+      "reg": "06-1034",
+      "name": "Klinisk Immunologisk Afdeling",
+      "city": "Næstved",
+      "category": "Accreditation for medical examination",
+      "link": "https://registry.danak.dk/registry/1034",
+      "rows": []
+    },
+    {
+      "reg": "06-1036",
+      "name": "Aalborg Universitetshospital",
+      "city": "Gistrup",
+      "category": "Accreditation for medical examination",
+      "link": "https://registry.danak.dk/registry/1036",
+      "rows": []
+    },
+    {
+      "reg": "06-1037",
+      "name": "Vejle Sygehus",
+      "city": "Vejle",
+      "category": "Accredition for medical examination",
+      "link": "https://registry.danak.dk/registry/1037",
+      "rows": []
+    },
+    {
+      "reg": "06-1038",
+      "name": "Filadelfia, Epilepsihospitalets Laboratorium (EHL)",
+      "city": "Dianalund",
+      "category": "Accredition for medical examination",
+      "link": "https://registry.danak.dk/registry/1038",
+      "rows": []
+    },
+    {
+      "reg": "06-1039",
+      "name": "Århus Universitetshospital",
+      "city": "Århus N",
+      "category": "Accreditation for medical examination",
+      "link": "https://registry.danak.dk/registry/1039",
+      "rows": []
+    },
+    {
+      "reg": "06-1040",
+      "name": "Afdeling for Klinisk Immunologi, Rigshospitalet",
+      "city": "København Ø",
+      "category": "Accreditation for medical examination",
+      "link": "https://registry.danak.dk/registry/1040",
+      "rows": []
+    },
+    {
+      "reg": "06-1041",
+      "name": "Patologiafdelingen, Aalborg Universitetshospital",
+      "city": "Gistrup",
+      "category": "Accreditation for medical examination",
+      "link": "https://registry.danak.dk/registry/1041",
+      "rows": []
+    },
+    {
+      "reg": "06-1043",
+      "name": "Regionshospitalet Horsens",
+      "city": "Horsens",
+      "category": "Accreditation for medical examination",
+      "link": "https://registry.danak.dk/registry/1043",
+      "rows": []
+    },
+    {
+      "reg": "06-1047",
+      "name": "Odense Universitetshospital",
+      "city": "Odense C",
+      "category": "Accreditation for medical examination",
+      "link": "https://registry.danak.dk/registry/1047",
+      "rows": []
+    },
+    {
+      "reg": "06-1048",
+      "name": "Blodsygdomme AUH",
+      "city": "Aarhus N",
+      "category": "Accreditation for medical examination",
+      "link": "https://registry.danak.dk/registry/1048",
+      "rows": []
+    },
+    {
+      "reg": "06-1049",
+      "name": "ARCEDI Biotech ApS",
+      "city": "Aarhus N",
+      "category": "Accreditation for medical examination",
+      "link": "https://registry.danak.dk/registry/1049",
+      "rows": []
+    },
+    {
+      "reg": "06-1050",
+      "name": "Rigshospitalet",
+      "city": "København Ø",
+      "category": "Accreditation for medical examination",
+      "link": "https://registry.danak.dk/registry/1050",
+      "rows": []
+    },
+    {
+      "reg": "06-1052",
+      "name": "Patologi, Aarhus Universitetshospital",
+      "city": "Aarhus N",
+      "category": "Accreditation for medical examination",
+      "link": "https://registry.danak.dk/registry/1052",
+      "rows": []
+    },
+    {
+      "reg": "06-1053",
+      "name": "Svendborg Sygehus, Klinisk Biokemisk Afdeling",
+      "city": "Svendborg",
+      "category": "Accreditation for medical examination",
+      "link": "https://registry.danak.dk/registry/1053",
+      "rows": []
+    },
+    {
+      "reg": "06-1055",
+      "name": "Afdeling for Klinisk Mikrobiologi, Herlev Hospital",
+      "city": "Herlev",
+      "category": "Accreditation for medical examination",
+      "link": "https://registry.danak.dk/registry/1055",
+      "rows": []
+    },
+    {
+      "reg": "06-1056",
+      "name": "Patologiafdelingen, Sjællands Universitetshospital",
+      "city": "Roskilde",
+      "category": "Accreditation for medical examination",
+      "link": "https://registry.danak.dk/registry/1056",
+      "rows": []
+    },
+    {
+      "reg": "06-1057",
+      "name": "Klinisk Mikrobiologi , Aarhus Universitetshospital",
+      "city": "Aarhus N",
+      "category": "Accreditation for medical examination",
+      "link": "https://registry.danak.dk/registry/1057",
+      "rows": []
+    },
+    {
+      "reg": "06-1058",
+      "name": "Vejle Sygehus",
+      "city": "Vejle",
+      "category": "Accreditation for medical examination",
+      "link": "https://registry.danak.dk/registry/1058",
+      "rows": []
+    },
+    {
+      "reg": "06-1059",
+      "name": "Region Midtjylland",
+      "city": "Viborg",
+      "category": "Accreditation for medical examination",
+      "link": "https://registry.danak.dk/registry/1059",
+      "rows": []
+    },
+    {
+      "reg": "06-1061",
+      "name": "Afdeling for Klinisk Mikrobiologi, Rigshospitalet",
+      "city": "København Ø",
+      "category": "Accreditation for medical examination",
+      "link": "https://registry.danak.dk/registry/1061",
+      "rows": []
+    },
+    {
+      "reg": "06-1062",
+      "name": "Eurofins Genomics Denmark A/S",
+      "city": "Galten",
+      "category": "Accreditation for medical examination",
+      "link": "https://registry.danak.dk/registry/1062",
+      "rows": []
+    },
+    {
+      "reg": "06-1063",
+      "name": "Nordic Bioscience A/S",
+      "city": "Herlev",
+      "category": "Accreditation for medical examination",
+      "link": "https://registry.danak.dk/registry/1063",
+      "rows": []
     }
   ]
 }
