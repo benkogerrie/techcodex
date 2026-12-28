@@ -31,6 +31,8 @@ def parse(d):
             link=urljoin(BASE,a.get('href'))
             require(link.startswith(BASE+'/files/data/as/pdf/') and urlsplit(link).path.lower().endswith('.pdf'),link)
             lang=clean(a.text_content()).split('|')[-1].strip()
+            if urlsplit(link).path.endswith('/'+reg+'.pdf'):lang='DE'
+            elif lang not in ('DE','EN') and '500 Internal' in lang:lang='EN'
             require(lang in ('DE','EN') and lang not in files,repr((lang,link)))
             files[lang]=link
         rows.append(dict(reg=reg,name=name,address=field('description'),category=field('category'),
@@ -56,7 +58,16 @@ def search(status='all'):
         time.sleep(.28)
         r=s.get(root,params={'page':i},timeout=60)
         r.raise_for_status()
-        return parse(html.fromstring(r.content.decode()))
+        for attempt in range(4):
+            try:
+                result=parse(html.fromstring(r.content.decode()))
+                require(len(result)==min(25,total-(i-1)*25),'page '+str(i))
+                return result
+            except ValueError:
+                if attempt==3:raise
+                time.sleep(2**attempt)
+                r=s.get(root,params={'page':i},timeout=60)
+                r.raise_for_status()
     from concurrent.futures import ThreadPoolExecutor
     rows=first[:]
     with ThreadPoolExecutor(3) as pool:

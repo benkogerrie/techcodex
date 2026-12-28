@@ -1,0 +1,74 @@
+"""Keep unordered page vocabulary, never the annex or original passages."""
+import fitz, threading, time, hashlib, re, unicodedata, gzip, json, datetime, collections
+from concurrent.futures import ThreadPoolExecutor
+from registry import OUT, BASE, session, require
+
+local=threading.local()
+today=datetime.date.today().isoformat()
+def read(path,default):
+    return json.loads(gzip.decompress(path.read_bytes())) if path.exists() else default
+
+def write(path,obj):
+    path.write_bytes(gzip.compress(json.dumps(obj,ensure_ascii=False,separators=(',',':')).encode(),mtime=0))
+
+def download(job):
+    key,url=job
+    try:
+        if not hasattr(local,'client'):local.client=session()
+        time.sleep(.35)
+        require(url.startswith(BASE+'/files/data/as/pdf/'),'url')
+        with local.client.get(url,timeout=60,allow_redirects=False,stream=True) as r:
+            require(r.status_code==200,str(r.status_code))
+            buf=bytearray()
+            for chunk in r.iter_content(65536):
+                buf.extend(chunk)
+                require(len(buf)<60000000,'size')
+            return buf
+    except Exception as e:
+        print('Unavailable',key,type(e).__name__,flush=True)
+
+def extract(buf,url):
+    pages=[]
+    with fitz.open(stream=buf,filetype='pdf') as pdf:
+        require(0<len(pdf)<5000,'pages')
+        for p in pdf:
+            text=p.get_text()
+            text=re.sub(r'\S+@\S+|https?://\S+|www\.\S+',' ',text)
+            text=re.sub(r'(?<=[a-zäöü])-\n(?=[a-zäöü])','',text)
+            text=unicodedata.normalize('NFKD',text.lower().replace('ß','ss')).encode('ascii','ignore').decode()
+            terms=sorted({w for w in re.findall('[a-z0-9]+',text) if 1<len(w)<=60})
+            pages.append(' '.join(terms))
+    return dict(url=url,sha=hashlib.sha256(buf).hexdigest(),checked=today,pages=pages)
+
+def shard(key):return int(hashlib.sha256(key.encode()).hexdigest(),16)%128
+
+def refresh(rows):
+    jobs={r['reg']+'-'+lang:url for r in rows for lang,url in r['files'].items()}
+    paths=[OUT/f'part-{i:03}.json.gz' for i in range(128)]
+    missing=[]
+    with ThreadPoolExecutor(6) as pool:
+        for i,path in enumerate(paths):
+            old=read(path,{})
+            docs={}
+            todo=[]
+            for key,url in jobs.items():
+                if shard(key)!=i:continue
+                doc=old.get(key)
+                if doc and doc['url']==url and (datetime.date.today()-datetime.date.fromisoformat(doc['checked'])).days<30:
+                    docs[key]=doc
+                else:todo.append((key,url))
+            for n in range(0,len(todo),12):
+                batch=todo[n:n+12]
+                for (key,url),buf in zip(batch,pool.map(download,batch)):
+                    try:
+                        if buf:docs[key]=extract(buf,url)
+                    except Exception as e:print('Parse failure',key,type(e).__name__,flush=True)
+                    if key not in docs:
+                        missing.append(key)
+                        if key in old:raise ValueError('Lost annex '+key)
+            if docs!=old or not path.exists():write(path,docs)
+            if i%8==0:print('Bucket',i,'of 128. Missing',len(missing),flush=True)
+    print('Unavailable',len(missing),missing[:20])
+    require(len(missing)<len(jobs)*.01,'Too many missing annexes')
+if __name__=='__main__':
+    refresh(read(OUT/'registry.json.gz',[]))
