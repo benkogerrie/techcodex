@@ -2,14 +2,19 @@ name: DAkkS registry integration
 on:
   push:
     branches: [codex/dakks-daily]
+    paths: ['scripts/dakks/registry.py','.github/workflows/dakks-daily.yml']
 permissions:
-  contents: read
+  contents: write
 jobs:
   verify:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - run: pip install requests lxml selenium
+      - run: pip install requests lxml
       - run: python scripts/dakks/registry.py
+      - run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/dakks/registry.json.gz
+          git commit -m "Import official accreditation register and status breakdown"
+          git push
