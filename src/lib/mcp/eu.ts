@@ -4,7 +4,7 @@ import { rvaTools } from "./rva";
 import { READ_ONLY_ANNOTATIONS } from "./protocol";
 import type { McpTool,ToolContext,ToolOutcome } from "./tools";
 
-type Country={code:string;name:string;agency:string;mode:string;reason:string;reference:string;directory:string;registers:string[][]};
+type Country={code:string;name:string;agency:string;mode:string;reason:string;reference:string;directory:string;authorityLink?:string|null;registers:string[][]};
 const translations:Record<string,string[]>={
  water:["water","Wasser","water","vatten","voda","ūdens"],
  air:["lucht","Luft","air","luft","zrak","gaiss"],
@@ -101,7 +101,7 @@ async function search(args:Record<string,unknown>,ctx:ToolContext):Promise<ToolO
    return {country,localTerm,attribution,checkedAt,total:ids.length,nextOffset:offset+limit<ids.length?offset+limit:null,results};
   }catch{return {country,error:"Index unavailable"}}
  }));
- return {ok:true,data:{results,notSearched:selected.filter(c=>c.mode==="directory").map(({code,agency,reason,directory})=>({code,agency,reason,directory})),
+ return {ok:true,data:{results,notSearched:selected.filter(c=>c.mode==="directory").map(({code,agency,reason,directory,authorityLink})=>({code,agency,reason,directory,authorityLink})),
  warning:"Independent index. BELAC covers listed fields and products in nine categories. Croatia and Latvia provide summaries. In BE and LV the accreditation scheme is inferred from official code legends. Listed is not confirmation of current accreditation. Verify status, sites, method and exclusions with the authority. Terms match a row or PDF page, including possible exclusions. German page searches cannot confirm standard parts or editions. An exact designation match does not establish accreditation. Only indexed countries were searched. Pagination applies per authority."}};
 }
 export const euTool:McpTool={name:"search_eu_accreditations",description:"Search indexed EU accreditation authorities by local scope words, standard, company, registered location or exact registration. Omit filters for all 27 authorities, register links and coverage. Limit and offset per country. Use concept for a limited local vocabulary or query for literal terms.",inputSchema:{type:"object",properties,additionalProperties:false},annotations:READ_ONLY_ANNOTATIONS,handler:search};

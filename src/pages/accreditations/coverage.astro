@@ -32,7 +32,7 @@ const filters = [
       </select>
     </label>
   </div>
-  <p class="note" id="reading">Each row represents one accreditation authority, regardless of where a laboratory operates. A dash means we could not confirm a listing on the pages reviewed on {comparison.observedOn}. <a href="#sources">See sources</a></p>
+  <p class="note" id="reading">Each row represents one accreditation authority, regardless of where a laboratory operates. A dash means we could not confirm a listing on the pages reviewed on {comparison.observedOn}. <a href="#sources">See sources</a>. If a national link fails, try the EA profile.</p>
   <p class="summary" aria-live="polite" id="summary" hidden></p>
   <table class="matrix" aria-label="EU register comparison" aria-describedby="reading">
     <thead><tr>
@@ -48,7 +48,13 @@ const filters = [
           {comparison.services.map(s => <td data-provider={s.name} data-label={s.name}>
             {c.listedBy.includes(s.name) ? "Listed" : <span aria-label="Unconfirmed">—</span>}
           </td>)}
-          <td data-label="Official source"><a href={c.authorityLink ?? c.eaProfile}>{c.linkNote ? "LASA home ↗" : c.authorityLink ? c.agency + " ↗" : "EA profile ↗"}</a>{c.linkNote && <small>{c.linkNote}</small>}</td>
+          <td data-label="Official source">
+            <div class="links">
+              {c.authorityLink && <a href={c.authorityLink}>{c.linkNote ? "LASA home ↗" : c.agency + " ↗"}</a>}
+              <a href={c.eaProfile} aria-label={"EA profile for " + c.name}>EA profile ↗</a>
+              {c.linkNote && <small>{c.linkNote}</small>}
+            </div>
+          </td>
         </tr>
       ))}
     </tbody>
@@ -136,6 +142,10 @@ const filters = [
   .matrix th[scope=row] {background:transparent;color:var(--ink);font:inherit;font-weight:600;text-transform:none;letter-spacing:normal}
   .matrix thead th {position:sticky;top:0;letter-spacing:.04em}
   .matrix :is(th,td) {vertical-align:middle}
+  .links {display:flex;align-items:baseline;gap:.2rem .6rem;flex-wrap:wrap}
+  .links a {white-space:nowrap}
+  .links small {display:block;width:100%;margin:0;max-width:16rem}
+  @media(max-width:960px){.links {justify-content:flex-end;max-width:60%;text-align:right}}
   .code {font: .8rem var(--mono);color:var(--muted);margin-right:.4rem}
   small {font: .78rem var(--sans);margin-left:.3rem}
   .indexed {color:var(--live);background:var(--live-bg);padding:.15em .4em;font-weight:600}

@@ -1,6 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
-import { officialLink } from "../lib/register-coverage.mjs";
+import { officialLink, registerLinks } from "../lib/register-coverage.mjs";
 import policies from "../../data/eu/policies.json";
 import se from "../../data/eu/changes.json";
 import lv from "../../data/eu/lv-changes.json";
@@ -65,7 +65,7 @@ const info=policies as Record<string,string[]>;
  const [mode,note,ref]=info[c.country_iso2];
  return <details><summary>{c.country} · {c.acronym} — {mode==="directory"?"Directory only":"Indexed"}</summary>
  <p>{note} {officialLink(c) && <a href={officialLink(c)!}>National authority</a>} · <a href={ref}>Source notes</a> · <a href={c.ea_annuaire_url}>EA profile</a></p>
- <ul>{c.ea_mla_scopes.filter(e=>/^https:\/\//.test(e.cab_database_url||"")).map(e=><li><a href={e.cab_database_url}>{e.scope}</a></li>)}</ul></details>
+ <ul>{registerLinks(c).filter(([,url])=>url.startsWith("https://") && url!==officialLink(c)).map(([scope,url])=><li><a href={url}>{scope}</a></li>)}</ul></details>
 })}
 <p><a href="/eu-data/countries.json">Coverage JSON</a> · MCP tool <code>search_eu_accreditations</code></p>
 </div>

@@ -9,6 +9,8 @@ const sources = {
   FR: "https://tools.cofrac.fr/fr/easysearch/",
   IT: "https://www.accredia.it/banche-dati/accreditamenti/",
   LT: "https://lasa.lrv.lt/en/",
+  LU: "https://portail-qualite.public.lu/fr/accreditation-notification/organismes-accredites.html",
+  LV: "https://www.latak.gov.lv/lv/akreditetas-institucijas",
   PL: "https://www.pca.gov.pl/en/accredited-organizations/accredited-organizations/testing-laboratories",
   SK: "https://www.snas.sk/index.php/en/oznamy-snas/zoznam-akreditacii",
 };
@@ -35,6 +37,16 @@ function snapshot(code) {
 export function officialLink(body) {
   const url = sources[body.country_iso2] ?? body.ea_mla_scopes.find(s => s.scope === "Testing")?.cab_database_url;
   return url?.startsWith("https://") ? url : null;
+}
+
+// Do not send agents back to the retired Luxembourg or Latvian subpages.
+// Some older directory records have two protocols embedded in the same URL.
+export function registerLinks(body) {
+  return body.ea_mla_scopes.flatMap(({scope, cab_database_url: link}) => {
+    if (!/^https?:\/\//.test(link) || /https?:\/\//.test(link.slice(8))) return [];
+    const code = body.country_iso2;
+    return [[scope, code === "LU" || code === "LV" ? sources[code] : link]];
+  });
 }
 
 export function registerCoverage() {
