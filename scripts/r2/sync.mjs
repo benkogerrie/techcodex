@@ -34,4 +34,4 @@ export async function sync(bucket,fetcher=fetch){
   if(!updated)throw Error('Concurrent update');
   return slot;
 }
-export default {async scheduled(event,env){await sync(env.INDEX)}};
+export default {async scheduled(event,env){const result=await sync(env.INDEX);await env.INDEX.put('last-success',JSON.stringify({result,at:new Date(event.scheduledTime).toISOString()}))}};

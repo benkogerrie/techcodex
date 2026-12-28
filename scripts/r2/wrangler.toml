@@ -1,0 +1,13 @@
+name = "techcodex-r2-index"
+main = "sync.mjs"
+compatibility_date = "2026-01-01"
+compatibility_flags = ["fetch_redirect_error"]
+workers_dev = false
+preview_urls = false
+
+[[r2_buckets]]
+binding = "INDEX"
+bucket_name = "techcodex-index"
+
+[triggers]
+crons = ["15 7 * * *"]
