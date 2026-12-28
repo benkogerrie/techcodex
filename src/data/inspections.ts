@@ -61,7 +61,7 @@ const rules: Rule[] = [
     "inspector": "Assign appropriately competent electrical personnel. For Article 7.4a inspections use a competent person or institution.",
     "check": "Review the RI&E, protective devices, drawings, modifications and any separate insurer or sector requirements. Articles 3.2 and 3.4 give no single calendar interval.",
     "citation": "Arbeidsomstandighedenbesluit arts. 3.2, 3.4 and 3.5",
-    "url": "https://wetten.overheid.nl/BWBR0008498/#Hoofdstuk3_Afdeling1_Paragraaf1_Artikel3.4",
+    "url": "https://www.arboportaal.nl/externe-bronnen/wetgeving/arbobesluit-artikel-3.4",
     "additional": {
       "name": "Arboportaal · Article 7.4a",
       "url": "https://www.arboportaal.nl/onderwerpen/veiligheid-op-het-werk/arbeidsmiddelen/keuring-van-arbeidsmiddelen"
@@ -104,8 +104,8 @@ const rules: Rule[] = [
     "citation": "ArbStättV § 4(3)",
     "url": "https://www.gesetze-im-internet.de/arbst_ttv_2004/__4.html",
     "additional": {
-      "name": "ASR A2.2 § 7.4.2",
-      "url": "https://www.baua.de/DE/Angebote/Regelwerk/ASR/pdf/ASR-A2-2.pdf?__blob=publicationFile&v=2#page=12"
+      "name": "ASR A2.2 § 7.4.2 · DGUV Information 205-001 § 8.9.1",
+      "url": "https://publikationen.dguv.de/widgets/pdf/download/article/324#page=53"
     }
   },
   {

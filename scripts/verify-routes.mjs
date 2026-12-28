@@ -1167,7 +1167,7 @@ function hasLink(html, { rel, type, href, hrefIncludes }) {
 const inspectionSources = {
   "nl-crane": "https://www.nlarbeidsinspectie.nl/onderwerpen/warenwet/hijskranen",
   "de-crane": "https://www.gesetze-im-internet.de/betrsichv_2015/anhang_3.html",
-  "nl-electrical": "https://wetten.overheid.nl/BWBR0008498/#Hoofdstuk3_Afdeling1_Paragraaf1_Artikel3.4",
+  "nl-electrical": "https://www.arboportaal.nl/externe-bronnen/wetgeving/arbobesluit-artikel-3.4",
   "de-electrical": "https://publikationen.dguv.de/widgets/pdf/download/article/1052#page=6",
   "nl-fire-protection": "https://iplo.nl/regelgeving/regels-voor-activiteiten/gebruiken-bouwwerk/rijksregels/brandveiligheidsinstallaties/",
   "de-fire-protection": "https://www.gesetze-im-internet.de/arbst_ttv_2004/__4.html",
