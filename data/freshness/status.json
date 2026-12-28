@@ -1,42 +1,159 @@
 {
  "it-register": {
   "result": "unchanged",
-  "checkedAt": "2026-12-28T10:35:59Z"
+  "checkedAt": "2026-12-28T10:35:59Z",
+  "lastError": {
+   "at": "2026-12-28T15:14:23Z",
+   "message": "requests.exceptions.ConnectTimeout: HTTPSConnectionPool(host='www.arpa.fvg.it', port=443): Max retries exceeded with url: /documents/5007/706793.pdf (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.arpa.fvg.it', port=443) at 0x7f50"
+  }
  },
  "fr-register": {
   "result": "unchanged",
-  "checkedAt": "2026-12-28T10:35:32Z"
+  "checkedAt": "2026-12-28T10:35:32Z",
+  "lastError": {
+   "at": "2026-12-28T15:13:05Z",
+   "message": "ValueError: Check holder page https://herault.fr/cms_viewFile.php?idtf=21153&path=catalogue-des-prestations-securite-sanitaire-2026.pdf"
+  }
  },
  "es-register": {
-  "result": "unchanged",
-  "checkedAt": "2026-12-28T10:36:52Z"
+  "checkedAt": "2026-12-28T15:13:23Z",
+  "result": "unchanged"
  },
  "cz-register": {
-  "result": "unchanged",
-  "checkedAt": "2026-12-28T11:43:10Z"
+  "checkedAt": "2026-12-28T15:16:25Z",
+  "result": "published",
+  "lastUpdate": {
+   "added": 0,
+   "removed": 0,
+   "changed": 0
+  }
  },
  "dk-register": {
-  "result": "unchanged",
-  "checkedAt": "2026-12-28T11:46:00Z"
+  "checkedAt": "2026-12-28T15:11:33Z",
+  "result": "published",
+  "lastUpdate": {
+   "added": 0,
+   "removed": 0,
+   "changed": 0
+  }
  },
  "fi-register": {
-  "result": "unchanged",
-  "checkedAt": "2026-12-28T10:45:10Z"
+  "checkedAt": "2026-12-28T15:16:50Z",
+  "result": "published",
+  "lastUpdate": {
+   "added": 0,
+   "removed": 0,
+   "changed": 0
+  }
  },
  "hu-register": {
-  "result": "unchanged",
-  "checkedAt": "2026-12-28T10:55:03Z"
+  "checkedAt": "2026-12-28T15:29:18Z",
+  "result": "unchanged"
  },
  "lt-register": {
   "result": "unchanged",
-  "checkedAt": "2026-12-28T11:41:25Z"
+  "checkedAt": "2026-12-28T11:41:25Z",
+  "lastError": {
+   "at": "2026-12-28T15:11:20Z",
+   "message": "ValueError: Review the data.gov.lt distribution target"
+  }
  },
  "pl-register": {
-  "result": "unchanged",
-  "checkedAt": "2026-12-28T11:46:47Z"
+  "checkedAt": "2026-12-28T15:16:59Z",
+  "result": "changed",
+  "drift": {
+   "added": {
+    "count": 0,
+    "registrations": []
+   },
+   "removed": {
+    "count": 0,
+    "registrations": []
+   },
+   "changed": {
+    "count": 3,
+    "registrations": [
+     "AB 1869",
+     "AB 342",
+     "AB 792"
+    ]
+   }
+  },
+  "note": "The register changed. The reviewed snapshot awaits review. Listed registrations differ from this snapshot."
  },
  "sk-register": {
+  "checkedAt": "2026-12-28T15:11:23Z",
+  "result": "published",
+  "lastUpdate": {
+   "added": 0,
+   "removed": 0,
+   "changed": 0
+  }
+ },
+ "machinery": {
   "result": "unchanged",
-  "checkedAt": "2026-12-28T12:03:31Z"
+  "checkedAt": "2026-12-28T15:11:12Z"
+ },
+ "reach-oel": {
+  "result": "unchanged",
+  "checkedAt": "2026-12-28T15:11:12Z"
+ },
+ "nace": {
+  "result": "unchanged",
+  "checkedAt": "2026-12-28T15:11:12Z"
+ },
+ "ai-act": {
+  "result": "unchanged",
+  "checkedAt": "2026-12-28T15:11:12Z"
+ },
+ "cra": {
+  "result": "unchanged",
+  "checkedAt": "2026-12-28T15:11:12Z"
+ },
+ "battery": {
+  "result": "unchanged",
+  "checkedAt": "2026-12-28T15:11:12Z"
+ },
+ "nis2": {
+  "result": "unchanged",
+  "checkedAt": "2026-12-28T15:11:12Z"
+ },
+ "espr": {
+  "result": "unchanged",
+  "checkedAt": "2026-12-28T15:11:12Z"
+ },
+ "rohs-ppwr": {
+  "result": "unchanged",
+  "checkedAt": "2026-12-28T15:11:12Z"
+ },
+ "data-act": {
+  "result": "unchanged",
+  "checkedAt": "2026-12-28T15:11:12Z"
+ },
+ "reach-candidate-list": {
+  "result": "unverified",
+  "note": "ECHA refuses automated requests. Check the Candidate List itself for substances added after the snapshot."
+ },
+ "standards-machinery": {
+  "result": "unchanged",
+  "checkedAt": "2026-12-28T15:11:13Z"
+ },
+ "standards-ppe": {
+  "result": "unchanged",
+  "checkedAt": "2026-12-28T15:11:13Z"
+ },
+ "nando": {
+  "result": "changed",
+  "checkedAt": "2026-12-28T15:11:15Z",
+  "note": "Regulation 2023/1230: 3 newer notifications"
+ },
+ "nl-bbl-bal": {
+  "result": "unchanged",
+  "checkedAt": "2026-12-28T15:11:17Z"
+ },
+ "ea-directory": {
+  "result": "changed",
+  "checkedAt": "2026-12-28T15:11:19Z",
+  "note": "EA directory lists 47 bodies, indexed 47, with a changed name or acronym"
  }
 }
