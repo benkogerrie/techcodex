@@ -3,8 +3,12 @@ name: Country progress
 # keep each version and record changes per country. Pull requests only read.
 on:
   schedule:
-    - cron: '22 4 * * *'
+    - cron: '33 7 * * *'
   workflow_dispatch:
+    inputs:
+      accept:
+        description: List id whose unusual change was reviewed and may be stored once. Normally empty.
+        default: ''
   pull_request:
     paths: ['scripts/progress/**', '.github/workflows/country-progress.yml']
 permissions:
@@ -25,6 +29,8 @@ jobs:
       - run: node scripts/progress/monitor.mjs
         env:
           MESSAGE_FILE: data/progress/message.md
+          FAILED_FILE: data/progress/failed.md
+          ACCEPT: ${{ inputs.accept }}
       - name: Show the readings
         if: always()
         run: for f in data/progress/*.json; do echo "== $f"; cat "$f"; done
@@ -52,13 +58,18 @@ jobs:
       - run: |
           set -eu
           mv incoming/message.md /tmp/message.md
-          mkdir -p data/progress && cp -r incoming/. data/progress/
-          git add data/progress
+          if [ -f incoming/failed.md ]; then mv incoming/failed.md /tmp/failed.md; fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m "Record country progress $(date -u +%F)"
-          git pull --rebase origin main
-          git push origin HEAD:main
+          mkdir -p data/progress && cp -r incoming/. data/progress/
+          git add data/progress
+          git diff --cached --quiet || git commit -m "Record country progress $(date -u +%F)"
+          for i in 1 2 3; do
+            git pull --rebase origin main
+            git push origin HEAD:main && exit 0
+            sleep 10
+          done
+          exit 1
       - name: Report changes per country
         env:
           GH_TOKEN: ${{ github.token }}
@@ -69,3 +80,6 @@ jobs:
           number=$(gh issue list --state open --limit 200 --json number,title,author --jq '[.[] | select(.title == env.TITLE and .author.is_bot)][0].number // empty')
           if [ -n "$number" ]; then gh issue comment "$number" --body-file /tmp/message.md
           else gh issue create --title "$TITLE" --assignee "$GITHUB_REPOSITORY_OWNER" --body-file /tmp/message.md; fi
+      - name: Fail visibly when a list could not be read
+        if: always()
+        run: if [ -f /tmp/failed.md ]; then cat /tmp/failed.md; exit 1; fi

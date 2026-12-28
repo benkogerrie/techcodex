@@ -24,7 +24,9 @@ export const LISTS = [
   // NANDO's search needs a key that belongs to its website. We read the public page instead.
   { id: "cra-notified-bodies", title: "Notified bodies under the Cyber Resilience Act", kind: "page", columns: ["type", "name", "country"],
     url: NANDO + `notified-body-list?filter=legislationId:${CRA},notificationStatusId:1`,
-    // Zero is only credible if the same page shows bodies for another act.
+    // The page looks the same while loading and when empty. Zero needs a second
+    // source: the publisher's feed for this act must be empty as well.
+    feed: "https://api.tech.ec.europa.eu/nando-prod/files?repo=nando&name=Regulation%20(EU)%202024%2F2847.xml&group=RSS",
     control: NANDO + `notified-body-list?filter=legislationId:${EUCC},notificationStatusId:1`, controlText: "2024/482" },
   { id: "cra-notifying-authorities", title: "Notifying authorities under the Cyber Resilience Act", kind: "page", columns: ["name", "country"],
     url: NANDO + `notifying-authorities?filter=legislationId:${CRA}` },
@@ -53,8 +55,9 @@ export function openSigned(token, type, { signers = SIGNERS, now = Date.now() } 
   if (header.alg !== "RS512" || header.crit || header.b64 === false) throw Error("Unexpected signature format");
   const der = Buffer.from(header.x5c?.[0] ?? "", "base64");
   if (!signers.has(sha256(der))) throw Error("List signed with a certificate that has not been reviewed: " + sha256(der));
-  const key = new X509Certificate(der).publicKey;
-  if (!verify("RSA-SHA512", Buffer.from(head + "." + body), key, Buffer.from(signature, "base64url"))) throw Error("Invalid signature");
+  const certificate = new X509Certificate(der);
+  if (!(Date.parse(certificate.validFrom) <= now && now <= Date.parse(certificate.validTo))) throw Error("Signing certificate is not valid today");
+  if (!verify("RSA-SHA512", Buffer.from(head + "." + body), certificate.publicKey, Buffer.from(signature, "base64url"))) throw Error("Invalid signature");
   const list = JSON.parse(Buffer.from(body, "base64url")).LoCW;
   const info = list?.ListAndSchemeInformation;
   if (info?.ListType !== type) throw Error("Unexpected list type");
@@ -62,25 +65,39 @@ export function openSigned(token, type, { signers = SIGNERS, now = Date.now() } 
   if (!Number.isInteger(info.ListSequenceNumber) || !(issuedAt <= now + 3600000)) throw Error("List without a valid number or date");
   if (!(next > now)) throw Error("The published list has expired");
   return { list, version: { sequence: info.ListSequenceNumber, issuedAt: new Date(issuedAt).toISOString(), nextUpdate: new Date(next).toISOString(),
-    sha256: sha256(String(token).trim()), signature: "valid" } };
+    // The Commission can sign the same content again. The content decides whether a version is new.
+    sha256: sha256(body), signature: "valid" } };
 }
 const english = v => (v?.find(x => x.lang === "en") ?? v?.[0])?.value ?? null;
+const LIST_KEYS = new Set(["ListTag", "ListAndSchemeInformation", "CertifiedWalletList"]);
+const filled = v => typeof v === "string" && v.trim() !== "";
 export function wallets(list) {
-  // The Commission leaves the key out when no wallet is listed.
-  const rows = list.CertifiedWalletList ?? [];
+  // The Commission leaves the key out when no wallet is listed. That only holds
+  // while every other key is known. A renamed key must not read as "no wallets".
+  const odd = Object.keys(list).filter(k => !LIST_KEYS.has(k));
+  if (odd.length) throw Error("Unknown part in the wallet list: " + odd.join(", ").slice(0, 120));
+  const rows = "CertifiedWalletList" in list ? list.CertifiedWalletList : [];
   if (!Array.isArray(rows)) throw Error("Unexpected wallet list");
-  return rows.flatMap(w => {
-    if (!w.WalletIdentifier || !w.VersionedWalletList?.length) throw Error("Wallet without an identifier or version");
-    return w.VersionedWalletList.map(v => {
-      if (!Array.isArray(v.Capabilities)) throw Error("Wallet without functions");
-      const on = key => v.Capabilities.filter(c => c[key] === true).map(c => c.Function).sort();
-      return { key: w.WalletIdentifier + " " + v.WalletVersion, country: countryCode(w.CountryCode), name: english(w.WalletName) ?? w.WalletIdentifier,
-        version: v.WalletVersion ?? null, status: String(v.WalletStatus ?? "").split("/").at(-1) || null,
-        provider: english(v.WalletProvider?.TEName), functions: v.Capabilities.length,
-        // Claimed by the country. Only "certified" rests on an assessment.
-        claimed: on("IsSupported"), certified: on("IsCertified"), note: v.Notes?.slice(0, 600) ?? null };
-    });
-  });
+  return unique(rows.map(w => {
+    if (!filled(w.WalletIdentifier) || !w.VersionedWalletList?.length) throw Error("Wallet without an identifier or version");
+    const country = countryCode(w.CountryCode);
+    // One entry per wallet, so that an upgrade is a change and not a removal.
+    return { key: country + " " + w.WalletIdentifier, country, name: english(w.WalletName) ?? w.WalletIdentifier,
+      versions: w.VersionedWalletList.map(v => {
+        const all = v.Capabilities;
+        if (!filled(v.WalletVersion)) throw Error("Wallet without a version number");
+        if (!Array.isArray(all) || !all.length || all.some(c => !filled(c?.Function) || typeof c.IsSupported !== "boolean" || typeof c.IsCertified !== "boolean"))
+          throw Error("Wallet functions in an unknown format");
+        const on = key => all.filter(c => c[key]).map(c => c.Function).sort();
+        return { version: v.WalletVersion, status: String(v.WalletStatus ?? "").split("/").at(-1) || null, provider: english(v.WalletProvider?.TEName),
+          // Claimed by the country. Only "certified" rests on an assessment.
+          functions: all.length, claimed: on("IsSupported"), certified: on("IsCertified"), note: v.Notes?.slice(0, 600) ?? null };
+      }).sort((x, y) => x.version < y.version ? -1 : 1) };
+  }));
+}
+export function unique(rows) {
+  if (new Set(rows.map(r => r.key)).size !== rows.length) throw Error("Duplicate entries");
+  return rows;
 }
 export function assessors(value) {
   if (!Array.isArray(value)) throw Error("Unexpected list of assessors");
@@ -116,18 +133,27 @@ export function nandoPage(html, columns, legislation = "2024/2847") {
 }
 export function complete({ total, rows }) {
   if (rows.length !== total) throw Error(`NANDO states ${total} results, ${rows.length} were read`);
-  if (new Set(rows.map(r => r.key)).size !== total) throw Error("Duplicate NANDO results");
-  return rows;
+  return unique(rows);
+}
+/** True only if the publisher's feed is the one for this act and holds no notification. */
+export function feedIsEmpty(xml, legislation = "2024/2847") {
+  const title = xml.match(/<rss[\s\S]*?<channel>[\s\S]*?<title>([^<]*)<\/title>/)?.[1];
+  if (!title?.includes(legislation) || !/<\/channel>\s*<\/rss>\s*$/.test(xml)) throw Error("Unexpected NANDO feed");
+  return !/<item[\s>]/.test(xml);
 }
 
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 export const sorted = rows => [...rows].sort((a, b) => a.country < b.country ? -1 : a.country > b.country ? 1 : a.key < b.key ? -1 : 1);
 /** Refuse results that point at a fault at the source rather than at progress. */
-export function plausible(before, entries, version) {
+export function plausible(before, entries, version = {}) {
   if (!before?.checkedAt) return;
-  if (version?.sequence < before.version?.sequence) throw Error("The publisher returned an older list");
-  const gone = before.entries.filter(e => !entries.some(x => x.key === e.key)).length;
-  if (gone >= 3 && gone > before.entries.length / 2) throw Error(`${gone} of ${before.entries.length} entries disappeared at once. Review before use`);
+  const old = before.version ?? {};
+  if (old.sequence !== undefined) {
+    if (!(version.sequence >= old.sequence) || Date.parse(version.issuedAt) < Date.parse(old.issuedAt)) throw Error("The publisher returned an older list");
+    if (version.sequence === old.sequence && version.sha256 !== old.sha256) throw Error("The list changed without a new sequence number");
+  }
+  const was = before.entries.length, gone = before.entries.filter(e => !entries.some(x => x.key === e.key)).length;
+  if ((was && !entries.length) || (gone >= 2 && gone > was / 5)) throw Error(`${gone} of ${was} entries disappeared at once. Review before use`);
 }
 export function changes(before, after) {
   const old = new Map(before.map(e => [e.key, e])), fresh = new Map(after.map(e => [e.key, e]));

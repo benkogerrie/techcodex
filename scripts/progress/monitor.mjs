@@ -6,7 +6,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { promisify } from "node:util";
-import { LISTS, assessors, changes, complete, countryName, nandoPage, openSigned, plausible, sha256, sorted, wallets } from "./lists.mjs";
+import { LISTS, assessors, changes, complete, countryName, feedIsEmpty, nandoPage, openSigned, plausible, sha256, sorted, wallets } from "./lists.mjs";
 
 const run = promisify(execFile);
 const AGENT = "TechCodex-source-check/0.2 (+https://techcodex.org)";
@@ -26,8 +26,10 @@ const get = url => retry(async () => {
 const render = (url, read) => retry(async attempt => {
   const profile = mkdtempSync(join(tmpdir(), "nando-"));
   try {
+    // The error of a failed start holds the full command. Keep that out of public data.
     const { stdout } = await run(process.env.CHROME || "google-chrome", ["--headless=new", "--disable-gpu", "--no-first-run",
-      "--user-data-dir=" + profile, "--virtual-time-budget=" + attempt * 25000, "--dump-dom", url], { timeout: 120000, maxBuffer: 5e7 });
+      "--user-data-dir=" + profile, "--virtual-time-budget=" + attempt * 25000, "--dump-dom", url], { timeout: 120000, maxBuffer: 5e7 })
+      .catch(() => { throw Error("The browser could not open the NANDO page"); });
     return read(stdout);
   } finally { rmSync(profile, { recursive: true, force: true, maxRetries: 3 }); }
 });
@@ -41,13 +43,17 @@ async function readList(l) {
     return { entries: assessors(JSON.parse(raw)), version: { sha256: sha256(raw) } };
   }
   const entries = await render(l.url, html => complete(nandoPage(html, l.columns)));
-  if (l.control) await render(l.control, html => {
-    if (!nandoPage(html, l.columns, l.controlText).rows.length) throw Error("The control search returned nothing, so this result proves nothing");
-  });
+  if (!entries.length) {
+    if (!l.feed) throw Error("The list is empty, which cannot be confirmed");
+    if (!feedIsEmpty(await get(l.feed))) throw Error("The page is empty, but the publisher's feed is not");
+    await render(l.control, html => {
+      if (!nandoPage(html, l.columns, l.controlText).rows.length) throw Error("The control search returned nothing, so this result proves nothing");
+    });
+  }
   return { entries, version: { sha256: sha256(JSON.stringify(sorted(entries))) } };
 }
 
-export async function update(dir, lists = LISTS, reader = readList, clock = stamp) {
+export async function update(dir, lists = LISTS, reader = readList, clock = stamp, accept = "") {
   mkdirSync(join(dir, "versions"), { recursive: true });
   const log = join(dir, "history.json"), history = existsSync(log) ? JSON.parse(readFileSync(log, "utf8")) : [];
   const save = (file, value) => writeFileSync(join(dir, file), JSON.stringify(value, null, 1) + "\n");
@@ -57,7 +63,8 @@ export async function update(dir, lists = LISTS, reader = readList, clock = stam
     const before = existsSync(path) ? JSON.parse(readFileSync(path, "utf8")) : null;
     try {
       const { entries: rows, version } = await reader(l), entries = sorted(rows);
-      plausible(before, entries, version);
+      // A maintainer can accept one reviewed list by hand. See docs/freshness.md.
+      if (accept !== l.id) plausible(before, entries, version);
       const now = clock(), found = before?.checkedAt ? changes(before.entries, entries) : [];
       if (!before?.checkedAt || found.length || before.version.sha256 !== version.sha256)
         save(join("versions", l.id + "-" + now.slice(0, 10) + "-" + version.sha256.slice(0, 8) + ".json"), { id: l.id, readAt: now, source: l.url, version, entries });
@@ -75,22 +82,26 @@ export async function update(dir, lists = LISTS, reader = readList, clock = stam
   save("history.json", history);
   return report;
 }
-const cell = v => String(v ?? "").replace(/[|\r\n]+/g, " ").replace(/@/g, "@\u200b").replace(/</g, "&lt;").slice(0, 300);
+// Text from publishers is shown as text. No mentions, links, images or issue references.
+const cell = v => String(v ?? "").replace(/\s+/g, " ").slice(0, 300).replace(/[\\`*_{}\[\]()!|~<>&]/g, "\\$&").replace(/([@#:])/g, "$1\u200b");
 export function summary(report) {
   return ["| List | Result |", "| --- | --- |", ...report.map(r => `| [${r.list.title}](${r.list.official}) | ${r.error ? "Not read: " + cell(r.error) : r.count + " entries" + (r.first ? ", first reading" : r.found.length ? ", " + r.found.length + " changes" : ", no change")} |`)].join("\n");
 }
+const state = (versions = []) => versions.map(v => `version ${cell(v.version)}, ${v.claimed.length} of ${v.functions} functions claimed, ${v.certified.length} certified`).join("; ");
 export function message(report) {
   return report.filter(r => r.found?.length).map(r => `**[${r.list.title}](${r.list.official})**\n` + r.found.map(c => {
-    const count = c.fields?.filter(f => ["claimed", "certified"].includes(f)).map(f => `${f} functions ${c.before[f]?.length ?? 0} → ${c.after[f]?.length ?? 0}`) ?? [];
-    return `- ${countryName(c.country)}: ${cell(c.name)} ${c.change}${c.fields ? " (" + [...count, ...c.fields.filter(f => !["claimed", "certified"].includes(f))].join(", ") + ")" : ""}`;
+    const other = c.fields?.filter(f => f !== "versions") ?? [];
+    const detail = [c.fields?.includes("versions") && `${state(c.before.versions)} → ${state(c.after.versions)}`, !c.fields && c.after?.versions && state(c.after.versions), other.length && "fields: " + other.join(", ")].filter(Boolean);
+    return `- ${countryName(c.country)}: ${cell(c.name)} ${c.change === "added" ? "listed" : c.change === "removed" ? "no longer listed" : "changed"}${detail.length ? " (" + detail.join("; ") + ")" : ""}`;
   }).join("\n")).join("\n\n");
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const report = await update("data/progress");
+  const report = await update("data/progress", LISTS, readList, stamp, process.env.ACCEPT ?? "");
   const text = summary(report);
   console.log(text);
   if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, text + "\n");
   if (process.env.MESSAGE_FILE) writeFileSync(process.env.MESSAGE_FILE, message(report));
-  if (report.every(r => r.error)) process.exitCode = 1;
+  // The failures themselves must be published. The workflow fails afterwards.
+  if (process.env.FAILED_FILE && report.some(r => r.error)) writeFileSync(process.env.FAILED_FILE, text);
 }
