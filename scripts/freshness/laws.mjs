@@ -61,6 +61,8 @@ FILTER(?d >= "2026-01-01"^^xsd:date) ?e cdm:expression_belongs_to_work ?a ; cdm:
 }
 await check("standards-machinery", () => decisions(/2006\/42|2023\/1230|2023\/1586|\bmachinery\b/i, "scripts/machinery/import.py"));
 await check("standards-ppe", () => decisions(/2016\/425|2023\/941\b|2026\/1279|protective equipment/i, "scripts/ppe/import.py"));
+await check("standards-atex", () => decisions(/2014\/34|2022\/1668|explosive atmospheres/i, "scripts/standards/import.py"));
+await check("standards-pressure", () => decisions(/2014\/68|2025\/165\b|pressure equipment/i, "scripts/standards/import.py"));
 
 // Annex II of the vehicle safety regulation: any amending or correcting act not yet reviewed.
 await check("vehicle-safety", async () => {

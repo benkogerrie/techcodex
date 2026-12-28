@@ -7,7 +7,9 @@ export function parseReference(value) {
   const text = value.trim().toUpperCase().replace(/[\u2010-\u2015]/g, "-").replace(/\s+/g, " ").replace(/ ?([:+/]) ?/g, "$1")
     .replace(/^EN[ -]?(?:(ISO\/IEC|ISO\/ASTM|ISO|IEC)[ -]?)?(?=\d)/, (_, body) => "EN " + (body ? body + " " : ""));
   const m = REFERENCE.exec(text);
-  return m ? { family: m[1], edition: m[2] ?? null, amendment: m[3] ?? null } : null;
+  // European adoptions of IEC standards were numbered EN 60079-0 before and
+  // EN IEC 60079-0 since. The number decides from 60000 on.
+  return m ? { family: m[1].replace(/^EN IEC (?=[6-9]\d{4}(?:\D|$))/, "EN "), edition: m[2] ?? null, amendment: m[3] ?? null } : null;
 }
 
 // "EN X:2020 with EN X:2020/A1:2024" names an edition and its amendments, in the

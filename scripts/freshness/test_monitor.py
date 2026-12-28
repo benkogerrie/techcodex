@@ -16,7 +16,7 @@ class Monitor(unittest.TestCase):
         self.assertEqual(len(groups["feeds"]), 6)
         self.assertEqual(len(groups["supplement"]), 13)
         self.assertEqual(len(groups["national"]), 10)
-        self.assertEqual(len(groups["laws"] - {"vehicle-safety", "marine-equipment"}), 15)
+        self.assertEqual(len(groups["laws"] - {"vehicle-safety", "marine-equipment", "standards-atex", "standards-pressure"}), 15)
 
     def test_failed_comparison(self):
         old = {"result":"unchanged", "checkedAt":"2026-12-27T00:00:00Z"}

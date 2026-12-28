@@ -26,7 +26,7 @@ export const ruleSchema = {
     broadCatalogue: flag("Service offered at broad commercial scale via the provider's service catalogue."),
     article: { type: "string", maxLength: 12, description: "Machinery Art. 54 schedule. Use e.g. 26, 6(7), 50(1), 53(3) as strings. Omit for the general date." },
     standard: { type: "string", maxLength: 400, description: "harmonised-standard only. EN reference with edition, e.g. EN ISO 20345:2011 or EN 1:2020 with EN 1:2020/A1:2024. asOf is the date of placing on the market." },
-    law: { type: "string", enum: Object.keys(LAWS), description: "harmonised-standard only, optional. machinery: Directive 2006/42/EC. ppe: Regulation (EU) 2016/425, personal protective equipment." },
+    law: { type: "string", enum: Object.keys(LAWS), description: "harmonised-standard only, optional. machinery: Directive 2006/42/EC. ppe: Regulation (EU) 2016/425, personal protective equipment. atex: Directive 2014/34/EU, explosive atmospheres. pressure: Directive 2014/68/EU, pressure equipment." },
     requirement: { type: "string", maxLength: 120, description: "vehicle-safety only. Row of Annex II to Regulation (EU) 2019/2144 by code or name, e.g. E5, event data recorder, ISA, AEB." },
     category: { type: "string", enum: Object.keys(CATEGORIES), description: "vehicle-safety only. M1 car, N1 van up to 3.5 t, N2/N3 truck, M2/M3 bus, O1–O4 trailer, STU separate technical unit, or component." },
     stage: { type: "string", enum: Object.keys(STAGES), description: "vehicle-safety only, optional. type-approval: new types. registration: every new vehicle, or placing units and components on the market." },
