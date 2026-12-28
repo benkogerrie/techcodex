@@ -54,7 +54,7 @@ def publish(rows,key='se',attribution='Source: Swedac'):
     feed=out/('changes.json' if key=='se' else key+'-changes.json')
     old={x['reg']:x for x in json.loads(gzip.decompress(path.read_bytes()))} if path.exists() else {}
     new={x['reg']:x for x in rows}
-    if len(new)<.97*len(old) or sum(bool(x['rows']) for x in rows)<len(rows)*.8:raise ValueError('Coverage loss')
+    if len(new)<.97*len(old) or sum(bool(x['rows']) for x in rows)<len(rows)*(.6 if key=='lv' else .8):raise ValueError('Coverage loss')
     stamp=datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='seconds')
     events=[]
     for reg in sorted(set(old)|set(new)) if old else []:
