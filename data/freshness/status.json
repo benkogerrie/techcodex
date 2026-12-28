@@ -1,7 +1,7 @@
 {
  "at-directory": {
-  "attemptedAt": "2026-12-28T15:32:34Z",
-  "checkedAt": "2026-12-28T15:32:34Z",
+  "attemptedAt": "2026-12-28T15:44:17Z",
+  "checkedAt": "2026-12-28T15:44:17Z",
   "counts": {
    "scopeLinks": 10
   },
@@ -9,8 +9,8 @@
   "result": "unchanged"
  },
  "bg-directory": {
-  "attemptedAt": "2026-12-28T15:32:36Z",
-  "checkedAt": "2026-12-28T15:32:36Z",
+  "attemptedAt": "2026-12-28T15:44:18Z",
+  "checkedAt": "2026-12-28T15:44:18Z",
   "counts": {
    "scopeLinks": 8
   },
@@ -18,8 +18,8 @@
   "result": "unchanged"
  },
  "cy-directory": {
-  "attemptedAt": "2026-12-28T15:32:37Z",
-  "checkedAt": "2026-12-28T15:32:37Z",
+  "attemptedAt": "2026-12-28T15:44:19Z",
+  "checkedAt": "2026-12-28T15:44:19Z",
   "counts": {
    "scopeLinks": 5
   },
@@ -27,8 +27,8 @@
   "result": "unchanged"
  },
  "ee-directory": {
-  "attemptedAt": "2026-12-28T15:32:38Z",
-  "checkedAt": "2026-12-28T15:32:38Z",
+  "attemptedAt": "2026-12-28T15:44:21Z",
+  "checkedAt": "2026-12-28T15:44:21Z",
   "counts": {
    "scopeLinks": 8
   },
@@ -36,8 +36,8 @@
   "result": "unchanged"
  },
  "gr-directory": {
-  "attemptedAt": "2026-12-28T15:32:40Z",
-  "checkedAt": "2026-12-28T15:32:40Z",
+  "attemptedAt": "2026-12-28T15:44:22Z",
+  "checkedAt": "2026-12-28T15:44:22Z",
   "counts": {
    "scopeLinks": 9
   },
@@ -45,14 +45,14 @@
   "result": "unchanged"
  },
  "ie-register": {
-  "attemptedAt": "2026-12-28T15:32:39Z",
-  "checkedAt": "2026-12-28T15:32:39Z",
+  "attemptedAt": "2026-12-28T15:44:20Z",
+  "checkedAt": "2026-12-28T15:44:20Z",
   "note": "Only the 5T and 394T references and schedules are compared. 394T is marked unavailable to the public.",
   "result": "unchanged"
  },
  "lu-directory": {
-  "attemptedAt": "2026-12-28T15:32:43Z",
-  "checkedAt": "2026-12-28T15:32:43Z",
+  "attemptedAt": "2026-12-28T15:44:25Z",
+  "checkedAt": "2026-12-28T15:44:25Z",
   "counts": {
    "scopeLinks": 6
   },
@@ -60,8 +60,8 @@
   "result": "unchanged"
  },
  "mt-directory": {
-  "attemptedAt": "2026-12-28T15:32:44Z",
-  "checkedAt": "2026-12-28T15:32:44Z",
+  "attemptedAt": "2026-12-28T15:44:27Z",
+  "checkedAt": "2026-12-28T15:44:27Z",
   "counts": {
    "scopeLinks": 3
   },
@@ -69,8 +69,8 @@
   "result": "unchanged"
  },
  "pt-directory": {
-  "attemptedAt": "2026-12-28T15:32:46Z",
-  "checkedAt": "2026-12-28T15:32:46Z",
+  "attemptedAt": "2026-12-28T15:44:28Z",
+  "checkedAt": "2026-12-28T15:44:28Z",
   "counts": {
    "scopeLinks": 8
   },
@@ -80,15 +80,15 @@
  "reach-candidate-list": {
   "result": "unverified",
   "note": "Could not compare the official source (HTTP 403). Check the ECHA Candidate List directly before relying on the snapshot.",
-  "attemptedAt": "2026-12-28T15:32:31Z",
+  "attemptedAt": "2026-12-28T15:44:13Z",
   "lastError": {
-   "at": "2026-12-28T15:32:58Z",
+   "at": "2026-12-28T15:44:41Z",
    "message": "Could not compare the official source (HTTP 403). Check the ECHA Candidate List directly before relying on the snapshot."
   }
  },
  "ro-directory": {
-  "attemptedAt": "2026-12-28T15:32:47Z",
-  "checkedAt": "2026-12-28T15:32:47Z",
+  "attemptedAt": "2026-12-28T15:44:30Z",
+  "checkedAt": "2026-12-28T15:44:30Z",
   "counts": {
    "scopeLinks": 9
   },
@@ -96,8 +96,8 @@
   "result": "unchanged"
  },
  "si-directory": {
-  "attemptedAt": "2026-12-28T15:32:48Z",
-  "checkedAt": "2026-12-28T15:32:48Z",
+  "attemptedAt": "2026-12-28T15:44:31Z",
+  "checkedAt": "2026-12-28T15:44:31Z",
   "counts": {
    "scopeLinks": 8
   },
@@ -108,9 +108,9 @@
   "result": "unverified",
   "checkedAt": "2026-12-28T15:23:55Z",
   "note": "17/24 inspection sources match. Includes ten cited Dutch articles. Legal applicability requires review. Unverified: arbstattv-4, betrsichv-14, betrsichv-2, betrsichv-3, betrsichv-annex-2, betrsichv-annex-3, psa-bv-2.",
-  "attemptedAt": "2026-12-28T15:32:58Z",
+  "attemptedAt": "2026-12-28T15:44:41Z",
   "lastError": {
-   "at": "2026-12-28T15:32:58Z",
+   "at": "2026-12-28T15:44:41Z",
    "message": "17/24 inspection sources match. Includes ten cited Dutch articles. Legal applicability requires review. Unverified: arbstattv-4, betrsichv-14, betrsichv-2, betrsichv-3, betrsichv-annex-2, betrsichv-annex-3, psa-bv-2."
   }
  },
@@ -118,9 +118,9 @@
   "result": "unchanged",
   "added": [],
   "missing": [],
-  "attemptedAt": "2026-12-28T15:32:31Z",
+  "attemptedAt": "2026-12-28T15:44:12Z",
   "note": "CELLAR returned 229 publication links for 15 EU food acts.",
-  "checkedAt": "2026-12-28T15:32:31Z"
+  "checkedAt": "2026-12-28T15:44:12Z"
  },
  "food-editions": {
   "result": "unchanged",
@@ -128,8 +128,8 @@
   "editions": 60,
   "different": [],
   "unreadable": {},
-  "attemptedAt": "2026-12-28T15:33:33Z",
-  "checkedAt": "2026-12-28T15:33:33Z"
+  "attemptedAt": "2026-12-28T15:45:09Z",
+  "checkedAt": "2026-12-28T15:45:09Z"
  },
  "it-register": {
   "result": "unverified",
@@ -209,81 +209,82 @@
  },
  "machinery": {
   "result": "unchanged",
-  "checkedAt": "2026-12-28T15:35:04Z",
-  "attemptedAt": "2026-12-28T15:35:11Z"
+  "checkedAt": "2026-12-28T15:46:51Z",
+  "attemptedAt": "2026-12-28T15:46:58Z"
  },
  "reach-oel": {
   "result": "unchanged",
-  "checkedAt": "2026-12-28T15:35:04Z",
-  "attemptedAt": "2026-12-28T15:35:11Z"
+  "checkedAt": "2026-12-28T15:46:51Z",
+  "attemptedAt": "2026-12-28T15:46:58Z"
  },
  "nace": {
   "result": "unchanged",
-  "checkedAt": "2026-12-28T15:35:04Z",
-  "attemptedAt": "2026-12-28T15:35:11Z"
+  "checkedAt": "2026-12-28T15:46:51Z",
+  "attemptedAt": "2026-12-28T15:46:58Z"
  },
  "ai-act": {
   "result": "unchanged",
-  "checkedAt": "2026-12-28T15:35:04Z",
-  "attemptedAt": "2026-12-28T15:35:11Z"
+  "checkedAt": "2026-12-28T15:46:51Z",
+  "attemptedAt": "2026-12-28T15:46:58Z"
  },
  "cra": {
   "result": "unchanged",
-  "checkedAt": "2026-12-28T15:35:04Z",
-  "attemptedAt": "2026-12-28T15:35:11Z"
+  "checkedAt": "2026-12-28T15:46:51Z",
+  "attemptedAt": "2026-12-28T15:46:58Z"
  },
  "battery": {
   "result": "unchanged",
-  "checkedAt": "2026-12-28T15:35:04Z",
-  "attemptedAt": "2026-12-28T15:35:11Z"
+  "checkedAt": "2026-12-28T15:46:51Z",
+  "attemptedAt": "2026-12-28T15:46:58Z"
  },
  "nis2": {
   "result": "unchanged",
-  "checkedAt": "2026-12-28T15:35:04Z",
-  "attemptedAt": "2026-12-28T15:35:11Z"
+  "checkedAt": "2026-12-28T15:46:51Z",
+  "attemptedAt": "2026-12-28T15:46:58Z"
  },
  "espr": {
   "result": "unchanged",
-  "checkedAt": "2026-12-28T15:35:04Z",
-  "attemptedAt": "2026-12-28T15:35:11Z"
+  "checkedAt": "2026-12-28T15:46:51Z",
+  "attemptedAt": "2026-12-28T15:46:58Z"
  },
  "rohs-ppwr": {
   "result": "unchanged",
-  "checkedAt": "2026-12-28T15:35:04Z",
-  "attemptedAt": "2026-12-28T15:35:11Z"
+  "checkedAt": "2026-12-28T15:46:51Z",
+  "attemptedAt": "2026-12-28T15:46:58Z"
  },
  "data-act": {
   "result": "unchanged",
-  "checkedAt": "2026-12-28T15:35:04Z",
-  "attemptedAt": "2026-12-28T15:35:11Z"
+  "checkedAt": "2026-12-28T15:46:51Z",
+  "attemptedAt": "2026-12-28T15:46:58Z"
  },
  "standards-machinery": {
   "result": "unchanged",
-  "checkedAt": "2026-12-28T15:35:04Z",
-  "attemptedAt": "2026-12-28T15:35:11Z"
+  "checkedAt": "2026-12-28T15:46:51Z",
+  "attemptedAt": "2026-12-28T15:46:58Z"
  },
  "standards-ppe": {
   "result": "unchanged",
-  "checkedAt": "2026-12-28T15:35:05Z",
-  "attemptedAt": "2026-12-28T15:35:11Z"
+  "checkedAt": "2026-12-28T15:46:52Z",
+  "attemptedAt": "2026-12-28T15:46:58Z"
  },
  "nando": {
   "result": "unchanged",
-  "checkedAt": "2026-12-28T15:35:07Z",
-  "attemptedAt": "2026-12-28T15:35:11Z"
+  "checkedAt": "2026-12-28T15:46:54Z",
+  "attemptedAt": "2026-12-28T15:46:58Z"
  },
  "nl-bbl-bal": {
   "result": "unchanged",
-  "checkedAt": "2026-12-28T15:35:08Z",
-  "attemptedAt": "2026-12-28T15:35:11Z"
+  "checkedAt": "2026-12-28T15:46:55Z",
+  "attemptedAt": "2026-12-28T15:46:58Z"
  },
  "ea-directory": {
   "result": "unchanged",
-  "checkedAt": "2026-12-28T15:35:11Z",
-  "attemptedAt": "2026-12-28T15:35:11Z"
+  "checkedAt": "2026-12-28T15:46:58Z",
+  "attemptedAt": "2026-12-28T15:46:58Z"
  },
  "vehicle-safety": {
   "result": "unchanged",
-  "checkedAt": "2026-12-28T15:12:53Z"
+  "checkedAt": "2026-12-28T15:46:52Z",
+  "attemptedAt": "2026-12-28T15:46:58Z"
  }
 }
