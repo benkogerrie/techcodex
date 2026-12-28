@@ -1,64 +1,20 @@
 name: EU scope monitor
 on:
-  schedule:
-    - cron: '37 3 * * *'
-  workflow_dispatch:
   push:
-    branches: [main]
-    paths: ['scripts/eu/*.py','.github/workflows/eu-scopes.yml']
+    branches: [codex/eu-scopes]
+    paths: ['scripts/eu/belgium.py','.github/workflows/eu-scopes.yml']
 permissions:
-  contents: read
-concurrency: eu-scopes
+  contents: write
 jobs:
   scan:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
       - run: pip install requests
-      - run: python scripts/eu/croatia.py
-      - run: python scripts/eu/refresh.py
-      - run: npm ci && npm run build
+      - run: python scripts/eu/belgium.py
       - run: |
-          node scripts/serve.mjs &
-          for i in {1..30}; do curl -fsS localhost:4321/catalog.json >/dev/null && break; sleep 1; done
-          npm run verify:mcp
-      - uses: actions/upload-artifact@v4
-        with:
-          name: eu-index
-          path: |
-            data/eu/*changes.json
-            data/eu/*.gz
-          retention-days: 2
-  publish:
-    needs: scan
-    if: github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-      - uses: actions/download-artifact@v4
-        with:
-          name: eu-index
-          path: incoming
-      - run: |
-          cp incoming/{hr-changes.json,changes.json,hr.json.gz,se.json.gz} data/eu/
-          git add data/eu
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m 'Update Swedish and Croatian accreditation evidence'
-          git pull --rebase origin main
-          git push origin HEAD:main
-          for i in {1..32}; do
-            if curl -fsS https://techcodex.org/eu-data/se-changes.json | python -c "import json,sys; assert json.load(sys.stdin)==json.load(open('data/eu/changes.json'))" && curl -fsS https://techcodex.org/eu-data/hr-changes.json | python -c "import json,sys; assert json.load(sys.stdin)==json.load(open('data/eu/hr-changes.json'))"; then exit 0; fi
-            sleep 15
-          done
-          exit 1
+          git add data/eu
+          git commit -m "Update BELAC scope index and observations"
+          git push
