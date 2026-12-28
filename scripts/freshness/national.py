@@ -70,7 +70,7 @@ def check(code):
             note = "The register changed. " + ("The change is unusually large and" if code in PUBLISH else "The reviewed snapshot") + " awaits review. Listed registrations differ from this snapshot."
             return {**result, "result": "changed", "drift": drift, "note": note}
         return {**result, "result": "unchanged"}
-    except (RuntimeError, subprocess.TimeoutExpired, ValueError, KeyError) as error:
+    except (RuntimeError, subprocess.TimeoutExpired, ValueError, KeyError, OSError, TypeError) as error:
         path.write_text(before, encoding="utf-8")
         return {"lastError": {"at": stamp(), "message": str(error)[:240]}}
 
@@ -79,14 +79,21 @@ def due(state, now):
     # An attempt counts as a visit, so a blocked source is not requested daily.
     def last(code):
         s = state.get(code.lower() + "-register", {})
-        return max(s.get("checkedAt", ""), s.get("lastError", {}).get("at", ""))
+        return max(s.get("checkedAt") or "", s.get("attemptedAt") or "", s.get("lastError", {}).get("at", ""))
     codes = sorted(PUBLISH | COMPARE.keys(), key=lambda c: (last(c), c))
     return [c for c in codes if last(c) < (now - REST).strftime("%Y-%m-%dT%H:%M:%SZ")][:PER_RUN]
 
 
+def selection(codes, state):
+    codes = list(dict.fromkeys(c.upper() for c in codes))
+    if any(c not in PUBLISH and c not in COMPARE for c in codes):
+        raise ValueError("Unsupported register code")
+    return codes or due(state, datetime.now(timezone.utc))
+
+
 def main():
     state = json.loads(STATUS.read_text(encoding="utf-8"))
-    for code in [c.upper() for c in sys.argv[1:]] or due(state, datetime.now(timezone.utc)):
+    for code in selection(sys.argv[1:], state):
         name = code.lower() + "-register"
         outcome = check(code)
         # A failed attempt keeps the previous comparison date, which then expires.

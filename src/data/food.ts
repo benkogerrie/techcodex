@@ -22,7 +22,7 @@ const sections: SectionDoc[] = topics.map(t => {
   return { id:t.id, slug:t.id, title:t.title, summary:t.summary, blocks,
     citations:sources.map(s => (s.celex ?? s.identifier) + " · " + s.provision),
     source:{ name:primary.provision, url:primary.url, celex:primary.celex },
-    dataset: { sources, milestones:t.milestones, later_corrections:t.later_corrections } };
+    dataset: { sources, claim_fields:t.claim_fields, milestones:t.milestones, later_corrections:t.later_corrections } };
 });
 
 export const foodModule: ModuleDoc = {
@@ -30,6 +30,6 @@ export const foodModule: ModuleDoc = {
   status:"live", version:reviewed, lastVerified:reviewed, publishedDate:reviewed, effectiveDate:null,
   officialCitation:"Regulation (EU) No 1169/2011 and selected related acts. Each topic identifies its own provisions and dates.",
   officialSource:{ name:"Regulation (EU) No 1169/2011", celex:"32011R1169", url:"https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32011R1169" },
-  summary:"Trace selected labelling rules, Dutch and English language corrections, and the stock transition for honey, fruit juice, jam and preserved milk.",
+  summary:"Trace nutrition claims, ingredient origin, food recalls, labelling corrections and stock transitions. Compare Dutch and English editions.",
   sections,
 };

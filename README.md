@@ -31,7 +31,7 @@ Maintained by [Robbie Höll](https://robbie.es) — AI Architect. [LinkedIn](htt
 - **Dutch RvA accreditation scopes** — activity and method lookup across 808 registrations, with direct page links. See [the scope build notes](scripts/rva/README.md).
 - **German DAkkS accreditation scopes** — search page keywords and check status by registration. Use country DE with the four accreditation tools. See [source and monitoring notes](scripts/dakks/README.md).
 
-- **[EU food labelling](https://techcodex.org/food)** — twelve topics with Dutch and English publication references and an interactive stock check for honey, fruit juice, jam and preserved milk. See [the evidence notes](docs/food.md).
+- **[EU food labelling](https://techcodex.org/food)** — 25 topics with Dutch and English publication references, [source checks](https://techcodex.org/freshness), nutrition claim checks and an interactive stock check for honey, fruit juice, jam and preserved milk. See [the evidence notes](docs/food.md).
 
 ## Planned
 

@@ -7,7 +7,7 @@ A user must be able to tell a current snapshot from an old one at the moment of 
 | `current` | Compared within the allowed period, without an open difference |
 | `changed_at_source` | The publisher changed something that is not in the snapshot |
 | `overdue` | The last successful comparison is too old |
-| `unverified` | No successful automatic comparison |
+| `unverified` | The latest comparison is missing or failed |
 | `not_monitored` | No automatic comparison exists |
 
 | Sources | Check | Allowed age | When something changes |
@@ -16,15 +16,19 @@ A user must be able to tell a current snapshot from an old one at the moment of 
 | CZ, DK, FI, LT, SK | About every four days | 8 days | Small, valid changes are published. Large ones await review |
 | PL, HU, FR, ES, IT | About every four days | 8 days | Differences are listed per registration and await review |
 | Modules 1–13, harmonised standards | Daily | 72 hours | Reported and awaiting review |
-| ECHA Candidate List | Blocked by ECHA | — | Always `unverified` |
-| IE, workplace inspections | None | — | Always `not_monitored` |
+| ECHA Candidate List | Daily | 72 hours | An access block or retired endpoint leaves this unverified |
+| IE and workplace inspections | Daily | 72 hours | Two INAB samples and 24 selected official sources for NL/DE duties |
+| AT, BG, CY, EE, GR, LU, MT, PT, RO, SI | Daily | 72 hours | Directory identities and links only. Individual entries are outside this comparison |
+| Food editions and publication history | Daily | 48 hours | Compare 60 publications and 229 relations for 15 EU acts independently |
 
 ## Jobs
 
-- `source-check.yml` runs `scripts/freshness/laws.mjs` and up to three countries through `national.py`. Start it by hand with country codes to force a check.
+- `source-check.yml` starts `python scripts/freshness/monitor.py --publish` at 05:47 UTC. The Python runner checks the six dedicated scheduled imports, invokes the legal comparisons in `laws.mjs`, compares the food publications, inspections and reference links and rotates through up to three national scripts. Start it manually with country codes to force specific registers. Only a separate main-branch job can write the checked artifacts after the build and endpoint tests.
+- Run `python scripts/freshness/monitor.py --out /tmp/techcodex-check.json` for a dry run. This leaves national importers and tracked files untouched. Requires Node 22, Python 3.12 with requests, beautifulsoup4, lxml and pdftotext from poppler-utils. `python -m unittest discover -s scripts/freshness` runs offline checks.
+- [Source checks](https://techcodex.org/freshness) shows coverage, last successful check, differences and failures. The dated initial measurements for new sources are used only until a scheduled entry exists. Adding a source cannot renew an old check.
 - `freshness-watch.yml` reads the live site every three hours, restarts jobs older than 26 hours (weekly sources: 7 days) and keeps one issue. It comments only when the list of affected sources changes and closes the issue when all is resolved.
 
-A failed attempt keeps the date of the last success. The status then expires by itself.
+A failed attempt keeps the date of the last success. The source is immediately unverified, or remains changed if an earlier difference is still unresolved. The last attempt throttles retries. A successful comparison clears the failure.
 
 ## Limits
 

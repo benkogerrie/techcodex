@@ -7,7 +7,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { SOURCES } from "./registry.mjs";
 
-const FILE = "data/freshness/status.json";
+const FILE = process.env.COMPARISON_FILE || "data/freshness/status.json";
 const state = JSON.parse(readFileSync(FILE, "utf8"));
 const spec = name => JSON.parse(readFileSync("specs/v0.5/" + name + ".json", "utf8"));
 const now = () => new Date().toISOString().slice(0, 19) + "Z";
@@ -45,11 +45,7 @@ for (const s of SOURCES.filter(s => s.check)) {
   if (!m || m.result === "error") failed(s.id, m?.failures.at(-1) ?? "No result from check-sources");
   else record(s.id, m.failures);
 }
-const echa = modules.M2?.warnings.find(w => w.startsWith("ECHA_BLOCKED"));
-if (modules.M2?.result === "unchanged" && !echa) record("reach-candidate-list", []);
-else if (modules.M2?.result === "changed" && !echa) record("reach-candidate-list", modules.M2.failures);
-else state["reach-candidate-list"] = { ...state["reach-candidate-list"], result: "unverified", note: "ECHA refuses automated requests. Check the Candidate List itself for substances added after the snapshot." };
-
+// The dedicated Python comparison records Candidate List availability separately.
 // Harmonised standards. Every decision that lists standards rests on Regulation
 // (EU) No 1025/2012. Amendment links alone miss acts that correct an amendment.
 async function decisions(pattern, script) {
@@ -93,7 +89,7 @@ await check("ea-directory", async () => {
   const page = JSON.parse(await get(expected.url))[0]?.content?.rendered ?? "";
   const cards = page.split('<div class="ea-members-container">').slice(1);
   if (cards.length < 30) throw Error("Unexpected EA directory page");
-  const text = (card, tag) => card.match(new RegExp("<" + tag + "[^>]*>([\\s\\S]*?)</" + tag + ">"))?.[1].replace(/<[^>]+>/g, "").replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(n)).replace(/&amp;/g, "&").trim();
+  const text = (card, tag) => card.match(new RegExp("<" + tag + "[^>]*>([\\s\\S]*?)</" + tag + ">"))?.[1].replace(/<[^>]+>/g, "").replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(n)).replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16))).replace(/&amp;/g, "&").trim();
   const list = cards.map(c => text(c, "h5") + "|" + text(c, "h4")).sort().join("\n") + "\n";
   const same = createHash("sha256").update(list).digest("hex") === expected.expect.nab_list_sha256;
   if (cards.length === expected.expect.nab_card_count && same) return [];

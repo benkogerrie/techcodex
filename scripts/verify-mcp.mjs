@@ -109,8 +109,8 @@ async function runSuite(call, label) {
   const tools = listed.json?.result?.tools ?? [];
   // The food tool has a separate schema and a dedicated endpoint smoke test.
   const foodTools = tools.filter(t => t.name === "lookup_food_law");
-  expect(foodTools.length === 1 && foodTools[0].inputSchema.properties.topic.enum.length === 12,
-    `${label} food tool with twelve topics`);
+  expect(foodTools.length === 1 && foodTools[0].inputSchema.properties.topic.enum.length === 25,
+    `${label} food tool with 25 topics`);
   const names = tools.map((t) => t.name).filter(name => name !== "lookup_food_law").sort();
   expect(listed.status === 200, `${label} tools/list HTTP 200`);
   expect(

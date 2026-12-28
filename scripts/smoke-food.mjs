@@ -30,7 +30,7 @@ async function call(name, args, invalid = false) {
 const index = await (await request("/food.json")).json();
 assert.deepEqual(index.topics, JSON.parse(JSON.stringify(topics)));
 assert.equal(index.limits, limits);
-assert.equal(Object.keys(index.editions).length, 39);
+assert.equal(Object.keys(index.editions).length, 60);
 const catalog = await (await request("/catalog.json")).json();
 assert.equal(catalog.modules.find(m => m.slug === "eu-food-law")?.sections.length, topics.length);
 assert.ok(catalog.mcp.tools.includes("lookup_food_law"));
@@ -42,14 +42,36 @@ for (const [q, id] of [
   ["1169/2011 art. 25(2)", "after-opening"],
   ["1169/2011 Article 14", "distance-selling"],
   ["glutenvrij","gluten-claims"],
+  ["zonder toegevoegd zout", "no-added-salt"], ["food recall","withdrawal-recall"],
+  ["food traceability","food-traceability"], ["herkomst primair ingrediënt","primary-ingredient-origin"],
+  ["1169/2011 art. 24","date-marking"], ["suikervrij","sugar-free"],
+  ["zonder toegevoegde suikers","no-added-sugars"], ["high protein","protein-claims"],
 ]) {
   const hit = (await call("search_codex", { query:q, limit:1 })).hits[0];
   assert.equal(hit?.lookup?.topic, id, q);
 }
 for (const { id } of topics) {
   const value = await call("lookup_food_law", {topic:id});
-  assert.deepEqual(value, JSON.parse(JSON.stringify(lookup({topic:id}))));
+  const { freshness, warning, ...card } = value;
+  assert.deepEqual(freshness.map(s => s.source),["food-editions","food-publications"]);
+  assert.deepEqual(card, JSON.parse(JSON.stringify(lookup({topic:id}))));
 }
+const checks = await call("get_data_freshness",{module:"eu-food-law"});
+assert.equal(checks.count,2);
+assert.equal(checks.overall,"current",JSON.stringify(checks.sources));
+for (const [topic, facts, expected] of [
+  ["sugar-free",{sugars_g:0.5},"condition_met"],
+  ["low-sugars",{sugars_g:2.501},"condition_not_met"],
+  ["no-added-sugars",{added_sugars:false},"unresolved"],
+  ["no-added-sugars",{sweetening_food:true},"condition_not_met"],
+  ["no-added-salt",{added_salt:false,salted_ingredient:false,sodium_g:0.12},"condition_met"],
+  ["protein-claims",{level:"high",protein_energy_percent:19.99},"condition_not_met"],
+  ["fibre-claims",{level:"source",fibre_g_100kcal:1.5},"condition_met"],
+]) {
+  const x = await call("lookup_food_law",{topic,claim:{basis:"liquid",...facts}});
+  assert.equal(x.claim_check.outcome,expected);
+}
+await call("lookup_food_law",{topic:"protein-claims",claim:{protein_g:25}},true);
 const section = await call("get_section", {module:"eu-food-law",section:"after-opening"});
 assert.equal(section.dataset.later_corrections[0],"32011R1169R(26)");
 for (const [labelled_on, placed_on, expected] of [
@@ -75,4 +97,4 @@ for (const [module,article] of [["eu-ai-act-2024-1689","113"],["eu-cra-2024-2847
   const full = await call("get_article",{module,article});
   assert.deepEqual(await call("get_article",{module,article,compact:true}),compactArticle(full));
 }
-console.log(site, "OK", calls, "MCP calls, 12 topics, 39 language editions and linked sources");
+console.log(site, "OK", calls, "MCP calls, 25 topics, 60 language editions and linked sources");

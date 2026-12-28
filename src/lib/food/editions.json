@@ -19,10 +19,25 @@
     "format": "html",
     "sha256": "b41306dd1a0e4305dd84df84fbd6068931afb5166aa651772fde40fb3f5242ae"
   },
+  "EN:02002R0178-20260101": {
+    "format": "html",
+    "revision": "012.001",
+    "sha256": "4a989e521d575c5cb27ba6fa13c53db2f1ddcb5705d7528dff13cda542b02f65"
+  },
+  "EN:02006R1924-20141213": {
+    "format": "html",
+    "revision": "004.001",
+    "sha256": "bb86b9688ae54e8097e73c0ee24141deb66233de8739f81541d13c5068b34796"
+  },
   "EN:02011R1169-20250401": {
     "format": "html",
     "revision": "004.001",
     "sha256": "c118a13218b7fbf153600d562b8ac821b413abc3110d858c5c5d354084e54257"
+  },
+  "EN:02018R0775-20190609": {
+    "format": "html",
+    "revision": "001.001",
+    "sha256": "cc822ab4728e301b15c56ffc85e5f6f008b6a35f0d82996a373384388e33d651"
   },
   "EN:32001L0110": {
     "format": "pdf",
@@ -40,6 +55,18 @@
     "format": "pdf",
     "sha256": "2aa6517335c3851c712f0138c7ffa68bb3b8d39e2c2bcc40c8294fd9d06469da"
   },
+  "EN:32002R0178": {
+    "format": "pdf",
+    "sha256": "d17832a6815ac95c2dfff39e70a9473a1521e4f4d340f38279a763d0b59afcc6"
+  },
+  "EN:32006R1924": {
+    "format": "html",
+    "sha256": "b659c7f2c263319dc48567ae919b1e616c59fa2a6946b9ee4947eb5f167ba19b"
+  },
+  "EN:32006R1924R(01)": {
+    "format": "html",
+    "sha256": "586d8ada18afc7ff88d316b743c0a630ec5ce9c8cfe2340971376fa06670e543"
+  },
   "EN:32011R1169": {
     "format": "html",
     "sha256": "ba614bf63775137e808c34ad86dfd1fc65e3c5255047ff622c76cf603023637d"
@@ -52,6 +79,10 @@
     "format": "html",
     "sha256": "947756d5e92b79d690d67149c7e2187508025cfd038b9d5310f4791bd2c8af6d"
   },
+  "EN:32012R1047": {
+    "format": "html",
+    "sha256": "c7015fd4897aab919414717ddb903379ee3862bcef81f53924f0e77bb4982e8e"
+  },
   "EN:32013R1155": {
     "format": "html",
     "sha256": "52ec4e815ec4d64ce7f522992056d490225052689d10ce0c1cb306df82ff816b"
@@ -59,6 +90,14 @@
   "EN:32014R0828": {
     "format": "html",
     "sha256": "89b907853b9f4946e9e06c5b4d615fb177579b74e37cc75f566863305cc36ddc"
+  },
+  "EN:32018R0775": {
+    "format": "html",
+    "sha256": "6f0969bf62d3f4e0b1cd10c76f5296081b0f1e30f2e209806f6802e16dcaa9ce"
+  },
+  "EN:32019R0802": {
+    "format": "html",
+    "sha256": "d9a2955d5a61e96927132e5336ec4566a878e082cc0526e84442e01c6ce673aa"
   },
   "EN:32024L1438": {
     "format": "html",
@@ -71,6 +110,10 @@
   "EN:32024R2512": {
     "format": "html",
     "sha256": "7b543a57d9e5c614ee5a63b299c97d053cce6f2ad61f4fb9ce74ed8f0f75983c"
+  },
+  "EN:32026R2597": {
+    "format": "html",
+    "sha256": "7bf6fcd863b70169d1d43eada96e8960f82b35c9034d0c8ed559cf5581035fdb"
   },
   "NL:02001L0110-20140623": {
     "format": "html",
@@ -92,10 +135,25 @@
     "format": "html",
     "sha256": "eb1254e29c3481f52e04929257eab64eb1cda011631a3e6d5a8fc8b1561108c6"
   },
+  "NL:02002R0178-20260101": {
+    "format": "html",
+    "revision": "012.001",
+    "sha256": "cb3a4e3ee640f87d7da1471db15b28b8dae14fccab6feeb1ac09c476ee66b284"
+  },
+  "NL:02006R1924-20141213": {
+    "format": "html",
+    "revision": "004.003",
+    "sha256": "e4490093d4cae07378fa8ccadf40222835058e924819cd4fea284028a865406b"
+  },
   "NL:02011R1169-20250401": {
     "format": "html",
     "revision": "004.004",
     "sha256": "e5a02b5056b5693890a6379143d37c80be399c676ad359ba308858ad4ea0568b"
+  },
+  "NL:02018R0775-20190609": {
+    "format": "html",
+    "revision": "001.001",
+    "sha256": "49ccf4ae7b06fef4b5ee6bece8b2f6b8e9e21ea24b40ac9c1558bd20adcc2daa"
   },
   "NL:32001L0110": {
     "format": "pdf",
@@ -112,6 +170,18 @@
   "NL:32001L0114": {
     "format": "pdf",
     "sha256": "c814e67066a15f6841be71ce077dca83de185d36e966b8df59b89b786347be8f"
+  },
+  "NL:32002R0178": {
+    "format": "pdf",
+    "sha256": "13cc20c38c49a7751b735f386b50c87171fe7340c720347a048c71b466e8c299"
+  },
+  "NL:32006R1924": {
+    "format": "html",
+    "sha256": "189918f39785641b16856ca1cf4b7a60eaad04f572ad2281ade620e974ec4e3c"
+  },
+  "NL:32006R1924R(01)": {
+    "format": "html",
+    "sha256": "e63773fb68e490d0da34b4dd2fc2a491d00559441792755730027c48dd23834b"
   },
   "NL:32011R1169": {
     "format": "html",
@@ -133,6 +203,14 @@
     "format": "html",
     "sha256": "f68de810d016f4133eba8e8df4b5b1971940cf943a06e4d92b314e4e5f7b911b"
   },
+  "NL:32012R1047": {
+    "format": "html",
+    "sha256": "fe5fc52c0530cd8ba32281fa0002e9f35d017b5d4d637ebcab59a4fdd8c5d0bb"
+  },
+  "NL:32012R1047R(02)": {
+    "format": "html",
+    "sha256": "368d22b5f219e5f0af3ea2c4bbbdc2f83f51cd9cef55fa410c07eec184fa1e4b"
+  },
   "NL:32013R1155": {
     "format": "html",
     "sha256": "b261aeb96c33a5c7007343367dd23df0cc675d65afa8c47c83d7bfbc02af1ac3"
@@ -140,6 +218,14 @@
   "NL:32014R0828": {
     "format": "html",
     "sha256": "3b67f6d4c7c1e089a516f56fd3454eab263d074c03e0f6e04eb0218afffd0b13"
+  },
+  "NL:32018R0775": {
+    "format": "html",
+    "sha256": "7ec2326641ae4180f14825c294040edc977069c9e9ccfc13d3b4129018bd4af4"
+  },
+  "NL:32019R0802": {
+    "format": "html",
+    "sha256": "386205bcc62bb2f40d7dfc9aeaeeb6be1f00303df04f31de3c42771571073497"
   },
   "NL:32024L1438": {
     "format": "html",
@@ -152,6 +238,10 @@
   "NL:32024R2512": {
     "format": "html",
     "sha256": "040d313aa6ae56582a955c209ea86dd4b183179ca0c6724885ee634183969a77"
+  },
+  "NL:32026R2597": {
+    "format": "html",
+    "sha256": "6c14fd349971c59831146d3dcb3c1de50952c9f967d93421797a8a85d145d394"
   },
   "NL:Stb. 2025, 388": {
     "format": "decree",

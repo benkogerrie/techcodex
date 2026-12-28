@@ -11,9 +11,9 @@ on:
         default: ''
   push:
     branches: [main]
-    paths: ['scripts/freshness/laws.mjs', 'scripts/freshness/national.py', '.github/workflows/source-check.yml']
+    paths: ['scripts/freshness/**', 'scripts/eu/official/**', 'scripts/check-food.py', 'src/lib/food/**', 'data/freshness/*-pins.json', 'data/freshness/food-publications.json', '.github/workflows/source-check.yml']
   pull_request:
-    paths: ['scripts/freshness/**', 'scripts/eu/official/**', '.github/workflows/source-check.yml']
+    paths: ['scripts/freshness/**', 'scripts/eu/official/**', 'scripts/check-food.py', 'src/lib/food/**', 'data/freshness/*-pins.json', 'data/freshness/food-publications.json', '.github/workflows/source-check.yml']
 permissions:
   contents: read
 concurrency:
@@ -34,11 +34,13 @@ jobs:
           node-version: 22
           cache: npm
       - run: sudo apt-get update -qq && sudo apt-get install -y poppler-utils
-      - run: pip install requests beautifulsoup4
-      - run: node scripts/freshness/laws.mjs
+      - run: pip install requests beautifulsoup4 lxml==6.0.2
+      - run: python -m unittest discover -s scripts/freshness
+      - run: python -m unittest discover -s scripts/eu/official
+      - run: node --test scripts/test-freshness.mjs scripts/test-food.mjs
       - env:
-          COUNTRIES: LT SK DK FR ES IT CZ FI PL HU
-        run: python scripts/freshness/national.py $COUNTRIES
+          COUNTRIES: ${{ inputs.countries }}
+        run: python scripts/freshness/monitor.py --publish
       - run: npm ci && npm run build
       - run: |
           node scripts/serve.mjs &
@@ -71,21 +73,21 @@ jobs:
         run: |
           set -eu
           test -s incoming/freshness/status.json
-          # Take only registers replaced by this run. A snapshot merged meanwhile stays.
-          for key in cz dk fi lt sk; do
-            file=data/eu/official/$key.json
-            git show "$GITHUB_SHA:$file" | cmp -s - "incoming/eu/official/$key.json" && continue
-            git diff --quiet "$GITHUB_SHA" HEAD -- "$file" || { echo "$key changed on main, skipped"; continue; }
-            cp "incoming/eu/official/$key.json" "$file"
-          done
-          cp incoming/freshness/status.json data/freshness/status.json
-          git add -- data/freshness/status.json data/eu/official/
-          git diff --cached --quiet && exit 0
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m "Compare sources with their publishers $(date -u +%F)"
           for i in 1 2 3; do
-            git pull --rebase origin main && git push origin HEAD:main && exit 0
+            git fetch --no-tags origin main
+            git checkout --detach FETCH_HEAD
+            # Never attach old evidence to newer rules or registers.
+            git diff --quiet "$GITHUB_SHA" HEAD -- data/freshness data/eu/official scripts/freshness scripts/eu/official scripts/check-food.py scripts/check-sources.mjs src/lib/food src/lib/verification specs || { echo "Reviewed inputs changed on main, rerun required"; exit 1; }
+            cp incoming/freshness/status.json data/freshness/status.json
+            for key in cz dk fi lt sk; do
+              cp "incoming/eu/official/$key.json" "data/eu/official/$key.json"
+            done
+            git add -- data/freshness/status.json data/eu/official/
+            git diff --cached --quiet && exit 0
+            git commit -m "Compare sources with their publishers $(date -u +%F)"
+            git push origin HEAD:main && exit 0
             sleep 10
           done
           exit 1

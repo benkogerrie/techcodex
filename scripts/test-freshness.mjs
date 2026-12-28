@@ -58,7 +58,7 @@ test("monitor restarts late jobs once and reports real problems only", () => {
   const quiet = s("quiet", { result: "not_monitored" }), weekly = s("weekly", { maxAgeHours: 192, checkedAt: "2026-12-24T00:00:00Z" });
   const p = plan([base, late, gone, changed, limit, quiet, weekly].map(x => ({ workflow: "base.yml", ...x })), now);
   assert.deepEqual(p.restart.sort(), ["gone.yml", "late.yml"]);
-  assert.deepEqual(p.problems.map(x => x.id), ["gone", "changed"]);
+  assert.deepEqual(p.problems.map(x => x.id), ["gone", "changed", "reach-candidate-list"]);
   assert.match(issueBody(p.problems), /New act/);
 });
 test("national comparison ignores timestamps and rejects large losses", () => {
@@ -81,4 +81,24 @@ assert n.due({},t)==["CZ","DK","ES"]
 assert "CZ" not in n.due({"cz-register":{"lastError":{"at":"2026-12-27T00:00:00Z"}}},t)
 print("ok")`], { encoding: "utf8" });
   assert.equal(out.trim(), "ok");
+});
+test("all 27 member routes, module and language coverage, including recent failures", () => {
+  const sources = collect();
+  assert.equal(new Set(sources.filter(s => s.country).map(s => s.country)).size,27);
+  assert.equal(sources.filter(s => s.country && s.id.endsWith("-directory")).length,10);
+  assert.ok(sources.every(s => s.workflow && s.result !== "not_monitored"));
+  const ids = (tool,args) => sourcesFor(sources,tool,args).map(s => s.id);
+  for (const [tool,args] of [["lookup_food_law",{}],["get_section",{module:"eu-food-law"}]])
+    assert.deepEqual(ids(tool,args),["food-editions","food-publications"]);
+  assert.deepEqual(ids("lookup_inspection_requirements",{}),["workplace-inspections"]);
+  for (const args of [{registration:"D-PL-12345"},{language:"DE"},{registrations:["d-pl-12345"]}])
+    assert.deepEqual(ids("get_accreditation_scope",args),["de-dakks"]);
+  const failed = {...base, workflow:"source-check.yml",lastError:{at:"2026-12-28T11:58:00Z",message:"Timeout"}};
+  assert.equal(evaluate(failed,now).status,"unverified");
+  assert.equal(evaluate({...failed,result:"changed"},now).status,"changed_at_source");
+  assert.equal(evaluate({...base,maxAgeHours:undefined},now).status,"unverified");
+  assert.equal(evaluate({...base,result:"unknown"},now).status,"unverified");
+  const p = plan([{...failed,checkedAt:"2026-12-22T11:58:00Z"}],now);
+  assert.equal(p.restart.length,0);
+  assert.equal(p.problems.length,1);
 });

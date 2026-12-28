@@ -1,4 +1,4 @@
-import { brief, driftOf, evaluate, sourcesFor, worst, STATUSES } from "../freshness.js";
+import { brief, driftOf, evaluate, foodSources, sourcesFor, worst, STATUSES } from "../freshness.js";
 import { READ_ONLY_ANNOTATIONS } from "./protocol";
 import type { McpTool, ToolContext } from "./tools";
 
@@ -30,7 +30,7 @@ export const freshnessTool: McpTool = {
     const selected = all.filter(s => (!country || s.country === country) && (!module || s.modules?.includes(module)));
     if (!selected.length) return { ok: false, error: { code: "not_found", message: "No source recorded for this country or module." } };
     const sources = selected.map(s => ({ ...evaluate(s, now), country: s.country, modules: s.modules })).filter(s => !status || s.status === status);
-    return { ok: true, data: { evaluatedAt: new Date(now).toISOString(), overall: worst(sources),
+    return { ok: true, data: { evaluatedAt: new Date(now).toISOString(), overall: sources.length ? worst(sources) : null,
       count: sources.length, statuses: STATUSES, sources,
       warning: "Current means the snapshot matched its source at checkedAt. It does not confirm an individual accreditation or legal conclusion." } };
   },
@@ -40,10 +40,11 @@ export const freshnessTool: McpTool = {
 export async function withFreshness(tool: string, args: Record<string, unknown>, data: any, ctx: ToolContext) {
   if (tool === freshnessTool.name || !data || typeof data !== "object" || Array.isArray(data) || "freshness" in data) return data;
   if (tool === "search_eu_accreditations") {
-    if (!Array.isArray(data.results)) return data;
+    const key = Array.isArray(data.results) ? "results" : "countries";
+    if (!Array.isArray(data[key])) return data;
     const all = await load(ctx);
-    return { ...data, results: data.results.map((group: any) => {
-      const source = all?.find(s => s.country === group.country);
+    return { ...data, [key]: data[key].map((group: any) => {
+      const source = all?.find(s => s.country === (group.code ?? group.country));
       if (!source) return { ...group, freshness: { status: "unverified" } };
       const mark = (reg: unknown) => typeof reg === "string" ? driftOf(source, reg) : undefined;
       const asked = mark(args.registration);
@@ -53,7 +54,22 @@ export async function withFreshness(tool: string, args: Record<string, unknown>,
     }) };
   }
   const all = await load(ctx);
+  if (tool === "search_codex" && Array.isArray(data.hits)) {
+    data = { ...data, hits: data.hits.map((hit:any) => {
+      const module = hit.module?.slug ?? hit.module?.id;
+      const used = all && module ? sourcesFor(all, tool, { module }) : [];
+      return { ...hit, freshness: used.length ? used.map((s:any) => brief(evaluate(s))) : [{ status:"unverified" }] };
+    }) };
+  }
   const used = all ? sourcesFor(all, tool, args) : [];
-  if (all && !used.length) return data;
-  return { ...data, freshness: all ? used.map((s: any) => brief(evaluate(s))) : [{ status: "unverified" }] };
+  if (tool === "lookup_food_law" && (used.length !== foodSources.length || used.some((s:any) => evaluate(s).status !== "current"))) {
+    // Preserve the reviewed historical result without presenting it as current.
+    const { claim_check, stock_check, new_rule_only, ...base } = data;
+    const pending = { outcome:"unresolved", reason:"Confirm the official source before using this result.", missing:["current_source_check"] };
+    data = { ...base, warning:pending.reason,
+      ...(claim_check && {claim_check:pending}), ...(stock_check && {stock_check:pending}), ...(new_rule_only && {new_rule_only:pending}),
+      ...((claim_check || stock_check || new_rule_only) && { reviewed_calculations:{claim_check, stock_check, new_rule_only} }) };
+  }
+  if (all && !used.length && tool !== "lookup_food_law") return data;
+  return { ...data, freshness: used.length ? used.map((s: any) => brief(evaluate(s))) : [{ status: "unverified" }] };
 }

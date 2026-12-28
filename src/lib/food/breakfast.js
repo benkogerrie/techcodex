@@ -51,8 +51,10 @@ export const breakfast = [
     id: "fruit-juice", title: "Reduced-sugar fruit juice",
     keywords: ["fruit juice", "vruchtensap", "vruchtensappen", "vruchtensap met verlaagd suikergehalte", "reduced sugar juice", "2001/112", "fruitsap"],
     summary: "For the direct reduction route the threshold is at least 30% of naturally occurring sugars. Check the category, the authorised process and preservation of the other essential characteristics.",
-    caveat: "The percentage by itself cannot establish entitlement to the name. Check the category and alternative blending or water removal routes in points 6(b) and 7.",
-    sources: [amending("Article 2(6) and Annex I, point 1(b)", "Adds three product definitions."), ...product(112, "Annex I, Part I, points 6 and 7 and Part II, point 3")],
+    caveat: "Regulation 2026/2597 adds conditions on processing aids from 26 November 2026. A percentage alone cannot establish entitlement to the name. Check the category and alternative blending or water removal routes in points 6(b) and 7.",
+    sources: [amending("Article 2(6) and Annex I, point 1(b)", "Adds three product definitions."), ...product(112, "Annex I, Part I, points 6 and 7 and Part II, point 3"),
+      { celex:"32026R2597", kind:"amendment", date:"2026-11-23", provision:"Articles 1–2, amending Annex I, Part II, point 3",
+        note:"Later than the June reading text. The additional processing-aid conditions concern the three reduced-sugar juice categories. The direct reduction threshold is unchanged." }],
   },
   {
     id: "jam", title: "Fruit content of jam and extra jam",

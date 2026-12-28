@@ -17,7 +17,7 @@ export const GET: APIRoute = () => {
     "",
     "## EU food labelling",
     "",
-    "[Provisions and corrections](https://techcodex.org/food.md) · [JSON](https://techcodex.org/food.json) · [Stock check](https://techcodex.org/food). Use search_codex in English or Dutch, then lookup_food_law with the topic ID for language versions and primary sources. Date checks cover Directive (EU) 2024/1438 only.",
+    "[Provisions and corrections](https://techcodex.org/food.md) · [JSON](https://techcodex.org/food.json) · [Stock check](https://techcodex.org/food). Use search_codex in English or Dutch, then lookup_food_law with the topic ID for language versions and primary sources. Supply claim.basis and the listed claim_fields for selected sugar, fibre, protein and salt conditions. Check [source status](https://techcodex.org/freshness#food) before use. Date checks cover Directive (EU) 2024/1438 only.",
     "",
     `Canonical: [${SITE.url}](${SITE.url})`,
     `Version: ${SITE.version}`,

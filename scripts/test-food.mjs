@@ -7,7 +7,7 @@ import { compactArticle } from "../src/lib/mcp/compact.js";
 const pins = JSON.parse(readFileSync(new URL("../src/lib/food/editions.json", import.meta.url)));
 test("all published language links match the reviewed edition register", () => {
   const keys = new Set(), md = asMarkdown();
-  assert.equal(new Set(topics.map(t => t.id)).size, 12);
+  assert.equal(new Set(topics.map(t => t.id)).size, 25);
   for (const card of topics) {
     const value = lookup({topic:card.id});
     assert.ok(md.includes(value.html));
@@ -24,7 +24,7 @@ test("all published language links match the reviewed edition register", () => {
       }
     }
   }
-  assert.equal(keys.size, 39);
+  assert.equal(keys.size, 60);
   assert.deepEqual([...keys].sort(),Object.keys(pins).sort());
 });
 test("correction dates are independent of the reading text and apply to the correct language", () => {
@@ -105,4 +105,52 @@ test("compact is non-mutating and preserves distinct content and amendments", ()
   assert.deepEqual(out.article.unconsolidated_amendment,{id:3});
   assert.equal(input.article.verbatim_text_with_consolidation_markers,"marked");
   assert.deepEqual(compactArticle(out),out);
+});
+test("precise provisions, new acts and 2017 Dutch denominator correction", () => {
+  const find = q => foodHits(q).sort((a,b) => b.score - a.score)[0];
+  for (const [q,id,provision] of [
+    ["1924/2006 Article 9","low-sugars",/9/],["1924/2006 Article 10","health-claims",/10/],
+    ["1169/2011 artikel 26(3)","primary-ingredient-origin",/^32011R1169 .*26/],
+    ["1169/2011 Annex X","date-marking",/Annex X/],["1169/2011 Art. 35","nutrition-declaration",/35/],
+    ["178/2002 art 19","withdrawal-recall",/19/],["2026/2597","fruit-juice",/32026R2597/],
+    ["32012R1047R(02)","no-added-salt",/32012R1047R/],
+  ]) {
+    assert.equal(find(q)?.section.id,id,q);
+    assert.match(find(q).citation,provision);
+  }
+  assert.deepEqual(lookup({topic:"no-added-salt"}).later_corrections,["32012R1047R(02)"]);
+  assert.equal(find("best before").section.id,"date-marking");
+  assert.equal(find("reduced sugar juice").section.id,"fruit-juice");
+});
+test("thresholds use the correct unit, energy share and recipe", () => {
+  const check = (topic, facts) => lookup({topic,claim:{basis:"solid",...facts}}).claim_check.outcome;
+  const yes="condition_met", no="condition_not_met", unsure="unresolved";
+  for (const [topic,basis,limit] of [["sugar-free","solid",.5],["sugar-free","liquid",.5],["low-sugars","solid",5],["low-sugars","liquid",2.5]]) {
+    assert.equal(check(topic,{basis,sugars_g:limit}),yes);
+    assert.equal(check(topic,{basis,sugars_g:limit+.001}),no);
+  }
+  for (const level of ["source","high"]) {
+    const min = level==="source"?12:20, g=level==="source"?3:6;
+    assert.equal(check("protein-claims",{level,protein_energy_percent:min}),yes);
+    assert.equal(check("protein-claims",{level,protein_energy_percent:min-.001}),no);
+    assert.equal(check("fibre-claims",{level,fibre_g_100g:g}),yes);
+    assert.equal(check("fibre-claims",{level,fibre_g_100kcal:g/2}),yes);
+    assert.equal(check("fibre-claims",{level,fibre_g_100g:g-.01}),unsure);
+    assert.equal(check("fibre-claims",{level,fibre_g_100g:g-.01,fibre_g_100kcal:g/2-.01}),no);
+  }
+  const salt={added_salt:false,salted_ingredient:false};
+  for (const [key,value] of [["salt_g",.3],["sodium_g",.12]]) {
+    assert.equal(check("no-added-salt",{...salt,[key]:value}),yes);
+    assert.equal(check("no-added-salt",{...salt,[key]:value+.0001}),no);
+    assert.equal(check("no-added-salt",{[key]:value}),unsure);
+    assert.equal(check("no-added-salt",{[key]:value,salted_ingredient:true}),no);
+  }
+  assert.equal(check("no-added-sugars",{added_sugars:false,natural_sugars:true}),unsure);
+  assert.equal(check("no-added-sugars",{added_sugars:false,sweetening_food:false,natural_sugars:true}),yes);
+  assert.equal(check("no-added-sugars",{sweetening_food:true}),no);
+  assert.equal(check("sugar-free",{basis:"alcohol_above_1_2",sugars_g:0}),"out_of_scope");
+  for (const [topic,facts] of [["sugar-free",{sugars_g:"0"}],["no-added-sugars",{sugars_g:0}],
+    ["no-added-salt",{salt_g:.1,sodium_g:.1}],["protein-claims",{protein_g:20}],["fibre-claims",{fibre_g_100kcal:51}],
+    ["fibre-claims",{fibre_g_100g:0,fibre_g_100kcal:3}],["fibre-claims",{fibre_g_100g:90,fibre_g_100kcal:.01}],
+    ["sugar-free",{sugars_g:-1}],["jam",{}],["health-claims",{}]]) assert.throws(()=>check(topic,facts));
 });

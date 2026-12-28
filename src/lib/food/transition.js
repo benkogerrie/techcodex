@@ -1,3 +1,4 @@
+import { checkClaim, claimSchema } from "./claims.js";
 import { breakfast, cutover, milestones } from "./breakfast.js";
 
 export const reviewed = "2026-12-28";
@@ -17,7 +18,7 @@ const measures = {
 };
 export const inputs = (topics) => ({
   type: "object", additionalProperties: false, required: ["topic"],
-  properties: { topic: { type: "string", enum: topics }, ...measures },
+  properties: { topic: { type: "string", enum: topics }, claim:claimSchema, ...measures },
 });
 
 function requireInput(condition, message) {
@@ -76,6 +77,10 @@ function lot(a) {
 
 export function assess(a) {
   const keys = Object.keys(a).filter(k => k !== "topic");
+  if (keys.includes("claim")) {
+    requireInput(keys.length === 1, "Keep claim facts separate from the stock test.");
+    return { claim_check: checkClaim(a.topic,a.claim) };
+  }
   if (!topicIds.has(a.topic)) {
     requireInput(!keys.length, "Date and batch inputs are supported only for the four breakfast directives.");
     return {};

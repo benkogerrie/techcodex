@@ -9,6 +9,7 @@ from pathlib import Path
 import re
 from uuid import UUID
 import requests
+from fetch_public import fetch_public
 
 CATALOG = "https://data.gov.lt/datasets/417/resource/7371"
 DOWNLOAD = "https://data.gov.lt/datasets/417/distribution/7371/download/"
@@ -40,8 +41,7 @@ def page(session, start):
         for field, value in {"data": key, "name": "", "searchable": enabled, "orderable": enabled,
                              "search[value]": "", "search[regex]": "false"}.items():
             params[f"columns[{i}][{field}]"] = value
-    response = session.get(BASE + "rest/accreditation", params=params, timeout=40, allow_redirects=False)
-    response.raise_for_status()
+    response = fetch_public(BASE + "rest/accreditation", session=session, params=params)
     data = response.json()
     if data["recordsStart"] != start or data["draw"] != params["draw"]:
         raise ValueError("Check LASA pagination")
@@ -90,7 +90,7 @@ def main():
     examples = {r["reg"]:r for r in old["records"] if r["rows"]}
     records = []
     with requests.Session() as session:
-        redirect = session.get(DOWNLOAD, allow_redirects=False, timeout=30)
+        redirect = fetch_public(DOWNLOAD, session=session, expected=(301, 302, 303, 307, 308))
         if redirect.headers.get("location") != BASE + "accreditation":
             raise ValueError("Review the data.gov.lt distribution target")
         total = None
