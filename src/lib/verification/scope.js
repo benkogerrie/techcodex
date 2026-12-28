@@ -1,10 +1,10 @@
 import { records } from './records.js';
 
 // The snapshot date is the authority's observation day. A fresh PDF alone
-// cannot establish status. German document rechecks are rotated over 28 days.
+// cannot establish status. Reviewed German editions enter the daily recheck.
 const HOUR = 3600000;
 const maxAgeHours = 72;
-const maxDocumentDays = 30;
+const maxDocumentDays = 2;
 const string = {type:'string',minLength:1,maxLength:96};
 const selector = {
   country:{type:'string',enum:['NL','DE']},
@@ -70,7 +70,7 @@ async function observe(input,load,now) {
   const r = Object.hasOwn(index.entries,registration) && index.entries[registration];
   const age = now-Date.parse(index.checkedAt);
   const scope = 'Status in the published snapshot only. Check the authority before relying on it.';
-  const base = {country,registration,asOf:asOf??index.snapshot,snapshot:index.snapshot,checkedAt:index.checkedAt,
+  const base = {country,registration,observation:'Register status as observed on '+index.snapshot,asOf:asOf??index.snapshot,snapshot:index.snapshot,checkedAt:index.checkedAt,
     maxAgeHours,scope,claim:country==='DE'?'DAkkS listed this registration as active.':'The RvA snapshot lists this registration without an indexed suspension or withdrawal notice.',
     status:r?.status??'unknown',notices:r?.notices??[],evidence:r?.register?[{url:r.register,observed:index.checkedAt}]:[]};
   const decision = (result,reason,missing=[]) => ({...base,result,reason,missing});
@@ -117,7 +117,7 @@ export async function verifyScope(input,load,now=Date.now()) {
   const r=exact[0], d=editions?.[r.language];
   const {url,evidence,...facts}=r;
   base.evidence=[{...facts,url:url+'#page='+r.page,legend:url+'#page='+r.legendPage,finding:evidence,
-    indexedSha256:d?.sha256??null,documentChecked:country==="DE" ? d?.documentChecked??null : status.checkedAt}];
+    indexedSha256:d?.sha256??null,maxDocumentDays:country==='DE'?maxDocumentDays:undefined,documentChecked:country==="DE" ? d?.documentChecked??null : status.checkedAt}];
   if (!d || d.sha256!==r.sha256 || d.url!==r.url)
     return out('insufficient_evidence','Edition unavailable or revised. Review the current annex.',['matching document']);
   if (country==='DE' && (!day(d.documentChecked) || d.documentChecked>status.snapshot ||

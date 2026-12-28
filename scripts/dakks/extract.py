@@ -1,4 +1,5 @@
 """Keep unordered page vocabulary, never the annex or original passages."""
+from pathlib import Path
 import subprocess
 import fitz, threading, time, hashlib, re, unicodedata, gzip, json, datetime, collections
 from concurrent.futures import ThreadPoolExecutor
@@ -50,7 +51,12 @@ def extract(buf,url):
 
 def shard(key):return int(hashlib.sha256(key.encode()).hexdigest(),16)%128
 
+DAILY = frozenset(json.loads(Path(__file__).with_name('daily-editions.json').read_text()))
+
 def due(key,checked,now):
+    if key in DAILY:
+        return datetime.date.fromisoformat(checked) != now
+
     # Spread the full recheck over 28 days, including after a missed run.
     slot=int(hashlib.sha256(key.encode()).hexdigest(),16)%28
     latest=now.toordinal()-(now.toordinal()-slot)%28

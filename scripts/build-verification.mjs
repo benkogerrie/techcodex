@@ -11,6 +11,9 @@ const de = read('public/dakks-data/catalog.json');
 const nls = read('data/rva/summary.json');
 const des = read('data/dakks/summary.json');
 const german = JSON.parse(gunzipSync(readFileSync('data/dakks/registry.json.gz')));
+const daily = new Set(read('scripts/dakks/daily-editions.json'));
+for (const r of records.filter(r=>r.country==='DE'))
+  assert.ok(daily.has(r.registration+'-'+r.language),'Reviewed edition must be monitored daily: '+r.registration);
 const index = { NL: Object.create(null), DE: Object.create(null) };
 const samples = { NL: nl.date, DE: de.checkedAt.slice(0,10) };
 const checked = { NL: nls.checkedAt, DE: des.checkedAt };

@@ -188,7 +188,7 @@ test('registration status is independent of scope and blocks a positive result o
   await check(planegg, unavailable, fixture(planegg, { index: { entries: {} } }));
 });
 
-test('snapshot day, 72-hour status window and 30-day document window are checked separately', async () => {
+test('snapshot day, 72-hour status window and two-day document window are checked separately', async () => {
   await check({ ...planegg, asOf: snapshot }, 'verified');
   for (const asOf of ['2026-12-27', '2026-12-29']) {
     const x = await check({ ...planegg, asOf }, 'not_covered');
@@ -198,8 +198,8 @@ test('snapshot day, 72-hour status window and 30-day document window are checked
   await check(planegg, 'verified', fixture(planegg), cutoff);
   await check(planegg, unavailable, fixture(planegg), cutoff + 1);
   await check(planegg, unavailable, fixture(planegg), Date.parse(checkedAt) - 1);
-  await check(planegg, 'verified', fixture(planegg, { doc: { documentChecked: '2026-11-28' } }));
-  for (const doc of [{ documentChecked: '2026-11-27' }, { documentChecked: '2026-12-29' },
+  await check(planegg, 'verified', fixture(planegg, { doc: { documentChecked: '2026-12-26' } }));
+  for (const doc of [{ documentChecked: '2026-12-25' }, { documentChecked: '2026-12-29' },
     { documentChecked: null }, { url: 'https://example.test/replacement.pdf' }, { sha256: null }])
     await check(planegg, unavailable, fixture(planegg, { doc }));
 });
