@@ -87,6 +87,8 @@ def merge(previous, value, now):
         prior["checkedAt"] = previous["checkedAt"]
     if current.get("comparison") and prior["result"] != "changed":
         prior["comparison"] = current["comparison"]
+    if current.get("transientFailuresOnly") and prior["result"] != "changed":
+        prior["transientFailuresOnly"] = True
     if current.get("note") and prior["result"] != "changed":
         prior["note"] = current["note"]
     return {**prior, "attemptedAt": current["attemptedAt"], "lastError": error}

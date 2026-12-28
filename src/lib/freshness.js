@@ -30,8 +30,9 @@ export function evaluate(source, now = Date.now()) {
 export const worst = list => list.reduce((a, b) => rank.indexOf(b.status) > rank.indexOf(a) ? b.status : a, "current");
 
 /** Short form attached to other answers. Registrations stay in get_data_freshness. */
-export function brief({ id, status, snapshotAt, checkedAt, ageHours, note, drift, lastError }) {
+export function brief({ id, comparison, status, snapshotAt, checkedAt, ageHours, note, drift, lastError }) {
   return { source: id, status, snapshotAt, checkedAt, ageHours, ...(note && { note }),
+    ...(comparison?.directEchaTable && { directEchaTable:comparison.directEchaTable }),
     ...(lastError && { lastError }),
     ...(drift && { drift: { added: drift.added.count, removed: drift.removed.count, changed: drift.changed.count } }),
     ...(status !== "current" && { advice: STATUSES[status] }) };

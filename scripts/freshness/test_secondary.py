@@ -84,7 +84,7 @@ class IndependentMeasurements(unittest.TestCase):
         self.assertIn("no candidate", result["lastError"]["message"])
 
     def test_coverage_separates_manual_references(self):
-        for code, (compared, retained) in {"FR": (99, 21), "IT": (165, 2), "LT": (293, 0)}.items():
+        for code, (compared, retained) in {"FR": (99, 21), "IT": (165, 2), "LT": (len(json.loads(Path("data/eu/official/lt.json").read_bytes())["records"]), 0)}.items():
             scope = secondary.coverage(code, secondary.inputs(Path("."), code)["snapshot"][1])
             self.assertEqual(scope["registrationsCompared"], compared)
             self.assertEqual(scope["retainedRegistrations"], retained)

@@ -120,18 +120,24 @@ test("independent comparisons are evidence for the same failed snapshot only", (
 });
 
 test("official comparison receipts require all inputs and an exact candidate", async () => {
-  const {nationalEvidence} = await import("./freshness/independent.mjs");
-  const checks=JSON.parse(readFileSync("data/freshness/independent.json"));
+  const {nationalEvidence,frame,nationalCoverage} = await import("./freshness/independent.mjs");
+
   for (const code of ["FR","IT","LT"]) {
     const raw=readFileSync("data/eu/official/"+code.toLowerCase()+".json");
-    const report=checks[code];
+    const data=JSON.parse(raw);
+    const hash=frame(code,data);
+    const report={result:"unchanged",startedAt:"2026-01-01T10:01:00Z",checkedAt:"2026-01-01T10:02:00Z",
+      records:data.records.length,coverage:nationalCoverage(code,data),
+      frameSha256:hash,candidateFrameSha256:hash,candidateSha256:shaFile("data/eu/official/"+code.toLowerCase()+".json"),
+      snapshotSha256:shaFile("data/eu/official/"+code.toLowerCase()+".json"),
+      checkerSha256:shaFile("scripts/freshness/secondary.py"),
+      validatorSha256:shaFile("src/lib/national-sources.mjs"),
+      helperSha256:shaFile("scripts/eu/official/fetch_public.py"),
+      importerSha256:shaFile("scripts/eu/official/"+code.toLowerCase()+".py"),
+      noticesSha256:shaFile("data/eu/review/notices.json")};
     const end=Date.parse(report.checkedAt || report.attemptedAt);
     const bad={result:"unverified",maxAgeHours:192,lastError:{at:"2026-01-01T10:00:00Z",message:"HTTP 500"}};
     const run=(r=report,prior=bad,t=end)=>nationalEvidence(code,raw,prior,r,t);
-    if(report.result!=="unchanged"){
-      assert.notEqual(evaluate(run(),end).status,"current");
-      continue;
-    }
     const good=run();
     assert.equal(evaluate(good,end).status,"current",code);
     assert.deepEqual(good.lastError,bad.lastError);
@@ -150,4 +156,50 @@ test("official comparison receipts require all inputs and an exact candidate", a
     const error={result:"unverified",startedAt:report.startedAt,attemptedAt:report.checkedAt,lastError:{at:report.checkedAt,message:"timeout"}};
     assert.equal(evaluate(run(error),end).status,"unverified");
   }
+});
+
+test("ECHA membership needs complete source evidence and cannot clear an open difference", async () => {
+  const {candidateEvidence,publications} = await import("./freshness/independent.mjs");
+  const inputs={snapshot:shaFile("src/data/reach/generated/svhc.json")};
+  for (const name of ["candidate.py","svhc_edition.py","swiss_svhc.py","swiss-svhc-pins.json","supplement.py"])
+    inputs[name]=shaFile("scripts/freshness/"+name);
+  const review=JSON.parse(readFileSync("src/data/reach/reason-evidence.json"));
+  const at="2026-01-01T10:02:00Z";
+  const report={result:"unchanged",checkedAt:at,attemptedAt:at,comparison:{
+    inputs,publications,method:"authority_crosscheck",startedAt:"2026-01-01T10:01:00Z",directEchaTable:"unverified",
+    edition:"edition_match",swiss:"unchanged",coverage:{identities:253,reasonsCompared:253,
+      rowsWithAdditionalReasons:review.records.length,
+      additionalSwissReasons:review.records.flatMap(row=>row.confirmed.flatMap(x=>x.grounds)).length}
+  }};
+  const prior={result:"unverified",lastError:{at:"2026-01-01T10:00:00Z",message:"HTTP 403"}};
+  const verified=candidateEvidence(prior,report);
+
+  assert.equal(verified.result,"unchanged");
+  assert.equal(verified.comparison.directEchaTable,"unverified");
+  assert.equal(verified.comparison.coverage.identities,253);
+  assert.equal(verified.comparison.coverage.rowsWithAdditionalReasons,37);
+  assert.equal(verified.comparison.coverage.additionalSwissReasons,59);
+  for(const delta of [{coverage:{}},{publications:[]},{swiss:"unverified"},{edition:"changed"},{directEchaTable:"verified"}, {inputs:{}}])
+    assert.equal(candidateEvidence(prior,{...report,comparison:{...report.comparison,...delta}}),prior);
+  assert.equal(candidateEvidence(report,null).result,"unchanged");
+  assert.equal(candidateEvidence({...report,comparison:{}},null).result,"unverified");
+  const old={...prior,result:"changed"};
+  assert.equal(candidateEvidence(old,report),old);
+  const failure={...prior,attemptedAt:report.checkedAt};
+  assert.equal(candidateEvidence(failure,report),failure);
+});
+
+function shaFile(path){return createHash("sha256").update(readFileSync(path)).digest("hex");}
+
+test("only complete, later inspection checks can recover from timeouts", async () => {
+  const {inspectionEvidence,inspectionFiles} = await import("./freshness/independent.mjs");
+  const prior={result:"unverified",transientFailuresOnly:true,lastError:{at:"2026-01-01T10:00:00Z"}};
+  const at="2026-01-01T10:02:00Z";
+  const report={result:"unchanged",checkedAt:at,attemptedAt:at,startedAt:"2026-01-01T10:01:00Z",
+    inputs:Object.fromEntries(inspectionFiles.map(path => [path,shaFile(path)])),counts:{unchanged:24}};
+  assert.equal(inspectionEvidence(prior,report).result,"unchanged");
+  for (const change of [{inputs:{}},{counts:{unchanged:19}},{checkedAt:null},{startedAt:"2026-01-01T09:00:00Z"}])
+    assert.equal(inspectionEvidence(prior,{...report,...change}),prior);
+  for (const change of [{transientFailuresOnly:false},{result:"changed"}])
+    assert.equal(inspectionEvidence({...prior,...change},report).result,change.result ?? "unverified");
 });

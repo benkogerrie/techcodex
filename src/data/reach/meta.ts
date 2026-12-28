@@ -20,7 +20,7 @@ export const CMRD_EURLEX =
 export const DIR_2026_2450_EURLEX =
   "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026L2450";
 export const ECHA_CANDIDATE_LIST =
-  "https://echa.europa.eu/candidate-list-table";
+  "https://chem.echa.europa.eu/obligation-lists/candidateList";
 
 export const REACH_SOURCE: SourceRef = {
   name: "EUR-Lex — consolidated Regulation (EC) No 1907/2006 (REACH)",
@@ -95,7 +95,7 @@ export const SVHC_PROVENANCE = {
   latestInclusionDate: "2026-02-04",
   latestDecision: "D(2025)7771-DC",
   nextExpectedUpdate: "June 2027",
-  echaLive: "HTTP 403 Azure WAF; chem.echa.europa.eu HTTP 502",
+  echaLive: "Direct full-table comparison unavailable. See freshness for the independent checks.",
   note:
-    "Official ECHA Candidate List snapshot (2026-05-09), latest inclusion 2026-02-04 (D(2025)7771-DC), 253 entries, ECHA confirmed no new 2026 SVHC proposals and next expected update June 2027 (live ECHA endpoints currently return HTTP 403 via Azure WAF).",
+    "ECHA snapshot of 9 May 2026 with dated corrections and additional grounds from EU publications. The membership check uses French and Norwegian REACH publications and Swiss corroboration. A listing ground can postdate inclusion. Check individual decisions and group coverage in ECHA CHEM.",
 } as const;

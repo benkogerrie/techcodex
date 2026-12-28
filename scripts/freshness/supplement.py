@@ -327,7 +327,11 @@ def workplace(pins):
     if failures:
         note += " Unverified: " + ", ".join(failures) + "."
     status = "changed" if mismatches else "unverified" if failures else "unchanged"
-    return report(status, note, counts=counts)
+    # Report timeouts separately. An unexpected document is never a connectivity error.
+    transport = status == "unverified" and all(
+        item["note"].endswith(("(ConnectTimeout).", "(ReadTimeout).", "(Timeout).", "(ConnectionError)."))
+        for _, item in results if item["result"] == "unverified")
+    return report(status, note, counts=counts, transientFailuresOnly=transport)
 
 
 def index_rows(raw):

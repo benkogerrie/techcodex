@@ -59,6 +59,18 @@ const states = [
           <p class="meaning"></p><p class="scope"></p><p class="change"></p><p class="error"></p>
           <p class="dates"></p>
           <a hidden>Open source ↗</a>
+          <div class="publications" hidden>
+            <h3>How the Candidate List is checked</h3>
+            <p>The check covers membership and edition. The full ECHA table could not be retrieved automatically. Verify legal decisions and individual group members in ECHA CHEM.</p>
+            <ul>
+              <li><a href="https://reach-info.ineris.fr/focus/svhc-et-articles">French REACH service</a> · edition and total</li>
+              <li><a href="https://www.bulletin-officiel.developpement-durable.gouv.fr/documents/Bulletinofficiel-0034110/TECP2519265V.pdf">French ministry annex</a> · first 250 entries</li>
+              <li>Norwegian Environment Agency · <a href="https://www.miljodirektoratet.no/aktuelt/fagmeldinger/2025/november-2025/nytt-stoff-pa-kandidatlista/">November 2025</a> and <a href="https://www.miljodirektoratet.no/aktuelt/fagmeldinger/2026/februar-2026/nye-stoffer-pa-kandidatlista/">February 2026</a> additions</li>
+              <li>Swiss comparison · <a href="https://www.anmeldestelle.admin.ch/de/liste-der-besonders-besorgniserregenden-stoffe-svhc">Annex 3</a> and <a href="https://www.anmeldestelle.admin.ch/de/anpassung-der-anhaenge-2-und-3-der-chemikalienverordnung">explanatory report</a></li>
+            </ul>
+            <p>The Swiss sources support a second comparison of identities and grounds. EU decisions determine EU dates. For benzo[a]pyrene, <a href="https://echa.europa.eu/documents/10162/2413601/mb-45_general_report_2016_en.pdf/799e7f88-78e1-13a4-b4e0-86f3b172214a#page=114">ECHA confirms 20 June 2016</a>. The French annex gives 15 June.</p>
+            <p>Use <code>lookup_substance</code> for dated grounds, sources and exceptions for an individual substance.</p>
+          </div>
         </div>
       </details>
     </template>
@@ -113,6 +125,12 @@ const states = [
       field(".status").dataset.state = s.status;
       field(".date").textContent = s.checkedAt ? date(s.checkedAt) : "No comparison recorded";
       field("code").textContent = s.id;
+      if (s.id === "reach-candidate-list") {
+        field("details").id = "svhc";
+        field(".publications").hidden = false;
+      } else {
+        field(".publications").remove();
+      }
       field(".meaning").textContent = STATUSES[s.status as keyof typeof STATUSES];
       field(".scope").textContent = s.note ?? "";
       if (s.drift?.added && s.drift.removed && s.drift.changed) field(".change").textContent = ["added", "removed", "changed"]
@@ -152,6 +170,10 @@ const states = [
       get("as-of").textContent = `Evaluated ${date(new Date(now).toISOString())} UTC`;
       get("overview").hidden = false;
       if (location.hash === "#food") get("food").scrollIntoView();
+      if (location.hash === "#svhc" && get("svhc")) {
+        (get("svhc") as HTMLDetailsElement).open = true;
+        get("svhc").scrollIntoView();
+      }
     } catch {
       get("overview").hidden = true;
       get("failure").hidden = false;
@@ -193,6 +215,8 @@ const states = [
   label { font-size: .88rem; font-weight: 500; }
   label:first-child { flex: 1; }
   input, select { width: 100%; display: block; margin-top: .25rem; font-size: 1rem; font-weight: 400; }
+  .publications { max-width: 46rem; margin-block: 1.2rem; }
+  .publications li { margin-block: .4rem; }
   details { border-top: 1px solid var(--rule); }
   details:last-child { border-bottom: 1px solid var(--rule); }
   summary { display: grid; gap: .5rem; grid-template-columns: 1rem 1fr 10rem 12rem; align-items: center; padding: .85rem .55rem; }
