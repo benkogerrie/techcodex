@@ -55,6 +55,11 @@ const cases=[
   [{rule:'machinery-standard',standard:'EN ISO 13849-1:2015',asOf:'2027-01-20'},'insufficient_evidence'],
   [{rule:'machinery-standard',standard:'EN 474-1:2022',asOf:'2026-12-28'},'verified'],
   [{rule:'machinery-standard',standard:'EN 16590-1:2014',asOf:'2025-11-15'},'contradicted'],
+  [{rule:'harmonised-standard',standard:'EN ISO 20345:2011',asOf:'2024-11-10'},'verified'],
+  [{rule:'harmonised-standard',standard:'EN ISO 20345:2011',asOf:'2024-11-11'},'contradicted'],
+  [{rule:'harmonised-standard',standard:'EN ISO 20345:2022',asOf:'2026-12-28'},'conditional'],
+  [{rule:'harmonised-standard',standard:'EN 397:2025',asOf:'2026-12-28',law:'ppe'},'verified'],
+  [{rule:'harmonised-standard',standard:'EN 71-1:2014',asOf:'2026-12-28'},'not_covered'],
 ];
 for (let i=0;i<cases.length;i+=20) {
   const tests=cases.slice(i,i+20);

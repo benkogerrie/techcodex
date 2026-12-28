@@ -1,7 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { verifyRule } from "../src/lib/verification/rules.js";
-import { machineryStandards, parseReference, versionShowing, LIST_FROM, LIST_REPEALED } from "../src/lib/verification/machinery-standards.js";
+import { machineryStandards, versionShowing, LIST_FROM, LIST_REPEALED } from "../src/lib/verification/machinery-standards.js";
+import { parseReference } from "../src/lib/verification/references.js";
 
 const ask = (standard, asOf) => verifyRule({ rule: "machinery-standard", standard, asOf });
 const check = (standard, asOf, expected) => {

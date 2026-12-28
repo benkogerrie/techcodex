@@ -1,0 +1,22 @@
+---
+import Base from "../../layouts/Base.astro";
+import { STANDARDS_LAWS, standardsList } from "../../lib/standards";
+const lists = STANDARDS_LAWS.map(standardsList);
+const description = "Which edition of a harmonised standard is cited in the Official Journal of the European Union, from when, until when and with which restriction.";
+---
+
+<Base title="Harmonised standards by date" description={description} canonicalPath="/standards">
+  <div class="wrap">
+    <p class="kicker"><a href="/">TechCodex</a> / Harmonised standards</p>
+    <h1>Harmonised standards by date</h1>
+    <p class="lede">{description}</p>
+    <ul>
+      {lists.map(d => (
+        <li><a href={`/standards/${d.key}`}>{d.title}</a> — {d.law}, {d.count} listing periods ·
+          <a href={`/standards/${d.key}.md`}>Markdown</a> · <a href={`/standards/${d.key}.json`}>JSON</a></li>
+      ))}
+    </ul>
+    <p>Agents can check one edition on one date with <code>verify_claim</code> and the rule <code>harmonised-standard</code> on the
+      <a href="/mcp">public MCP server</a>. <a href="/verification">Try an example</a>. Lists under other EU laws are not included yet.</p>
+  </div>
+</Base>

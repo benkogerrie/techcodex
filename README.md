@@ -45,6 +45,7 @@ Maintained by [Robbie Höll](https://robbie.es) — AI Architect. [LinkedIn](htt
 | `/llms-full.txt` | Expanded section summaries |
 | `/catalog.json` | Catalog metadata |
 | `/openapi.json` | OpenAPI 3.1 for the read-only JSON surface |
+| `/standards/{law}` (`.md`, `.json`) | Harmonised standards by date: `machinery`, `ppe` |
 | `/sitemap.xml` | URL list |
 | `/robots.txt` | Allows search and AI crawlers |
 

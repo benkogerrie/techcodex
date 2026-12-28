@@ -49,10 +49,17 @@ This tests the Article 29(1) prohibition on an otherwise in-scope service. Deter
 Omit article for the general Machinery Regulation Article 54 date. Specify paragraphs of 6, 50 and 53 to resolve split dates. Check product scope, transitional cases and individual deadlines separately.
 
 ```json
-{"jsonrpc":"2.0","id":6,"method":"tools/call","params":{"name":"verify_claim","arguments":{"rule":"machinery-standard","standard":"EN ISO 13849-1:2015","asOf":"2027-01-19"}}}
+{"jsonrpc":"2.0","id":6,"method":"tools/call","params":{"name":"verify_claim","arguments":{"rule":"harmonised-standard","standard":"EN ISO 13849-1:2015","asOf":"2027-01-19"}}}
+{"jsonrpc":"2.0","id":7,"method":"tools/call","params":{"name":"verify_claim","arguments":{"rule":"harmonised-standard","standard":"EN ISO 20345:2011","asOf":"2026-12-28"}}}
 ```
 
-This tests whether an edition of a machinery standard is cited in the Official Journal on the date a machine is placed on the market. Supply the EN reference with its year. Omit the year to receive `listedEditions`. A verified result concerns the citation only. A `conditional` result with `publishedWith` means that Annex I cites the edition only together with those amendments. Repeat the full citation, for example `EN ISO 11202:2010 with EN ISO 11202:2010/A1:2021`. When `restricted` is true, read `restrictions` in the evidence, because the standard gives no presumption for the points named there. It does not show which requirements the standard covers or that a machine conforms. Until 19 January 2027 the list belongs to Directive 2006/42/EC. From 20 January 2027 that list is repealed and the result is `insufficient_evidence` until a published list under Regulation (EU) 2023/1230 has been reviewed. The transitional Annexes II and III are outside coverage. The [reviewed references](https://techcodex.org/verification-data/machinery-standards.json) are published as JSON.
+This tests whether an edition of a harmonised standard is cited in the Official Journal on the date a product is placed on the market. The lists for machinery and personal protective equipment are covered. `law` (`machinery` or `ppe`) is optional: the number usually decides. A number on both lists returns `conditional` with `law` in `missing`. `machinery-standard` remains available for existing clients and always means `machinery`.
+
+`listedUntil` is exclusive: the last day of the listing is the day before. When it is null, no end date had been published on the review date. Supply the EN reference with its year. Omit the year to receive `listedEditions`. A verified result concerns the citation only. A `conditional` result with `publishedWith` means that Annex I cites the edition only together with those amendments. Repeat the full citation, for example `EN ISO 11202:2010 with EN ISO 11202:2010/A1:2021`. When `restricted` is true, read `restrictions` in the evidence, because the standard gives no presumption for the points named there. It does not show which requirements the standard covers or that a product conforms.
+
+For machinery, until 19 January 2027 the list belongs to Directive 2006/42/EC. From 20 January 2027 that list is repealed and the result is `insufficient_evidence` until a published list under Regulation (EU) 2023/1230 has been reviewed. The transitional Annexes II and III are outside coverage. 
+
+The complete lists are published at [/standards](https://techcodex.org/standards) as HTML, Markdown and JSON.
 
 ## Batches and reproducibility
 

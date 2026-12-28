@@ -1,0 +1,10 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.benkogerrie/techcodex",
+  "title": "TechCodex",
+  "description": "EU technical rules, harmonised standards by date, and accredited laboratories. Read-only, no login.",
+  "version": "0.6.0",
+  "websiteUrl": "https://techcodex.org",
+  "repository": { "url": "https://github.com/benkogerrie/techcodex", "source": "github" },
+  "remotes": [{ "type": "streamable-http", "url": "https://techcodex.org/mcp" }]
+}

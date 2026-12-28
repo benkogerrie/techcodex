@@ -1,9 +1,10 @@
 // Fixed propositions evaluated against cited editions. Unknown facts stay unknown.
-import { LIST_FROM, LIST_REPEALED, REVIEWED, machineryStandards, parseCitation, parseReference, versionShowing } from "./machinery-standards.js";
+import { LAWS, harmonisedStandard } from "./harmonised-standards.js";
 const CHECKED = "2026-12-28";
 const DATA = "data-act-switching";
 const MACHINERY = "machinery-application";
-const STANDARD = "machinery-standard";
+const STANDARD = "harmonised-standard";
+const MACHINERY_ALIAS = "machinery-standard"; // Same rule with law fixed to machinery.
 const BAN = "2027-01-12";
 const DEFAULT_DATE = "2027-01-20";
 const flag = description => ({ type: "boolean", description });
@@ -13,14 +14,15 @@ export const ruleSchema = {
   additionalProperties: false,
   required: ["rule", "asOf"],
   properties: {
-    rule: { type: "string", enum: [DATA, MACHINERY, STANDARD] },
+    rule: { type: "string", enum: [DATA, MACHINERY, STANDARD, MACHINERY_ALIAS] },
     asOf: { type: "string", format: "date", description: "YYYY-MM-DD, evaluated against the pinned schedule." },
     switchingCharge: flag("Data Act Art. 2(36) switching charge for a mandated switching action, excluding standard service fees and early termination penalties."),
     limitedTest: flag("Art. 31(2): limited-duration non-production version provided for testing and evaluation. All criteria required."),
     customBuilt: flag("Art. 31(1): most main features custom-built to meet an individual customer's specific needs OR all components developed for that customer."),
     broadCatalogue: flag("Service offered at broad commercial scale via the provider's service catalogue."),
     article: { type: "string", maxLength: 12, description: "Machinery Art. 54 schedule. Use e.g. 26, 6(7), 50(1), 53(3) as strings. Omit for the general date." },
-    standard: { type: "string", maxLength: 400, description: "machinery-standard only. EN reference with edition, e.g. EN ISO 13849-1:2015 or EN 1:2020 with EN 1:2020/A1:2024. asOf is the date of placing on the market." },
+standard: { type: "string", maxLength: 400, description: "harmonised-standard only. EN reference with edition, e.g. EN ISO 20345:2011 or EN 1:2020 with EN 1:2020/A1:2024. asOf is the date of placing on the market." },
+    law: { type: "string", enum: Object.keys(LAWS), description: "harmonised-standard only, optional. machinery: Directive 2006/42/EC. ppe: Regulation (EU) 2016/425, personal protective equipment." },
   },
 };
 
@@ -31,11 +33,13 @@ function validate(args) {
     const { type, maxLength } = ruleSchema.properties[key];
     if (typeof value !== type || (type === "string" && (!value.trim() || value.length > (maxLength ?? 64))))
       throw new Error("Invalid " + key);
-    if ((args.rule !== MACHINERY && key === "article") || (args.rule !== STANDARD && key === "standard") ||
+    if ((args.rule !== MACHINERY && key === "article") || (![STANDARD, MACHINERY_ALIAS].includes(args.rule) && key === "standard") ||
+        (args.rule !== STANDARD && key === "law") ||
         (args.rule !== DATA && type === "boolean")) throw new Error("Argument does not belong to this rule: " + key);
   }
   if (!Object.hasOwn(args, "rule")) throw new Error("Missing rule");
-  if (args.rule === STANDARD && !Object.hasOwn(args, "standard")) throw new Error("Missing standard");
+  if (args.law !== undefined && !Object.hasOwn(LAWS, args.law)) throw new Error("Unknown law. Use " + Object.keys(LAWS).join(" or "));
+  if ([STANDARD, MACHINERY_ALIAS].includes(args.rule) && !Object.hasOwn(args, "standard")) throw new Error("Missing standard");
   const day = args.asOf;
   if (!Object.hasOwn(args, "asOf") || !/^[1-9]\d{3}-\d{2}-\d{2}$/.test(day) ||
       !Number.isFinite(Date.parse(day)) || new Date(day).toISOString().slice(0, 10) !== day)
@@ -129,103 +133,12 @@ function machinery({ asOf, article = "general" }) {
     reason: asOf >= appliesFrom ? "The scheduled date has been reached." : "The scheduled date has not been reached." };
 }
 
-// Is this edition cited in the Official Journal on that day? Whether a product
-// conforms, and which requirements the standard covers, are separate questions.
-const PARTS = { A: "Annex I, Part One", B: "Annex I, Part Two, row ", C: "Annex I, Part Three, row " };
-const TYPE_NOTES = {
-  A: " As a type A standard it gives no full presumption on its own.",
-  C: " For a series, apply the general part together with the part for this machine.",
-};
-function machineryStandard({ asOf, standard }) {
-  const regulation = asOf >= LIST_REPEALED;
-  const law = regulation ? "Regulation (EU) 2023/1230" : "Directive 2006/42/EC";
-  const repeal = evidence("32026D2015", "Art. 2", "Repeals the Directive list, Implementing Decision (EU) 2023/1586, from " + LIST_REPEALED + ".");
-  const list = (citation, finding) => evidence("02023D1586-20260907", citation, finding);
-  const base = {
-    claim: "The reference " + standard.trim() + " is published in the Official Journal in support of " + law + " on this date.",
-    scope: "Publication of the reference only. Presumption of conformity extends to the requirements a standard covers when it is applied, subject to any published restriction. A type A standard alone gives no full presumption.",
-    law, evidence: [repeal, list("Annex I", "References as amended up to 2026-09-07.")],
-  };
-  if (regulation) return { ...base, result: "insufficient_evidence", missing: ["Official Journal list under Regulation (EU) 2023/1230"],
-    reason: "The Directive list no longer applies. No list under the Regulation was indexed on " + REVIEWED + ". Check the Official Journal for this edition and its restrictions." };
-  if (asOf < LIST_FROM) return { ...base, result: "not_covered", reason: "Before Implementing Decision (EU) 2023/1586. Earlier lists are not indexed." };
-  const ref = parseCitation(standard);
-  if (!ref) return { ...base, result: "insufficient_evidence", missing: ["EN reference"],
-    reason: "Supply the EN reference with its year. ISO, IEC and national references can carry a different edition." };
-  const amendmentsOf = r => r.publishedWith.map(a => parseReference(a).amendment);
-  const family = machineryStandards.filter(r => parseReference(r.reference).family === ref.family);
-  if (!family.length) return { ...base, result: "not_covered",
-    reason: "No reference with this number in Annex I. Transitional Annexes II and III are not indexed. Check the number and the Official Journal." };
-  const active = r => asOf >= r.from && asOf < r.until;
-  const cite = r => [r.reference, ...r.publishedWith].join(" with ");
-  const listedEditions = [...new Set(family.filter(active).map(cite))];
-  const known = { ...base, listedEditions };
-  const named = family.filter(r => ref.amendments.every(a => amendmentsOf(r).includes(a)));
-  // The Official Journal prints some amendments without the year of the edition.
-  const editions = new Set(named.map(r => parseReference(r.reference).edition));
-  const edition = ref.edition ?? (ref.amendments.length && editions.size === 1 ? [...editions][0] : null);
-  if (!edition && !named.length) return { ...known, result: "insufficient_evidence", missing: ["listing of this amendment"],
-    reason: "No indexed edition of this number is cited with this amendment. Compare listedEditions." };
-  if (!edition) return listedEditions.length
-    ? { ...known, result: "conditional", missing: ["edition"], reason: "The answer depends on the edition. Compare listedEditions." }
-    : { ...known, result: "insufficient_evidence", missing: ["listing on this date"], reason: "Annex I lists no edition of this number on this date. Transitional Annexes II and III are not indexed." };
-  const rows = named.filter(r => parseReference(r.reference).edition === edition);
-  if (!rows.length) return { ...known, result: "insufficient_evidence", missing: ["listing of this edition"],
-    reason: "This edition or amendment is not among the indexed references. Transitional Annexes II and III are not indexed. Compare listedEditions." };
-
-  // An edition cited with an amendment is a different entry from the edition alone.
-  // Corrigenda (AC), also to an amendment, do not change which edition is cited.
-  const unnamed = r => amendmentsOf(r).filter(a => !ref.amendments.includes(a));
-  const complete = r => unnamed(r).every(a => a.split("/").at(-1).startsWith("AC"));
-  const now = rows.filter(active);
-  const full = now.filter(complete);
-  const shown = full.length ? full : now.length ? now : rows;
-  const typeOn = r => r.typeCorrected && asOf < r.typeCorrected.from
-    ? { type: r.typeCorrected.previously, row: r.typeCorrected.previousRow } : r;
-  known.evidence = [repeal, ...shown.flatMap(r => {
-    const { type, row } = typeOn(r);
-    const found = [{ ...evidence(versionShowing(r, asOf), PARTS[type] + (type === "A" ? "" : row),
-      cite(r) + ". Listed from " + r.from + " until " + r.until + " (exclusive)."),
-      ...(r.restrictions.length ? { restrictions: r.restrictions } : {}) }];
-    if (r.addedBy !== "32023D1586") found.push(evidence(r.addedBy, "Annex", "Added row " + r.row + "."));
-    if (r.typeCorrected) found.push(evidence(r.typeCorrected.by, "Annex II", "Type corrected from " + r.typeCorrected.previously + " to " + r.type + " on " + r.typeCorrected.from + ". The reference was already listed."));
-    if (r.until < LIST_REPEALED) found.push(evidence(r.endedBy, "Annex", "This entry ends on " + r.until + "."));
-    if (r.supersededDeletion) found.push(evidence(r.supersededDeletion.by, "Art. 3", "Scheduled deletion on " + r.supersededDeletion.date + ". The earlier repeal of the whole list on " + LIST_REPEALED + " comes first."));
-    return found;
-  })];
-  known.type = typeOn(shown[0]).type;
-  known.unchecked = ["requirements covered by the standard", "suitability for this machine",
-    ...(known.type === "C" ? [] : ["applicable type C standard"]), "full application of the standard"];
-  if (!now.length) {
-    const next = rows.filter(r => asOf < r.from).map(r => r.from).sort()[0];
-    const last = rows.map(r => r.until).sort().at(-1);
-    return { ...known, result: "contradicted", reason: next ? "Not listed until " + next + "." : "Removed from the list on " + last + "." };
-  }
-  // Entries can be replaced without a gap, for example to add a restriction.
-  const chain = full.length ? rows.filter(complete) : rows;
-  let listedUntil = asOf;
-  for (let r; (r = chain.find(x => x.from <= listedUntil && x.until > listedUntil));) listedUntil = r.until;
-  const restricted = shown.some(r => r.restrictions.length);
-  const later = chain.find(r => r.from > asOf && r.restrictions.length);
-  const corrected = full.length && !full.some(r => r.until === listedUntil) && chain.find(r => r.from > asOf && !r.restrictions.length);
-  const publishedWith = [...new Set(shown.flatMap(r => unnamed(r)))];
-  const notes = (restricted ? " An official restriction applies. Read restrictions in the evidence before relying on it." : "") +
-    (later && !restricted ? " A restriction applies from " + later.from + "." : "") +
-    (corrected ? " From " + corrected.from + " the entry also names " + unnamed(corrected).join(", ") + "." : "") +
-    (TYPE_NOTES[known.type] ?? "");
-  const result = { ...known, listedUntil, restricted, publishedWith };
-  if (!full.length) return { ...result, result: "conditional", missing: ["amendments applied"],
-    reason: "Annex I cites this edition only together with an amendment. Confirm that one of the listedEditions is applied in full." +
-      (asOf < "2025-02-02" ? " Transitional Annexes II and III may still cite the edition alone. They are not indexed." : "") + notes };
-  return { ...result, result: "verified", reason: "This edition is listed on the date" +
-    (publishedWith.length ? ", with corrigendum " + publishedWith.join(", ") : "") + "." + notes };
-}
-
 export function verifyRule(args) {
   validate(args);
   const { rule, asOf } = args;
   const result = rule === DATA ? switching(args) : rule === MACHINERY ? machinery(args) :
-    rule === STANDARD ? machineryStandard(args) : {
+    rule === STANDARD ? harmonisedStandard(args) :
+    rule === MACHINERY_ALIAS ? harmonisedStandard({ ...args, law: "machinery" }) : {
     claim: "No supported proposition.", result: "not_covered", evidence: [], reason: "Unknown rule.",
   };
   return { rule, asOf, checkedAt: CHECKED, missing: [], ...result };

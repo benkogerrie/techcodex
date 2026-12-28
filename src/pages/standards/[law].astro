@@ -1,0 +1,55 @@
+---
+import Base from "../../layouts/Base.astro";
+import { STANDARDS_LAWS, standardsList, type StandardsLaw } from "../../lib/standards";
+export const getStaticPaths = () => STANDARDS_LAWS.map(law => ({ params: { law } }));
+const d = standardsList(Astro.params.law as StandardsLaw);
+const groups = [
+  { title: `Listed on ${d.reviewedAt}`, rows: d.entries.filter(e => e.listedOnReviewDate) },
+  { title: `No longer listed on ${d.reviewedAt}`, rows: d.entries.filter(e => !e.listedOnReviewDate) },
+];
+const jsonLd = [{
+  "@context": "https://schema.org", "@type": "Dataset", name: d.title, description: d.description, url: d.html,
+  dateModified: d.reviewedAt, isAccessibleForFree: true, isBasedOn: d.officialSource,
+  distribution: [
+    { "@type": "DataDownload", encodingFormat: "application/json", contentUrl: d.json },
+    { "@type": "DataDownload", encodingFormat: "text/markdown", contentUrl: d.md },
+  ],
+}];
+---
+
+<Base title={d.title} description={d.description} canonicalPath={`/standards/${d.key}`} markdownPath={`/standards/${d.key}.md`} jsonLd={jsonLd}>
+  <div class="wrap standards">
+    <p class="kicker"><a href="/">TechCodex</a> / <a href="/standards">Harmonised standards</a></p>
+    <h1>{d.title}</h1>
+    <p class="lede">{d.description}</p>
+    <p>{d.law} · Reviewed {d.reviewedAt} · Coverage from {d.coverageFrom} ·
+      <a href={`/standards/${d.key}.md`}>Markdown</a> · <a href={`/standards/${d.key}.json`}>JSON</a> · <a href={d.officialSource}>Official source</a></p>
+    <ul>{d.howToRead.map(t => <li>{t}</li>)}</ul>
+    {groups.map(g => (
+      <section>
+        <h2>{g.title} ({g.rows.length})</h2>
+        <div class="scroll" tabindex="0" role="region" aria-label={g.title}>
+          <table>
+            <thead><tr><th>Reference</th><th>Listed from</th><th>Until (exclusive)</th><th>Official restriction or notice</th><th>Source</th></tr></thead>
+            <tbody>
+              {g.rows.map(e => (
+                <tr>
+                  <td>{[e.reference, ...e.publishedWith].join(" with ")}</td>
+                  <td>{e.from}</td><td>{e.until ?? "none published"}</td>
+                  <td>{e.restrictions.join(" ") || "—"}</td>
+                  <td><a href={e.source.url}>{e.source.citation}</a></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    ))}
+  </div>
+</Base>
+
+<style>
+  .scroll { overflow-x: auto; }
+  table { min-width: 52rem; }
+  td:nth-child(2), td:nth-child(3) { white-space: nowrap; }
+</style>
