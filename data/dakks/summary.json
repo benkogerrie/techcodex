@@ -1,26 +1,26 @@
 {
-  "checkedAt": "2026-12-28T13:24:20+00:00",
+  "checkedAt": "2026-12-28T14:08:48+00:00",
   "registrations": 8718,
   "withAnnex": 8477,
   "linked": 9727,
   "indexed": 9655,
-  "pages": 57563,
+  "pages": 57565,
   "emptyPages": 0,
   "ocrPages": 241,
   "states": {
     "A": 8536,
-    "Z": 112,
+    "T": 4,
     "R": 66,
-    "T": 4
+    "Z": 112
   },
   "editions": {
     "DE": 8305,
     "EN": 1350
   },
-  "newEvents": 8,
-  "recent": 27,
+  "newEvents": 7,
+  "recent": 34,
   "notices": 182,
   "sourceEditions": 9727,
-  "sourcePages": 57919,
+  "sourcePages": 57921,
   "withheld": 72
 }

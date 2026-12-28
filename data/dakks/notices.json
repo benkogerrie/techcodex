@@ -1,39 +1,33 @@
 [
   {
-    "registration": "D-IS-11074-03-01",
-    "company": "TÜV NORD Systems GmbH & Co. KG SEELAB",
-    "status": "Z",
-    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-IS-11074-03-01"
+    "registration": "D-K-15137-01-01",
+    "company": "Staatsbetrieb für Mess- und Eichwesen Eichamt Leipzig",
+    "status": "T",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-K-15137-01-01"
   },
   {
-    "registration": "D-IS-11143-01-00",
-    "company": "Materialforschungs- und -prüfanstalt an der Bauhaus-Universität Weimar (MFPA)",
-    "status": "Z",
-    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-IS-11143-01-00"
+    "registration": "D-PL-17308-01-00",
+    "company": "Schweiß- und Prüftechnik Lutz Minning",
+    "status": "T",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-17308-01-00"
   },
   {
-    "registration": "D-IS-11196-01-00",
-    "company": "S.I.G. - DR.-ING. STEFFEN GmbH",
-    "status": "Z",
-    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-IS-11196-01-00"
+    "registration": "D-ZM-16012-01-03",
+    "company": "InterCert GmbH – Group of MTIC -",
+    "status": "T",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-ZM-16012-01-03"
+  },
+  {
+    "registration": "D-ZM-16012-01-04",
+    "company": "InterCert GmbH – Group of MTIC -",
+    "status": "T",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-ZM-16012-01-04"
   },
   {
     "registration": "D-IS-13125-02-00",
     "company": "Universitätsklinikum Bonn Institut für Neuropathologie",
     "status": "R",
     "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-IS-13125-02-00"
-  },
-  {
-    "registration": "D-IS-13464-01-00",
-    "company": "Landeskriminalamt Hamburg LKA 3 Kriminalwissenschaft und -technik",
-    "status": "Z",
-    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-IS-13464-01-00"
-  },
-  {
-    "registration": "D-IS-13464-01-01",
-    "company": "Landeskriminalamt Hamburg LKA 3 Kriminalwissenschaft und -technik",
-    "status": "Z",
-    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-IS-13464-01-01"
   },
   {
     "registration": "D-IS-14569-01-00",
@@ -46,18 +40,6 @@
     "company": "Städtisches Klinikum Braunschweig gGmbH Institut für Pathologie",
     "status": "R",
     "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-IS-14569-01-01"
-  },
-  {
-    "registration": "D-IS-18334-01-00",
-    "company": "UPI UmweltProjekt Ingenieurgesellschaft mbH",
-    "status": "Z",
-    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-IS-18334-01-00"
-  },
-  {
-    "registration": "D-IS-18334-01-01",
-    "company": "UPI UmweltProjekt Ingenieurgesellschaft mbH",
-    "status": "Z",
-    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-IS-18334-01-01"
   },
   {
     "registration": "D-IS-19071-01-00",
@@ -90,6 +72,396 @@
     "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-IS-20295-01-01"
   },
   {
+    "registration": "D-K-15202-01-00",
+    "company": "OTT HydroMet Fellbach GmbH",
+    "status": "R",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-K-15202-01-00"
+  },
+  {
+    "registration": "D-K-18666-01-00",
+    "company": "Teramess GmbH",
+    "status": "R",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-K-18666-01-00"
+  },
+  {
+    "registration": "D-K-18666-01-01",
+    "company": "Teramess GmbH",
+    "status": "R",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-K-18666-01-01"
+  },
+  {
+    "registration": "D-K-22209-02-00",
+    "company": "Sensors Europe GmbH",
+    "status": "R",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-K-22209-02-00"
+  },
+  {
+    "registration": "D-K-22209-02-01",
+    "company": "Sensors Europe GmbH",
+    "status": "R",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-K-22209-02-01"
+  },
+  {
+    "registration": "D-K-22312-01-00",
+    "company": "Eurotherm Germany GmbH",
+    "status": "R",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-K-22312-01-00"
+  },
+  {
+    "registration": "D-K-22312-01-01",
+    "company": "Eurotherm Germany GmbH",
+    "status": "R",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-K-22312-01-01"
+  },
+  {
+    "registration": "D-K-22312-01-02",
+    "company": "Eurotherm Germany GmbH",
+    "status": "R",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-K-22312-01-02"
+  },
+  {
+    "registration": "D-ML-13079-01-00",
+    "company": "Praxis für Labormedizin, Dr. med. Thomas Müller",
+    "status": "R",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-ML-13079-01-00"
+  },
+  {
+    "registration": "D-ML-13273-01-00",
+    "company": "LaborZentrum Weser Prof. Dr. Franz-Josef Schmitz",
+    "status": "R",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-ML-13273-01-00"
+  },
+  {
+    "registration": "D-ML-13430-02-00",
+    "company": "Kliniken der Stadt Köln gGmbH Institut für Hygiene",
+    "status": "R",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-ML-13430-02-00"
+  },
+  {
+    "registration": "D-ML-18383-05-00",
+    "company": "Universitätsklinikum Essen Hämatologisches Speziallabor",
+    "status": "R",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-ML-18383-05-00"
+  },
+  {
+    "registration": "D-ML-18383-05-01",
+    "company": "Universitätsklinikum Essen Hämatologisches Speziallabor",
+    "status": "R",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-ML-18383-05-01"
+  },
+  {
+    "registration": "D-ML-20225-01-00",
+    "company": "Mühlenkreiskliniken AöR Institut für Laboratoriumsmedizin, Transfusionsmedizin und Mikrobiologie",
+    "status": "R",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-ML-20225-01-00"
+  },
+  {
+    "registration": "D-ML-20295-02-00",
+    "company": "Medizinisches Versorgungszentrum am HELIOS Klinikum Emil von Behring GmbH Institut für Gewebediagnostik",
+    "status": "R",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-ML-20295-02-00"
+  },
+  {
+    "registration": "D-ML-22817-01-00",
+    "company": "MVZ für Laboratoriumsmedizin und Mikrobiologie Würzburg GmbH",
+    "status": "R",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-ML-22817-01-00"
+  },
+  {
+    "registration": "D-ML-22817-01-01",
+    "company": "MVZ für Laboratoriumsmedizin und Mikrobiologie Würzburg GmbH",
+    "status": "R",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-ML-22817-01-01"
+  },
+  {
+    "registration": "D-PL-11140-30-00",
+    "company": "Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung eingetragener Verein Fraunhofer ISC Zentrum HTL",
+    "status": "R",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-11140-30-00"
+  },
+  {
+    "registration": "D-PL-11140-30-01",
+    "company": "Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung eingetragener Verein Fraunhofer ISC Zentrum HTL",
+    "status": "R",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-11140-30-01"
+  },
+  {
+    "registration": "D-PL-12024-06-01",
+    "company": "Bureau Veritas Consumer Products Services Germany GmbH",
+    "status": "R",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-12024-06-01"
+  },
+  {
+    "registration": "D-PL-14086-01-00",
+    "company": "Weinlaboratorien Dr. E.M. Kleinknecht, Inh. Dr. Wolfgang Hannemann",
+    "status": "R",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-14086-01-00"
+  },
+  {
+    "registration": "D-PL-14327-01-00",
+    "company": "BioChem agrar Labor für biologische und chemische Analytik GmbH",
+    "status": "R",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-14327-01-00"
+  },
+  {
+    "registration": "D-PL-14372-01-00",
+    "company": "Hermann Bantleon GmbH Labor Entwicklung Industrieschmierstoffe/nicht wassermischbare Schmierstoffe",
+    "status": "R",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-14372-01-00"
+  },
+  {
+    "registration": "D-PL-14506-01-01",
+    "company": "Biologisch-Chemisches-Institut Hoppegarten (Mark) GmbH - Gesellschaft für biologisch-chemische Produktinnovation -",
+    "status": "R",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-14506-01-01"
+  },
+  {
+    "registration": "D-PL-15086-02-01",
+    "company": "MeßTechnikNord GmbH",
+    "status": "R",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-15086-02-01"
+  },
+  {
+    "registration": "D-PL-15086-02-02",
+    "company": "MeßTechnikNord GmbH",
+    "status": "R",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-15086-02-02"
+  },
+  {
+    "registration": "D-PL-15179-05-00",
+    "company": "IAV GmbH Ingenieurgesellschaft Auto und Verkehr G-QM Laboratories",
+    "status": "R",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-15179-05-00"
+  },
+  {
+    "registration": "D-PL-17186-01-07",
+    "company": "PHOENIX TESTLAB GmbH",
+    "status": "R",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-17186-01-07"
+  },
+  {
+    "registration": "D-PL-18259-01-00",
+    "company": "Landkreis Prignitz Trichinenuntersuchungslabor",
+    "status": "R",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-18259-01-00"
+  },
+  {
+    "registration": "D-PL-18263-01-00",
+    "company": "VOLKSWAGEN AKTIENGESELLSCHAFT EMV-Prüflabor",
+    "status": "R",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-18263-01-00"
+  },
+  {
+    "registration": "D-PL-18365-01-02",
+    "company": "Bertrandt Ingenieurbüro GmbH",
+    "status": "R",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-18365-01-02"
+  },
+  {
+    "registration": "D-PL-18403-01-04",
+    "company": "VDZ Technology gGmbH",
+    "status": "R",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-18403-01-04"
+  },
+  {
+    "registration": "D-PL-18616-01-00",
+    "company": "Sanobis GmbH",
+    "status": "R",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-18616-01-00"
+  },
+  {
+    "registration": "D-PL-19106-01-00",
+    "company": "von Lieberman GmbH",
+    "status": "R",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-19106-01-00"
+  },
+  {
+    "registration": "D-PL-19106-01-01",
+    "company": "von Lieberman GmbH",
+    "status": "R",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-19106-01-01"
+  },
+  {
+    "registration": "D-PL-19106-01-02",
+    "company": "von Lieberman GmbH",
+    "status": "R",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-19106-01-02"
+  },
+  {
+    "registration": "D-PL-19825-01-00",
+    "company": "Müller & Stahl GmbH",
+    "status": "R",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-19825-01-00"
+  },
+  {
+    "registration": "D-PL-19825-01-01",
+    "company": "Müller & Stahl GmbH",
+    "status": "R",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-19825-01-01"
+  },
+  {
+    "registration": "D-PL-21188-01-00",
+    "company": "B.U.B. Speckner - Inh. Dipl.-Ing. M. Franke",
+    "status": "R",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-21188-01-00"
+  },
+  {
+    "registration": "D-PL-21188-01-01",
+    "company": "B.U.B. Speckner - Inh. Dipl.-Ing. M. Franke",
+    "status": "R",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-21188-01-01"
+  },
+  {
+    "registration": "D-PL-21188-01-02",
+    "company": "B.U.B. Speckner - Inh. Dipl.-Ing. M. Franke",
+    "status": "R",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-21188-01-02"
+  },
+  {
+    "registration": "D-PL-21487-01-00",
+    "company": "Bertrandt Powertrain Validation GmbH",
+    "status": "R",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-21487-01-00"
+  },
+  {
+    "registration": "D-PL-21487-01-01",
+    "company": "Bertrandt Powertrain Validation GmbH",
+    "status": "R",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-21487-01-01"
+  },
+  {
+    "registration": "D-PL-21487-01-02",
+    "company": "Bertrandt Powertrain Validation GmbH",
+    "status": "R",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-21487-01-02"
+  },
+  {
+    "registration": "D-PL-21866-01-00",
+    "company": "PHOENIX CONTACT E-Mobility GmbH Prüf - und Freigabelabor",
+    "status": "R",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-21866-01-00"
+  },
+  {
+    "registration": "D-PL-21873-01-00",
+    "company": "CSL Innovation GmbH Central Laboratory Marburg, Research and Clinical Bioanalytics (RCB)",
+    "status": "R",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-21873-01-00"
+  },
+  {
+    "registration": "D-PL-21974-01-00",
+    "company": "Dyckerhoff Beton GmbH & Co. KG NL Betontechnologie, Prüfstelle Mobile Anlagen",
+    "status": "R",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-21974-01-00"
+  },
+  {
+    "registration": "D-PL-22837-01-00",
+    "company": "LEONI Kabel GmbH International Test Laboratory",
+    "status": "R",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-22837-01-00"
+  },
+  {
+    "registration": "D-VS-22223-01-00",
+    "company": "TMGD Tehlikeli Maddeler Güvenlik Denetim A.Ş.",
+    "status": "R",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-VS-22223-01-00"
+  },
+  {
+    "registration": "D-VS-22223-01-01",
+    "company": "TMGD Tehlikeli Maddeler Güvenlik Denetim A.Ş.",
+    "status": "R",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-VS-22223-01-01"
+  },
+  {
+    "registration": "D-VS-23154-01-00",
+    "company": "JY verification Co., Ltd.",
+    "status": "R",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-VS-23154-01-00"
+  },
+  {
+    "registration": "D-VS-23154-01-01",
+    "company": "JY verification Co., Ltd.",
+    "status": "R",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-VS-23154-01-01"
+  },
+  {
+    "registration": "D-ZE-16034-01-00",
+    "company": "ClarCert GmbH",
+    "status": "R",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-ZE-16034-01-00"
+  },
+  {
+    "registration": "D-ZP-16102-01-00",
+    "company": "Kiwa International Cert GmbH",
+    "status": "R",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-ZP-16102-01-00"
+  },
+  {
+    "registration": "D-ZP-19731-01-00",
+    "company": "Tervis Zertifizierungen GmbH",
+    "status": "R",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-ZP-19731-01-00"
+  },
+  {
+    "registration": "D-ZP-19731-01-01",
+    "company": "Tervis Zertifizierungen GmbH",
+    "status": "R",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-ZP-19731-01-01"
+  },
+  {
+    "registration": "D-ZP-19731-01-02",
+    "company": "Tervis Zertifizierungen GmbH",
+    "status": "R",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-ZP-19731-01-02"
+  },
+  {
+    "registration": "D-ZP-21987-01-00",
+    "company": "dbi Zert GmbH dbi-Zert",
+    "status": "R",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-ZP-21987-01-00"
+  },
+  {
+    "registration": "D-IS-11074-03-01",
+    "company": "TÜV NORD Systems GmbH & Co. KG SEELAB",
+    "status": "Z",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-IS-11074-03-01"
+  },
+  {
+    "registration": "D-IS-11143-01-00",
+    "company": "Materialforschungs- und -prüfanstalt an der Bauhaus-Universität Weimar (MFPA)",
+    "status": "Z",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-IS-11143-01-00"
+  },
+  {
+    "registration": "D-IS-11196-01-00",
+    "company": "S.I.G. - DR.-ING. STEFFEN GmbH",
+    "status": "Z",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-IS-11196-01-00"
+  },
+  {
+    "registration": "D-IS-13464-01-00",
+    "company": "Landeskriminalamt Hamburg LKA 3 Kriminalwissenschaft und -technik",
+    "status": "Z",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-IS-13464-01-00"
+  },
+  {
+    "registration": "D-IS-13464-01-01",
+    "company": "Landeskriminalamt Hamburg LKA 3 Kriminalwissenschaft und -technik",
+    "status": "Z",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-IS-13464-01-01"
+  },
+  {
+    "registration": "D-IS-18334-01-00",
+    "company": "UPI UmweltProjekt Ingenieurgesellschaft mbH",
+    "status": "Z",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-IS-18334-01-00"
+  },
+  {
+    "registration": "D-IS-18334-01-01",
+    "company": "UPI UmweltProjekt Ingenieurgesellschaft mbH",
+    "status": "Z",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-IS-18334-01-01"
+  },
+  {
     "registration": "D-IS-21578-01-00",
     "company": "OptiCyt Teilgemeinschaftspraxis für Zytologie Frankfurt am Main eGbR Prof. Dr. med. Aulmann, Dr. med. Bicker, Dr. med. Glaser, Prof. Dr. med. Macher-Göppinger, Dr. med. Niederhagen, Prof. Dr. med. Riener, Dr. med. Technau-Illing",
     "status": "Z",
@@ -118,30 +490,6 @@
     "company": "Westfalen Aktiengesellschaft Sondergasezentrum Hörstel",
     "status": "Z",
     "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-K-14054-01-01"
-  },
-  {
-    "registration": "D-K-15137-01-01",
-    "company": "Staatsbetrieb für Mess- und Eichwesen Eichamt Leipzig",
-    "status": "T",
-    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-K-15137-01-01"
-  },
-  {
-    "registration": "D-K-15202-01-00",
-    "company": "OTT HydroMet Fellbach GmbH",
-    "status": "R",
-    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-K-15202-01-00"
-  },
-  {
-    "registration": "D-K-18666-01-00",
-    "company": "Teramess GmbH",
-    "status": "R",
-    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-K-18666-01-00"
-  },
-  {
-    "registration": "D-K-18666-01-01",
-    "company": "Teramess GmbH",
-    "status": "R",
-    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-K-18666-01-01"
   },
   {
     "registration": "D-K-18666-01-02",
@@ -204,46 +552,10 @@
     "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-K-21161-01-01"
   },
   {
-    "registration": "D-K-22209-02-00",
-    "company": "Sensors Europe GmbH",
-    "status": "R",
-    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-K-22209-02-00"
-  },
-  {
-    "registration": "D-K-22209-02-01",
-    "company": "Sensors Europe GmbH",
-    "status": "R",
-    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-K-22209-02-01"
-  },
-  {
-    "registration": "D-K-22312-01-00",
-    "company": "Eurotherm Germany GmbH",
-    "status": "R",
-    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-K-22312-01-00"
-  },
-  {
-    "registration": "D-K-22312-01-01",
-    "company": "Eurotherm Germany GmbH",
-    "status": "R",
-    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-K-22312-01-01"
-  },
-  {
-    "registration": "D-K-22312-01-02",
-    "company": "Eurotherm Germany GmbH",
-    "status": "R",
-    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-K-22312-01-02"
-  },
-  {
     "registration": "D-ML-13073-01-00",
     "company": "Medizinisches Versorgungszentrum SYNLAB Leverkusen GmbH",
     "status": "Z",
     "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-ML-13073-01-00"
-  },
-  {
-    "registration": "D-ML-13079-01-00",
-    "company": "Praxis für Labormedizin, Dr. med. Thomas Müller",
-    "status": "R",
-    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-ML-13079-01-00"
   },
   {
     "registration": "D-ML-13133-01-00",
@@ -256,54 +568,6 @@
     "company": "Facharztpraxis für Innere Medizin/Nephrologie Dr. med. Mato Nagel Zentrum für Nephrologie und Stoffwechsel Praxis Dr. Mato Nagel, Dr. Hansjörg Rothe* *angestellter Arzt Molekulargenetisches Labor",
     "status": "Z",
     "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-ML-13133-01-01"
-  },
-  {
-    "registration": "D-ML-13273-01-00",
-    "company": "LaborZentrum Weser Prof. Dr. Franz-Josef Schmitz",
-    "status": "R",
-    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-ML-13273-01-00"
-  },
-  {
-    "registration": "D-ML-13430-02-00",
-    "company": "Kliniken der Stadt Köln gGmbH Institut für Hygiene",
-    "status": "R",
-    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-ML-13430-02-00"
-  },
-  {
-    "registration": "D-ML-18383-05-00",
-    "company": "Universitätsklinikum Essen Hämatologisches Speziallabor",
-    "status": "R",
-    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-ML-18383-05-00"
-  },
-  {
-    "registration": "D-ML-18383-05-01",
-    "company": "Universitätsklinikum Essen Hämatologisches Speziallabor",
-    "status": "R",
-    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-ML-18383-05-01"
-  },
-  {
-    "registration": "D-ML-20225-01-00",
-    "company": "Mühlenkreiskliniken AöR Institut für Laboratoriumsmedizin, Transfusionsmedizin und Mikrobiologie",
-    "status": "R",
-    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-ML-20225-01-00"
-  },
-  {
-    "registration": "D-ML-20295-02-00",
-    "company": "Medizinisches Versorgungszentrum am HELIOS Klinikum Emil von Behring GmbH Institut für Gewebediagnostik",
-    "status": "R",
-    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-ML-20295-02-00"
-  },
-  {
-    "registration": "D-ML-22817-01-00",
-    "company": "MVZ für Laboratoriumsmedizin und Mikrobiologie Würzburg GmbH",
-    "status": "R",
-    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-ML-22817-01-00"
-  },
-  {
-    "registration": "D-ML-22817-01-01",
-    "company": "MVZ für Laboratoriumsmedizin und Mikrobiologie Würzburg GmbH",
-    "status": "R",
-    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-ML-22817-01-01"
   },
   {
     "registration": "D-PL-11035-03-00",
@@ -348,18 +612,6 @@
     "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-11075-01-02"
   },
   {
-    "registration": "D-PL-11140-30-00",
-    "company": "Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung eingetragener Verein Fraunhofer ISC Zentrum HTL",
-    "status": "R",
-    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-11140-30-00"
-  },
-  {
-    "registration": "D-PL-11140-30-01",
-    "company": "Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung eingetragener Verein Fraunhofer ISC Zentrum HTL",
-    "status": "R",
-    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-11140-30-01"
-  },
-  {
     "registration": "D-PL-11196-01-00",
     "company": "S.I.G. - DR.-ING. STEFFEN GmbH Geotechnik und Kunststofflabor",
     "status": "Z",
@@ -376,12 +628,6 @@
     "company": "S.I.G. - DR.-ING. STEFFEN GmbH Geotechnik und Kunststofflabor",
     "status": "Z",
     "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-11196-01-02"
-  },
-  {
-    "registration": "D-PL-12024-06-01",
-    "company": "Bureau Veritas Consumer Products Services Germany GmbH",
-    "status": "R",
-    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-12024-06-01"
   },
   {
     "registration": "D-PL-12142-01-00",
@@ -442,12 +688,6 @@
     "company": "ÖHMI Pharma- und Umweltlabor GmbH",
     "status": "Z",
     "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-14074-02-01"
-  },
-  {
-    "registration": "D-PL-14086-01-00",
-    "company": "Weinlaboratorien Dr. E.M. Kleinknecht, Inh. Dr. Wolfgang Hannemann",
-    "status": "R",
-    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-14086-01-00"
   },
   {
     "registration": "D-PL-14121-09-02",
@@ -516,28 +756,10 @@
     "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-14161-01-03"
   },
   {
-    "registration": "D-PL-14327-01-00",
-    "company": "BioChem agrar Labor für biologische und chemische Analytik GmbH",
-    "status": "R",
-    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-14327-01-00"
-  },
-  {
     "registration": "D-PL-14329-01-01",
     "company": "NSF Erdmann Analytics GmbH",
     "status": "Z",
     "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-14329-01-01"
-  },
-  {
-    "registration": "D-PL-14372-01-00",
-    "company": "Hermann Bantleon GmbH Labor Entwicklung Industrieschmierstoffe/nicht wassermischbare Schmierstoffe",
-    "status": "R",
-    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-14372-01-00"
-  },
-  {
-    "registration": "D-PL-14506-01-01",
-    "company": "Biologisch-Chemisches-Institut Hoppegarten (Mark) GmbH - Gesellschaft für biologisch-chemische Produktinnovation -",
-    "status": "R",
-    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-14506-01-01"
   },
   {
     "registration": "D-PL-14628-01-00",
@@ -552,24 +774,6 @@
     "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-14645-01-03"
   },
   {
-    "registration": "D-PL-15086-02-01",
-    "company": "MeßTechnikNord GmbH",
-    "status": "R",
-    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-15086-02-01"
-  },
-  {
-    "registration": "D-PL-15086-02-02",
-    "company": "MeßTechnikNord GmbH",
-    "status": "R",
-    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-15086-02-02"
-  },
-  {
-    "registration": "D-PL-15179-05-00",
-    "company": "IAV GmbH Ingenieurgesellschaft Auto und Verkehr G-QM Laboratories",
-    "status": "R",
-    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-15179-05-00"
-  },
-  {
     "registration": "D-PL-17140-01-00",
     "company": "Landeskontrollverband Schleswig-Holstein e.V. Zentrales Milchlabor",
     "status": "Z",
@@ -580,18 +784,6 @@
     "company": "Landeskontrollverband Schleswig-Holstein e.V. Zentrales Milchlabor",
     "status": "Z",
     "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-17140-01-01"
-  },
-  {
-    "registration": "D-PL-17186-01-07",
-    "company": "PHOENIX TESTLAB GmbH",
-    "status": "R",
-    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-17186-01-07"
-  },
-  {
-    "registration": "D-PL-17308-01-00",
-    "company": "Schweiß- und Prüftechnik Lutz Minning",
-    "status": "T",
-    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-17308-01-00"
   },
   {
     "registration": "D-PL-17382-03-00",
@@ -618,54 +810,6 @@
     "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-18102-01-01"
   },
   {
-    "registration": "D-PL-18259-01-00",
-    "company": "Landkreis Prignitz Trichinenuntersuchungslabor",
-    "status": "R",
-    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-18259-01-00"
-  },
-  {
-    "registration": "D-PL-18263-01-00",
-    "company": "VOLKSWAGEN AKTIENGESELLSCHAFT EMV-Prüflabor",
-    "status": "R",
-    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-18263-01-00"
-  },
-  {
-    "registration": "D-PL-18365-01-02",
-    "company": "Bertrandt Ingenieurbüro GmbH",
-    "status": "R",
-    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-18365-01-02"
-  },
-  {
-    "registration": "D-PL-18403-01-04",
-    "company": "VDZ Technology gGmbH",
-    "status": "R",
-    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-18403-01-04"
-  },
-  {
-    "registration": "D-PL-18616-01-00",
-    "company": "Sanobis GmbH",
-    "status": "R",
-    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-18616-01-00"
-  },
-  {
-    "registration": "D-PL-19106-01-00",
-    "company": "von Lieberman GmbH",
-    "status": "R",
-    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-19106-01-00"
-  },
-  {
-    "registration": "D-PL-19106-01-01",
-    "company": "von Lieberman GmbH",
-    "status": "R",
-    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-19106-01-01"
-  },
-  {
-    "registration": "D-PL-19106-01-02",
-    "company": "von Lieberman GmbH",
-    "status": "R",
-    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-19106-01-02"
-  },
-  {
     "registration": "D-PL-19633-01-02",
     "company": "GFI Grundwasser-Consulting-Institut GmbH Dresden",
     "status": "Z",
@@ -676,18 +820,6 @@
     "company": "Milchkontroll- und Rinderzuchtverband eG Zentrallabor",
     "status": "Z",
     "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-19638-01-00"
-  },
-  {
-    "registration": "D-PL-19825-01-00",
-    "company": "Müller & Stahl GmbH",
-    "status": "R",
-    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-19825-01-00"
-  },
-  {
-    "registration": "D-PL-19825-01-01",
-    "company": "Müller & Stahl GmbH",
-    "status": "R",
-    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-19825-01-01"
   },
   {
     "registration": "D-PL-20209-01-02",
@@ -706,24 +838,6 @@
     "company": "Eurofins Umwelt Südwest GmbH",
     "status": "Z",
     "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-20836-01-01"
-  },
-  {
-    "registration": "D-PL-21188-01-00",
-    "company": "B.U.B. Speckner - Inh. Dipl.-Ing. M. Franke",
-    "status": "R",
-    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-21188-01-00"
-  },
-  {
-    "registration": "D-PL-21188-01-01",
-    "company": "B.U.B. Speckner - Inh. Dipl.-Ing. M. Franke",
-    "status": "R",
-    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-21188-01-01"
-  },
-  {
-    "registration": "D-PL-21188-01-02",
-    "company": "B.U.B. Speckner - Inh. Dipl.-Ing. M. Franke",
-    "status": "R",
-    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-21188-01-02"
   },
   {
     "registration": "D-PL-21213-01-00",
@@ -804,24 +918,6 @@
     "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-21472-03-01"
   },
   {
-    "registration": "D-PL-21487-01-00",
-    "company": "Bertrandt Powertrain Validation GmbH",
-    "status": "R",
-    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-21487-01-00"
-  },
-  {
-    "registration": "D-PL-21487-01-01",
-    "company": "Bertrandt Powertrain Validation GmbH",
-    "status": "R",
-    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-21487-01-01"
-  },
-  {
-    "registration": "D-PL-21487-01-02",
-    "company": "Bertrandt Powertrain Validation GmbH",
-    "status": "R",
-    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-21487-01-02"
-  },
-  {
     "registration": "D-PL-21498-01-00",
     "company": "IFK Ingenieurbüro für Geotechnik GmbH",
     "status": "Z",
@@ -856,24 +952,6 @@
     "company": "DREWAG - Stadtwerke Dresden GmbH Trinkwasserlabor",
     "status": "Z",
     "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-21841-01-00"
-  },
-  {
-    "registration": "D-PL-21866-01-00",
-    "company": "PHOENIX CONTACT E-Mobility GmbH Prüf - und Freigabelabor",
-    "status": "R",
-    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-21866-01-00"
-  },
-  {
-    "registration": "D-PL-21873-01-00",
-    "company": "CSL Innovation GmbH Central Laboratory Marburg, Research and Clinical Bioanalytics (RCB)",
-    "status": "R",
-    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-21873-01-00"
-  },
-  {
-    "registration": "D-PL-21974-01-00",
-    "company": "Dyckerhoff Beton GmbH & Co. KG NL Betontechnologie, Prüfstelle Mobile Anlagen",
-    "status": "R",
-    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-21974-01-00"
   },
   {
     "registration": "D-PL-22117-01-00",
@@ -912,40 +990,10 @@
     "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-22810-01-02"
   },
   {
-    "registration": "D-PL-22837-01-00",
-    "company": "LEONI Kabel GmbH International Test Laboratory",
-    "status": "R",
-    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-22837-01-00"
-  },
-  {
     "registration": "D-VS-19509-01-00",
     "company": "Intechnica Cert GmbH Umweltgutachterorganisation",
     "status": "Z",
     "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-VS-19509-01-00"
-  },
-  {
-    "registration": "D-VS-22223-01-00",
-    "company": "TMGD Tehlikeli Maddeler Güvenlik Denetim A.Ş.",
-    "status": "R",
-    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-VS-22223-01-00"
-  },
-  {
-    "registration": "D-VS-22223-01-01",
-    "company": "TMGD Tehlikeli Maddeler Güvenlik Denetim A.Ş.",
-    "status": "R",
-    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-VS-22223-01-01"
-  },
-  {
-    "registration": "D-VS-23154-01-00",
-    "company": "JY verification Co., Ltd.",
-    "status": "R",
-    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-VS-23154-01-00"
-  },
-  {
-    "registration": "D-VS-23154-01-01",
-    "company": "JY verification Co., Ltd.",
-    "status": "R",
-    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-VS-23154-01-01"
   },
   {
     "registration": "D-ZE-12142-01-00",
@@ -958,12 +1006,6 @@
     "company": "GUT Certifizierungsgesellschaft für Managementsysteme mbH Umweltgutachter",
     "status": "Z",
     "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-ZE-16003-02-00"
-  },
-  {
-    "registration": "D-ZE-16034-01-00",
-    "company": "ClarCert GmbH",
-    "status": "R",
-    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-ZE-16034-01-00"
   },
   {
     "registration": "D-ZE-16064-03-00",
@@ -1000,18 +1042,6 @@
     "company": "SGS-TÜV Saar GmbH",
     "status": "Z",
     "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-ZM-12088-01-06"
-  },
-  {
-    "registration": "D-ZM-16012-01-03",
-    "company": "InterCert GmbH – Group of MTIC -",
-    "status": "T",
-    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-ZM-16012-01-03"
-  },
-  {
-    "registration": "D-ZM-16012-01-04",
-    "company": "InterCert GmbH – Group of MTIC -",
-    "status": "T",
-    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-ZM-16012-01-04"
   },
   {
     "registration": "D-ZM-16039-01-03",
@@ -1060,35 +1090,5 @@
     "company": "Zertifizierungsstelle des Deutschen Instituts für Qualitätsförderung - DIQ Zert GmbH",
     "status": "Z",
     "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-ZM-19937-01-02"
-  },
-  {
-    "registration": "D-ZP-16102-01-00",
-    "company": "Kiwa International Cert GmbH",
-    "status": "R",
-    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-ZP-16102-01-00"
-  },
-  {
-    "registration": "D-ZP-19731-01-00",
-    "company": "Tervis Zertifizierungen GmbH",
-    "status": "R",
-    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-ZP-19731-01-00"
-  },
-  {
-    "registration": "D-ZP-19731-01-01",
-    "company": "Tervis Zertifizierungen GmbH",
-    "status": "R",
-    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-ZP-19731-01-01"
-  },
-  {
-    "registration": "D-ZP-19731-01-02",
-    "company": "Tervis Zertifizierungen GmbH",
-    "status": "R",
-    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-ZP-19731-01-02"
-  },
-  {
-    "registration": "D-ZP-21987-01-00",
-    "company": "dbi Zert GmbH dbi-Zert",
-    "status": "R",
-    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-ZP-21987-01-00"
   }
 ]

@@ -1,5 +1,157 @@
 [
   {
+    "observed": "2026-12-28T14:08:48+00:00",
+    "registration": "D-PL-11133-01-00",
+    "company": "AKUVIB Engineering and Testing GmbH",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-11133-01-00",
+    "kind": "register_date_changed",
+    "registerInfo": "Gültig seit: 14.12.2026",
+    "before": "Gültig seit: 25.08.2026",
+    "after": "Gültig seit: 14.12.2026"
+  },
+  {
+    "observed": "2026-12-28T14:08:48+00:00",
+    "registration": "D-PL-11133-01-00",
+    "company": "AKUVIB Engineering and Testing GmbH",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-11133-01-00",
+    "kind": "scope_document_changed",
+    "registerInfo": "Gültig seit: 14.12.2026",
+    "language": "DE",
+    "before": {
+      "sha": "38dd8426e116bb0b8b8b03ca1508fddaec45ba68059795a5938f39edbfeadffd",
+      "pages": 2
+    },
+    "after": {
+      "sha": "cf2eb06d9b0bfed5a05cf69766811b96086897abdef606b3b3f492bff5aa0087",
+      "pages": 2
+    },
+    "url": "https://www.dakks.de/files/data/as/pdf/D-PL-11133-01-00.pdf?v=1798463702",
+    "added": 14,
+    "removed": 9,
+    "examplesAdded": [
+      "cooperation",
+      "erteilt",
+      "global",
+      "incorporated",
+      "mitglied",
+      "mitliedstaates",
+      "vollmitglied",
+      "webseiten"
+    ],
+    "examplesRemoved": [
+      "abkommen",
+      "anerkennung",
+      "gegenseitigen",
+      "operation",
+      "unterzeichnerin",
+      "webseite"
+    ]
+  },
+  {
+    "observed": "2026-12-28T14:08:48+00:00",
+    "registration": "D-PL-11133-01-04",
+    "company": "AKUVIB Engineering and Testing GmbH",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-11133-01-04",
+    "kind": "register_date_changed",
+    "registerInfo": "Gültig seit: 14.12.2026",
+    "before": "Gültig seit: 25.08.2026",
+    "after": "Gültig seit: 14.12.2026"
+  },
+  {
+    "observed": "2026-12-28T14:08:48+00:00",
+    "registration": "D-PL-11133-01-04",
+    "company": "AKUVIB Engineering and Testing GmbH",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-11133-01-04",
+    "kind": "scope_document_changed",
+    "registerInfo": "Gültig seit: 14.12.2026",
+    "language": "DE",
+    "before": {
+      "sha": "1991ba9d70cac0c17886d2ad89496df4556213aca89ff6bc741081a16eaa2c22",
+      "pages": 8
+    },
+    "after": {
+      "sha": "716c1bcd66f650c67442bccc9d2bde3efc22a65af1793ab5eda3031f8e02f5e5",
+      "pages": 10
+    },
+    "url": "https://www.dakks.de/files/data/as/pdf/D-PL-11133-01-04.pdf?v=1798463702",
+    "added": 294,
+    "removed": 43,
+    "examplesAdded": [
+      "001sek",
+      "1000m",
+      "abgestrahlten",
+      "absauger",
+      "akustikgerauschabstrahlung",
+      "anderung",
+      "angenaherter",
+      "anleitung"
+    ],
+    "examplesRemoved": [
+      "drehen",
+      "einsatzbedingungen",
+      "fassung",
+      "genauigkeits",
+      "hausrichtlinie",
+      "hausverfahren",
+      "klassen",
+      "konzernnorm"
+    ]
+  },
+  {
+    "observed": "2026-12-28T14:08:48+00:00",
+    "registration": "D-PL-13347-01-00",
+    "company": "MVZ Labor Ravensburg SE Co eGbR",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-13347-01-00",
+    "kind": "link_changed",
+    "registerInfo": "Gültig seit: 17.12.2026",
+    "language": "DE",
+    "before": {
+      "sha": "d1ab41ceeb6e5c3f639d0f49350bb437c74fb9761545839aa85d9ecf0d2d6154",
+      "pages": 2
+    },
+    "after": {
+      "sha": "d1ab41ceeb6e5c3f639d0f49350bb437c74fb9761545839aa85d9ecf0d2d6154",
+      "pages": 2
+    },
+    "url": "https://www.dakks.de/files/data/as/pdf/D-PL-13347-01-00.pdf?v=1798463706"
+  },
+  {
+    "observed": "2026-12-28T14:08:48+00:00",
+    "registration": "D-PL-13347-01-01",
+    "company": "MVZ Labor Ravensburg SE Co eGbR",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-13347-01-01",
+    "kind": "link_changed",
+    "registerInfo": "Gültig seit: 17.12.2026",
+    "language": "DE",
+    "before": {
+      "sha": "d18868dc3c132f0783193a7b65bb0241f40ed860a773d5b4a68ae252c8f179b8",
+      "pages": 6
+    },
+    "after": {
+      "sha": "d18868dc3c132f0783193a7b65bb0241f40ed860a773d5b4a68ae252c8f179b8",
+      "pages": 6
+    },
+    "url": "https://www.dakks.de/files/data/as/pdf/D-PL-13347-01-01.pdf?v=1798463706"
+  },
+  {
+    "observed": "2026-12-28T14:08:48+00:00",
+    "registration": "D-PL-13347-01-02",
+    "company": "MVZ Labor Ravensburg SE Co eGbR",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-13347-01-02",
+    "kind": "link_changed",
+    "registerInfo": "Gültig seit: 17.12.2026",
+    "language": "DE",
+    "before": {
+      "sha": "2101374e22672b4be7f8b572f39e29dceb467029d653cb592f6c130c41e5ea6c",
+      "pages": 6
+    },
+    "after": {
+      "sha": "2101374e22672b4be7f8b572f39e29dceb467029d653cb592f6c130c41e5ea6c",
+      "pages": 6
+    },
+    "url": "https://www.dakks.de/files/data/as/pdf/D-PL-13347-01-02.pdf?v=1798463707"
+  },
+  {
     "observed": "2026-12-28T13:24:20+00:00",
     "registration": "D-IS-20814-01-00",
     "company": "Quality Control Company Limited (QCC)",
