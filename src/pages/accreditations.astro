@@ -1,0 +1,86 @@
+---
+import Base from "../layouts/Base.astro";
+import policies from "../../data/eu/policies.json";
+import se from "../../data/eu/changes.json";
+import hr from "../../data/eu/hr-changes.json";
+import ea from "../../specs/v0.5/module-13-ea-rva.json";
+const countries=ea.ea_directory.bodies.filter(b=>Object.hasOwn(policies,b.country_iso2));
+const info=policies as Record<string,string[]>;
+---
+<Base title="EU accreditation search" description="Search indexed accreditation scopes and find national registers in all 27 EU countries." canonicalPath="/accreditations">
+<main class="wrap">
+<p class="kicker"><a href="/">TechCodex</a> / Accreditation</p>
+<h1>EU accreditation search</h1>
+<p>Search the Netherlands, Germany, Sweden and Croatia. The directory below links to all 27 EU authorities. Country means accrediting authority, not location.</p>
+<form>
+<label>Authority<select name="country"><option value="">All four indexes</option>{countries.filter(c=>info[c.country_iso2][0]!=="directory").map(c=><option value={c.country_iso2}>{c.country}</option>)}</select></label>
+<label>Activity<input name="query" placeholder="Legionella" maxlength="100"/></label>
+<label>Standard<input name="standard" placeholder="ISO 17025" maxlength="100"/></label>
+<label>Organisation<input name="company" maxlength="100"/></label>
+<label>Registered location<input name="location" maxlength="100"/></label>
+<button>Search scopes</button>
+</form>
+<p>Use local words or a standard number. Results can include exclusions or separate rows on a page. Check the original scope, site and status before relying on a match.</p>
+<p role="status"></p><div id="results"></div>
+<h2>Coverage and changes</h2>
+<p>Independent service. Source: Swedac · {se.withScope} registrations with scope rows. Source: Hrvatska akreditacijska agencija (HAA) · {hr.withScope} with scope summaries. Swedish data covers active scope rows. A disappearance alone does not establish a suspension or withdrawal.</p>
+<ul>{[["Sweden","eu-data/se",se],["Croatia","eu-data/hr",hr]].map(([label,key,feed]:any)=><li><a href={`/${key}-changes.json`}>{label}</a> · {feed.checkedAt} · {feed.newEvents} new events</li>)}
+<li><a href="/modules/nl-rva-scopes/changes">Netherlands</a> · <a href="/modules/de-dakks-scopes/changes">Germany</a></li></ul>
+<h2>National registers</h2>
+<p>Directory entries link to national sources via European co-operation for Accreditation. Countries marked “Directory only” are excluded from scope search and change detection.</p>
+{countries.map(c=>{
+ const [mode,note,ref]=info[c.country_iso2];
+ return <details><summary>{c.country} · {c.acronym} — {mode==="directory"?"Directory only":"Indexed"}</summary>
+ <p>{note} <a href={ref}>Source</a> · <a href={c.ea_annuaire_url}>EA profile</a></p>
+ <ul>{c.ea_mla_scopes.filter(e=>/^https?:/.test(e.cab_database_url||"")).map(e=><li><a href={e.cab_database_url}>{e.scope}</a></li>)}</ul></details>
+})}
+<p><a href="/eu-data/countries.json">Coverage JSON</a> · MCP tool <code>search_eu_accreditations</code></p>
+</main>
+</Base>
+<style>
+main{padding-block:2rem;overflow-wrap:anywhere}form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(15rem,100%),1fr));gap:1rem;margin-block:1.75rem;align-items:end}
+input,select,button{box-sizing:border-box;font:inherit;width:100%;padding:.68rem;border:1px solid #8794a5;border-radius:.35rem;display:block;margin-top:.35rem;color:inherit;background:transparent}
+button{color:white;background:#164b64;cursor:pointer}details,article,#results :global(article){border-top:1px solid #8794a555;padding-block:1rem}summary{cursor:pointer}#results :global(button){max-width:14rem}
+</style>
+<script>
+ const form=document.querySelector("main form") as HTMLFormElement;
+ const status=document.querySelector('[role="status"]')!;
+ const results=document.querySelector("#results")!;
+ let version=0;
+ async function search(filters:Record<string,unknown>,target:Element,id:number){
+   status.textContent="Searching…";
+   try{
+    const response=await fetch("/mcp",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({jsonrpc:"2.0",id:1,method:"tools/call",params:{name:"search_eu_accreditations",arguments:filters}})});
+    const rpc=await response.json();
+    if(id!==version)return;
+    const groups=rpc.result?.structuredContent?.results;
+    if(!groups)throw Error(rpc.error?.message||"Check filters");
+    status.textContent="";
+    for(const g of groups){
+      const section=document.createElement("section");target.append(section);
+      const add=(parent:Element,tag:string,text:string)=>{const el=document.createElement(tag);el.textContent=text;parent.append(el);return el};
+      add(section,"h3",g.country+" · "+(g.error||g.total+" matches"));
+      if(g.attribution)add(section,"p",g.attribution);
+      for(const row of g.results||[]){
+        const el=add(section,"article","");
+        add(el,"strong",row.reg+" · "+row.name);
+        add(el,"p",[row.office,row.evidence].filter(Boolean).join(" · "));
+        (add(el,"a","Verify with authority") as HTMLAnchorElement).href=row.link;
+      }
+      if(g.nextOffset!=null){
+        const more=add(section,"button","More from "+g.country);
+        more.onclick=()=>{more.remove();search({...filters,countries:[g.country],offset:g.nextOffset},section,id)};
+      }
+    }
+   }catch(e){if(version===id)status.textContent=String(e)}
+ }
+ form.addEventListener("submit",e=>{
+  e.preventDefault();version++;results.replaceChildren();
+  const args:any={};
+  for(const [k,v] of new FormData(form))if(String(v).trim())args[k]=String(v).trim();
+  const {country,...filters}=args;
+  if(!Object.keys(filters).length){status.textContent="Enter at least one search term.";return}
+  if(country)filters.countries=[country];
+  search(filters,results,version);
+ });
+</script>

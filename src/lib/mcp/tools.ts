@@ -1,3 +1,4 @@
+import { euTool } from "./eu";
 import { rvaTools } from "./rva";
 import { referenceModules } from "../../data/reference";
 import { allModules, findLiveModule, findModule, liveModules } from "../../data/catalog";
@@ -1062,6 +1063,7 @@ function lookupSubstanceTool(args: Record<string, unknown>): ToolOutcome {
 
 export const TOOLS: McpTool[] = [
   ...rvaTools,
+  euTool,
   {
     name: "list_modules",
     description:

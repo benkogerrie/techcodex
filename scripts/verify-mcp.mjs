@@ -110,7 +110,7 @@ async function runSuite(call, label) {
   const names = tools.map((t) => t.name).sort();
   expect(listed.status === 200, `${label} tools/list HTTP 200`);
   expect(
-    names.join(",") === "compare_accreditation_scopes,find_accredited_companies,get_accreditation_scope,get_article,get_definition,get_module,get_section,list_modules,lookup_classification,lookup_substance,search_accredited_activities,search_codex",
+    names.join(",") === "compare_accreditation_scopes,find_accredited_companies,get_accreditation_scope,get_article,get_definition,get_module,get_section,list_modules,lookup_classification,lookup_substance,search_accredited_activities,search_codex,search_eu_accreditations",
     `${label} tools/list names`,
     names,
   );
@@ -160,6 +160,12 @@ async function runSuite(call, label) {
     expect(!reply.json?.result?.isError, label + " " + name);
     return toolPayload(reply.json?.result);
   };
+  const directoryEU=await scopeCall("search_eu_accreditations",{});
+  expect(directoryEU.countries.length===27,label+" EU authority directory");
+  const across=await scopeCall("search_eu_accreditations",{standard:"ISO 17025",limit:1});
+  expect(across.results.length===4 && across.notSearched.length===23 && across.results.every(g=>g.total>0&&g.results[0].link.startsWith("https://")),label+" EU search across indexed authorities");
+  const singleEU=await scopeCall("search_eu_accreditations",{countries:["IE"],standard:"17025"});
+  expect(singleEU.results.length===0&&singleEU.notSearched.length===1,label+" coverage is explicit");
   const german = await scopeCall("get_section",{module:"de-dakks-scopes",section:"changes"});
   expect(german?.dataset?.indexed>7000,label+" German scope coverage");
   const deCompanies = await scopeCall("find_accredited_companies",{country:"DE",standard:"ISO 17025",limit:2});

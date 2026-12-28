@@ -1,0 +1,137 @@
+{
+  "AT": [
+    "directory",
+    "No verified permission for bulk indexing of scopes. See official directory.",
+    "https://akkreditierung-austria.gv.at/"
+  ],
+  "BE": [
+    "directory",
+    "No verified permission for bulk indexing of scopes. See official directory.",
+    "https://economie.fgov.be/"
+  ],
+  "BG": [
+    "directory",
+    "No verified permission for bulk indexing of scopes. See official directory.",
+    "http://www.nab-bas.bg/"
+  ],
+  "HR": [
+    "rows",
+    "Source: Hrvatska akreditacijska agencija (HAA). Register summaries, not complete annexes.",
+    "https://akreditacija.hr/uvjeti-koristenja/"
+  ],
+  "CY": [
+    "directory",
+    "No verified permission for bulk indexing of scopes. See official directory.",
+    "http://www.meci.gov.cy/"
+  ],
+  "CZ": [
+    "directory",
+    "No scope-specific licence confirmed in the disclosure statement.",
+    "https://www.cai.cz/en/?page_id=1762"
+  ],
+  "DK": [
+    "directory",
+    "No verified permission for bulk indexing of scopes. See official directory.",
+    "https://danak.org/"
+  ],
+  "EE": [
+    "directory",
+    "No verified permission for bulk indexing of scopes. See official directory.",
+    "http://eak.ee/"
+  ],
+  "FI": [
+    "directory",
+    "No verified permission for bulk indexing of scopes. See official directory.",
+    "https://www.finas.fi/"
+  ],
+  "FR": [
+    "directory",
+    "No scope-specific reuse licence verified.",
+    "https://www.cofrac.fr/mentions-legales/"
+  ],
+  "GR": [
+    "directory",
+    "Written permission required for reuse.",
+    "https://esyd.gr/oroi-chrisis/"
+  ],
+  "HU": [
+    "directory",
+    "No verified permission for bulk indexing of scopes. See official directory.",
+    "https://www.nah.gov.hu/"
+  ],
+  "IE": [
+    "directory",
+    "Prior consent required for publication or derivative works.",
+    "https://inab.ie/copyright/"
+  ],
+  "IT": [
+    "directory",
+    "An extraction request for analysis is distinct from permission to publish.",
+    "https://accredia.it/banche-dati/"
+  ],
+  "LV": [
+    "directory",
+    "The national dataset is CC0. Source connection not yet verified.",
+    "https://data.gov.lv/dati/lv/dataset/akreditetas-institucijas"
+  ],
+  "LT": [
+    "directory",
+    "The public catalogue links to HTML. Bulk reuse terms unconfirmed.",
+    "https://data.gov.lt/datasets/417/"
+  ],
+  "LU": [
+    "directory",
+    "Default terms restrict use to private purposes.",
+    "https://portail-qualite.public.lu/fr/support/aspects-legaux.html"
+  ],
+  "MT": [
+    "directory",
+    "No verified permission for bulk indexing of scopes. See official directory.",
+    "https://nabmalta.org.mt/"
+  ],
+  "PL": [
+    "directory",
+    "No verified permission for bulk indexing of scopes. See official directory.",
+    "http://www.pca.gov.pl/"
+  ],
+  "PT": [
+    "directory",
+    "No verified permission for bulk indexing of scopes. See official directory.",
+    "http://www.ipac.pt/"
+  ],
+  "RO": [
+    "directory",
+    "No verified permission for bulk indexing of scopes. See official directory.",
+    "http://www.renar.ro/"
+  ],
+  "SK": [
+    "directory",
+    "No verified permission for bulk indexing of scopes. See official directory.",
+    "https://ais.snas.sk/"
+  ],
+  "SI": [
+    "directory",
+    "Published reuse terms restrict reproduction to non-commercial purposes.",
+    "https://www.slo-akreditacija.si/pravno-obvestilo"
+  ],
+  "ES": [
+    "directory",
+    "Reuse of the register for bulk search unconfirmed.",
+    "https://www.enac.es/aviso-legal"
+  ],
+  "SE": [
+    "rows",
+    "Source: Swedac. Active scope rows from the open API. Independent service.",
+    "https://www.swedac.se/psidata/"
+  ],
+  "NL": [
+    "annex",
+    "RvA annex evidence. Check restrictions in the source.",
+    "https://www.rva.nl/alle-geaccrediteerden/"
+  ],
+  "DE": [
+    "annex",
+    "DAkkS page evidence. Consult the source for exact scope.",
+    "https://www.dakks.de/de/akkreditierte-stellen-suche.html"
+  ]
+}
