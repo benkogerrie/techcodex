@@ -122,7 +122,11 @@ const svhcItems: CatalogItem[] = svhc.map((r) => ({
     r.casNumber ? `CAS ${r.casNumber}` : "",
     r.inclusionDate,
     r.decision ?? "",
-    ...(r.reasons ?? []).map((x) => x.label),
+    ...(r.reasons ?? []).map((x) => {
+      const item = r.verification.additionalGrounds?.find(g => g.label === x.label);
+      return item ? x.label + " (list update " + item.listUpdate + ")" : x.label;
+    }),
+    ...(r.verification.warnings ?? []),
     ...(r.members ?? []).flatMap((m) => [m.name, m.casNumber ?? "", m.ecNumber ?? ""]),
   ]
     .filter(Boolean)
@@ -152,7 +156,8 @@ const svhcSection: SectionDoc = {
         { label: "Latest decision", value: SVHC_PROVENANCE.latestDecision },
         { label: "Snapshot", value: SVHC_PROVENANCE.snapshotDate },
         { label: "ECHA page", value: ECHA_CANDIDATE_LIST, href: ECHA_CANDIDATE_LIST },
-        { label: "Next expected update", value: SVHC_PROVENANCE.nextExpectedUpdate },
+        { label: "Expected update in original snapshot", value: SVHC_PROVENANCE.nextExpectedUpdate + " (estimate only)" },
+        { label: "Publication comparison", value: "Sources and scope", href: "https://techcodex.org/freshness#svhc" },
       ],
     },
     {
@@ -162,7 +167,7 @@ const svhcSection: SectionDoc = {
     },
     {
       type: "p",
-      text: "Each record stores the substance name, EC number, CAS number, ISO inclusion date, Art. 57 reason(s), and the ECHA decision reference where the snapshot provided one. Group entries may have “-” for EC/CAS and list member substances. Live echa.europa.eu export is blocked (HTTP 403 Azure WAF); the dataset is pinned to the 2026-05-09 official snapshot and corroborating official archived pages of that same list.",
+      text: "Each record stores the substance name, EC number, CAS number, ISO inclusion date, Art. 57 reason(s), and the ECHA decision reference where the snapshot provided one. Group entries may have “-” for EC/CAS and list member substances. The direct ECHA table could not be compared. The 2026-05-09 snapshot includes dated corrections. See the publication comparison for its scope and limits.",
     },
   ],
 };
@@ -255,6 +260,6 @@ export const reachModule: ModuleDoc = {
   effectiveDate: SVHC_PROVENANCE.latestInclusionDate,
   lastVerified: MANIFEST.lastVerified,
   publishedDate: SVHC_PROVENANCE.snapshotDate,
-  summary: `Live dataset of ${svhc.length} REACH Candidate List SVHC entries (snapshot ${SVHC_PROVENANCE.snapshotDate}, latest inclusion ${SVHC_PROVENANCE.latestInclusionDate}, ${SVHC_PROVENANCE.latestDecision}) and ${oel.length} EU occupational exposure limit annex rows from CAD, CMRD, six IOELV directives, and Directive (EU) 2026/2450. ${PROVENANCE}`,
+  summary: `Dataset of ${svhc.length} REACH Candidate List SVHC entries (snapshot ${SVHC_PROVENANCE.snapshotDate}, latest inclusion ${SVHC_PROVENANCE.latestInclusionDate}, ${SVHC_PROVENANCE.latestDecision}) and ${oel.length} EU occupational exposure limit annex rows from CAD, CMRD, six IOELV directives, and Directive (EU) 2026/2450. ${PROVENANCE}`,
   sections: [overview, svhcSection, oelSection],
 };

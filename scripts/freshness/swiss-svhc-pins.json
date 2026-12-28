@@ -1,0 +1,1662 @@
+{
+  "workbook": {
+    "url": "https://www.fedlex.admin.ch/filestore/fedlex.data.admin.ch/eli/oce/2025/101/de/xlsx/fedlex-data-admin-ch-eli-oce-2025-101-de-xlsx.xlsx",
+    "page": "https://www.anmeldestelle.admin.ch/de/liste-der-besonders-besorgniserregenden-stoffe-svhc",
+    "sha256": "a7a8497d67c3719caef01f7a1884c60d21775ab146f45d84801fbfc2a817fa39",
+    "edition": "2025-09-01"
+  },
+  "report": {
+    "url": "https://www.anmeldestelle.admin.ch/dam/de/sd-web/7A5uWyeM7l3m/Erl%C3%A4uterungen_%C3%84nderung_Anhang_3_ChemV_IKT1.2.27_July2026.pdf",
+    "page": "https://www.anmeldestelle.admin.ch/de/anpassung-der-anhaenge-2-und-3-der-chemikalienverordnung",
+    "sha256": "87a717d301650e1208cc4ef39c2e3833f00051affd5a6ca81e57839c0c1b5e81",
+    "applicationDate": "2027-02-01"
+  },
+  "entries": {
+    "0b0236e18a96c6cd": {
+      "row": 11,
+      "memberRows": 0,
+      "decisionLink": "same"
+    },
+    "0b0236e18a9914c9": {
+      "row": 10,
+      "memberRows": 0,
+      "decisionLink": "same"
+    },
+    "0b0236e18a8c89dd": {
+      "row": 9,
+      "memberRows": 0,
+      "decisionLink": "same"
+    },
+    "0b0236e18a8c7fdb": {
+      "row": 8,
+      "memberRows": 0,
+      "decisionLink": "same"
+    },
+    "0b0236e18a992b0a": {
+      "row": 7,
+      "memberRows": 0,
+      "decisionLink": "same"
+    },
+    "0b0236e189f22b50": {
+      "row": 12,
+      "memberRows": 0,
+      "decisionLink": "same"
+    },
+    "0b0236e189f77acd": {
+      "row": 13,
+      "memberRows": 0,
+      "decisionLink": "same"
+    },
+    "0b0236e189518647": {
+      "row": 18,
+      "memberRows": 0,
+      "decisionLink": "same"
+    },
+    "0b0236e1894f6fd9": {
+      "row": 17,
+      "memberRows": 0,
+      "decisionLink": "same"
+    },
+    "0b0236e1893eb835": {
+      "row": 19,
+      "memberRows": 0,
+      "decisionLink": "same",
+      "additionalReasons": [
+        {
+          "label": "PBT (Article 57d)",
+          "article": "57d"
+        }
+      ]
+    },
+    "0b0236e1893eb36b": {
+      "row": 16,
+      "memberRows": 0,
+      "decisionLink": "same"
+    },
+    "0b0236e189423e96": {
+      "row": 14,
+      "memberRows": 1,
+      "decisionLink": "same"
+    },
+    "0b0236e18896861f": {
+      "row": 21,
+      "memberRows": 0,
+      "decisionLink": "same"
+    },
+    "0b0236e1889675f2": {
+      "row": 20,
+      "memberRows": 0,
+      "decisionLink": "same"
+    },
+    "0b0236e187e71ad8": {
+      "row": 35,
+      "memberRows": 0,
+      "decisionLink": "same"
+    },
+    "0b0236e187e03c5e": {
+      "row": 34,
+      "memberRows": 0,
+      "decisionLink": "same"
+    },
+    "0b0236e187e72809": {
+      "row": 33,
+      "memberRows": 0,
+      "decisionLink": "same",
+      "additionalReasons": [
+        {
+          "label": "Endocrine disrupting properties (Article 57(f) - environment)",
+          "article": "57f-environment",
+          "scope": "environment"
+        },
+        {
+          "label": "Endocrine disrupting properties (Article 57(f) - human health)",
+          "article": "57f-human-health",
+          "scope": "human health"
+        }
+      ]
+    },
+    "0b0236e187e70918": {
+      "row": 32,
+      "memberRows": 0,
+      "decisionLink": "same"
+    },
+    "0b0236e187e725ba": {
+      "row": 30,
+      "memberRows": 1,
+      "decisionLink": "same"
+    },
+    "0b0236e187e7235a": {
+      "row": 29,
+      "memberRows": 0,
+      "decisionLink": "same"
+    },
+    "0b0236e187e71e46": {
+      "row": 28,
+      "memberRows": 0,
+      "decisionLink": "same",
+      "additionalReasons": [
+        {
+          "label": "Equivalent level of concern having probable serious effects to the environment (Article 57(f) - environment)",
+          "article": "57f-environment",
+          "scope": "environment"
+        }
+      ]
+    },
+    "0b0236e187e718eb": {
+      "row": 23,
+      "memberRows": 4,
+      "decisionLink": "same",
+      "additionalReasons": [
+        {
+          "label": "Equivalent level of concern having probable serious effects to human health (Article 57(f) - human health)",
+          "article": "57f-human-health",
+          "scope": "human health"
+        },
+        {
+          "label": "Equivalent level of concern having probable serious effects to the environment (Article 57(f) - environment)",
+          "article": "57f-environment",
+          "scope": "environment"
+        },
+        {
+          "label": "PBT (Article 57d)",
+          "article": "57d"
+        },
+        {
+          "label": "vPvB (Article 57e)",
+          "article": "57e"
+        }
+      ]
+    },
+    "0b0236e1877458ad": {
+      "row": 22,
+      "memberRows": 0,
+      "decisionLink": "same"
+    },
+    "0b0236e1874bc9ff": {
+      "row": 36,
+      "memberRows": 0,
+      "decisionLink": "same",
+      "additionalReasons": [
+        {
+          "label": "Mutagenic (Article 57b)",
+          "article": "57b"
+        }
+      ]
+    },
+    "0b0236e186a295cf": {
+      "row": 40,
+      "memberRows": 7,
+      "decisionLink": "same"
+    },
+    "0b0236e186a2744f": {
+      "row": 39,
+      "memberRows": 0,
+      "decisionLink": "same"
+    },
+    "0b0236e1868f6fb6": {
+      "row": 38,
+      "memberRows": 0,
+      "decisionLink": "same"
+    },
+    "0b0236e186a1a049": {
+      "row": 37,
+      "memberRows": 0,
+      "decisionLink": "same"
+    },
+    "0b0236e185f8a2a7": {
+      "row": 78,
+      "memberRows": 0,
+      "decisionLink": "same",
+      "additionalReasons": [
+        {
+          "label": "Equivalent level of concern having probable serious effects to human health (Article 57(f) - human health)",
+          "article": "57f-human-health",
+          "scope": "human health"
+        },
+        {
+          "label": "Equivalent level of concern having probable serious effects to the environment (Article 57(f) - environment)",
+          "article": "57f-environment",
+          "scope": "environment"
+        }
+      ]
+    },
+    "0b0236e185f8aba9": {
+      "row": 69,
+      "memberRows": 3,
+      "decisionLink": "same"
+    },
+    "0b0236e185f78bbb": {
+      "row": 73,
+      "memberRows": 4,
+      "decisionLink": "same"
+    },
+    "0b0236e185f7960a": {
+      "row": 68,
+      "memberRows": 0,
+      "decisionLink": "same",
+      "additionalReasons": [
+        {
+          "label": "Endocrine disrupting properties (Article 57(f) - human health)",
+          "article": "57f-human-health",
+          "scope": "human health"
+        }
+      ]
+    },
+    "0b0236e185f7b668": {
+      "row": 67,
+      "memberRows": 0,
+      "decisionLink": "same"
+    },
+    "0b0236e185f78852": {
+      "row": 62,
+      "memberRows": 4,
+      "decisionLink": "same",
+      "additionalReasons": [
+        {
+          "label": "vPvB (Article 57e)",
+          "article": "57e"
+        }
+      ]
+    },
+    "0b0236e185fbe311": {
+      "row": 55,
+      "memberRows": 6,
+      "decisionLink": "same"
+    },
+    "0b0236e185f788ad": {
+      "row": 48,
+      "memberRows": 6,
+      "decisionLink": "same",
+      "additionalReasons": [
+        {
+          "label": "Endocrine disrupting properties (Article 57(f) - environment)",
+          "article": "57f-environment",
+          "scope": "environment"
+        },
+        {
+          "label": "Endocrine disrupting properties (Article 57(f) - human health)",
+          "article": "57f-human-health",
+          "scope": "human health"
+        }
+      ]
+    },
+    "0b0236e18546d892": {
+      "row": 83,
+      "memberRows": 0,
+      "decisionLink": "same"
+    },
+    "0b0236e18544f41d": {
+      "row": 79,
+      "memberRows": 3,
+      "decisionLink": "same"
+    },
+    "0b0236e184903572": {
+      "row": 87,
+      "memberRows": 0,
+      "decisionLink": "same"
+    },
+    "0b0236e184903e11": {
+      "row": 86,
+      "memberRows": 0,
+      "decisionLink": "same"
+    },
+    "0b0236e184917146": {
+      "row": 85,
+      "memberRows": 0,
+      "decisionLink": "same"
+    },
+    "0b0236e184901fab": {
+      "row": 84,
+      "memberRows": 0,
+      "decisionLink": "same"
+    },
+    "name-2-benzyl-2-dimethylamino-4-morpholinobutyrophenone-cg-25-369-irgacure-369-tk-11-": {
+      "row": 103,
+      "memberRows": 0,
+      "decisionLink": "absent",
+      "includeQualifier": true
+    },
+    "name-2-methyl-1-4-methylthiophenyl-2-morpholinopropan-1-one-acetocure-97-genocure-pmp": {
+      "row": 102,
+      "memberRows": 0,
+      "decisionLink": "absent",
+      "includeQualifier": true
+    },
+    "0b0236e183d96087": {
+      "row": 101,
+      "memberRows": 0,
+      "decisionLink": "same"
+    },
+    "0b0236e183da8013": {
+      "row": 88,
+      "memberRows": 12,
+      "decisionLink": "same",
+      "additionalReasons": [
+        {
+          "label": "Equivalent level of concern having probable serious effects to the environment (Article 57(f) - environment)",
+          "article": "57f-environment",
+          "scope": "environment"
+        }
+      ]
+    },
+    "name-2-methoxyethyl-acetate": {
+      "row": 111,
+      "memberRows": 0,
+      "decisionLink": "absent"
+    },
+    "name-2-3-3-3-tetrafluoro-2-heptafluoropropoxy-propionic-acid-its-salts-and-its-acyl-h": {
+      "row": 112,
+      "memberRows": 6,
+      "decisionLink": "absent",
+      "includeQualifier": true
+    },
+    "name-4-tert-butylphenol": {
+      "row": 110,
+      "memberRows": 0,
+      "decisionLink": "absent"
+    },
+    "name-tris-4-nonylphenyl-branched-and-linear-phosphite-tnpp-": {
+      "row": 104,
+      "memberRows": 5,
+      "decisionLink": "absent"
+    },
+    "name-1-7-7-trimethyl-3-phenylmethylene-bicyclo-2-2-1-heptan-2-one-3-benzylidene-camph": {
+      "row": 124,
+      "memberRows": 0,
+      "decisionLink": "absent",
+      "includeQualifier": true
+    },
+    "name-2-2-bis-4-hydroxyphenyl-4-methylpentane-ap-5": {
+      "row": 123,
+      "memberRows": 0,
+      "decisionLink": "absent",
+      "includeQualifier": true
+    },
+    "name-benzo-k-fluoranthene": {
+      "row": 122,
+      "memberRows": 0,
+      "decisionLink": "absent"
+    },
+    "name-fluoranthene": {
+      "row": 121,
+      "memberRows": 0,
+      "decisionLink": "absent"
+    },
+    "name-phenanthrene": {
+      "row": 120,
+      "memberRows": 0,
+      "decisionLink": "absent"
+    },
+    "name-pyrene": {
+      "row": 119,
+      "memberRows": 0,
+      "decisionLink": "absent"
+    },
+    "name-benzene-1-2-4-tricarboxylic-acid-1-2-anhydride-trimellitic-anhydride-tma": {
+      "row": 134,
+      "memberRows": 0,
+      "decisionLink": "absent",
+      "includeQualifier": true
+    },
+    "name-benzo-ghi-perylene": {
+      "row": 133,
+      "memberRows": 0,
+      "decisionLink": "absent"
+    },
+    "name-decamethylcyclopentasiloxane-d5": {
+      "row": 132,
+      "memberRows": 0,
+      "decisionLink": "absent",
+      "includeQualifier": true
+    },
+    "name-dicyclohexyl-phthalate-dchp": {
+      "row": 131,
+      "memberRows": 0,
+      "decisionLink": "absent",
+      "includeQualifier": true
+    },
+    "name-disodium-octaborate": {
+      "row": 130,
+      "memberRows": 0,
+      "decisionLink": "absent"
+    },
+    "name-dodecamethylcyclohexasiloxane-d6": {
+      "row": 129,
+      "memberRows": 0,
+      "decisionLink": "absent",
+      "includeQualifier": true
+    },
+    "name-ethylenediamine-eda": {
+      "row": 128,
+      "memberRows": 0,
+      "decisionLink": "absent",
+      "includeQualifier": true
+    },
+    "name-lead": {
+      "row": 127,
+      "memberRows": 0,
+      "decisionLink": "absent"
+    },
+    "name-octamethylcyclotetrasiloxane-d4": {
+      "row": 126,
+      "memberRows": 0,
+      "decisionLink": "absent",
+      "includeQualifier": true
+    },
+    "name-terphenyl-hydrogenated": {
+      "row": 125,
+      "memberRows": 0,
+      "decisionLink": "absent"
+    },
+    "name-1-6-7-8-9-14-15-16-17-17-18-18-dodecachloropentacyclo-12-2-1-16-9-02-13-05-10-oc": {
+      "row": 143,
+      "memberRows": 5,
+      "decisionLink": "absent",
+      "includeQualifier": true
+    },
+    "name-benz-a-anthracene": {
+      "row": 142,
+      "memberRows": 0,
+      "decisionLink": "absent"
+    },
+    "name-cadmium-carbonate": {
+      "row": 141,
+      "memberRows": 0,
+      "decisionLink": "absent"
+    },
+    "name-cadmium-hydroxide": {
+      "row": 140,
+      "memberRows": 0,
+      "decisionLink": "absent"
+    },
+    "name-cadmium-nitrate": {
+      "row": 139,
+      "memberRows": 0,
+      "decisionLink": "absent"
+    },
+    "name-chrysene": {
+      "row": 138,
+      "memberRows": 0,
+      "decisionLink": "absent"
+    },
+    "name-reaction-products-of-1-3-4-thiadiazolidine-2-5-dithione-formaldehyde-and-4-hepty": {
+      "row": 135,
+      "memberRows": 2,
+      "decisionLink": "absent",
+      "includeQualifier": true
+    },
+    "name-perfluorohexane-1-sulphonic-acid-and-its-salts-pfhxs": {
+      "row": 149,
+      "memberRows": 37,
+      "decisionLink": "absent",
+      "includeQualifier": true
+    },
+    "name-4-heptylphenol-branched-and-linear-substances-with-a-linear-and-or-branched-alky": {
+      "row": 192,
+      "memberRows": 25,
+      "decisionLink": "absent",
+      "includeQualifier": true
+    },
+    "name-4-4-isopropylidenediphenol-bisphenol-a-bpa": {
+      "row": 218,
+      "memberRows": 0,
+      "decisionLink": "absent",
+      "includeQualifier": true
+    },
+    "name-nonadecafluorodecanoic-acid-pfda-and-its-sodium-and-ammonium-salts": {
+      "row": 188,
+      "memberRows": 3,
+      "decisionLink": "absent"
+    },
+    "name-p-1-1-dimethylpropyl-phenol": {
+      "row": 187,
+      "memberRows": 0,
+      "decisionLink": "absent"
+    },
+    "name-ed-01-2018-benzo-def-chrysene-benzo-a-pyrene-": {
+      "row": 219,
+      "memberRows": 0,
+      "decisionLink": "absent"
+    },
+    "name-1-3-propanesultone": {
+      "row": 227,
+      "memberRows": 0,
+      "decisionLink": "absent"
+    },
+    "name-2-2h-benzotriazol-2-yl-4-tert-butyl-6-sec-butyl-phenol-uv-350-": {
+      "row": 225,
+      "memberRows": 0,
+      "decisionLink": "absent"
+    },
+    "name-2-4-di-tert-butyl-6-5-chlorobenzotriazol-2-yl-phenol-uv-327-": {
+      "row": 226,
+      "memberRows": 0,
+      "decisionLink": "absent"
+    },
+    "name-nitrobenzene": {
+      "row": 224,
+      "memberRows": 0,
+      "decisionLink": "absent"
+    },
+    "name-perfluorononan-1-oic-acid-and-its-sodium-and-ammonium-salts": {
+      "row": 220,
+      "memberRows": 3,
+      "decisionLink": "absent"
+    },
+    "name-1-2-benzenedicarboxylic-acid-di-c6-10-alkyl-esters-or-mixed-decyl-and-hexyl-and-": {
+      "row": 244,
+      "memberRows": 2,
+      "decisionLink": "absent",
+      "includeQualifier": true
+    },
+    "name-5-sec-butyl-2-2-4-dimethylcyclohex-3-en-1-yl-5-methyl-1-3-dioxane-1-5-sec-butyl-": {
+      "row": 228,
+      "memberRows": 15,
+      "decisionLink": "absent",
+      "includeQualifier": true
+    },
+    "name-2-2h-benzotriazol-2-yl-4-6-ditertpentylphenol-uv-328-": {
+      "row": 254,
+      "memberRows": 0,
+      "decisionLink": "absent"
+    },
+    "name-2-benzotriazol-2-yl-4-6-di-tert-butylphenol-uv-320-": {
+      "row": 253,
+      "memberRows": 0,
+      "decisionLink": "absent"
+    },
+    "name-2-ethylhexyl-10-ethyl-4-4-dioctyl-7-oxo-8-oxa-3-5-dithia-4-stannatetradecanoate-": {
+      "row": 252,
+      "memberRows": 0,
+      "decisionLink": "absent"
+    },
+    "name-cadmium-fluoride": {
+      "row": 251,
+      "memberRows": 0,
+      "decisionLink": "absent"
+    },
+    "name-cadmium-sulphate": {
+      "row": 248,
+      "memberRows": 2,
+      "decisionLink": "absent"
+    },
+    "name-reaction-mass-of-2-ethylhexyl-10-ethyl-4-4-dioctyl-7-oxo-8-oxa-3-5-dithia-4-stan": {
+      "row": 247,
+      "memberRows": 0,
+      "decisionLink": "absent"
+    },
+    "name-1-2-benzenedicarboxylic-acid-dihexyl-ester-branched-and-linear": {
+      "row": 267,
+      "memberRows": 0,
+      "decisionLink": "absent"
+    },
+    "name-cadmium-chloride": {
+      "row": 265,
+      "memberRows": 1,
+      "decisionLink": "absent"
+    },
+    "name-sodium-perborate-perboric-acid-sodium-salt": {
+      "row": 256,
+      "memberRows": 8,
+      "decisionLink": "absent"
+    },
+    "name-sodium-peroxometaborate": {
+      "row": 255,
+      "memberRows": 0,
+      "decisionLink": "absent"
+    },
+    "name-cadmium-sulphide": {
+      "row": 274,
+      "memberRows": 0,
+      "decisionLink": "absent"
+    },
+    "name-dihexyl-phthalate": {
+      "row": 273,
+      "memberRows": 0,
+      "decisionLink": "absent"
+    },
+    "name-disodium-3-3-1-1-biphenyl-4-4-diylbis-azo-bis-4-aminonaphthalene-1-sulphonate-c-": {
+      "row": 272,
+      "memberRows": 0,
+      "decisionLink": "absent"
+    },
+    "name-disodium-4-amino-3-4-2-4-diaminophenyl-azo-1-1-biphenyl-4-yl-azo-5-hydroxy-6-phe": {
+      "row": 271,
+      "memberRows": 0,
+      "decisionLink": "absent"
+    },
+    "name-imidazolidine-2-thione-2-imidazoline-2-thiol-": {
+      "row": 270,
+      "memberRows": 0,
+      "decisionLink": "absent"
+    },
+    "name-lead-di-acetate-": {
+      "row": 269,
+      "memberRows": 0,
+      "decisionLink": "absent"
+    },
+    "name-trixylyl-phosphate": {
+      "row": 268,
+      "memberRows": 0,
+      "decisionLink": "absent"
+    },
+    "name-4-nonylphenol-branched-and-linear-ethoxylated-substances-with-a-linear-and-or-br": {
+      "row": 281,
+      "memberRows": 41,
+      "decisionLink": "absent",
+      "memberIdentifierDifference": true,
+      "includeQualifier": true
+    },
+    "name-ammonium-pentadecafluorooctanoate-apfo-": {
+      "row": 280,
+      "memberRows": 0,
+      "decisionLink": "absent"
+    },
+    "name-cadmium": {
+      "row": 279,
+      "memberRows": 0,
+      "decisionLink": "absent"
+    },
+    "name-cadmium-oxide": {
+      "row": 277,
+      "memberRows": 1,
+      "decisionLink": "absent"
+    },
+    "name-dipentyl-phthalate-dpp-": {
+      "row": 276,
+      "memberRows": 0,
+      "decisionLink": "absent"
+    },
+    "name-pentadecafluorooctanoic-acid-pfoa-": {
+      "row": 275,
+      "memberRows": 0,
+      "decisionLink": "absent"
+    },
+    "name--phthalato-2-dioxotrilead": {
+      "row": 372,
+      "memberRows": 0,
+      "decisionLink": "absent"
+    },
+    "name-1-bromopropane-n-propyl-bromide-": {
+      "row": 400,
+      "memberRows": 0,
+      "decisionLink": "absent"
+    },
+    "name-1-2-benzenedicarboxylic-acid-dipentyl-ester-branched-and-linear": {
+      "row": 402,
+      "memberRows": 0,
+      "decisionLink": "absent"
+    },
+    "name-1-2-diethoxyethane": {
+      "row": 401,
+      "memberRows": 0,
+      "decisionLink": "absent"
+    },
+    "name-3-ethyl-2-methyl-2-3-methylbutyl-1-3-oxazolidine-zoldine-ms-plus": {
+      "row": 399,
+      "memberRows": 0,
+      "decisionLink": "absent",
+      "includeQualifier": true
+    },
+    "name-4-1-1-3-3-tetramethylbutyl-phenol-ethoxylated-covering-well-defined-substances-a": {
+      "row": 390,
+      "memberRows": 5,
+      "decisionLink": "absent",
+      "includeQualifier": true
+    },
+    "name-4-aminoazobenzene": {
+      "row": 389,
+      "memberRows": 0,
+      "decisionLink": "absent"
+    },
+    "name-4-methyl-m-phenylenediamine-toluene-2-4-diamine-": {
+      "row": 388,
+      "memberRows": 0,
+      "decisionLink": "absent"
+    },
+    "name-4-nonylphenol-branched-and-linear-substances-with-a-linear-and-or-branched-alkyl": {
+      "row": 374,
+      "memberRows": 13,
+      "decisionLink": "absent",
+      "includeQualifier": true
+    },
+    "name-4-4-methylenedi-o-toluidine": {
+      "row": 398,
+      "memberRows": 0,
+      "decisionLink": "absent"
+    },
+    "name-4-4-oxydianiline-and-its-salts": {
+      "row": 396,
+      "memberRows": 1,
+      "decisionLink": "absent"
+    },
+    "name-6-methoxy-m-toluidine-p-cresidine-": {
+      "row": 373,
+      "memberRows": 0,
+      "decisionLink": "absent"
+    },
+    "name-acetic-acid-lead-salt-basic": {
+      "row": 371,
+      "memberRows": 0,
+      "decisionLink": "absent"
+    },
+    "name-biphenyl-4-ylamine": {
+      "row": 370,
+      "memberRows": 0,
+      "decisionLink": "absent"
+    },
+    "name-bis-pentabromophenyl-ether-decabromodiphenyl-ether-decabde-": {
+      "row": 369,
+      "memberRows": 0,
+      "decisionLink": "absent"
+    },
+    "name-cyclohexane-1-2-dicarboxylic-anhydride-all-possible-combinations-of-the-cis-and-": {
+      "row": 365,
+      "memberRows": 3,
+      "decisionLink": "absent",
+      "includeQualifier": true
+    },
+    "name-diazene-1-2-dicarboxamide-c-c-azodi-formamide-adca-": {
+      "row": 364,
+      "memberRows": 0,
+      "decisionLink": "absent"
+    },
+    "name-dibutyltin-dichloride-dbtc-": {
+      "row": 363,
+      "memberRows": 0,
+      "decisionLink": "absent"
+    },
+    "name-diethyl-sulphate": {
+      "row": 362,
+      "memberRows": 0,
+      "decisionLink": "absent"
+    },
+    "name-diisopentyl-phthalate": {
+      "row": 361,
+      "memberRows": 0,
+      "decisionLink": "absent"
+    },
+    "name-dimethyl-sulphate": {
+      "row": 360,
+      "memberRows": 0,
+      "decisionLink": "absent"
+    },
+    "name-dinoseb-6-sec-butyl-2-4-dinitrophenol-": {
+      "row": 359,
+      "memberRows": 0,
+      "decisionLink": "absent"
+    },
+    "name-dioxobis-stearato-trilead": {
+      "row": 358,
+      "memberRows": 0,
+      "decisionLink": "absent"
+    },
+    "name-fatty-acids-c16-18-lead-salts": {
+      "row": 357,
+      "memberRows": 0,
+      "decisionLink": "absent"
+    },
+    "name-furan": {
+      "row": 356,
+      "memberRows": 0,
+      "decisionLink": "absent"
+    },
+    "name-henicosafluoroundecanoic-acid": {
+      "row": 355,
+      "memberRows": 0,
+      "decisionLink": "absent"
+    },
+    "name-heptacosafluorotetradecanoic-acid": {
+      "row": 354,
+      "memberRows": 0,
+      "decisionLink": "absent"
+    },
+    "name-hexahydromethylphthalic-anhydride-including-cis-and-trans-stereo-isomeric-forms-": {
+      "row": 349,
+      "memberRows": 4,
+      "decisionLink": "absent",
+      "includeQualifier": true
+    },
+    "name-lead-bis-tetrafluoroborate-": {
+      "row": 348,
+      "memberRows": 0,
+      "decisionLink": "absent"
+    },
+    "name-lead-cyanamidate": {
+      "row": 347,
+      "memberRows": 0,
+      "decisionLink": "absent"
+    },
+    "name-lead-dinitrate": {
+      "row": 346,
+      "memberRows": 0,
+      "decisionLink": "absent"
+    },
+    "name-lead-monoxide-lead-oxide-": {
+      "row": 345,
+      "memberRows": 0,
+      "decisionLink": "absent"
+    },
+    "name-lead-oxide-sulfate": {
+      "row": 344,
+      "memberRows": 0,
+      "decisionLink": "absent"
+    },
+    "name-lead-titanium-trioxide": {
+      "row": 343,
+      "memberRows": 0,
+      "decisionLink": "absent"
+    },
+    "name-lead-titanium-zirconium-oxide": {
+      "row": 342,
+      "memberRows": 0,
+      "decisionLink": "absent"
+    },
+    "name-methoxyacetic-acid": {
+      "row": 341,
+      "memberRows": 0,
+      "decisionLink": "absent"
+    },
+    "name-methyloxirane-propylene-oxide-": {
+      "row": 340,
+      "memberRows": 0,
+      "decisionLink": "absent"
+    },
+    "name-n-methylacetamide": {
+      "row": 338,
+      "memberRows": 0,
+      "decisionLink": "absent"
+    },
+    "name-n-pentyl-isopentyl-phthalate": {
+      "row": 337,
+      "memberRows": 0,
+      "decisionLink": "absent"
+    },
+    "name-n-n-dimethylformamide": {
+      "row": 339,
+      "memberRows": 0,
+      "decisionLink": "absent"
+    },
+    "name-o-aminoazotoluene": {
+      "row": 336,
+      "memberRows": 0,
+      "decisionLink": "absent"
+    },
+    "name-o-toluidine": {
+      "row": 335,
+      "memberRows": 0,
+      "decisionLink": "absent"
+    },
+    "name-orange-lead-lead-tetroxide-": {
+      "row": 334,
+      "memberRows": 0,
+      "decisionLink": "absent"
+    },
+    "name-pentacosafluorotridecanoic-acid": {
+      "row": 333,
+      "memberRows": 0,
+      "decisionLink": "absent"
+    },
+    "name-pentalead-tetraoxide-sulphate": {
+      "row": 332,
+      "memberRows": 0,
+      "decisionLink": "absent"
+    },
+    "name-pyrochlore-antimony-lead-yellow-": {
+      "row": 331,
+      "memberRows": 0,
+      "decisionLink": "absent",
+      "includeQualifier": true
+    },
+    "name-silicic-acid-h2si2o5-barium-salt-1-1-lead-doped-with-lead-pb-content-above-the-a": {
+      "row": 330,
+      "memberRows": 0,
+      "decisionLink": "absent",
+      "includeQualifier": true
+    },
+    "name-silicic-acid-lead-salt": {
+      "row": 329,
+      "memberRows": 0,
+      "decisionLink": "absent"
+    },
+    "name-sulfurous-acid-lead-salt-dibasic": {
+      "row": 328,
+      "memberRows": 0,
+      "decisionLink": "absent"
+    },
+    "name-tetraethyllead": {
+      "row": 327,
+      "memberRows": 0,
+      "decisionLink": "absent"
+    },
+    "name-tetralead-trioxide-sulphate": {
+      "row": 326,
+      "memberRows": 0,
+      "decisionLink": "absent"
+    },
+    "name-tricosafluorododecanoic-acid": {
+      "row": 325,
+      "memberRows": 0,
+      "decisionLink": "absent"
+    },
+    "name-trilead-bis-carbonate-dihydroxide": {
+      "row": 324,
+      "memberRows": 0,
+      "decisionLink": "absent"
+    },
+    "name-trilead-dioxide-phosphonate": {
+      "row": 323,
+      "memberRows": 0,
+      "decisionLink": "absent"
+    },
+    "name--4-4-anilino-1-naphthyl-4-dimethylamino-phenyl-methylene-cyclohexa-2-5-dien-1-yl": {
+      "row": 408,
+      "memberRows": 0,
+      "decisionLink": "absent",
+      "includeQualifier": true
+    },
+    "name--4-4-4-bis-dimethylamino-benzhydrylidene-cyclohexa-2-5-dien-1-ylidene-dimethylam": {
+      "row": 409,
+      "memberRows": 0,
+      "decisionLink": "absent",
+      "includeQualifier": true
+    },
+    "name-1-2-dimethoxyethane-ethylene-glycol-dimethyl-ether-egdme-": {
+      "row": 415,
+      "memberRows": 0,
+      "decisionLink": "absent"
+    },
+    "name-1-2-bis-2-methoxyethoxy-ethane-tegdme-triglyme-": {
+      "row": 414,
+      "memberRows": 0,
+      "decisionLink": "absent"
+    },
+    "name-1-3-5-tris-oxiran-2-ylmethyl-1-3-5-triazinane-2-4-6-trione-tgic-": {
+      "row": 413,
+      "memberRows": 0,
+      "decisionLink": "absent"
+    },
+    "name-1-3-5-tris-2s-and-2r-2-3-epoxypropyl-1-3-5-triazine-2-4-6-1h-3h-5h-trione-tgic-": {
+      "row": 412,
+      "memberRows": 0,
+      "decisionLink": "absent",
+      "includeQualifier": true
+    },
+    "name-4-4-bis-dimethylamino-4-methylamino-trityl-alcohol-with-0-1-of-michler-s-ketone-": {
+      "row": 411,
+      "memberRows": 0,
+      "decisionLink": "absent",
+      "includeQualifier": true
+    },
+    "name-4-4-bis-dimethylamino-benzophenone-michler-s-ketone-": {
+      "row": 410,
+      "memberRows": 0,
+      "decisionLink": "absent"
+    },
+    "name-diboron-trioxide": {
+      "row": 407,
+      "memberRows": 0,
+      "decisionLink": "absent"
+    },
+    "name-formamide": {
+      "row": 406,
+      "memberRows": 0,
+      "decisionLink": "absent"
+    },
+    "name-lead-ii-bis-methanesulfonate-": {
+      "row": 405,
+      "memberRows": 0,
+      "decisionLink": "absent",
+      "includeQualifier": true
+    },
+    "name-n-n-n-n-tetramethyl-4-4-methylenedianiline-michler-s-base-": {
+      "row": 404,
+      "memberRows": 0,
+      "decisionLink": "absent"
+    },
+    "name--bis-4-dimethylamino-phenyl-4-phenylamino-naphthalene-1-methanol-c-i-solvent-blu": {
+      "row": 403,
+      "memberRows": 0,
+      "decisionLink": "absent",
+      "includeQualifier": true
+    },
+    "0b0236e1807dacdf": {
+      "row": 437,
+      "memberRows": 0,
+      "decisionLink": "same"
+    },
+    "name-2-methoxyaniline-o-anisidine": {
+      "row": 435,
+      "memberRows": 0,
+      "decisionLink": "absent"
+    },
+    "0b0236e1807dc09e": {
+      "row": 436,
+      "memberRows": 0,
+      "decisionLink": "same"
+    },
+    "name-4-1-1-3-3-tetramethylbutyl-phenol": {
+      "row": 434,
+      "memberRows": 0,
+      "decisionLink": "absent"
+    },
+    "name-aluminosilicate-refractory-ceramic-fibres-are-fibres-covered-by-index-number-650": {
+      "row": 432,
+      "memberRows": 1,
+      "decisionLink": "absent",
+      "includeQualifier": true
+    },
+    "name-arsenic-acid": {
+      "row": 431,
+      "memberRows": 0,
+      "decisionLink": "absent"
+    },
+    "name-bis-2-methoxyethyl-ether": {
+      "row": 430,
+      "memberRows": 0,
+      "decisionLink": "absent"
+    },
+    "name-bis-2-methoxyethyl-phthalate": {
+      "row": 429,
+      "memberRows": 0,
+      "decisionLink": "absent"
+    },
+    "name-calcium-arsenate": {
+      "row": 428,
+      "memberRows": 0,
+      "decisionLink": "absent"
+    },
+    "name-dichromium-tris-chromate-": {
+      "row": 427,
+      "memberRows": 0,
+      "decisionLink": "absent"
+    },
+    "name-formaldehyde-oligomeric-reaction-products-with-aniline": {
+      "row": 426,
+      "memberRows": 0,
+      "decisionLink": "absent"
+    },
+    "name-lead-diazide-lead-azide": {
+      "row": 425,
+      "memberRows": 0,
+      "decisionLink": "absent"
+    },
+    "name-lead-dipicrate": {
+      "row": 424,
+      "memberRows": 0,
+      "decisionLink": "absent"
+    },
+    "name-lead-styphnate": {
+      "row": 423,
+      "memberRows": 0,
+      "decisionLink": "absent"
+    },
+    "name-n-n-dimethylacetamide": {
+      "row": 422,
+      "memberRows": 0,
+      "decisionLink": "absent"
+    },
+    "name-pentazinc-chromate-octahydroxide": {
+      "row": 421,
+      "memberRows": 0,
+      "decisionLink": "absent"
+    },
+    "name-phenolphthalein": {
+      "row": 420,
+      "memberRows": 0,
+      "decisionLink": "absent"
+    },
+    "name-potassium-hydroxyoctaoxodizincatedichromate": {
+      "row": 419,
+      "memberRows": 0,
+      "decisionLink": "absent"
+    },
+    "name-trilead-diarsenate": {
+      "row": 418,
+      "memberRows": 0,
+      "decisionLink": "absent"
+    },
+    "name-zirconia-aluminosilicate-refractory-ceramic-fibres-are-fibres-covered-by-index-n": {
+      "row": 416,
+      "memberRows": 1,
+      "decisionLink": "absent",
+      "includeQualifier": true
+    },
+    "0b0236e1807da281": {
+      "row": 441,
+      "memberRows": 0,
+      "decisionLink": "same"
+    },
+    "0b0236e1807da12b": {
+      "row": 443,
+      "memberRows": 0,
+      "decisionLink": "same"
+    },
+    "0b0236e1807da06c": {
+      "row": 442,
+      "memberRows": 0,
+      "decisionLink": "same"
+    },
+    "0b0236e1807da1bc": {
+      "row": 444,
+      "memberRows": 0,
+      "decisionLink": "same",
+      "additionalReasons": [
+        {
+          "label": "Toxic for reproduction (Article 57c)",
+          "article": "57c"
+        }
+      ]
+    },
+    "0b0236e1807daec7": {
+      "row": 440,
+      "memberRows": 0,
+      "decisionLink": "same"
+    },
+    "0b0236e1807da31d": {
+      "row": 439,
+      "memberRows": 0,
+      "decisionLink": "same"
+    },
+    "0b0236e1807da708": {
+      "row": 438,
+      "memberRows": 0,
+      "decisionLink": "same"
+    },
+    "0b0236e1807d9911": {
+      "row": 455,
+      "memberRows": 0,
+      "decisionLink": "same"
+    },
+    "0b0236e1807d99e2": {
+      "row": 454,
+      "memberRows": 0,
+      "decisionLink": "same"
+    },
+    "0b0236e1807d9db4": {
+      "row": 450,
+      "memberRows": 3,
+      "decisionLink": "same"
+    },
+    "0b0236e1807d93d7": {
+      "row": 449,
+      "memberRows": 0,
+      "decisionLink": "same",
+      "additionalReasons": [
+        {
+          "label": "Mutagenic (Article 57b)",
+          "article": "57b"
+        }
+      ]
+    },
+    "0b0236e1807da8cf": {
+      "row": 448,
+      "memberRows": 0,
+      "decisionLink": "same",
+      "additionalReasons": [
+        {
+          "label": "Toxic for reproduction (Article 57c)",
+          "article": "57c"
+        }
+      ]
+    },
+    "0b0236e1807da7c1": {
+      "row": 447,
+      "memberRows": 0,
+      "decisionLink": "same",
+      "additionalReasons": [
+        {
+          "label": "Toxic for reproduction (Article 57c)",
+          "article": "57c"
+        }
+      ]
+    },
+    "0b0236e1807da983": {
+      "row": 446,
+      "memberRows": 0,
+      "decisionLink": "same",
+      "additionalReasons": [
+        {
+          "label": "Toxic for reproduction (Article 57c)",
+          "article": "57c"
+        }
+      ]
+    },
+    "0b0236e1807daa34": {
+      "row": 445,
+      "memberRows": 0,
+      "decisionLink": "same",
+      "additionalReasons": [
+        {
+          "label": "Toxic for reproduction (Article 57c)",
+          "article": "57c"
+        }
+      ]
+    },
+    "0b0236e1807da522": {
+      "row": 465,
+      "memberRows": 0,
+      "decisionLink": "same",
+      "additionalReasons": [
+        {
+          "label": "Mutagenic (Article 57b)",
+          "article": "57b"
+        },
+        {
+          "label": "Toxic for reproduction (Article 57c)",
+          "article": "57c"
+        }
+      ]
+    },
+    "0b0236e1807d9b69": {
+      "row": 462,
+      "memberRows": 2,
+      "decisionLink": "same"
+    },
+    "0b0236e1807d9481": {
+      "row": 461,
+      "memberRows": 0,
+      "decisionLink": "same"
+    },
+    "0b0236e1807da66c": {
+      "row": 460,
+      "memberRows": 0,
+      "decisionLink": "same",
+      "additionalReasons": [
+        {
+          "label": "Mutagenic (Article 57b)",
+          "article": "57b"
+        }
+      ]
+    },
+    "0b0236e1807da5bb": {
+      "row": 459,
+      "memberRows": 0,
+      "decisionLink": "same",
+      "additionalReasons": [
+        {
+          "label": "Mutagenic (Article 57b)",
+          "article": "57b"
+        },
+        {
+          "label": "Toxic for reproduction (Article 57c)",
+          "article": "57c"
+        }
+      ]
+    },
+    "0b0236e1807da467": {
+      "row": 458,
+      "memberRows": 0,
+      "decisionLink": "same",
+      "additionalReasons": [
+        {
+          "label": "Mutagenic (Article 57b)",
+          "article": "57b"
+        },
+        {
+          "label": "Toxic for reproduction (Article 57c)",
+          "article": "57c"
+        }
+      ]
+    },
+    "0b0236e1807d9fd3": {
+      "row": 457,
+      "memberRows": 0,
+      "decisionLink": "same"
+    },
+    "0b0236e1807d97c0": {
+      "row": 456,
+      "memberRows": 0,
+      "decisionLink": "same"
+    },
+    "0b0236e1807d987c": {
+      "row": 466,
+      "memberRows": 0,
+      "decisionLink": "same",
+      "additionalReasons": [
+        {
+          "label": "Mutagenic (Article 57b)",
+          "article": "57b"
+        }
+      ]
+    },
+    "0b0236e1807d9536": {
+      "row": 478,
+      "memberRows": 0,
+      "decisionLink": "same"
+    },
+    "0b0236e1807d8fed": {
+      "row": 477,
+      "memberRows": 0,
+      "decisionLink": "same",
+      "additionalReasons": [
+        {
+          "label": "PBT (Article 57d)",
+          "article": "57d"
+        },
+        {
+          "label": "vPvB (Article 57e)",
+          "article": "57e"
+        }
+      ]
+    },
+    "0b0236e1807d9287": {
+      "row": 476,
+      "memberRows": 0,
+      "decisionLink": "same",
+      "additionalReasons": [
+        {
+          "label": "Mutagenic (Article 57b)",
+          "article": "57b"
+        },
+        {
+          "label": "PBT (Article 57d)",
+          "article": "57d"
+        },
+        {
+          "label": "vPvB (Article 57e)",
+          "article": "57e"
+        }
+      ]
+    },
+    "0b0236e1807d9133": {
+      "row": 475,
+      "memberRows": 0,
+      "decisionLink": "same",
+      "additionalReasons": [
+        {
+          "label": "Mutagenic (Article 57b)",
+          "article": "57b"
+        },
+        {
+          "label": "PBT (Article 57d)",
+          "article": "57d"
+        },
+        {
+          "label": "vPvB (Article 57e)",
+          "article": "57e"
+        }
+      ]
+    },
+    "0b0236e1807d9083": {
+      "row": 474,
+      "memberRows": 0,
+      "decisionLink": "same",
+      "additionalReasons": [
+        {
+          "label": "Mutagenic (Article 57b)",
+          "article": "57b"
+        },
+        {
+          "label": "PBT (Article 57d)",
+          "article": "57d"
+        },
+        {
+          "label": "vPvB (Article 57e)",
+          "article": "57e"
+        }
+      ]
+    },
+    "0b0236e1807d91d3": {
+      "row": 473,
+      "memberRows": 0,
+      "decisionLink": "same",
+      "additionalReasons": [
+        {
+          "label": "Mutagenic (Article 57b)",
+          "article": "57b"
+        },
+        {
+          "label": "PBT (Article 57d)",
+          "article": "57d"
+        },
+        {
+          "label": "vPvB (Article 57e)",
+          "article": "57e"
+        }
+      ]
+    },
+    "0b0236e1807d931d": {
+      "row": 472,
+      "memberRows": 0,
+      "decisionLink": "same",
+      "additionalReasons": [
+        {
+          "label": "Endocrine disrupting properties (Article 57(f) - human health)",
+          "article": "57f-human-health",
+          "scope": "human health"
+        }
+      ]
+    },
+    "0b0236e1807d972b": {
+      "row": 471,
+      "memberRows": 0,
+      "decisionLink": "same",
+      "additionalReasons": [
+        {
+          "label": "Toxic for reproduction (Article 57c)",
+          "article": "57c"
+        }
+      ]
+    },
+    "0b0236e1807d967c": {
+      "row": 470,
+      "memberRows": 0,
+      "decisionLink": "same",
+      "additionalReasons": [
+        {
+          "label": "Toxic for reproduction (Article 57c)",
+          "article": "57c"
+        }
+      ]
+    },
+    "0b0236e1807d95e1": {
+      "row": 469,
+      "memberRows": 0,
+      "decisionLink": "same",
+      "additionalReasons": [
+        {
+          "label": "Toxic for reproduction (Article 57c)",
+          "article": "57c"
+        }
+      ]
+    },
+    "0b0236e1807d8743": {
+      "row": 468,
+      "memberRows": 0,
+      "decisionLink": "same",
+      "additionalReasons": [
+        {
+          "label": "PBT (Article 57d)",
+          "article": "57d"
+        },
+        {
+          "label": "vPvB (Article 57e)",
+          "article": "57e"
+        }
+      ]
+    },
+    "0b0236e1807d8417": {
+      "row": 467,
+      "memberRows": 0,
+      "decisionLink": "same"
+    },
+    "cas-101-77-9": {
+      "row": 498,
+      "memberRows": 0,
+      "decisionLink": "different",
+      "decisionLinkDifference": true,
+      "historicalLinkSha256": "9838e67a6f3ffd0a1a43c004fbdee65225d44014ac6d816c8e4ebfd245a5d442"
+    },
+    "cas-81-15-2": {
+      "row": 497,
+      "memberRows": 0,
+      "decisionLink": "different",
+      "decisionLinkDifference": true,
+      "historicalLinkSha256": "9838e67a6f3ffd0a1a43c004fbdee65225d44014ac6d816c8e4ebfd245a5d442"
+    },
+    "0b0236e1807d8f3f": {
+      "row": 496,
+      "memberRows": 0,
+      "decisionLink": "different",
+      "decisionLinkDifference": true,
+      "historicalLinkSha256": "9838e67a6f3ffd0a1a43c004fbdee65225d44014ac6d816c8e4ebfd245a5d442"
+    },
+    "0b0236e1807d8567": {
+      "row": 495,
+      "memberRows": 0,
+      "decisionLink": "same"
+    },
+    "0b0236e1807d84ad": {
+      "row": 494,
+      "memberRows": 0,
+      "decisionLink": "same",
+      "additionalReasons": [
+        {
+          "label": "Endocrine disrupting properties (Article 57(f) - human health)",
+          "article": "57f-human-health",
+          "scope": "human health"
+        }
+      ]
+    },
+    "0b0236e1807d8dc8": {
+      "row": 493,
+      "memberRows": 0,
+      "decisionLink": "same",
+      "additionalReasons": [
+        {
+          "label": "Endocrine disrupting properties (Article 57(f) - environment)",
+          "article": "57f-environment",
+          "scope": "environment"
+        },
+        {
+          "label": "Endocrine disrupting properties (Article 57(f) - human health)",
+          "article": "57f-human-health",
+          "scope": "human health"
+        }
+      ]
+    },
+    "0b0236e1807d8be9": {
+      "row": 492,
+      "memberRows": 0,
+      "decisionLink": "same"
+    },
+    "0b0236e1807d888d": {
+      "row": 491,
+      "memberRows": 0,
+      "decisionLink": "same",
+      "additionalReasons": [
+        {
+          "label": "Toxic for reproduction (Article 57c)",
+          "article": "57c"
+        }
+      ]
+    },
+    "0b0236e1807d894b": {
+      "row": 490,
+      "memberRows": 0,
+      "decisionLink": "same"
+    },
+    "0b0236e1807d89d9": {
+      "row": 489,
+      "memberRows": 0,
+      "decisionLink": "same"
+    },
+    "0b0236e1807d82a7": {
+      "row": 488,
+      "memberRows": 0,
+      "decisionLink": "same",
+      "additionalReasons": [
+        {
+          "label": "Endocrine disrupting properties (Article 57(f) - environment)",
+          "article": "57f-environment",
+          "scope": "environment"
+        },
+        {
+          "label": "Endocrine disrupting properties (Article 57(f) - human health)",
+          "article": "57f-human-health",
+          "scope": "human health"
+        }
+      ]
+    },
+    "0b0236e1807d8e7e": {
+      "row": 482,
+      "memberRows": 5,
+      "decisionLink": "same"
+    },
+    "0b0236e1807d8c75": {
+      "row": 481,
+      "memberRows": 0,
+      "decisionLink": "same",
+      "additionalReasons": [
+        {
+          "label": "Toxic for reproduction (Article 57c)",
+          "article": "57c"
+        }
+      ]
+    },
+    "0b0236e1807d8a93": {
+      "row": 480,
+      "memberRows": 0,
+      "decisionLink": "same",
+      "additionalReasons": [
+        {
+          "label": "Mutagenic (Article 57b)",
+          "article": "57b"
+        },
+        {
+          "label": "Toxic for reproduction (Article 57c)",
+          "article": "57c"
+        }
+      ]
+    },
+    "0b0236e1807d8d34": {
+      "row": 479,
+      "memberRows": 0,
+      "decisionLink": "same"
+    },
+    "0b0236e18c37f486": {
+      "reportEntry": 2,
+      "reportPage": 2,
+      "identifierPage": 3,
+      "decision": "D(2025)7771-DC",
+      "decided": "2025-12-11",
+      "memberIdentifierDifference": true
+    },
+    "0b0236e18c3842ab": {
+      "reportEntry": 1,
+      "reportPage": 2,
+      "identifierPage": 3,
+      "decision": "D(2025)7771-DC",
+      "decided": "2025-12-11"
+    },
+    "0b0236e18bdef5c7": {
+      "reportEntry": 3,
+      "reportPage": 2,
+      "identifierPage": 4,
+      "decision": "D(2025)6375-DC",
+      "decided": "2025-10-08"
+    },
+    "0b0236e18b5021b8": {
+      "reportEntry": 6,
+      "reportPage": 3,
+      "identifierPage": 5,
+      "decision": "D(2025)4165-DC",
+      "decided": "2025-06-13"
+    },
+    "0b0236e18b50236e": {
+      "reportEntry": 5,
+      "reportPage": 2,
+      "identifierPage": 4,
+      "decision": "D(2025)4165-DC",
+      "decided": "2025-06-13"
+    },
+    "0b0236e18b5024d9": {
+      "reportEntry": 4,
+      "reportPage": 2,
+      "identifierPage": 4,
+      "decision": "D(2025)4165-DC",
+      "decided": "2025-06-13"
+    }
+  }
+}

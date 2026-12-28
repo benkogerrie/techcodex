@@ -1,5 +1,6 @@
 // One entry per independently updated source. Adding a dataset without an entry
 // here fails the tests, so no snapshot can age unnoticed.
+import { candidateEvidence, nationalEvidence, inspectionEvidence } from "./independent.mjs";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 const read = p => JSON.parse(readFileSync(p, "utf8"));
@@ -27,7 +28,7 @@ export const SOURCES = [
   { ...food, id:"food-publications", covers:"Food law · EU publication and correction history", official:"https://publications.europa.eu/webapi/rdf/sparql" },
   { id: "machinery", covers: "Machinery Regulation (EU) 2023/1230", check: "M1", modules: ["eu-machinery-regulation-2023-1230", "eu-machinery-2023-1230"], celex: "32023R1230" },
   { id: "reach-oel", covers: "REACH and occupational exposure limit legislation", check: "M2", modules: ["eu-reach-svhc-oel"], celex: "32006R1907" },
-  { id: "reach-candidate-list", covers: "ECHA Candidate List (SVHC)", modules: ["eu-reach-svhc-oel"], official: "https://echa.europa.eu/candidate-list-table", snapshotAt: "2026-05-09" },
+  { id: "reach-candidate-list", covers: "ECHA Candidate List (SVHC) · membership and edition", modules: ["eu-reach-svhc-oel"], official: "https://chem.echa.europa.eu/obligation-lists/candidateList", snapshotAt: "2026-05-09" },
   { id: "nace", covers: "NACE, CPA and CN classifications", check: "M3", modules: ["eu-nace-rev-2-1-hs-cn", "eu-nace-hs-cn"], celex: "32006R1893" },
   { id: "ai-act", covers: "AI Act (EU) 2024/1689", check: "M4", modules: ["eu-ai-act-2024-1689"], celex: "32024R1689" },
   { id: "cra", covers: "Cyber Resilience Act (EU) 2024/2847", check: "M5", modules: ["eu-cra-2024-2847"], celex: "32024R2847" },
@@ -50,9 +51,12 @@ export const SOURCES = [
 // First verified checks until the scheduled publisher writes the new keys.
 // Expiry is tied to the original comparison, never to the build time.
 export function collect(state = { ...read("data/freshness/initial-checks.json"), ...read("data/freshness/status.json") },
-                        receipts = read("data/freshness/rechecks.json")) {
+                        receipts = read("data/freshness/rechecks.json"),
+                        measurements = read("data/freshness/independent.json")) {
   return SOURCES.map(({ feed, snapshot, published, check, celex, workflow, ...s }) => {
-    const seen = state[s.id] ?? {};
+    let seen = state[s.id] ?? {};
+    if (s.id === "reach-candidate-list") seen = candidateEvidence(seen, measurements.ECHA);
+    if (s.id === "workplace-inspections") seen = inspectionEvidence(seen, measurements.WORK);
     if (feed) {
       const { checkedAt } = read(feed);
       return { ...s, workflow, snapshotAt: checkedAt, checkedAt, result: "published" };
@@ -70,6 +74,7 @@ export function collect(state = { ...read("data/freshness/initial-checks.json"),
           createHash("sha256").update(raw).digest("hex") === independent.snapshotSha256) {
         s.note = `A separate check on ${independent.checkedAt} matched ${independent.records} records. The scheduled check failed.`;
       }
+      seen = nationalEvidence(s.country, raw, seen, measurements[s.country]);
       s.snapshotAt = data.checkedAt;
       s.official = data.source;
     }

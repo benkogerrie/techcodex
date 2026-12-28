@@ -23,15 +23,16 @@ export function evaluate(source, now = Date.now()) {
   else if (age < -1) status = "unverified";
   else if (age > maxAgeHours) status = "overdue";
   else status = "current";
-  return { id, covers, status, snapshotAt, checkedAt: checkedAt ?? null,
+  return { id, covers, status, snapshotAt, ...(source.comparison && {comparison:source.comparison}), checkedAt: checkedAt ?? null,
     ageHours: Number.isFinite(age) ? Math.max(0, Math.round(age)) : null, maxAgeHours: maxAgeHours ?? null,
     official, attemptedAt: source.attemptedAt ?? lastError?.at ?? checkedAt ?? null, ...(note && { note }), ...(drift && { drift }), ...(lastError && { lastError }) };
 }
 export const worst = list => list.reduce((a, b) => rank.indexOf(b.status) > rank.indexOf(a) ? b.status : a, "current");
 
 /** Short form attached to other answers. Registrations stay in get_data_freshness. */
-export function brief({ id, status, snapshotAt, checkedAt, ageHours, note, drift, lastError }) {
+export function brief({ id, comparison, status, snapshotAt, checkedAt, ageHours, note, drift, lastError }) {
   return { source: id, status, snapshotAt, checkedAt, ageHours, ...(note && { note }),
+    ...(comparison?.directEchaTable && { directEchaTable:comparison.directEchaTable }),
     ...(lastError && { lastError }),
     ...(drift && { drift: { added: drift.added.count, removed: drift.removed.count, changed: drift.changed.count } }),
     ...(status !== "current" && { advice: STATUSES[status] }) };

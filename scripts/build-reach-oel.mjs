@@ -10,6 +10,7 @@
  *
  * Fail the build if SVHC !== 253 or annex row counts miss the spec pins.
  */
+import { applyNameRepairs } from "./repair-svhc.mjs";
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -838,7 +839,7 @@ function buildSvhc() {
     merged.set(longer, score(a) > score(b) ? { ...b, ...a, members: a.members?.length ? a.members : b.members } : { ...a, ...b, members: b.members?.length ? b.members : a.members });
     merged.delete(shortKey);
   }
-  const records = [...merged.values()].map(toSvhcRecord);
+  const records = applyNameRepairs([...merged.values()].map(toSvhcRecord));
   records.sort((a, b) => (b.inclusionDate || "").localeCompare(a.inclusionDate || "") || a.name.localeCompare(b.name));
   if (records.length !== PINS.svhc) {
     const names = records.map((r) => `${r.inclusionDate} ${r.casNumber || "-"} ${r.name.slice(0, 120)}`);
