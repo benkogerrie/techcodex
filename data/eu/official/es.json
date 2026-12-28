@@ -1,0 +1,92 @@
+{
+  "code": "ES",
+  "source": "https://european-accreditation.org/annuaire/spain/",
+  "terms": "https://www.enac.es/aviso-legal",
+  "basis": "ENAC portal content is restricted. Two independently checked annexes are hosted by the laboratories. Five additional identifiers and organisation names come from the Junta’s own listing. CC BY 3.0 ES covers Junta text only. Retain its attribution in derivatives. Third-party annexes are linked only. No endorsement.",
+  "checkedAt": "2026-12-28T10:36:52Z",
+  "extent": "sample",
+  "scope": "Two metal testing examples from annexes dated 6 October and 17 April 2026 respectively. Five additional Andalusian registrations have identifiers only. Several belong to one laboratory. Check current status, actual site and latest scope with ENAC.",
+  "records": [
+    {
+      "reg": "69/LE814",
+      "name": "Fundación I+D Automoción y Mecatrónica",
+      "city": "Pamplona",
+      "link": "https://www.naitec.es/wp-content/uploads/2026/10/NAITEC-Acreditacion-ENAC-Ed-33.pdf#page=7",
+      "evidence": "https://www.naitec.es/wp-content/uploads/2026/10/NAITEC-Acreditacion-ENAC-Ed-33.pdf#page=1",
+      "rows": [
+        "UNE-EN ISO 6892-1 · metales · tracción a temperatura ambiente ≤ 200 kN · excluido módulo de elasticidad · sede A, Noáin · rev. 33, pp. 1, 7"
+      ]
+    },
+    {
+      "reg": "98/LE258",
+      "name": "Asesoramiento y Certificación de Ensayos Metalúrgicos S.L. (ACEMSA)",
+      "city": "Móstoles",
+      "link": "https://acemsa.ceislab.com/v_portal/inc/ACEMSAAlcance_acreditacion_ENAC_9885.pdf#page=1",
+      "evidence": "https://acemsa.ceislab.com/nosotros.html",
+      "rows": [
+        "UNE EN ISO 6892-1 · metales · tracción ≤ 100 kN · excluido módulo de elasticidad · rev. 23, p. 1",
+        "UNE EN ISO 6508-1 · metales · dureza Rockwell B y C · rev. 23, p. 1"
+      ]
+    },
+    {
+      "reg": "54/EI448",
+      "name": "Agencia de Medio Ambiente y Agua de Andalucía",
+      "category": "Inspection body",
+      "city": "",
+      "link": "https://www.juntadeandalucia.es/organismos/amaya/estructura/transparencia/informacion-institucional-organizativa/acreditacion-calidad.html",
+      "evidence": "https://www.juntadeandalucia.es/sites/default/files/inline-files/2025/07/Anexo_Tec_54_EI448-Rev25.pdf",
+      "kind": "register_entry",
+      "rows": []
+    },
+    {
+      "reg": "319/LE659",
+      "name": "Laboratorio Andaluz de Referencia de la Calidad del Aire",
+      "category": "Testing laboratory",
+      "city": "",
+      "link": "https://www.juntadeandalucia.es/organismos/amaya/estructura/transparencia/informacion-institucional-organizativa/acreditacion-calidad.html",
+      "evidence": "https://www.juntadeandalucia.es/sites/default/files/inline-files/2025/05/Anexo_Tec_319_LE659_Rev_35.pdf",
+      "kind": "register_entry",
+      "rows": []
+    },
+    {
+      "reg": "319/LE1669",
+      "name": "Laboratorio Andaluz de Referencia de la Calidad del Aire",
+      "category": "Testing laboratory",
+      "city": "",
+      "link": "https://www.juntadeandalucia.es/organismos/amaya/estructura/transparencia/informacion-institucional-organizativa/acreditacion-calidad.html",
+      "evidence": "https://www.juntadeandalucia.es/sites/default/files/inline-files/2025/03/Anexo_Tec_319_LE_1669_Rev_10.pdf",
+      "kind": "register_entry",
+      "rows": []
+    },
+    {
+      "reg": "164/LC10.118",
+      "name": "Laboratorio Andaluz de Referencia de la Calidad del Aire",
+      "category": "Calibration laboratory",
+      "city": "",
+      "link": "https://www.juntadeandalucia.es/organismos/amaya/estructura/transparencia/informacion-institucional-organizativa/acreditacion-calidad.html",
+      "evidence": "https://www.juntadeandalucia.es/sites/default/files/inline-files/2025/05/Anexo_Tec_164_LC_10118_Rev14.pdf",
+      "kind": "register_entry",
+      "rows": []
+    },
+    {
+      "reg": "119/LE296",
+      "name": "Laboratorio de Control de la Calidad Ambiental de Andalucía",
+      "category": "Testing laboratory",
+      "city": "",
+      "link": "https://www.juntadeandalucia.es/organismos/amaya/estructura/transparencia/informacion-institucional-organizativa/acreditacion-calidad.html",
+      "evidence": "https://www.juntadeandalucia.es/sites/default/files/inline-files/2026/11/Anexo_Tec_119_LE296_Rev47.pdf",
+      "kind": "register_entry",
+      "rows": []
+    }
+  ],
+  "attribution": "ENAC · selected annexes. Información obtenida del Portal de la Junta de Andalucía · CC BY 3.0 ES",
+  "dataset": {
+    "title": "Certificación y acreditación",
+    "url": "https://www.juntadeandalucia.es/organismos/amaya/estructura/transparencia/informacion-institucional-organizativa/acreditacion-calidad.html",
+    "terms": "https://www.juntadeandalucia.es/informacion/legal.html",
+    "license": "CC BY 3.0 ES",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/es/",
+    "attribution": "Información obtenida del Portal de la Junta de Andalucía",
+    "checkedAt": "2026-12-28T10:52:45Z"
+  }
+}

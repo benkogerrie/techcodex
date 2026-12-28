@@ -1,0 +1,112 @@
+"""Refresh the public PCA BIP testing directory. Requires requests and beautifulsoup4."""
+import hashlib
+import json
+import re
+import sys
+from datetime import datetime, timezone
+from pathlib import Path
+from urllib.parse import quote, urljoin
+import requests
+from bs4 import BeautifulSoup
+
+BASE = "https://bip.pca.gov.pl"
+DIRECTORY = BASE + "/wykazy-i-archiwa/akredytacje-aktywne/laboratoria-badawcze"
+TARGET = Path(__file__).resolve().parents[3] / "data/eu/official/pl.json"
+
+# Hand-checked annex editions. Never carry the method labels over to an
+# unreviewed replacement. The publication URL may change even for identical PDFs.
+REVIEWED = {
+    "AB 342": ("dc99d3f77ebb41e7e217fb0f0f50c0a2b09cc8ece5ed4582b8ff3f1eee5ebb1f", 2, [
+        "PN-EN ISO 6892-1:2020-05 · Method B · room-temperature tensile test · maximum 350 kN · issue 26",
+    ]),
+    "AB 792": ("ede86667be111cacd2348ea4cba22b688f472f0f45a317156e0692700fab6191", 5, [
+        "PN-EN ISO 6892-1:2020-05 · Metals · room-temperature tensile test · maximum 200 kN · issue 19",
+        "PN-EN ISO 6892-2:2018-08 · Metals · elevated-temperature tensile test · maximum 200 kN · issue 19",
+    ]),
+    "AB 1869": ("10b9752c2a8eef9296cddacfd6dfbf5c4f725b20e55036e5a6ff70ac469b688d", 2, [
+        "PN-EN ISO 6892-1:2020-05 · Method B · metals and alloys · room-temperature tensile test · maximum 250 kN · issue 5",
+    ]),
+}
+
+
+def document(session, url):
+    res = session.get(url, timeout=35)
+    res.raise_for_status()
+    return BeautifulSoup(res.content, "html.parser")
+
+
+def listing(session):
+    # This is the public, anonymous "Szukaj" form with no filters.
+    page = document(session, DIRECTORY)
+    form = page.find("searchaccreditations")
+    url = urljoin(BASE, json.loads(form[":form-url"]))
+    if url != DIRECTORY + "/search-form.html":
+        raise ValueError("Check PCA publication and form changes")
+    headers = {"Accept": "application/json", "X-Requested-With": "XMLHttpRequest", "Referer": DIRECTORY}
+    csrf = page.find("meta", attrs={"name": "csrf-token"})
+    if csrf:
+        headers["X-CSRF-TOKEN"] = csrf["content"]
+    elif "XSRF-TOKEN" in session.cookies:
+        headers["X-XSRF-TOKEN"] = session.cookies["XSRF-TOKEN"]
+    res = session.post(url, headers=headers, json={}, timeout=45)
+    res.raise_for_status()
+    data = res.json()
+    items = data["results"]
+    if not items or len(items) != int(data["total"]) or len(set(r["number"] for r in items)) != len(items):
+        raise ValueError("Incomplete or duplicate PCA directory")
+    return items
+
+
+def record(session, item):
+    reg = item["number"]
+    address = re.fullmatch(r".*;\s*\d\d-\d\d\d\s+([^,;0-9]+)", item["address"])
+    name = " ".join(item["organization"].split())
+    lab = " ".join(item["entity"].split())
+    link = urljoin(BASE, quote(item["url"], safe="/,"))
+    if not (re.fullmatch(r"AB \d{3,4}", reg) and address and name and lab
+            and link == DIRECTORY + "/" + quote(reg) + ",podmiot.html"):
+        raise ValueError("Unexpected PCA record " + reg)
+    # AB 044 embeds a street address in the organisation label. The lab
+    # label alone already contains the full organisational identity.
+    if reg == "AB 044" and lab.startswith("Stowarzyszenie Elektryków Polskich "):
+        name = lab
+    if re.search(r"@|https?://|\d{2}-\d{3}\b|\b(?:ul|al)\.\s", name + " " + lab, re.I):
+        raise ValueError("Check embedded contact data in " + reg)
+    if lab.casefold() not in name.casefold():
+        name += " · " + lab
+    result = dict(reg=reg, name=name, city=address[1].strip(), link=link, rows=[])
+    if reg in REVIEWED:
+        digest, page, labels = REVIEWED[reg]
+        doc = document(session, link)
+        pdfs = [urljoin(link, a["href"]) for a in doc.find_all("a", href=True)
+                if a.get_text(strip=True) == reg]
+        if len(pdfs) == 1 and pdfs[0].startswith(BASE + "/storage/file/e-accreditations/"):
+            pdf = session.get(pdfs[0], timeout=35)
+            pdf.raise_for_status()
+            if hashlib.sha256(pdf.content).hexdigest() == digest:
+                result.update(link=pdfs[0] + "#page=" + str(page), evidence=link, rows=labels)
+    return result
+
+
+def main():
+    with requests.Session() as session:
+        records = [record(session, r) for r in listing(session)]
+    covered = {r["reg"] for r in records if r["rows"]}
+    for code in sorted(set(REVIEWED) - covered):
+        print(f"{code}: check for a changed annex or registration", file=sys.stderr)
+    snapshot = {
+        "code": "PL", "source": DIRECTORY,
+        "terms": "https://api.sejm.gov.pl/eli/acts/DU/2021/1641/text.html",
+        "basis": "PCA Public Information Bulletin (BIP). No specific reuse conditions identified for the directory. See the Polish Open Data Act, Article 11(5), subject to Article 6. Only directory facts and selected method labels are retained.",
+        "checkedAt": datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z"),
+        "extent": "directory",
+        "scope": f"All {len(records):,} entries returned by the PCA active testing laboratory directory. Selected method examples for {len(covered)} registrations. Check annexes for partial suspensions, sites and limits.",
+        "records": records,
+    }
+    TARGET.parent.mkdir(parents=True, exist_ok=True)
+    TARGET.write_text(json.dumps(snapshot, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+    print(snapshot["scope"])
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,157 @@
+{
+  "code": "FR",
+  "source": "https://tools.cofrac.fr/fr/easysearch/",
+  "terms": "https://www.cofrac.fr/mentions-legales/",
+  "basis": "Individual checks of three Cofrac annexes under its personal-use terms. The separate ministry directory is published under Licence Ouverte 2.0. Only distinct Organisme and Org Cofrac pairs are retained.",
+  "checkedAt": "2026-12-28T10:35:32Z",
+  "extent": "sample",
+  "scope": "Selected metal tensile testing references from three French laboratories. 13 certification bodies named in the ministry’s building diagnostics directory of 2026-12-27 have identifiers only. Verify each scope, edition and current status with Cofrac.",
+  "records": [
+    {
+      "reg": "1-2005",
+      "name": "Aubert & Duval",
+      "city": "Firminy",
+      "link": "https://tools.cofrac.fr/annexes/sect1/1-2005.pdf#page=4",
+      "evidence": "https://tools.cofrac.fr/en/organismes/fiche.php?entite_id=12026419",
+      "rows": [
+        "NF EN ISO 6892-1 · métaux · traction à température ambiante · méthode B · rev. 16, p. 4",
+        "NF EN ISO 6892-2 · métaux · traction de 190 à 890 °C · rev. 16, p. 4"
+      ]
+    },
+    {
+      "reg": "1-6514",
+      "name": "Framatome",
+      "city": "Saint-Marcel",
+      "link": "https://tools.cofrac.fr/annexes/sect1/1-6514.pdf#page=9",
+      "evidence": "https://tools.cofrac.fr/fr/organismes/fiche.php?entite_id=12115618",
+      "rows": [
+        "NF EN ISO 6892-1 · métaux · traction à température ambiante · méthode B · laboratoire usine · rev. 18, p. 9",
+        "NF EN ISO 6892-2 · métaux · traction à chaud jusqu’à 600 °C · méthode B · laboratoire usine · rev. 18, p. 9"
+      ]
+    },
+    {
+      "reg": "1-7322",
+      "name": "Institut Mecasem",
+      "city": "Ostwald",
+      "link": "https://tools.cofrac.fr/annexes/sect1/1-7322.pdf#page=4",
+      "evidence": "https://tools.cofrac.fr/en/organismes/fiche.php?entite_id=12138011",
+      "rows": [
+        "NF EN ISO 6892-1 · métaux · traction à température ambiante · méthodes A1, A2 et B · rev. 7, p. 4"
+      ]
+    },
+    {
+      "reg": "4-0057",
+      "name": "AFNOR CERTIFICATION",
+      "kind": "register_entry",
+      "city": "",
+      "link": "https://www.data.gouv.fr/datasets/annuaire-des-diagnostiqueurs-immobiliers",
+      "rows": []
+    },
+    {
+      "reg": "4-0081",
+      "name": "DEKRA CERTIFICATION",
+      "kind": "register_entry",
+      "city": "",
+      "link": "https://www.data.gouv.fr/datasets/annuaire-des-diagnostiqueurs-immobiliers",
+      "rows": []
+    },
+    {
+      "reg": "4-0085",
+      "name": "SOCOTEC CERTIFICATION FRANCE",
+      "kind": "register_entry",
+      "city": "",
+      "link": "https://www.data.gouv.fr/datasets/annuaire-des-diagnostiqueurs-immobiliers",
+      "rows": []
+    },
+    {
+      "reg": "4-0087",
+      "name": "BUREAU VÉRITAS CERTIFICATION",
+      "kind": "register_entry",
+      "city": "",
+      "link": "https://www.data.gouv.fr/datasets/annuaire-des-diagnostiqueurs-immobiliers",
+      "rows": []
+    },
+    {
+      "reg": "4-0094",
+      "name": "LCC QUALIXPERT",
+      "kind": "register_entry",
+      "city": "",
+      "link": "https://www.data.gouv.fr/datasets/annuaire-des-diagnostiqueurs-immobiliers",
+      "rows": []
+    },
+    {
+      "reg": "4-0522",
+      "name": "I.CERT",
+      "kind": "register_entry",
+      "city": "",
+      "link": "https://www.data.gouv.fr/datasets/annuaire-des-diagnostiqueurs-immobiliers",
+      "rows": []
+    },
+    {
+      "reg": "4-0540",
+      "name": "ABCIDIA CERTIFICATION",
+      "kind": "register_entry",
+      "city": "",
+      "link": "https://www.data.gouv.fr/datasets/annuaire-des-diagnostiqueurs-immobiliers",
+      "rows": []
+    },
+    {
+      "reg": "4-0557",
+      "name": "B.2.C",
+      "kind": "register_entry",
+      "city": "",
+      "link": "https://www.data.gouv.fr/datasets/annuaire-des-diagnostiqueurs-immobiliers",
+      "rows": []
+    },
+    {
+      "reg": "4-0590",
+      "name": "LA CERTIFICATION DE PERSONNES",
+      "kind": "register_entry",
+      "city": "",
+      "link": "https://www.data.gouv.fr/datasets/annuaire-des-diagnostiqueurs-immobiliers",
+      "rows": []
+    },
+    {
+      "reg": "4-0624",
+      "name": "TECHNICERT",
+      "kind": "register_entry",
+      "city": "",
+      "link": "https://www.data.gouv.fr/datasets/annuaire-des-diagnostiqueurs-immobiliers",
+      "rows": []
+    },
+    {
+      "reg": "4-0634",
+      "name": "WE-CERT",
+      "kind": "register_entry",
+      "city": "",
+      "link": "https://www.data.gouv.fr/datasets/annuaire-des-diagnostiqueurs-immobiliers",
+      "rows": []
+    },
+    {
+      "reg": "4-0646",
+      "name": "CESI SAS",
+      "kind": "register_entry",
+      "city": "",
+      "link": "https://www.data.gouv.fr/datasets/annuaire-des-diagnostiqueurs-immobiliers",
+      "rows": []
+    },
+    {
+      "reg": "4-0653",
+      "name": "CERTIF NOVATION",
+      "kind": "register_entry",
+      "city": "",
+      "link": "https://www.data.gouv.fr/datasets/annuaire-des-diagnostiqueurs-immobiliers",
+      "rows": []
+    }
+  ],
+  "attribution": "Cofrac · selected annexes. Ministère de la Cohésion des territoires · Annuaire des diagnostiqueurs immobiliers · 2026-12-27 · Licence Ouverte 2.0",
+  "dataset": {
+    "title": "Annuaire des diagnostiqueurs immobiliers",
+    "url": "https://www.data.gouv.fr/datasets/annuaire-des-diagnostiqueurs-immobiliers",
+    "updatedAt": "2026-12-27T20:00:08.235000+00:00",
+    "attribution": "Ministère de la Cohésion des territoires · Annuaire des diagnostiqueurs immobiliers · 2026-12-27 · Licence Ouverte 2.0",
+    "license": "Licence Ouverte 2.0",
+    "resourceId": "7987214d-949e-4245-b005-5cc4e7a5df36",
+    "checkedAt": "2026-12-28T10:39:47Z"
+  }
+}

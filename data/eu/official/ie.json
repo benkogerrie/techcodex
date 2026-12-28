@@ -1,0 +1,32 @@
+{
+  "code": "IE",
+  "source": "https://www.inab.ie/inab-directory/laboratory-accreditation/testing-laboratories/",
+  "terms": "https://www.inab.ie/copyright/",
+  "basis": "INAB and its licensors reserve copyright and database rights. INAB requires consent for republication or derivative works. These independently written factual pointers identify two individual registrations. The directory, schedules and their text remain with INAB.",
+  "checkedAt": "2026-12-28T10:38:43Z",
+  "extent": "sample",
+  "scope": "Selected facts from INAB schedules 5T (edition 29, 19 November 2026, page 18) and 394T (edition 3, 13 December 2022, page 2). The cited 394T schedule marks services as unavailable to the public. Check the latest schedule and service availability with INAB.",
+  "records": [
+    {
+      "reg": "5T",
+      "name": "BHP Laboratories Ltd",
+      "city": "Limerick",
+      "link": "https://www.inab.ie/inab-directory/laboratory-accreditation/testing-laboratories/bhp-laboratories-ltd/",
+      "evidence": "https://www.inab.ie/media/vvnjqvlo/005t-sc.pdf",
+      "rows": [
+        "EN ISO 6892-1:2019 · Ambient tensile test on metals, 0.5–600 kN",
+        "EN ISO 6507-1:2023 · Vickers hardness, HV 10–30"
+      ]
+    },
+    {
+      "reg": "394T",
+      "name": "Trinity College Dublin, Earth Surface Research Laboratory",
+      "city": "Dublin",
+      "link": "https://www.inab.ie/media/0a1atdiu/394t-ac.pdf",
+      "evidence": "https://www.inab.ie/media/41xbh0ev/394t-sc-copy-1.pdf",
+      "rows": [
+        "In-house XRF based on ISO 18227:2014 · Aluminium as Al₂O₃ in soil and sediment"
+      ]
+    }
+  ]
+}

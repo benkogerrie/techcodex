@@ -185,8 +185,12 @@ async function runSuite(call, label) {
   const directoryEU=await scopeCall("search_eu_accreditations",{});
   expect(directoryEU.countries.length===27,label+" EU authority directory");
   const across=await scopeCall("search_eu_accreditations",{standard:"ISO 17025",limit:1});
-  expect(across.results.length===6 && across.notSearched.length===21 && across.results.every(g=>g.total>0&&g.results[0].link.startsWith("https://")),label+" EU search across indexed authorities");
-  const singleEU=await scopeCall("search_eu_accreditations",{countries:["IE"],standard:"17025"});
+  expect(across.results.length===17 && across.notSearched.length===10 && across.results.every(g=>!g.error && (g.extent || g.total>0 && g.results[0].link.startsWith("https://"))),label+" EU search across indexed authorities");
+  const singleEU=await scopeCall("search_eu_accreditations",{countries:["AT"],standard:"17025"});
+  const added=await scopeCall("search_eu_accreditations",{countries:["IT","FR","ES","PL"],standard:"ISO 6892-1",limit:1});
+  expect(added.results.length===4 && added.results.every(g=>g.recordsSearched>0 && g.scope && g.lookup?.checkedLive===false && g.results[0]?.link.startsWith("https://")),label+" evidence and authority lookups");
+  const limited=await scopeCall("search_eu_accreditations",{countries:["IT"],standard:"ISO 6892-3"});
+  expect(limited.results[0].total===0 && limited.results[0].extent==="sample" && limited.results[0].warning.includes("inconclusive"),label+" sample no-match safeguard");
   expect(singleEU.results.length===0&&singleEU.notSearched.length===1,label+" coverage is explicit");
   for(const country of ['BE','LV']){
     const sample=await scopeCall("search_eu_accreditations",{countries:[country],registration:country==='LV'?'I-124':'681-PT'});

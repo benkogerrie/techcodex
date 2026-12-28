@@ -1,3 +1,4 @@
+import { readNational, nationalSummary } from "../../src/lib/national-sources.mjs";
 import { officialLink, registerLinks } from "../../src/lib/register-coverage.mjs";
 import fs from 'node:fs';
 import {gunzipSync} from 'node:zlib';
@@ -15,9 +16,13 @@ const policies=read('data/eu/policies.json');
 const bodies=read('specs/v0.5/module-13-ea-rva.json').ea_directory.bodies;
 const countries=bodies.filter(x=>Object.hasOwn(policies,x.country_iso2)).map(b=>{
  const code=b.country_iso2;
- const [mode,reason,reference]=policies[code];
+ const national=readNational(code);
+ const extra=national ? nationalSummary(national) : null;
+ if(national) save("official-"+code.toLowerCase(),national);
+ const [mode,reason,reference]=extra ?
+   [extra.extent==="sample"?"references":"register",extra.scope,extra.terms] : policies[code];
  const registers=registerLinks(b);
- return {code,name:b.country,agency:b.acronym,mode,reason,reference,directory:b.ea_annuaire_url,authorityLink:officialLink(b),registers};
+ return {code,name:b.country,agency:b.acronym,mode,reason,reference,supplemental:extra,directory:b.ea_annuaire_url,authorityLink:officialLink(b),registers};
 });
 if(countries.length!==27||new Set(countries.map(c=>c.code)).size!==27)throw Error('EU coverage');
 save('countries',countries);

@@ -1,0 +1,53 @@
+{
+  "code": "DK",
+  "source": "https://registry.danak.dk/",
+  "terms": "https://danak.dk/find-en-akkrediteret-virksomhed",
+  "basis": "DANAK publishes public registration pages and method tables. Its search notice flags limitations in detailed searches. No permission for bulk reuse was verified. The individual references point to selected records only.",
+  "checkedAt": "2026-12-28T10:39:32Z",
+  "extent": "sample",
+  "scope": "Selected method references for four Danish testing registrations. DANAK case numbers identify the registrations. The method table for 04-0445 leaves the site blank for row 28921. A cited reference standard can be part of an in-house procedure.",
+  "records": [
+    {
+      "reg": "04-0008",
+      "name": "FORCE Technology",
+      "city": "Brøndby",
+      "link": "https://registry.danak.dk/registry/8",
+      "evidence": "https://registry.danak.dk/registry/8/TEST8",
+      "rows": [
+        "ISO 13833:2013 · Flue gas carbon-14 by M12.001, row 14510"
+      ]
+    },
+    {
+      "reg": "04-0300",
+      "name": "Teknologisk Institut",
+      "city": "Taastrup",
+      "link": "https://registry.danak.dk/registry/300",
+      "evidence": "https://registry.danak.dk/registry/300/TEST300",
+      "rows": [
+        "DS/EN ISO 12048:2001 · Compression of filled packaging, row 7011",
+        "DS/EN ISO 8318:2002 · Package vibration at variable frequency, row 7042"
+      ]
+    },
+    {
+      "reg": "04-0445",
+      "name": "Nordisk Svejse Kontrol A/S",
+      "city": "",
+      "link": "https://registry.danak.dk/registry/445",
+      "evidence": "https://registry.danak.dk/registry/445/TEST445",
+      "rows": [
+        "DS/EN ISO 6892-1:2019 · Ambient tensile test on metals, row 28921, site unspecified"
+      ]
+    },
+    {
+      "reg": "04-0541",
+      "name": "National Oilwell Varco Denmark",
+      "city": "Kalundborg",
+      "link": "https://registry.danak.dk/registry/541",
+      "evidence": "https://registry.danak.dk/registry/541/TEST541",
+      "rows": [
+        "AI-QCLAB-010 references ISO 6892-1:2019 · Steel wire and strip for flexible subsea oil pipes, up to 400 kN, row 20887",
+        "AI-QCLAB-020 references ASTM E92:2023 · Vickers HV1, HV5 and HV10 on flexible subsea oil pipe materials, row 20889"
+      ]
+    }
+  ]
+}

@@ -27,7 +27,7 @@ export const GET: APIRoute = () => {
     "## Indexes",
     "",
     `- [Workplace inspections](${SITE.url}/modules/workplace-inspections) — NL and DE. Use lookup_inspection_requirements with country and equipment.`,
-    `- [EU register coverage](${SITE.url}/accreditations/coverage.json) — national sources, dates, evidence depth and a dated service comparison. Unlisted and directory-only cases need official checks.`,
+    `- [EU register coverage](${SITE.url}/accreditations/coverage.json) — national sources, dates, evidence depth and a dated service comparison. For search_eu_accreditations, references mode is a sample. Use browse=true with one references or register country. Check the original authority for omissions, restrictions and current status.`,
     `- [EU accreditation search](${SITE.url}/accreditations) — check country coverage first.`,
     `- [MCP](${SITE.url}/mcp): public read-only MCP server (Streamable HTTP / JSON-RPC 2.0, no auth)`,
     `- [MCP discovery](${SITE.url}/.well-known/mcp.json): \`/.well-known/mcp.json\``,
