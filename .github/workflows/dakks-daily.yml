@@ -1,0 +1,15 @@
+name: DAkkS registry integration
+on:
+  push:
+    branches: [codex/dakks-daily]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: pip install requests lxml
+      - run: python scripts/dakks/registry.py
