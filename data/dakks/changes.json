@@ -1,1 +1,344 @@
-[]
+[
+  {
+    "observed": "2026-12-28T10:21:14+00:00",
+    "registration": "D-PL-11086-01-00",
+    "company": "IFO Institut für Oberflächentechnik GmbH",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-11086-01-00",
+    "kind": "link_changed",
+    "registerInfo": "Gültig seit: 06.12.2024",
+    "language": "DE",
+    "before": {
+      "sha": "e944e83952dc6fca04e8aa991eb38e4a0abf6673b8b7efaed74b3c240e35d571",
+      "pages": 2
+    },
+    "after": {
+      "sha": "e944e83952dc6fca04e8aa991eb38e4a0abf6673b8b7efaed74b3c240e35d571",
+      "pages": 2
+    },
+    "url": "https://www.dakks.de/files/data/as/pdf/D-PL-11086-01-00.pdf?v=1798445701"
+  },
+  {
+    "observed": "2026-12-28T10:21:14+00:00",
+    "registration": "D-PL-11086-01-00",
+    "company": "IFO Institut für Oberflächentechnik GmbH",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-11086-01-00",
+    "kind": "link_changed",
+    "registerInfo": "Gültig seit: 06.12.2024",
+    "language": "EN",
+    "before": {
+      "sha": "6d69f95025fec6cbb3c64e8ab06417fa118b707b679713fa5d6866ab8b3a843d",
+      "pages": 2
+    },
+    "after": {
+      "sha": "6d69f95025fec6cbb3c64e8ab06417fa118b707b679713fa5d6866ab8b3a843d",
+      "pages": 2
+    },
+    "url": "https://www.dakks.de/files/data/as/pdf/D-PL-11086-01-00e.pdf?v=1798445701"
+  },
+  {
+    "observed": "2026-12-28T10:21:14+00:00",
+    "registration": "D-PL-11086-01-01",
+    "company": "IFO Institut für Oberflächentechnik GmbH",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-11086-01-01",
+    "kind": "link_changed",
+    "registerInfo": "Gültig seit: 06.12.2024",
+    "language": "DE",
+    "before": {
+      "sha": "25a9ff8f90b1ba09afddbfb1a364e0aa9d310a111189a291741fd046e927c032",
+      "pages": 10
+    },
+    "after": {
+      "sha": "25a9ff8f90b1ba09afddbfb1a364e0aa9d310a111189a291741fd046e927c032",
+      "pages": 10
+    },
+    "url": "https://www.dakks.de/files/data/as/pdf/D-PL-11086-01-01.pdf?v=1798445702"
+  },
+  {
+    "observed": "2026-12-28T10:21:14+00:00",
+    "registration": "D-PL-11086-01-01",
+    "company": "IFO Institut für Oberflächentechnik GmbH",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-11086-01-01",
+    "kind": "link_changed",
+    "registerInfo": "Gültig seit: 06.12.2024",
+    "language": "EN",
+    "before": {
+      "sha": "fec1107ae392e53ead91eef78d473f186f1091bb38537b88ee711a5d8d76c305",
+      "pages": 10
+    },
+    "after": {
+      "sha": "fec1107ae392e53ead91eef78d473f186f1091bb38537b88ee711a5d8d76c305",
+      "pages": 10
+    },
+    "url": "https://www.dakks.de/files/data/as/pdf/D-PL-11086-01-01e.pdf?v=1798445702"
+  },
+  {
+    "observed": "2026-12-28T10:21:14+00:00",
+    "registration": "D-PL-11248-01-00",
+    "company": "TDW Gesellschaft für verteidigungstechnische Wirksysteme mit beschränkter Haftung Abteilung Umweltsimulation TDWFU",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-11248-01-00",
+    "kind": "link_changed",
+    "registerInfo": "Gültig seit: 22.04.2025",
+    "language": "DE",
+    "before": {
+      "sha": "b994c65e511838b624eea4deb954a79438e93af6b53e505be721b8c1a60be3d0",
+      "pages": 1
+    },
+    "after": {
+      "sha": "b994c65e511838b624eea4deb954a79438e93af6b53e505be721b8c1a60be3d0",
+      "pages": 1
+    },
+    "url": "https://www.dakks.de/files/data/as/pdf/D-PL-11248-01-00.pdf?v=1798445704"
+  },
+  {
+    "observed": "2026-12-28T10:21:14+00:00",
+    "registration": "D-PL-11248-01-01",
+    "company": "TDW Gesellschaft für verteidigungstechnische Wirksysteme mit beschränkter Haftung Abteilung Umweltsimulation TDWFU",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-11248-01-01",
+    "kind": "link_changed",
+    "registerInfo": "Gültig seit: 22.04.2025",
+    "language": "DE",
+    "before": {
+      "sha": "06481e03ce3a133069df72ba40b6bdd2127554896b0f7bf35fb004b60f73036e",
+      "pages": 3
+    },
+    "after": {
+      "sha": "06481e03ce3a133069df72ba40b6bdd2127554896b0f7bf35fb004b60f73036e",
+      "pages": 3
+    },
+    "url": "https://www.dakks.de/files/data/as/pdf/D-PL-11248-01-01.pdf?v=1798445704"
+  },
+  {
+    "observed": "2026-12-28T10:21:14+00:00",
+    "registration": "D-PL-11248-01-02",
+    "company": "TDW Gesellschaft für verteidigungstechnische Wirksysteme mit beschränkter Haftung Abteilung Umweltsimulation TDWFU",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-11248-01-02",
+    "kind": "link_changed",
+    "registerInfo": "Gültig seit: 22.04.2025",
+    "language": "DE",
+    "before": {
+      "sha": "533a2c1fb8139dad536e9a57b98f7382a4159ddf48f50a6e303deff85a1394ca",
+      "pages": 2
+    },
+    "after": {
+      "sha": "533a2c1fb8139dad536e9a57b98f7382a4159ddf48f50a6e303deff85a1394ca",
+      "pages": 2
+    },
+    "url": "https://www.dakks.de/files/data/as/pdf/D-PL-11248-01-02.pdf?v=1798445705"
+  },
+  {
+    "observed": "2026-12-28T10:21:14+00:00",
+    "registration": "D-PL-13084-01-00",
+    "company": "Universitätsklinikum Regensburg Institut für Klinische Mikrobiologie und Hygiene",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-13084-01-00",
+    "kind": "link_changed",
+    "registerInfo": "Gültig seit: 27.08.2026",
+    "language": "DE",
+    "before": {
+      "sha": "8be7fe0e95575d600c2a779ea2d853eeacf9dcf9830fd3f57e9b706615aa489e",
+      "pages": 2
+    },
+    "after": {
+      "sha": "8be7fe0e95575d600c2a779ea2d853eeacf9dcf9830fd3f57e9b706615aa489e",
+      "pages": 2
+    },
+    "url": "https://www.dakks.de/files/data/as/pdf/D-PL-13084-01-00.pdf?v=1798449301"
+  },
+  {
+    "observed": "2026-12-28T10:21:14+00:00",
+    "registration": "D-PL-13084-01-01",
+    "company": "Universitätsklinikum Regensburg Institut für Klinische Mikrobiologie und Hygiene",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-13084-01-01",
+    "kind": "link_changed",
+    "registerInfo": "Gültig seit: 27.08.2026",
+    "language": "DE",
+    "before": {
+      "sha": "4308eaf8843c644d0bf556b789b589c7a51b662c015580f136988b5c1706b697",
+      "pages": 5
+    },
+    "after": {
+      "sha": "4308eaf8843c644d0bf556b789b589c7a51b662c015580f136988b5c1706b697",
+      "pages": 5
+    },
+    "url": "https://www.dakks.de/files/data/as/pdf/D-PL-13084-01-01.pdf?v=1798449302"
+  },
+  {
+    "observed": "2026-12-28T10:21:14+00:00",
+    "registration": "D-PL-17789-01-00",
+    "company": "INNOFORM GmbH",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-17789-01-00",
+    "kind": "link_changed",
+    "registerInfo": "Gültig seit: 24.10.2025",
+    "language": "DE",
+    "before": {
+      "sha": "22b0d590148f94405339adef2b7997f26237e7d05c5c863fc48bb77c094dd424",
+      "pages": 2
+    },
+    "after": {
+      "sha": "22b0d590148f94405339adef2b7997f26237e7d05c5c863fc48bb77c094dd424",
+      "pages": 2
+    },
+    "url": "https://www.dakks.de/files/data/as/pdf/D-PL-17789-01-00.pdf?v=1798445706"
+  },
+  {
+    "observed": "2026-12-28T10:21:14+00:00",
+    "registration": "D-PL-17789-01-01",
+    "company": "INNOFORM GmbH",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-17789-01-01",
+    "kind": "link_changed",
+    "registerInfo": "Gültig seit: 14.11.2022",
+    "language": "DE",
+    "before": {
+      "sha": "6ffab8672f557f129a65128d46a32e41dbdfdc3477059282798b434c1e523f48",
+      "pages": 5
+    },
+    "after": {
+      "sha": "6ffab8672f557f129a65128d46a32e41dbdfdc3477059282798b434c1e523f48",
+      "pages": 5
+    },
+    "url": "https://www.dakks.de/files/data/as/pdf/D-PL-17789-01-01.pdf?v=1798445707"
+  },
+  {
+    "observed": "2026-12-28T10:21:14+00:00",
+    "registration": "D-PL-17789-01-02",
+    "company": "INNOFORM GmbH",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-17789-01-02",
+    "kind": "link_changed",
+    "registerInfo": "Gültig seit: 14.11.2022",
+    "language": "DE",
+    "before": {
+      "sha": "04c93168197fd86b3f40dcc1e594411d8fcf1eca7e465da249186fb3480a3522",
+      "pages": 6
+    },
+    "after": {
+      "sha": "04c93168197fd86b3f40dcc1e594411d8fcf1eca7e465da249186fb3480a3522",
+      "pages": 6
+    },
+    "url": "https://www.dakks.de/files/data/as/pdf/D-PL-17789-01-02.pdf?v=1798445707"
+  },
+  {
+    "observed": "2026-12-28T10:21:14+00:00",
+    "registration": "D-PL-19060-01-00",
+    "company": "Institut für Lackprüfung Andreas Keiner GmbH",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-19060-01-00",
+    "kind": "link_changed",
+    "registerInfo": "Gültig seit: 20.04.2026",
+    "language": "DE",
+    "before": {
+      "sha": "65a37ae81ecaa616d853e196bcca3a5f02b4ec62d7a89567e57bbafc3ec3b557",
+      "pages": 2
+    },
+    "after": {
+      "sha": "65a37ae81ecaa616d853e196bcca3a5f02b4ec62d7a89567e57bbafc3ec3b557",
+      "pages": 2
+    },
+    "url": "https://www.dakks.de/files/data/as/pdf/D-PL-19060-01-00.pdf?v=1798445708"
+  },
+  {
+    "observed": "2026-12-28T10:21:14+00:00",
+    "registration": "D-PL-19060-01-01",
+    "company": "Institut für Lackprüfung Andreas Keiner GmbH",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-19060-01-01",
+    "kind": "link_changed",
+    "registerInfo": "Gültig seit: 20.04.2026",
+    "language": "DE",
+    "before": {
+      "sha": "16cc5f507139fb947f23c765fad22a3d002ba18568faaa0d7f4756ee5cb769d9",
+      "pages": 4
+    },
+    "after": {
+      "sha": "16cc5f507139fb947f23c765fad22a3d002ba18568faaa0d7f4756ee5cb769d9",
+      "pages": 4
+    },
+    "url": "https://www.dakks.de/files/data/as/pdf/D-PL-19060-01-01.pdf?v=1798445709"
+  },
+  {
+    "observed": "2026-12-28T10:21:14+00:00",
+    "registration": "D-PL-20463-01-00",
+    "company": "Stresstech GmbH",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-20463-01-00",
+    "kind": "link_changed",
+    "registerInfo": "Gültig seit: 13.02.2024",
+    "language": "DE",
+    "before": {
+      "sha": "f677773f6fa7645a50e7b8a6e60f74e55da106ee327bcf1ca6447293b73cd378",
+      "pages": 2
+    },
+    "after": {
+      "sha": "f677773f6fa7645a50e7b8a6e60f74e55da106ee327bcf1ca6447293b73cd378",
+      "pages": 2
+    },
+    "url": "https://www.dakks.de/files/data/as/pdf/D-PL-20463-01-00.pdf?v=1798445709"
+  },
+  {
+    "observed": "2026-12-28T10:21:14+00:00",
+    "registration": "D-PL-21195-02-00",
+    "company": "TESTIA GmbH",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-21195-02-00",
+    "kind": "link_changed",
+    "registerInfo": "Gültig seit: 13.11.2026",
+    "language": "DE",
+    "before": {
+      "sha": "8a16b7c8b89f365227d02d16f801d75cf3d55a88f2dab886257286750ac462c4",
+      "pages": 2
+    },
+    "after": {
+      "sha": "8a16b7c8b89f365227d02d16f801d75cf3d55a88f2dab886257286750ac462c4",
+      "pages": 2
+    },
+    "url": "https://www.dakks.de/files/data/as/pdf/D-PL-21195-02-00.pdf?v=1798445710"
+  },
+  {
+    "observed": "2026-12-28T10:21:14+00:00",
+    "registration": "D-PL-21195-02-01",
+    "company": "TESTIA GmbH",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-21195-02-01",
+    "kind": "link_changed",
+    "registerInfo": "Gültig seit: 13.11.2026",
+    "language": "DE",
+    "before": {
+      "sha": "089bc521431f01134d55640f8ea10ce6e5c63a233321053a20e4efc846d8fc41",
+      "pages": 3
+    },
+    "after": {
+      "sha": "089bc521431f01134d55640f8ea10ce6e5c63a233321053a20e4efc846d8fc41",
+      "pages": 3
+    },
+    "url": "https://www.dakks.de/files/data/as/pdf/D-PL-21195-02-01.pdf?v=1798445711"
+  },
+  {
+    "observed": "2026-12-28T10:21:14+00:00",
+    "registration": "D-PL-21279-01-00",
+    "company": "Schunk Sintermetalltechnik GmbH Prüflabor \"Friedrich Eisenkolb\"",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-21279-01-00",
+    "kind": "link_changed",
+    "registerInfo": "Gültig seit: 11.07.2025",
+    "language": "DE",
+    "before": {
+      "sha": "753990603bd7eb332335972ff27a453419a261a75c526514217d63a067dddddb",
+      "pages": 3
+    },
+    "after": {
+      "sha": "753990603bd7eb332335972ff27a453419a261a75c526514217d63a067dddddb",
+      "pages": 3
+    },
+    "url": "https://www.dakks.de/files/data/as/pdf/D-PL-21279-01-00.pdf?v=1798445711"
+  },
+  {
+    "observed": "2026-12-28T10:21:14+00:00",
+    "registration": "D-PL-22747-01-00",
+    "company": "Berrang SE",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-22747-01-00",
+    "kind": "link_changed",
+    "registerInfo": "Gültig seit: 14.06.2024",
+    "language": "DE",
+    "before": {
+      "sha": "45dc046a521d76a51ef50f55b03403b22e09a756c59224d2f0c394fbef1b49f6",
+      "pages": 3
+    },
+    "after": {
+      "sha": "45dc046a521d76a51ef50f55b03403b22e09a756c59224d2f0c394fbef1b49f6",
+      "pages": 3
+    },
+    "url": "https://www.dakks.de/files/data/as/pdf/D-PL-22747-01-00.pdf?v=1798445712"
+  }
+]
