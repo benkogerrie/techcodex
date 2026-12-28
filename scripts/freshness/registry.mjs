@@ -1,5 +1,6 @@
 // One entry per independently updated source. Adding a dataset without an entry
 // here fails the tests, so no snapshot can age unnoticed.
+import { nationalEvidence } from "./independent.mjs";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 const read = p => JSON.parse(readFileSync(p, "utf8"));
@@ -49,9 +50,10 @@ export const SOURCES = [
 // First verified checks until the scheduled publisher writes the new keys.
 // Expiry is tied to the original comparison, never to the build time.
 export function collect(state = { ...read("data/freshness/initial-checks.json"), ...read("data/freshness/status.json") },
-                        receipts = read("data/freshness/rechecks.json")) {
+                        receipts = read("data/freshness/rechecks.json"),
+                        measurements = read("data/freshness/independent.json")) {
   return SOURCES.map(({ feed, snapshot, published, check, celex, workflow, ...s }) => {
-    const seen = state[s.id] ?? {};
+    let seen = state[s.id] ?? {};
     if (feed) {
       const { checkedAt } = read(feed);
       return { ...s, workflow, snapshotAt: checkedAt, checkedAt, result: "published" };
@@ -69,6 +71,7 @@ export function collect(state = { ...read("data/freshness/initial-checks.json"),
           createHash("sha256").update(raw).digest("hex") === independent.snapshotSha256) {
         s.note = `A separate check on ${independent.checkedAt} matched ${independent.records} records. The scheduled check failed.`;
       }
+      seen = nationalEvidence(s.country, raw, seen, measurements[s.country]);
       s.snapshotAt = data.checkedAt;
       s.official = data.source;
     }

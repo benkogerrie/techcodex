@@ -1054,39 +1054,9 @@ async function checkModule2(report) {
     }
   }
 
-  try {
-    const exportUrl =
-      "https://echa.europa.eu/candidate-list-table?p_p_id=disslists_WAR_disslistsportlet&p_p_lifecycle=2&p_p_state=normal&p_p_mode=view&p_p_resource_id=exportResults&p_p_cacheability=cacheLevelPage";
-    const res = await fetch(exportUrl, {
-      method: "POST",
-      headers: {
-        "User-Agent": UA,
-        "Content-Type": "application/x-www-form-urlencoded",
-      },
-      body: "_disslists_WAR_disslistsportlet_exportType=csv&_disslists_WAR_disslistsportlet_exportColumns=name,ecNumber,casNumber,haz_detailed_concern,dte_inclusion,doc_cat_decision&_disslists_WAR_disslistsportlet_total=253",
-      signal: AbortSignal.timeout(TIMEOUT_MS),
-    });
-    const type = res.headers.get("content-type") || "";
-    observed.echa = { status: res.status, contentType: type };
-    if (res.status === 403 || res.status >= 500) {
-      report.warnings.push(
-        `ECHA_BLOCKED: Candidate List export HTTP ${res.status}; SVHC not re-checked live. Pinned snapshot ${PIN_M2.svhc.archivedEntryCount} entries, latest inclusion ${PIN_M2.svhc.latestInclusionDate}.`,
-      );
-    } else if (res.ok && /csv|spreadsheet|excel/i.test(type)) {
-      const text = await res.text();
-      const lines = text.split(/\r?\n/).filter((l) => l.trim());
-      const rows = Math.max(0, lines.length - 1);
-      if (rows !== PIN_M2.svhc.archivedEntryCount) {
-        report.ok = false;
-        report.failures.push(`M2: live SVHC export rows ${rows} !== pin ${PIN_M2.svhc.archivedEntryCount}`);
-      }
-    } else {
-      report.warnings.push(`ECHA_BLOCKED: unexpected Candidate List export HTTP ${res.status} ${type}`);
-    }
-  } catch (err) {
-    report.warnings.push(`ECHA_BLOCKED: ${String(err)}`);
-    observed.echa = { error: String(err) };
-  }
+  // The retired CSV export hard-coded a total and could not verify membership.
+  // The separate Python comparison owns the Candidate List result.
+  observed.echa = { comparison: "reach-candidate-list", source: "/freshness.json" };
 }
 
 function isEngLang(lang) {

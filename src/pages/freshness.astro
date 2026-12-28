@@ -117,7 +117,9 @@ const states = [
       field(".scope").textContent = s.note ?? "";
       if (s.drift?.added && s.drift.removed && s.drift.changed) field(".change").textContent = ["added", "removed", "changed"]
         .map(k => `${s.drift[k].count} ${k}`).join(" · ");
-      if (s.lastError) field(".error").textContent = `Last attempt failed on ${date(s.lastError.at)}.`;
+      if (s.lastError) field(".error").textContent = s.checkedAt && Date.parse(s.checkedAt) > Date.parse(s.lastError.at)
+        ? `Earlier primary attempt failed on ${date(s.lastError.at)}. See the later comparison above.`
+        : `Last attempt failed on ${date(s.lastError.at)}.`;
       const limit = s.maxAgeHours ? `Comparison interval of ${s.maxAgeHours} hours` : "No automatic comparison";
       field(".dates").textContent = `Snapshot · ${date(s.snapshotAt)} · ${limit}`;
       if (/^https?:\/\//i.test(s.official)) {

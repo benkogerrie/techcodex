@@ -106,7 +106,7 @@ test("all 27 member routes, module and language coverage, including recent failu
 
 test("independent comparisons are evidence for the same failed snapshot only", () => {
   const state = { "fr-register": {result:"unverified", lastError:{at:"2025-12-28T15:34:00Z",message:"HTTP 403"}} };
-  const entry = (receipt, result = state) => collect(result, {FR:receipt}).find(s => s.id === "fr-register");
+  const entry = (receipt, result = state) => collect(result, {FR:receipt}, {}).find(s => s.id === "fr-register");
   const receipt = {result:"unchanged", checkedAt:"2025-12-28T15:40:00Z"};
   const raw = readFileSync("data/eu/official/fr.json");
   const matching = {...receipt, records:JSON.parse(raw).records.length, snapshotSha256:createHash("sha256").update(raw).digest("hex")};
@@ -117,4 +117,37 @@ test("independent comparisons are evidence for the same failed snapshot only", (
   for (const bad of [{result:"changed"}, {records:0}, {snapshotSha256:"bad"}, {checkedAt:"2025-12-27T00:00:00Z"}, {checkedAt:"2099-01-01T00:00:00Z"}])
     assert.equal(entry({...matching,...bad}).note,undefined);
   assert.equal(entry(matching,{"fr-register":{result:"unchanged"}}).note,undefined);
+});
+
+test("official comparison receipts require all inputs and an exact candidate", async () => {
+  const {nationalEvidence} = await import("./freshness/independent.mjs");
+  const checks=JSON.parse(readFileSync("data/freshness/independent.json"));
+  for (const code of ["FR","IT","LT"]) {
+    const raw=readFileSync("data/eu/official/"+code.toLowerCase()+".json");
+    const report=checks[code];
+    const end=Date.parse(report.checkedAt || report.attemptedAt);
+    const bad={result:"unverified",maxAgeHours:192,lastError:{at:"2026-01-01T10:00:00Z",message:"HTTP 500"}};
+    const run=(r=report,prior=bad,t=end)=>nationalEvidence(code,raw,prior,r,t);
+    if(report.result!=="unchanged"){
+      assert.notEqual(evaluate(run(),end).status,"current");
+      continue;
+    }
+    const good=run();
+    assert.equal(evaluate(good,end).status,"current",code);
+    assert.deepEqual(good.lastError,bad.lastError);
+    assert.equal(evaluate(good,end+193*3600000).status,"overdue");
+    assert.equal(run(report,bad,end-1),bad);
+    for(const field of ["frameSha256","candidateFrameSha256","helperSha256","checkerSha256","importerSha256",
+                       "validatorSha256","snapshotSha256",...(code==="LT"?["noticesSha256"]:[])])
+      assert.equal(run({...report,[field]:"f".repeat(64)}),bad,field);
+    for(const prior of [{...bad,result:"changed"},{...bad,lastError:{at:report.checkedAt,message:"Timeout"}},
+                        {...bad,lastError:{...bad.lastError,message:"Review changed document"}}])
+      assert.equal(run(report,prior),prior);
+    const changed=run({...report,result:"changed",candidateFrameSha256:"f".repeat(64)});
+    assert.equal(evaluate(changed,end).status,"changed_at_source");
+    assert.equal(run({...report,coverage:{}}),bad);
+    assert.equal(run({...report,lastError:bad.lastError}),bad);
+    const error={result:"unverified",startedAt:report.startedAt,attemptedAt:report.checkedAt,lastError:{at:report.checkedAt,message:"timeout"}};
+    assert.equal(evaluate(run(error),end).status,"unverified");
+  }
 });

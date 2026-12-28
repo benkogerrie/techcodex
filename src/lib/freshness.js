@@ -23,7 +23,7 @@ export function evaluate(source, now = Date.now()) {
   else if (age < -1) status = "unverified";
   else if (age > maxAgeHours) status = "overdue";
   else status = "current";
-  return { id, covers, status, snapshotAt, checkedAt: checkedAt ?? null,
+  return { id, covers, status, snapshotAt, ...(source.comparison && {comparison:source.comparison}), checkedAt: checkedAt ?? null,
     ageHours: Number.isFinite(age) ? Math.max(0, Math.round(age)) : null, maxAgeHours: maxAgeHours ?? null,
     official, attemptedAt: source.attemptedAt ?? lastError?.at ?? checkedAt ?? null, ...(note && { note }), ...(drift && { drift }), ...(lastError && { lastError }) };
 }

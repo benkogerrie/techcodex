@@ -11,9 +11,9 @@ on:
         default: ''
   push:
     branches: [main]
-    paths: ['scripts/freshness/**', 'scripts/eu/official/**', 'scripts/check-food.py', 'src/lib/food/**', 'data/freshness/*-pins.json', 'data/freshness/nando-supplement.json', 'data/freshness/food-publications.json', '.github/workflows/source-check.yml']
+    paths: ['scripts/freshness/**', 'scripts/eu/official/**', 'scripts/check-food.py', 'src/data/reach/**', 'src/lib/food/**', 'data/freshness/*-pins.json', 'data/freshness/nando-supplement.json', 'data/freshness/food-publications.json', '.github/workflows/source-check.yml']
   pull_request:
-    paths: ['scripts/freshness/**', 'scripts/eu/official/**', 'scripts/check-food.py', 'src/lib/food/**', 'data/freshness/*-pins.json', 'data/freshness/nando-supplement.json', 'data/freshness/food-publications.json', '.github/workflows/source-check.yml']
+    paths: ['scripts/freshness/**', 'scripts/eu/official/**', 'scripts/check-food.py', 'src/data/reach/**', 'src/lib/food/**', 'data/freshness/*-pins.json', 'data/freshness/nando-supplement.json', 'data/freshness/food-publications.json', '.github/workflows/source-check.yml']
 permissions:
   contents: read
 concurrency:
@@ -35,7 +35,7 @@ jobs:
           node-version: 22
           cache: npm
       - run: sudo apt-get update -qq && sudo apt-get install -y poppler-utils
-      - run: pip install requests beautifulsoup4 lxml==6.0.2
+      - run: pip install requests beautifulsoup4 lxml==6.0.2 pdfplumber==0.11.9
       - run: python -m unittest discover -s scripts/freshness
       - run: python -m unittest discover -s scripts/eu/official
       - run: node --test scripts/test-freshness.mjs scripts/test-food.mjs
@@ -80,7 +80,7 @@ jobs:
             git fetch --no-tags origin main
             git checkout --detach FETCH_HEAD
             # Never attach old evidence to newer rules or registers.
-            git diff --quiet "$GITHUB_SHA" HEAD -- data/freshness data/eu/official scripts/freshness scripts/eu/official scripts/check-food.py scripts/check-sources.mjs src/lib/food src/lib/verification specs || { echo "Reviewed inputs changed on main, rerun required"; exit 1; }
+            git diff --quiet "$GITHUB_SHA" HEAD -- data/freshness data/eu/official scripts/freshness scripts/eu/official scripts/check-food.py scripts/check-sources.mjs src/data/reach src/lib/food src/lib/verification specs || { echo "Reviewed inputs changed on main, rerun required"; exit 1; }
             cp incoming/freshness/status.json data/freshness/status.json
             for key in cz dk fi lt sk; do
               cp "incoming/eu/official/$key.json" "data/eu/official/$key.json"
