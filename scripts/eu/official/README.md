@@ -1,6 +1,6 @@
 # Additional national sources
 
-These are dated, reviewable snapshots. The scheduled RvA, DAkkS, Swedac, BELAC, HAA and LATAK feeds run separately. Serving a search reads the bundled data only. Opening a suggested lookup is a separate action. An unvisited link never counts as a live check.
+These are dated, reviewable snapshots. The scheduled RvA, DAkkS, Swedac, BELAC, HAA and LATAK feeds run separately. The [source comparison](../../../docs/freshness.md) reruns these scripts. It replaces small, valid changes for CZ, DK, FI, LT and SK, and only reports differences for the other countries. Serving a search reads the bundled data only. Opening a suggested lookup is a separate action. An unvisited link never counts as a live check.
 
 ## Reproduce a snapshot
 

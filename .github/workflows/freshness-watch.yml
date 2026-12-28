@@ -1,0 +1,26 @@
+name: Freshness monitor
+# Reads the live site every three hours. Restarts late jobs and maintains one issue.
+on:
+  schedule:
+    - cron: '26 */3 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: write
+  issues: write
+concurrency: freshness-watch
+jobs:
+  watch:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/freshness/watch.mjs
+        env:
+          GH_TOKEN: ${{ github.token }}

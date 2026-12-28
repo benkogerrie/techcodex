@@ -60,7 +60,7 @@ The MCP tool `get_article` accepts `compact: true` to omit the parallel marked t
 
 [Examples](https://techcodex.org/verification) · [Coverage JSON](https://techcodex.org/verification.json) · [Agent guide](docs/verification.md) · [Source register](docs/verification-sources.md) · [Execution plan](docs/verification-plan.md) · [Review ledger](https://github.com/benkogerrie/techcodex/issues/34)
 
-Run specific checks with `verify_accreditation_scope`, `verify_claim` and `verify_batch`. Discover the reviewed subset through `get_verification_coverage`. Inspect register observations separately with `get_accreditation_status` and `get_accreditation_changes`. The two Data Act excerpts in `get_article` pair Articles 29 and 31. See [MCP discovery](https://techcodex.org/.well-known/mcp.json) for the full list and call `tools/list` for current schemas.
+`get_data_freshness` reports per source whether the snapshot is still current ([how it works](docs/freshness.md)). Run specific checks with `verify_accreditation_scope`, `verify_claim` and `verify_batch`. Discover the reviewed subset through `get_verification_coverage`. Inspect register observations separately with `get_accreditation_status` and `get_accreditation_changes`. The two Data Act excerpts in `get_article` pair Articles 29 and 31. See [MCP discovery](https://techcodex.org/.well-known/mcp.json) for the full list and call `tools/list` for current schemas.
 
 ### MCP edge telemetry (`MCP_METRICS`)
 

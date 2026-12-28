@@ -28,7 +28,7 @@
  *           consolidated_celex_incorporates_by_uri — and EUR-Lex HTML URLs omitted).
  */
 import { createHash } from "node:crypto";
-import { readFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 
 const SPARQL = "https://publications.europa.eu/webapi/rdf/sparql";
 const PREFIX = `PREFIX cdm: <http://publications.europa.eu/ontology/cdm#>
@@ -2485,39 +2485,37 @@ async function main() {
     failures: [],
   };
 
-  try {
-    process.stderr.write("check-sources: module 1…\n");
-    await checkModule1(report);
-    process.stderr.write("check-sources: module 2…\n");
-    await checkModule2(report);
-    process.stderr.write("check-sources: module 3…\n");
-    await checkModule3(report);
-    process.stderr.write("check-sources: module 4…\n");
-    await checkModule4(report);
-    process.stderr.write("check-sources: module 5…\n");
-    await checkModule5(report);
-    process.stderr.write("check-sources: module 6…\n");
-    await checkModule6(report);
-    process.stderr.write("check-sources: module 7…\n");
-    await checkModule7(report);
-    process.stderr.write("check-sources: module 8…\n");
-    await checkModule8(report);
-    process.stderr.write("check-sources: module 9…\n");
-    await checkModule9(report);
-    process.stderr.write("check-sources: module 10…\n");
-    await checkModule10(report);
-    process.stderr.write("check-sources: done\n");
-  } catch (err) {
-    const msg = String(err);
-    report.failures.push(msg);
-    console.error(JSON.stringify(report, null, 2));
-    process.exit(1);
+  // One unreachable source must not hide the result of the other modules.
+  let broken = false;
+  report.modules = {};
+  const checks = [checkModule1, checkModule2, checkModule3, checkModule4, checkModule5,
+    checkModule6, checkModule7, checkModule8, checkModule9, checkModule10];
+  for (const [index, check] of checks.entries()) {
+    const id = "M" + (index + 1);
+    process.stderr.write(`check-sources: ${id}…\n`);
+    const before = report.failures.length;
+    const warned = report.warnings.length;
+    let error;
+    try {
+      await check(report);
+    } catch (err) {
+      broken = true;
+      error = String(err);
+      report.failures.push(`${id}: ${error}`);
+    }
+    report.modules[id] = {
+      result: error ? "error" : report.failures.length > before ? "changed" : "unchanged",
+      failures: report.failures.slice(before), warnings: report.warnings.slice(warned),
+      checkedAt: new Date().toISOString(),
+    };
   }
+  process.stderr.write("check-sources: done\n");
 
+  if (process.env.SOURCE_REPORT) writeFileSync(process.env.SOURCE_REPORT, JSON.stringify(report.modules, null, 2));
   const out = JSON.stringify(report, null, 2);
   if (report.failures.length) {
     console.error(out);
-    process.exit(2);
+    process.exit(broken ? 1 : 2);
   }
   console.log(out);
 }
