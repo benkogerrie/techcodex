@@ -21,6 +21,7 @@ export const GET: APIRoute = () => {
     "",
     `Public read-only MCP at [${SITE.url}/mcp](${SITE.url}/mcp) (Streamable HTTP / JSON-RPC 2.0, no auth).`,
     `Discovery: [${SITE.url}/.well-known/mcp.json](${SITE.url}/.well-known/mcp.json)`,
+    "- [Accreditation link review](https://techcodex.org/eu-data/link-review.json) · Dated content checks, withheld editions and unresolved identifiers. Never infer current status from a matching URL.",
     "- [Registration source links](https://techcodex.org/eu-data/source-links.json) · [Find a document](https://techcodex.org/accreditations/links). Match country and registration. Links can be listed or individually opened. Verify the edition and status directly before relying on them.",
     `- [EU register coverage](${SITE.url}/accreditations/coverage.json) — national sources, dates, evidence depth and a dated service comparison. For search_eu_accreditations, references mode is a sample. Use browse=true with one references or register country. Check the original authority for omissions, restrictions and current status.`,
     `[Verification coverage](${SITE.url}/verification.json) · [Examples](${SITE.url}/verification). Review exceptions, missing facts, document versions and registration dates. Data Act 29 and 31 return paired excerpts.`,

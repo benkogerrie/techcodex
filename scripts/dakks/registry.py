@@ -43,7 +43,7 @@ def parse(d):
             detail=urljoin(BASE,path),meta=info.split('|',1)[-1].strip(),files=files))
     return rows
 
-def search(status='all'):
+def search(status='all', *, totals_only=False):
     s=session()
     res=s.get(URL,timeout=60)
     res.raise_for_status()
@@ -58,6 +58,9 @@ def search(status='all'):
     first=parse(d)
     print(status,total,counts,len(first),flush=True)
     require(len(first)==min(25,total),'First page')
+    if totals_only:
+        require(status=='all' and set(counts)==set('ATRZ') and sum(counts.values())==total,'Status totals')
+        return counts
     def page(i):
         time.sleep(.28)
         r=s.get(root,params={'page':i},timeout=60)
@@ -82,15 +85,21 @@ def search(status='all'):
     return rows,counts
 
 def registry():
-    rows,counts=search()
-    require(sum(counts.values())==len(rows),'Total mismatch')
+    # A long mixed-status session can revert to the default active-only
+    # filter mid-scan. Read each group directly and reconcile the four
+    # independent results with the unfiltered first-page totals.
+    counts=search(totals_only=True)
+    rows,_=search("A")
+    require(len(rows)==counts['A'],'Active total')
     states={}
     for state in ['T','R','Z']:
         subset,_=search(state)
         require(len(subset)==counts.get(state,0),'Status mismatch')
+        rows.extend(subset)
         for x in subset:
             require(x['reg'] not in states,'Overlapping status groups')
             states[x['reg']]=state
+    require(len({x['reg'] for x in rows})==len(rows)==sum(counts.values()),'Overlapping or missing registration')
     for r in rows:
         r['status']=states.get(r['reg'],'A')
         expected={'A':'Gültig seit','T':'Teilweise ausgesetzt seit','R':'Vollständig ausgesetzt seit','Z':'Zurückgezogen seit'}

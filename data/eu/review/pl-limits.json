@@ -1,0 +1,328 @@
+[
+  {
+    "reg": "AB 035",
+    "signature": "mhV31yjgfXe1Rsi-QMf62c",
+    "url": "https://bip.pca.gov.pl/storage/file/e-accreditations/2026/12/28/40403a8fe1c39170adc12d5184f0558b/AB%20035.pdf",
+    "sha256": "18922a36164a08d82fd7a9a77e44e231970eef39c335cdf05611f8747a20e91e",
+    "checkedAt": "2026-12-28T12:29:33Z",
+    "notices": [
+      {
+        "start": "2026-07-01",
+        "end": "2027-06-28",
+        "pages": [
+          2
+        ]
+      }
+    ]
+  },
+  {
+    "reg": "AB 040",
+    "signature": "LbQ372j4ydSA5kIKAq05uu",
+    "url": "https://bip.pca.gov.pl/storage/file/e-accreditations/2026/12/28/c7c46d6e37110513dece60e761b0707f/AB%20040.pdf",
+    "sha256": "6f1edb0916a57ac6c050eeee2374a30f317628e08820d2a6ed517fee36f2c750",
+    "checkedAt": "2026-12-28T12:29:36Z",
+    "notices": [
+      {
+        "start": "2026-09-10",
+        "end": "2027-03-09",
+        "pages": [
+          2
+        ]
+      }
+    ]
+  },
+  {
+    "reg": "AB 041",
+    "signature": "yUMQ2qTeJxzdcPf3GR_94o",
+    "url": "https://bip.pca.gov.pl/storage/file/e-accreditations/2026/12/28/a3616a690a511d2f5b486b72dd7e7148/AB%20041.pdf",
+    "sha256": "8a19bd4043da81dba53ce12ccaa200dc6b614f0d43f7e0c1675fa8b519289b89",
+    "checkedAt": "2026-12-28T12:29:09Z",
+    "notices": [
+      {
+        "start": "2026-10-14",
+        "end": "2027-04-12",
+        "pages": [
+          51
+        ]
+      }
+    ]
+  },
+  {
+    "reg": "AB 054",
+    "signature": "Om_RxnSJtGnV4PeM9ahS_D",
+    "url": "https://bip.pca.gov.pl/storage/file/e-accreditations/2026/12/28/57a7c021c9afff8c914771ce9ca64cc4/AB%20054.pdf",
+    "sha256": "f7a786cf20c1c29ca97b9662c911b888c8d1ed525b4f3cf1651df6e2bb5fc3dd",
+    "checkedAt": "2026-12-28T12:29:16Z",
+    "notices": [
+      {
+        "start": "2026-09-30",
+        "end": "2027-03-29",
+        "pages": [
+          77,
+          78
+        ]
+      }
+    ]
+  },
+  {
+    "reg": "AB 103",
+    "signature": "X3RovReb152N2tnONwufXD",
+    "url": "https://bip.pca.gov.pl/storage/file/e-accreditations/2026/12/28/a5f0a56da00a74121baed148fa4818c1/AB%20103.pdf",
+    "sha256": "b9b8d313a2ba17252700f23e3f22343fc4e5ae956e5c013f07e81dd67870c829",
+    "checkedAt": "2026-12-28T12:29:06Z",
+    "notices": [
+      {
+        "start": "2026-02-18",
+        "end": "2027-02-17",
+        "pages": [
+          4,
+          10,
+          11,
+          12,
+          13,
+          14,
+          16,
+          18,
+          22
+        ]
+      }
+    ]
+  },
+  {
+    "reg": "AB 108",
+    "signature": "yXeycb--dmPGQGPr2j9jv6",
+    "url": "https://bip.pca.gov.pl/storage/file/e-accreditations/2026/12/28/0b771ad8f45ce797933a5eef58fad8dd/AB%20108.pdf",
+    "sha256": "804d28991e5943f98ab6c1d5f24dc2460cb8259ba08bea54cdc30987dad9139a",
+    "checkedAt": "2026-12-28T12:29:13Z",
+    "notices": [
+      {
+        "start": "2026-03-05",
+        "end": "2027-03-04",
+        "pages": [
+          2,
+          4
+        ]
+      }
+    ]
+  },
+  {
+    "reg": "AB 1448",
+    "signature": "6dVyU9w_JN95biGZ3RHC1C",
+    "url": "https://bip.pca.gov.pl/storage/file/e-accreditations/2026/12/28/cb23f5d25cdc39d7ff4e1ab2f39ebec9/AB%201448.pdf",
+    "sha256": "30d5035a7fed7565d1647f70c8da17ad842e68e4a6dffc47ad831cb380a7165c",
+    "checkedAt": "2026-12-28T12:43:11Z",
+    "notices": [
+      {
+        "start": "2026-02-13",
+        "end": "2027-02-12",
+        "pages": [
+          12,
+          13
+        ]
+      }
+    ]
+  },
+  {
+    "reg": "AB 1682",
+    "signature": "zMevWrC6kdwTRF9bASVG62",
+    "url": "https://bip.pca.gov.pl/storage/file/e-accreditations/2026/12/28/6d70505601419383cd737594bc82e68e/AB%201682.pdf",
+    "sha256": "ab56da1dbf77a4672a81aa030e8f7a009ff4d47a54bcf33f5a186898fbd83cd5",
+    "checkedAt": "2026-12-28T12:46:18Z",
+    "notices": [
+      {
+        "start": "2026-05-11",
+        "end": "2027-05-11",
+        "pages": [
+          4
+        ]
+      }
+    ]
+  },
+  {
+    "reg": "AB 171",
+    "signature": "958NN0yT4fuQw5g8Iu9pNB",
+    "url": "https://bip.pca.gov.pl/storage/file/e-accreditations/2026/12/28/4e53df4c7bfb88ae443da3d538e64ea5/AB%20171.pdf",
+    "sha256": "10dd735f5a3a34b8da179fcb820728b12cf3a1ab6c804a88b52139b09a3176cd",
+    "checkedAt": "2026-12-28T12:30:21Z",
+    "notices": [
+      {
+        "start": "2026-05-13",
+        "end": "2027-05-09",
+        "pages": [
+          11,
+          13
+        ]
+      }
+    ]
+  },
+  {
+    "reg": "AB 269",
+    "signature": "15U-WODr6O2gFmrC0jsIZ7",
+    "url": "https://bip.pca.gov.pl/storage/file/e-accreditations/2026/12/28/8d1fc417603c7da549b18d15b70df093/AB%20269.pdf",
+    "sha256": "39775767d98822deb4256886604070cf3b9696b398541a6872622c68e46206c0",
+    "checkedAt": "2026-12-28T12:30:18Z",
+    "notices": [
+      {
+        "start": "2026-09-01",
+        "end": "2027-02-28",
+        "pages": [
+          3
+        ]
+      }
+    ]
+  },
+  {
+    "reg": "AB 438",
+    "signature": "BP6wqyEPCDYJcEpCrU6y9l",
+    "url": "https://bip.pca.gov.pl/storage/file/e-accreditations/2026/12/28/ed1ede0373f6da9c931a749b720257f7/AB%20438.pdf",
+    "sha256": "eae9cb6ac51d11a530785f7910fa0079a9f21ad8c3b3505c268893f206f6f4b3",
+    "checkedAt": "2026-12-28T12:31:02Z",
+    "notices": [
+      {
+        "start": "2026-10-01",
+        "end": "2027-04-01",
+        "pages": [
+          36
+        ]
+      }
+    ]
+  },
+  {
+    "reg": "AB 522",
+    "signature": "06Fh1jbFjDsdgLAKvPFzMA",
+    "url": "https://bip.pca.gov.pl/storage/file/e-accreditations/2026/12/28/d855daa2e449bc95d23181d0e24ce2b7/AB%20522.pdf",
+    "sha256": "43c6217aedc69071737d5332add3b888ab05c18737ff3c9eab47cbd23068be16",
+    "checkedAt": "2026-12-28T12:31:40Z",
+    "notices": [
+      {
+        "start": "2026-08-18",
+        "end": "2027-02-14",
+        "pages": [
+          4,
+          5,
+          6,
+          7,
+          11,
+          12,
+          13
+        ]
+      }
+    ]
+  },
+  {
+    "reg": "AB 537",
+    "signature": "5Ts35qygfJFTQ3ZRGP1zk0",
+    "url": "https://bip.pca.gov.pl/storage/file/e-accreditations/2026/12/28/62efef5fef492ef86249e3596f3e9d68/AB%20537.pdf",
+    "sha256": "866e5af7e9d3aa7745bce9fbe1106a6048c0696070cc9bef72143054f9f9a58f",
+    "checkedAt": "2026-12-28T12:32:27Z",
+    "notices": [
+      {
+        "start": "2026-12-17",
+        "end": "2027-06-15",
+        "pages": [
+          25
+        ]
+      }
+    ]
+  },
+  {
+    "reg": "AB 554",
+    "signature": "GjPZ0pyD1iM7Tcl5AXEHB0",
+    "url": "https://bip.pca.gov.pl/storage/file/e-accreditations/2026/12/28/a67a7438ffe3aaa4e36481f27de39ffd/AB%20554.pdf",
+    "sha256": "59dbd9dd48bf50bbea566c929245e525ff729435024af085faa22c730ab12b27",
+    "checkedAt": "2026-12-28T12:32:24Z",
+    "notices": [
+      {
+        "start": "2026-03-03",
+        "end": "2027-02-28",
+        "pages": [
+          3
+        ]
+      }
+    ]
+  },
+  {
+    "reg": "AB 771",
+    "signature": "xZ5ILtt2sqVqsUNcAB4vEu",
+    "url": "https://bip.pca.gov.pl/storage/file/e-accreditations/2026/12/28/f892e0cf0471901997df2d019bda3792/AB%20771.pdf",
+    "sha256": "45979c5f6fec6ca9e4a829b4b74c8986f4bc911fae5cf43e627f3efbafe13126",
+    "checkedAt": "2026-12-28T12:34:57Z",
+    "notices": [
+      {
+        "start": "2026-10-21",
+        "end": "2027-04-19",
+        "pages": [
+          2
+        ]
+      }
+    ]
+  },
+  {
+    "reg": "AB 772",
+    "signature": "i0gtLFj2DKG01QPVJwoe-x",
+    "url": "https://bip.pca.gov.pl/storage/file/e-accreditations/2026/12/28/0e6390ddeab6460defb3076f16b2108c/AB%20772.pdf",
+    "sha256": "f12d6060f524775f6c06a902d892a2212b13c73d4b5030d7e59fa2acc83dfc91",
+    "checkedAt": "2026-12-28T12:35:03Z",
+    "notices": [
+      {
+        "start": "2026-12-15",
+        "end": "2027-06-13",
+        "pages": [
+          3
+        ]
+      }
+    ]
+  },
+  {
+    "reg": "AB 888",
+    "signature": "rfk0vrwIhQH6L5n2PeEXC0",
+    "url": "https://bip.pca.gov.pl/storage/file/e-accreditations/2026/12/28/2a77a5ee7e7c7d45aff14c077c83a2fc/AB%20888.pdf",
+    "sha256": "d413c2d21eee79072beaebd7bb16ebba2bba490a7c9cdb2e9eee33b94202f91b",
+    "checkedAt": "2026-12-28T12:36:54Z",
+    "notices": [
+      {
+        "start": "2026-09-28",
+        "end": "2027-03-27",
+        "pages": [
+          6
+        ]
+      }
+    ]
+  },
+  {
+    "reg": "AB 949",
+    "signature": "YgHL8_k3SvahXWn_q91URy",
+    "url": "https://bip.pca.gov.pl/storage/file/e-accreditations/2026/12/28/4ef9a94a08ed7d8bfcabf445fdde76d8/AB%20949.pdf",
+    "sha256": "f7ed739e96301ffa01cc6f2a6f66da7bb21390545c4aee44319565f78ae554ae",
+    "checkedAt": "2026-12-28T12:38:14Z",
+    "notices": [
+      {
+        "start": "2026-09-09",
+        "end": "2027-03-08",
+        "pages": [
+          8,
+          14
+        ]
+      }
+    ]
+  },
+  {
+    "reg": "AB 950",
+    "signature": "FSyWC1Bz_hUsGAoy-bOuvI",
+    "url": "https://bip.pca.gov.pl/storage/file/e-accreditations/2026/12/28/a9d959bc4f62387a6d9e7ec141267336/AB%20950.pdf",
+    "sha256": "437ad4a1d577ba3490f22e4176c754f269c1214ca9e36faebdee59a725a16497",
+    "checkedAt": "2026-12-28T12:38:11Z",
+    "notices": [
+      {
+        "start": "2026-08-12",
+        "end": "2027-02-11",
+        "pages": [
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    ]
+  }
+]

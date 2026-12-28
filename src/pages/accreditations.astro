@@ -71,7 +71,7 @@ const typeName=(mode:string)=>mode==="references"?"Selected records":mode==="reg
       const c=detail(code), n=c.supplemental!;
       return <article>
         <h3>{c.name} <span>{c.agency}</span></h3>
-        <p>{typeName(c.mode)} · {n.registrations.toLocaleString("en-GB")} registrations</p>
+        <p>{typeName(c.mode)} · {n.registrations.toLocaleString("en-GB")} {n.registrations===n.distinctNumbers?"registrations":"site entries · "+n.distinctNumbers+" numbers"}</p>
         <p class="help">{n.scope}</p>
         <div class="meta-row">
           <a href={"/accreditations?country="+code} data-browse-country={code}>Browse records</a>
@@ -158,14 +158,15 @@ const typeName=(mode:string)=>mode==="references"?"Selected records":mode==="reg
   type Entry = {
     officialLinks?:{url:string;kind:string;check:string;checkedAt:string;note?:string}[];
     reg:string; name:string; office?:string; status?:string; restricted?:boolean; link?:string; evidence?:string;
-    page?:number; site?:string; locationBasis?:string; columns?:string[]; values?:string[];
+    page?:number; site?:string; siteCode?:string; locationBasis?:string; columns?:string[]; values?:string[];
     category?:string; kind?:string; checkedAt?:string; checkStatus?:boolean; reviewPage?:boolean;
     referenceMatch?:string; standard?:string; schemeInferred?:boolean; source?:string; ocr?:boolean;
   };
   type Group = {
-    country:string; checkedAt?:string; total:number; localTerm?:string; error?:string;
+    country:string; checkedAt?:string; withheld?:string; authorityLink?:string; total:number; localTerm?:string; error?:string;
     nextOffset?:number|null; attribution?:string; results?:Entry[];
     scope?:string; extent?:string; recordsSearched?:number;
+    statusNotice?:{source:string;status:string;checkedAt:string};
     lookup?:{url:string;register:string;directory:string;input:string;kind:string;note?:string};
   };
   type Picked = Entry & { country:string; search:string; attribution?:string };
@@ -223,7 +224,7 @@ const typeName=(mode:string)=>mode==="references"?"Selected records":mode==="reg
     return notes.join(" ");
   }
   const unavailable="Not shown in this entry";
-  const identity=(row:Picked)=>[row.country,row.reg,row.page?"p. "+row.page:"",
+  const identity=(row:Picked)=>[row.country,row.reg,row.siteCode?"site "+row.siteCode:"",row.page?"p. "+row.page:"",
     row.values?.[0]?.match(/^\d+\.?$/)?"row "+parseInt(row.values[0],10):""].filter(Boolean).join(" · ");
 
   function renderSelection(){
@@ -297,7 +298,7 @@ const typeName=(mode:string)=>mode==="references"?"Selected records":mode==="reg
     if(caution(row))add(card,"p",caution(row),"warning");
     const actions=add(card,"div","","actions");
     const button=add(actions,"button");
-    const key=JSON.stringify([row.country,row.reg,row.link,row.values?.length?row.values:row.evidence,row.checkedAt,row.search]);
+    const key=JSON.stringify([row.country,row.reg,row.siteCode,row.link,row.values?.length?row.values:row.evidence,row.checkedAt,row.search]);
     button.dataset.pick=key;
     button.dataset.entry=identity(row);
     button.onclick=()=>{
@@ -336,7 +337,7 @@ const typeName=(mode:string)=>mode==="references"?"Selected records":mode==="reg
           if(group.lookup){
             const route=group.lookup;
             const box=add(section,"div","","lookup");
-            const visit=add(box,"a",route.kind==="lookup"?"Try this lookup at the authority ↗":route.url===route.directory?"Open the EA profile ↗":"Open official directory ↗");
+            const visit=add(box,"a",route.kind==="notice"?"View the official status list ↗":route.kind==="lookup"?"Try this lookup at the authority ↗":route.url===route.directory?"Open the EA profile ↗":"Open official directory ↗");
             visit.href=route.url;visit.target="_blank";visit.rel="noopener noreferrer";
             if(route.note)add(box,"span",route.note);
             if(route.input)add(box,"span","Search terms · "+route.input);
@@ -345,7 +346,14 @@ const typeName=(mode:string)=>mode==="references"?"Selected records":mode==="reg
               const a=add(box,"a",label); a.href=url; a.target="_blank"; a.rel="noopener noreferrer";
             }
           }
-          if(!group.total)add(section,"p","The official register may contain additional evidence.");
+          if(group.statusNotice && group.lookup?.kind!=="notice" && !group.total){
+            add(section,"p",group.statusNotice.status);
+            if(group.statusNotice.source.startsWith("https://"))add(section,"a","Check the restriction ↗").href=group.statusNotice.source;
+          }
+          if(group.withheld && group.authorityLink){
+            add(section,"p",group.withheld);
+            add(section,"a","Check the DAkkS registration ↗").href=group.authorityLink;
+          }else if(!group.total)add(section,"p","The official register may contain additional evidence.");
           if(group.attribution)add(section,"p",group.attribution,"meta");
         }
         const query=[filters.standard,group.localTerm,filters.company,filters.location,filters.registration,filters.category].filter(Boolean).join(" · ") || "Browse records";

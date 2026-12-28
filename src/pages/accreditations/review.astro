@@ -1,0 +1,76 @@
+---
+import Base from "../../layouts/Base.astro";
+import report from "../../../data/eu/review/report.json";
+import { readFileSync } from "node:fs";
+const fmt=(n:number)=>n.toLocaleString("en-GB");
+const current=JSON.parse(readFileSync("public/eu-data/source-links.json","utf8"));
+const names=new Intl.DisplayNames(["en"],{type:"region"});
+const {baseline,counts,differences,legend}=report;
+const sum=(values:Record<string,number>,keys:string)=>[...keys].reduce((n,k)=>n+(values[k]||0),0);
+const completed=sum(counts,"DPSF");
+const hidden=sum(counts,"RXY");
+const unknown=sum(counts,"LU");
+const gaps=differences.counts as Record<string,number>;
+const found=gaps.added+gaps.limited;
+const countryRows=Object.entries(report.countries) as [string,Record<string,number>][];
+const gapRows=Object.entries(differences.countries) as [string,Record<string,number>][];
+---
+<Base title="Accreditation link review" description="What TechCodex checked in publisher records, how many links were withheld and where the evidence is incomplete." canonicalPath="/accreditations/review">
+<div class="wrap review">
+ <p class="kicker"><a href="/">TechCodex</a> / <a href="/accreditations">Accreditations</a> / Evidence</p>
+ <h1>Accreditation link review</h1>
+ <p class="lede">On {report.asOf} we checked {fmt(baseline.links)} existing links. We matched {fmt(completed)} to the published records. We withheld {fmt(sum(counts,"X"))} disputed documents, set aside {fmt(sum(counts,"R"))} restricted entries and replaced {fmt(sum(counts,"Y"))} outdated links. {unknown ? fmt(unknown)+" still need verification." : ""}</p>
+ <nav class="meta-row"><a href="/accreditations/links">Find a source</a><a href="#differences">Missing identifiers</a><a href="/eu-data/link-review.json">Review JSON</a></nav>
+ <section>
+  <h2>Which links did we check?</h2>
+  <p>The table covers one dated set of distinct links. The <a href="/accreditations/links">current directory</a> contains {fmt(current.uniqueTargets)} distinct links. It includes later additions. The “Removed” column counts superseded links, restricted records and disputed documents from the original list. More than one number can lead to the same decision.</p>
+  <div class="scroll" role="region" aria-label="Source results per authority" tabindex="0">
+   <table>
+    <thead><tr><th>Authority</th><th>Original links</th><th>PDFs</th><th>Profiles</th><th>Fields or scopes</th><th>Removed</th><th>Unresolved</th></tr></thead>
+    <tbody>{countryRows.map(([cc,v])=>
+     <tr><td><a href={"/accreditations/links?country="+cc}>{names.of(cc)}</a></td><td>{fmt(sum(v,"DPSFRXYLU"))}</td><td>{fmt(v.D||0)}</td><td>{fmt(v.P||0)}</td><td>{fmt(sum(v,"FS"))}</td><td>{fmt(sum(v,"RXY"))}</td><td>{fmt(sum(v,"LU"))}</td></tr>
+    )}</tbody>
+    <tfoot><tr><th>Total</th><td>{fmt(baseline.links)}</td><td>{fmt(counts.D)}</td><td>{fmt(counts.P)}</td><td>{fmt(sum(counts,"FS"))}</td><td>{fmt(hidden)}</td><td>{fmt(unknown)}</td></tr></tfoot>
+   </table>
+  </div>
+  <p>We compared numbers, holder information and document evidence by machine, then reviewed exceptions individually. A matching PDF can still contain exclusions, old dates or a different test site. Check the original before relying on any method or accreditation.</p>
+  <details><summary>What the results mean</summary>
+   <dl>{Object.entries(legend).map(([k,v])=><><dt>{v.label} · {fmt(sum(counts,k))}</dt><dd>{v.meaning}</dd></>)}</dl>
+   <p>The German check compares the entire printed identifier, including suffixes, with the expected number. A file can contain multiple references. We compare fingerprints and withhold conflicting editions independently of the holder’s status. Lithuanian register links use HTTP. One Lithuanian holder document was checked in an indexed copy.</p>
+  </details>
+ </section>
+ <section id="differences">
+  <h2>What happened to the {fmt(differences.total)} missing identifiers?</h2>
+  <p>We checked the unmatched identifiers from the <a href="/accreditations/coverage#link-study">eight-country comparison</a> against national registers, public decisions and agency publications. The registers, agencies and publications by the institutions themselves supported {fmt(found)} additional matches. Of those, {fmt(gaps.limited)} are available only by exact number because a restriction was recorded.</p>
+  <div class="scroll" role="region" aria-label="Outcome for each group of identifiers" tabindex="0">
+   <table>
+    <thead><tr><th>Authority</th><th>Original gap</th><th>Added</th><th>Exact ID only</th><th>Past records</th><th>Notices</th><th>Partial match</th><th>Unresolved</th></tr></thead>
+    <tbody>{gapRows.map(([cc,v])=>
+     <tr><td><a href={cc==="DE"?"/accreditations/links?country=DE":"/accreditations/coverage#"+cc}>{names.of(cc)}</a></td>{["baseline","added","limited","historical","notice","partial","unresolved"].map(k=><td>{fmt(v[k]||0)}</td>)}</tr>
+    )}</tbody>
+    <tfoot><tr><th>Total</th><td>{fmt(differences.total)}</td>{["added","limited","historical","notice","partial","unresolved"].map(k=><td>{fmt(gaps[k]||0)}</td>)}</tr></tfoot>
+   </table>
+  </div>
+  <p>Italian references require both a number and a site letter. The 29 German entries are registration families. Historical documents provide no evidence of current validity. A partial match can mean a different site, a related number or contradictory publications. Notices include suspensions or terminations.</p>
+  <p>Separate status notices are available by exact number for selected national registers. For example, <a href="/accreditations?country=PL&reg=AB%20052">AB 052</a> leads to a dated withdrawal notice. Notices do not count as registration matches or method evidence.</p>
+  <p>The other services supplied comparison references only. The official sources available for Italy, Spain and France cover selected populations. We could not verify every identifier in the national directories. An unresolved number says nothing about whether an organisation is accredited.</p>
+  <p><a href="/accreditations/coverage#new">Source populations and reuse conditions</a> · <a href="/eu-data/source-links.json">Current links JSON</a></p>
+ </section>
+</div>
+</Base>
+<style>
+.review{padding-bottom:3rem;overflow-wrap:anywhere}
+section{margin-top:2.4rem}
+section p,dd{max-width:76ch}
+details{margin-top:1.3rem;background:var(--paper-2);padding:1rem}
+summary,dt{font-weight:600;color:var(--navy)}
+summary{cursor:pointer}
+dt{margin:1rem 0 .25rem}
+dd{margin:0}
+.scroll{overflow-x:auto;margin:1.2rem 0}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:.95rem}
+td,th{padding:.52rem .7rem;border-bottom:1px solid var(--rule);white-space:nowrap;text-align:right}
+th:first-child,td:first-child{text-align:left}
+thead,tfoot{color:var(--navy);font-weight:600;background:var(--paper-2)}
+@media(max-width:720px){td:first-child,th:first-child{position:sticky;left:0;background:var(--paper-2);border-right:1px solid var(--rule)}}
+</style>

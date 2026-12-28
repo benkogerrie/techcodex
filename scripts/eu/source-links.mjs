@@ -5,8 +5,8 @@ import { additional } from "../../src/lib/national-sources.mjs";
 const read = file => JSON.parse(readFileSync("public/"+file+".json","utf8"));
 
 export function sourceLinks(countries) {
-  const links=[], seen=new Set(), targets=new Set();
-  function add(country,reg,url,kind,checkedAt,check="listed"){
+  const links=[], seen=new Map(), targets=new Set();
+  function add(country,reg,url,kind,checkedAt,check="listed",siteCode){
     if (!url) return;
     const dest=new URL(url);
     if ((dest.protocol!=="https:" && !(country==="LT" && dest.origin==="http://db.nab.lt")) ||
@@ -14,10 +14,15 @@ export function sourceLinks(countries) {
     // Page references do not make a new document. Keep the original fragment for readers.
     dest.hash="";
     const key=country+" "+reg+" "+dest.href;
-    if (seen.has(key)) return;
-    seen.add(key);
+    if (seen.has(key)){
+      const previous=seen.get(key);
+      if(siteCode && !previous.sites?.includes(siteCode))(previous.sites??=[]).push(siteCode);
+      return;
+    }
     targets.add(dest.href);
-    links.push({country,reg,url,kind,check,checkedAt});
+    const row={country,reg,url,kind,check,checkedAt};
+    if(siteCode)row.sites=[siteCode];
+    links.push(row);seen.set(key,row);
   }
   const stamp=key=>read(key+"-data/changes").checkedAt;
   const nl=read("rva-data/catalog"), nlDate=stamp("rva");
@@ -27,7 +32,7 @@ export function sourceLinks(countries) {
     add("NL",r.reg,r.detail,"profile",nlDate);
   }
   const de=read("dakks-data/catalog");
-  for (const r of de.catalog) if(r.status==="A") add("DE",r.reg,r.url,"annex",de.checkedAt);
+  for (const r of de.catalog) if(r.status==="A" && !r.withheld) add("DE",r.reg,r.url,"annex",de.checkedAt);
   for(const key of ["se","be"]){
     const data=read("eu-data/"+key);
     for(const r of data.list){
@@ -48,9 +53,11 @@ export function sourceLinks(countries) {
       for(const e of r.officialLinks??[]) add(code,r.reg,e.url,e.kind,e.checkedAt,e.check);
       if(r.link!==data.source && r.link!==data.dataset?.url && !(code==="CZ" && !r.rows.length)){
         const isPDF=/\.pdf(\?|#|$)/i.test(r.link);
-        const kind=code==="SK" || (code==="ES" && r.rows.length) || (code==="LT" && r.rows.length)?"holder":
-          code==="IE" && r.reg==="394T"?"certificate":code==="FI"?"decision":isPDF?"annex":"profile";
-        add(code,r.reg,r.link,kind,date,r.rows.length?"opened":"listed");
+        const decision=r.link.startsWith("https://sede.miteco.gob.es/encolabora/mostrarDocumento.action?") ||
+          r.link.startsWith("https://www.regione.piemonte.it/web/media/");
+        const kind=r.sourceKind || (decision?"decision":code==="SK" || (code==="ES" && r.rows.length) || (code==="LT" && r.rows.length)?"holder":
+          code==="IE" && r.reg==="394T"?"certificate":code==="FI"?"decision":isPDF?"annex":"profile");
+        add(code,r.reg,r.link,kind,date,r.rows.length?"opened":"listed",r.siteCode);
       }
       // Exact evidence only. Keep a general ministry list and site search
       // in the parent record instead of counting them for every organisation.
@@ -72,7 +79,7 @@ export function sourceLinks(countries) {
     {country:"US",agency:"A2LA",directory:"https://customer.a2la.org/?event=directory.index"}
   ];
   return {
-    description:"Independent source links. Listed means found in source metadata or the existing index. Opened means individually reviewed. A link does not establish current status or scope. Holder links lead to copies of issuer documents. Verify the original and the applicable edition. Lithuanian register links use HTTP. Restricted registrations are excluded here. Check the national register if a link is missing.",
+    description:"Independent source links. Listed means found in source metadata or the existing index. Opened means checked individually by machine or reviewer. The dated review field distinguishes content checks from listing checks. A link does not establish current status or scope. Holder links lead to copies of issuer documents. Verify the original and the applicable edition. Lithuanian register links use HTTP. Restricted registrations are excluded here. Check the national register if a link is missing.",
     coverage:"https://techcodex.org/accreditations/coverage.json",
     uniqueTargets:targets.size,registrations:authorities.reduce((n,a)=>n+a.registrations,0),
     authorities,externalDirectories,links,

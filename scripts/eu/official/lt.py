@@ -79,6 +79,8 @@ def project(row, examples):
         stamp, holder = REVIEWED[reg]
         if row["updated"][:3] == stamp and holder in name:
             old = examples[reg]
+            if old.get("checkedAt"):
+                result.update(checkedAt=old["checkedAt"])
             result.update(link=old["link"], rows=old["rows"], city=old["city"], evidence=old.get("evidence",CATALOG))
     return result
 

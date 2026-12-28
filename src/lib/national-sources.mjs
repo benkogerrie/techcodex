@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 
 // These datasets are separate from the six scheduled national feeds.
@@ -12,7 +13,7 @@ const secure = url => {
 const dated = value => string(value) && Number.isFinite(Date.parse(value)) && /(Z|[+-]\d\d:\d\d)$/.test(value);
 const linkHosts={
   ES:"www.juntadeandalucia.es", FR:"tools.cofrac.fr", CZ:"www.cai.cz", DK:"registry.danak.dk",
-  PL:"bip.pca.gov.pl", LT:"db.nab.lt",
+  PL:"bip.pca.gov.pl", HU:"nah.gov.hu", LT:"db.nab.lt",
 };
 function validateLinks(code,record){
   const links=record.officialLinks ?? [];
@@ -23,6 +24,14 @@ function validateLinks(code,record){
     // allowlist of these two exact destinations and a visible transport notice.
     const transport=code==="LT" ? /^http:\/\/db\.nab\.lt\/ais\/(document|accreditation)\/[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/.test(entry.url)
         && (entry.kind==="profile" ? u.pathname==="/ais/accreditation/"+record.authorityId : entry.kind==="document" && u.pathname.startsWith("/ais/document/")) : secure(entry.url);
+    if (code==="PL" || code==="HU"){
+      const validPath=code==="PL" ?
+        /^\/storage\/file\/e-accreditations\/\d{4}\/\d{2}\/\d{2}\/[a-f0-9]{32}\/(AB|AP)%20\d{3,4}\.pdf$/.test(u.pathname) &&
+          decodeURIComponent(u.pathname.split("/").at(-1))===record.reg+".pdf" :
+        /^\/admin\/staticmedia\/Reszletezo_okiratok\/[A-Za-z0-9._%-]+\.pdf$/.test(u.pathname);
+      if(!validPath || u.search || u.hash || entry.kind!=="annex" || !/^[a-f0-9]{64}$/.test(entry.documentHash))
+        throw Error("Invalid reviewed annex "+record.reg);
+    }
     if (!transport || u.host!==linkHosts[code] || !dated(entry.checkedAt) ||
         !["profile","certificate","document","decision","annex"].includes(entry.kind) ||
         !["opened","listed"].includes(entry.check) ||
@@ -42,8 +51,9 @@ export function validateSource(code, source) {
   const seen = new Set();
   for (const record of records) {
     const {reg,name,city,link,rows,evidence} = record;
-    const key = reg?.toUpperCase().replace(/\s/g,"");
-    if ((record.siteCode!=null && (code!=="IT" || !/^[A-Z]$/.test(record.siteCode))) ||
+    const key = reg?.toUpperCase().replace(/\s/g,"") + (code==="IT" ? "|" + (record.siteCode ?? "A") : "");
+    if ((record.sourceKind!=null && (!["IT","ES","FR"].includes(code) || !["annex","certificate","profile","decision","document"].includes(record.sourceKind))) ||
+        (record.siteCode!=null && (code!=="IT" || !/^[A-Z]$/.test(record.siteCode))) ||
         (record.checkedAt && !dated(record.checkedAt)) || (record.category && !string(record.category)) ||
         (record.restricted && !string(record.status)) || !string(reg) || !string(name) || typeof city !== "string" || !secure(link) ||
         (evidence && !secure(evidence)) || !Array.isArray(rows) || !rows.every(string) ||
@@ -53,15 +63,82 @@ export function validateSource(code, source) {
   }
   return source;
 }
+// Do not carry reviewed documents across changes in identity or restrictions.
+// A method remains searchable only when separately supported by a scoped row.
+export function attachAnnexes(data, annexes){
+  const code=data.code;
+  const byId=new Map(data.records.map(r=>[r.reg,r]));
+  const seen=new Set();
+  for(const [reg,signature,url,checkedAt,documentHash] of annexes){
+    if(seen.has(reg) || !/^[A-Za-z0-9_-]{22}$/.test(signature))throw Error("Check annex binding "+reg);
+    seen.add(reg);
+    const r=byId.get(reg);
+    if(!r || r.restricted || r.rows.length || Date.parse(data.checkedAt)>Date.parse(checkedAt))continue;
+    const hash=createHash("sha256").update(JSON.stringify([code,reg,r.name,r.link])).digest("base64url").slice(0,22);
+    if(hash!==signature)continue;
+    (r.officialLinks??=[]).push({kind:"annex",check:"opened",url,checkedAt,documentHash,
+      note:"Registration and holder terms checked in the PDF. Verify status, methods and site with the authority."});
+  }
+  return data;
+}
+export function applyPolishNotices(data, notices){
+  const found=new Map(data.records.map(r=>[r.reg,r]));
+  const seen=new Set();
+  for(const entry of notices){
+    const {reg,url,checkedAt,sha256}=entry;
+    const r=found.get(reg);
+    if(!r)continue; // The active directory no longer contains this number.
+    if(seen.has(reg)||!entry.notices.length)throw Error("Check partial suspension "+reg);
+    seen.add(reg);
+    const periods=entry.notices.map(({start,end,pages})=>{
+      if(!/^\d{4}-\d{2}-\d{2}$/.test(start) || !/^\d{4}-\d{2}-\d{2}$/.test(end) ||
+        start>checkedAt.slice(0,10) || end<checkedAt.slice(0,10) ||
+        !pages.length || !pages.every(n=>Number.isSafeInteger(n)&&n>0))throw Error("Check PCA notice period");
+      return start+" to "+end+" (p. "+pages.join(", ")+")";
+    });
+    // Preserve the official profile for exact-number checks, but never turn
+    // a partially suspended row into affirmative method evidence.
+    const profile=r.rows.length?r.evidence:r.link;
+    const signature=createHash("sha256").update(JSON.stringify(["PL",reg,r.name,profile])).digest("base64url").slice(0,22);
+    if(!profile || !secure(profile) || new URL(profile).host!=="bip.pca.gov.pl" ||
+       !profile.endsWith("/"+encodeURIComponent(reg)+",podmiot.html") || signature!==entry.signature ||
+       !dated(checkedAt) || !dated(data.checkedAt) || Date.parse(data.checkedAt)>Date.parse(checkedAt))
+      throw Error("Confirm the PCA registration before applying the notice");
+    r.link=profile;
+    delete r.evidence;
+    r.restricted=true;
+    r.rows=[];
+    r.status="PCA reports a partial suspension "+periods.join(" / ")+". The restriction applies to marked activities only. Check the current annex.";
+    r.officialLinks=[{kind:"annex",url,checkedAt,check:"opened",documentHash:sha256,note:"See the marked activities and dates in the original document."}];
+  }
+  if(seen.size) data.scope+=" "+seen.size+" entries with a recorded partial suspension are available by exact number only.";
+  return data;
+}
+
 export function readNational(code) {
   if (!additional.includes(code)) return null;
   const raw = readFileSync("data/eu/official/" + code.toLowerCase() + ".json", "utf8");
-  return validateSource(code, JSON.parse(raw));
+  const data=JSON.parse(raw);
+  if(code==="PL")applyPolishNotices(data,JSON.parse(readFileSync("data/eu/review/pl-limits.json","utf8")));
+  if(["PL","HU"].includes(code))attachAnnexes(data,JSON.parse(readFileSync("data/eu/review/"+code.toLowerCase()+"-annexes.json","utf8")));
+  if(["PL","CZ","LT","SK"].includes(code)){
+    const notices=JSON.parse(readFileSync("data/eu/review/notices.json","utf8"));
+    const allowed={PL:"bip.pca.gov.pl",CZ:"www.cai.cz",LT:"data.gov.lt",SK:"ais.snas.sk"};
+    if(!dated(notices.checkedAt))throw Error("Undated status review");
+    const rows=notices.authorities[code];
+    const current=new Set(data.records.map(r=>r.reg));
+    if(new Set(rows.map(n=>n.reg)).size!==rows.length)throw Error("Repeated notice");
+    for(const n of rows)if(!string(n.status)||!string(n.reg)||!secure(n.source)||new URL(n.source).host!==allowed[code])
+      throw Error("Invalid status notice "+code);
+    // These are dated notices, never new registration or method results.
+    data.notices=rows.filter(n=>!current.has(n.reg)).map(n=>({...n,checkedAt:notices.checkedAt}));
+  }
+  return validateSource(code, data);
 }
 export function nationalSummary(data) {
   const { records, checkedAt, extent, source, terms, basis, scope } = data;
   return { extent, checkedAt, source, terms, basis, scope, attribution:data.attribution, dataset:data.dataset,
-    hasCategories:records.some(r=>r.category), registrations: records.length, restrictedCount: records.filter(r=>r.restricted).length,
+    noticeCount:data.notices?.length??0, hasCategories:records.some(r=>r.category), registrations: records.length, distinctNumbers: new Set(records.map(r=>r.reg)).size, restrictedCount: records.filter(r=>r.restricted).length,
     linkedTargets: new Set(records.flatMap(r=>(r.officialLinks??[]).map(l=>l.url))).size,
     references: records.reduce((n,r) => n + r.rows.length,0),
     withDetails: records.filter(r=>r.rows.length).length,

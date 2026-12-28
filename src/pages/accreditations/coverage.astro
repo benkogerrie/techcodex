@@ -72,7 +72,7 @@ const filters = [
         const s=c.supplemental!;
         return <article id={c.code}>
           <h3>{c.name} <small>{c.agency}</small></h3>
-          <p class="fraction">{count(s.registrations)} <span>{s.extent==="sample"?"selected registrations":"directory entries"}</span></p>
+          <p class="fraction">{count(s.registrations)} <span>{s.registrations!==s.distinctNumbers?"site references · "+s.distinctNumbers+" numbers":s.extent==="sample"?"selected registrations":"directory entries"}</span></p>
           <p>{s.scope}</p>
           <p class="note">{count(s.references)} method references across {count(s.withDetails)} registrations<br/>
             Checked <time datetime={s.checkedAt}>{s.checkedAt.slice(0,10)}</time> UTC</p>
@@ -117,6 +117,7 @@ const filters = [
   </section>
   <section id="link-study">
     <h2>Which references can we match?</h2>
+    <p><a href="/accreditations/review#differences">See how the original 4,700 gaps were investigated</a></p>
     <p class="measure">On {study.observedAt.slice(0,10)} we compared {count(study.totals.locations)} URL entries from eight <a href={study.source}>LabCoda sitemaps</a> with our national records. We removed navigation links and counted language versions once. Only the identifiers in the URLs were compared. No profiles were imported.</p>
     <div class="study-table" role="region" aria-label="Identifiers by country" tabindex="0">
       <table>

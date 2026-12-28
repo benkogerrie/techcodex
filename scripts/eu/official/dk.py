@@ -130,7 +130,7 @@ def snapshot(groups, prior, suspended, closed):
                 basis="The Danish government catalogue marks the DANAK register HTML distribution as CC0 1.0. Only organisation names, case numbers, categories, cities and public profile links are indexed. Technical documents remain with DANAK.",
                 checkedAt=stamp, extent="directory",
                 attribution="DANAK · general register search · Danish government data catalogue · CC0 1.0",
-                scope=f"{len(ordered)} distinct case numbers from DANAK’s sector searches ({', '.join(counts)}). {nulls} blank results omitted. Other sectors excluded. Selected methods from {n} earlier reviews only. DANAK warns of gaps in detailed searches. Check the current method table, site and status. Row 28921 of 04-0445 leaves the site unspecified. A cited standard may form part of an in-house procedure.",
+                scope=f"{len(ordered)} distinct case numbers from DANAK’s sector searches ({', '.join(counts)}). {nulls} blank results omitted. Other sectors excluded. Selected methods from {n} reviewed method lists only. DANAK warns of gaps in detailed searches. Check the current method table, site and status. The tensile test for 04-0445 leaves the site unspecified. A cited standard may form part of an in-house procedure.",
                 records=ordered)
 
 

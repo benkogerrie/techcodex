@@ -7,6 +7,12 @@ const read=name=>JSON.parse(gunzipSync(fs.readFileSync(dir+name+'.json.gz')));
 const summary=JSON.parse(fs.readFileSync(dir+'summary.json'));
 const changes=JSON.parse(fs.readFileSync(dir+'changes.json'));
 const rows=read('registry');
+// Suppress the reviewed PDF, never change the authority’s registration status.
+// Bind the decision to the exact registration, language and document digest.
+const holds=new Set(JSON.parse(fs.readFileSync(dir+'withheld.json')).map(({edition,sha256})=>{
+  if(!/^D-[A-Z]{1,3}-\d{5}-\d{2}-\d{2}-(DE|EN)$/.test(edition)||!/^[a-f0-9]{64}$/.test(sha256)) throw Error('Invalid DAkkS review');
+  return edition+':'+sha256;
+}));
 fs.rmSync(out,{force:true,recursive:true});
 fs.mkdirSync(out,{recursive:true});
 function save(name,data){
@@ -29,11 +35,16 @@ for(let i=0;i<128;i++){
   for(const [key,{url,pages}] of Object.entries(docs)){
     const id=ids.get(key), entry=catalog[id];
     if(!entry||entry.pages||entry.url!==url||!pages.length||pages.length>=5000)throw Error(key);
+    count++; total+=pages.length;
+    if(holds.has(key+':'+docs[key].sha)){
+      entry.withheld="Annex withheld. The printed registration number could not be reconciled with this edition. Verify directly with DAkkS.";
+      delete entry.url;
+      continue;
+    }
     entry.pages=pages.length;
     entry.sha256=docs[key].sha;
     entry.documentChecked=docs[key].checked;
     if(docs[key].ocr?.length)entry.ocr=docs[key].ocr;
-    count++; total+=pages.length;
     entry.part=16*i+id%16;
     groups[id%16][key]=pages;
     pages.forEach((text,p)=>{
@@ -42,8 +53,20 @@ for(let i=0;i<128;i++){
   }
   groups.forEach((g,j)=>save('part-'+(16*i+j),g));
 }
-if(count!==summary.indexed||total!==summary.pages||rows.length!==summary.registrations||ids.size!==catalog.length)throw Error('Inconsistent DAkkS snapshot');
+for(const entry of catalog){
+  if(!entry.withheld || !entry.primary || entry.lang!=="DE")continue;
+  const alt=catalog[ids.get(entry.reg+"-EN")];
+  if(alt?.pages && !alt.withheld){
+    entry.primary=false;
+    alt.primary=true;
+    alt.preferredEditionWithheld=true;
+  }
+}
+const visible=catalog.filter(d=>d.pages);
+if(visible.length!==summary.indexed || visible.reduce((n,d)=>n+d.pages,0)!==summary.pages ||
+   new Set(visible.map(e=>e.reg)).size!==summary.withAnnex ||
+   count!==summary.sourceEditions||total!==summary.sourcePages||rows.length!==summary.registrations||ids.size!==catalog.length)throw Error('Inconsistent DAkkS snapshot');
 index.forEach((table,i)=>save('terms-'+i,table));
 save('catalog',{checkedAt:summary.checkedAt,catalog});
 save('changes',{...summary,changes});
-console.log('DAkkS',count,total);
+console.log('DAkkS',summary.indexed,summary.pages,'withheld',summary.withheld);

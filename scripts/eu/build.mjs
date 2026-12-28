@@ -1,3 +1,4 @@
+import { attachReview } from "./review.mjs";
 import { sourceLinks } from "./source-links.mjs";
 import { readNational, nationalSummary } from "../../src/lib/national-sources.mjs";
 import { officialLink, registerLinks } from "../../src/lib/register-coverage.mjs";
@@ -64,5 +65,7 @@ for(const code of ["NL","DE","SE","HR","BE","LV"]){
  save('archive-'+code,{stamp:feed.checkedAt,entries:rows,changes:feed.changes.map(e=>[e.observed,e.registration,e.kind,e.language,e.status])});
 }
 
-save("source-links",sourceLinks(countries));
+const review=read("data/eu/review/report.json");
+save("source-links",attachReview(sourceLinks(countries),review));
+save("link-review",review);
 save("link-comparison",read("data/eu/link-comparison.json"));

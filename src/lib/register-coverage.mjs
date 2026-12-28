@@ -15,7 +15,7 @@ const sources = {
   LU: "https://portail-qualite.public.lu/fr/accreditation-notification/organismes-accredites.html",
   LV: "https://www.latak.gov.lv/lv/akreditetas-institucijas",
   PL: "https://www.pca.gov.pl/en/accredited-organizations/accredited-organizations/testing-laboratories",
-  SK: "https://www.snas.sk/index.php/en/oznamy-snas/zoznam-akreditacii",
+  SK: "https://ais.snas.sk/web-report?lang=sk&type=valid",
 };
 const evidence = {
   NL: ["Annexes", "Table rows where extracted, otherwise page leads. Check the original annex for site codes and limits."],
@@ -49,7 +49,7 @@ export function registerLinks(body) {
     if (body.country_iso2 === "ES") return [];
     if (!/^https?:\/\//.test(link) || /https?:\/\//.test(link.slice(8))) return [];
     const code = body.country_iso2;
-    return [[scope, code === "LU" || code === "LV" ? sources[code] : link]];
+    return [[scope, code === "LU" || code === "LV" || code === "SK" ? sources[code] : link]];
   });
 }
 
