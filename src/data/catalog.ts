@@ -1,3 +1,4 @@
+import { inspections } from "./inspections";
 import { referenceModules } from "./reference";
 import type { ModuleDoc, PlannedModule } from "../lib/types";
 import { overview } from "./machinery/overview";
@@ -64,6 +65,7 @@ export const liveModules: ModuleDoc[] = [
   rohsPpwrModuleSlim,
   dataActModuleSlim,
   ...referenceModules,
+  inspections,
 ];
 
 export const allModules: Array<ModuleDoc | PlannedModule> = [
