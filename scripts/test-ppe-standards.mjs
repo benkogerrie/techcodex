@@ -85,6 +85,7 @@ test("a rewritten entry is not reported as an ended edition", () => {
 
 test("publishedWith can be repeated in its short form", () => {
   check("EN ISO 20345:2022 with A1:2024", "2026-12-28", "verified");
+  check("EN ISO/IEC 80079-38:2016 with A1:2018", "2026-12-28", "verified", "machinery");
   check("EN ISO 20345:2022 with A9:2024", "2026-12-28", "insufficient_evidence");
   check("DIN EN 397:2025 with A1:2024", "2026-12-28", "insufficient_evidence");
 });

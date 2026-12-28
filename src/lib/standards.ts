@@ -51,7 +51,7 @@ export function standardsList(key: StandardsLaw) {
     description: `References of standards cited in the Official Journal under ${list.law}, for ${info.subject}. Each entry shows the dates on which the citation applied.`,
     howToRead: [
       "from is the first day of an entry. until is exclusive: the last day is the day before. The date links to the act that sets it.",
-      "status listed: in force on the review date. replaced: this entry was rewritten, for example with a new notice, and the edition is still listed under a later entry. ended: no longer listed.",
+      "status listed: in force on the review date. replaced: this entry was rewritten, for example with a new notice, and the edition is still listed under a later entry. ended: no longer listed. continuesFrom is the day the later entry starts.",
       `A listing from ${list.from} starts on the first day covered here. Earlier lists may already have cited it.`,
       info.end,
       "An edition listed with an amendment is a different entry from the same edition alone. The edition alone can end while the edition with the amendment goes on.",

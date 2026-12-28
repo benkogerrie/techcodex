@@ -14,7 +14,7 @@ export function parseReference(value) {
 // same form as listedEditions. "EN X:2020 with A1:2024" is the short form.
 export function parseCitation(value) {
   const parts = value.trim().split(/\s+with\s+|\s*[,;]\s*/i)
-    .map((part, i, all) => parseReference(i && /^AC?\d*:\d{4}/i.test(part) ? all[0].split(/[:/]/)[0] + "/" + part : part));
+    .map((part, i, all) => parseReference(i && /^AC?\d*:\d{4}/i.test(part) ? (parseReference(all[0])?.family ?? "") + "/" + part : part));
   if (parts.some((p, i) => !p || p.family !== parts[0].family || (i && !p.amendment))) return null;
   const editions = new Set(parts.map(p => p.edition).filter(Boolean));
   if (editions.size > 1) return null;
