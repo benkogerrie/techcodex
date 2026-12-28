@@ -72,14 +72,16 @@ def fetch(url):
     host = urlsplit(url).netloc
     if host == "publications.europa.eu":
         headers.update({"Accept": "application/xhtml+xml", "Accept-Language": "eng"})
-    deadline = time.monotonic() + 55
+    large = host in {"www.bulletin-officiel.developpement-durable.gouv.fr", "www.fedlex.admin.ch",
+                     "www.anmeldestelle.admin.ch"}
+    deadline = time.monotonic() + (130 if large else 55)
     for _ in range(5):
         if urlsplit(url).scheme != "https" or urlsplit(url).netloc != host:
             raise Incomplete("unexpected redirect")
         if time.monotonic() > deadline:
             raise Incomplete("request deadline")
         time.sleep(0.55)
-        with requests.get(url, headers=headers, allow_redirects=False, stream=True, timeout=(8, 20)) as r:
+        with requests.get(url, headers=headers, allow_redirects=False, stream=True, timeout=(22, 90) if large else (8, 20)) as r:
             if r.is_redirect:
                 url = urljoin(url, r.headers["Location"])
                 # CELLAR publishes an HTTP Location even when HTTPS is available.
@@ -325,7 +327,11 @@ def workplace(pins):
     if failures:
         note += " Unverified: " + ", ".join(failures) + "."
     status = "changed" if mismatches else "unverified" if failures else "unchanged"
-    return report(status, note, counts=counts)
+    # Report timeouts separately. An unexpected document is never a connectivity error.
+    transport = status == "unverified" and all(
+        item["note"].endswith(("(ConnectTimeout).", "(ReadTimeout).", "(Timeout).", "(ConnectionError)."))
+        for _, item in results if item["result"] == "unverified")
+    return report(status, note, counts=counts, transientFailuresOnly=transport)
 
 
 def index_rows(raw):
@@ -512,7 +518,8 @@ def run():
         ea = pool.submit(directories, pins)
         ie = pool.submit(guarded, ireland, pins["ireland"])
         work = pool.submit(guarded, workplace, pins["workplace"])
-        candidate = guarded(echa)
+        from candidate import compare_publications
+        candidate = guarded(compare_publications, fetch)
         if candidate["result"] == "unverified":
             candidate["note"] += " Check the ECHA Candidate List directly before relying on the snapshot."
         return {**ea.result(), "ie-register": ie.result(), "workplace-inspections": work.result(),

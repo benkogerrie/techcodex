@@ -1,0 +1,112 @@
+{
+  "FR": {
+    "result": "unchanged",
+    "startedAt": "2026-12-28T16:02:33Z",
+    "checkedAt": "2026-12-28T16:06:54Z",
+    "checkerSha256": "dbf1917b24d77064fc4f0ac6a041b2cf6898d9342a3971b4535d2aa22e1417b9",
+    "snapshotSha256": "53672e011c18c9e328eba0df33a1a051961f8675dd6c6a2e3221842adde424ff",
+    "importerSha256": "bb79ad281a3a21ef353d28ea1a98b8b654dc252ddc57609cc09b01ef82772192",
+    "helperSha256": "37ada515c2fb8092fce64544bbffdbd5941ac6c1fb6a479a30ddebc696b281bf",
+    "validatorSha256": "2d3df14f87781e7ad717015ad671732fb76b8713261c751d05b9315b969f5d81",
+    "records": 120,
+    "coverage": {
+      "registrationsCompared": 99,
+      "retainedRegistrations": 21,
+      "retainedMethodRows": 8,
+      "listedLinksCompared": 13,
+      "linksListedBySource": 0,
+      "retainedLinks": 13
+    },
+    "frameSha256": "e184078033cf710bbae02beb9514130cf291070523b70b90c70d251fede54265",
+    "candidateFrameSha256": "e184078033cf710bbae02beb9514130cf291070523b70b90c70d251fede54265",
+    "candidateSha256": "53672e011c18c9e328eba0df33a1a051961f8675dd6c6a2e3221842adde424ff"
+  },
+  "IT": {
+    "result": "unchanged",
+    "startedAt": "2026-12-28T16:02:33Z",
+    "checkedAt": "2026-12-28T16:03:57Z",
+    "checkerSha256": "dbf1917b24d77064fc4f0ac6a041b2cf6898d9342a3971b4535d2aa22e1417b9",
+    "snapshotSha256": "d935a15eda9826570f6b1fb34a626d280058c606ba29ba8a0e382f7f84042caf",
+    "importerSha256": "74f89ec93ca67a1eb2a08cacaeb4673935eeae4f535e5f1adf983acaf65ed134",
+    "helperSha256": "37ada515c2fb8092fce64544bbffdbd5941ac6c1fb6a479a30ddebc696b281bf",
+    "validatorSha256": "2d3df14f87781e7ad717015ad671732fb76b8713261c751d05b9315b969f5d81",
+    "records": 167,
+    "coverage": {
+      "registrationsCompared": 165,
+      "retainedRegistrations": 2,
+      "retainedMethodRows": 3,
+      "listedLinksCompared": 0,
+      "linksListedBySource": 0,
+      "retainedLinks": 0
+    },
+    "frameSha256": "15a4d1f249ab82892f726d3d0accc5bfa856881955e82d91f9fc82fd2aa86ff4",
+    "candidateFrameSha256": "15a4d1f249ab82892f726d3d0accc5bfa856881955e82d91f9fc82fd2aa86ff4",
+    "candidateSha256": "d935a15eda9826570f6b1fb34a626d280058c606ba29ba8a0e382f7f84042caf"
+  },
+  "LT": {
+    "result": "unchanged",
+    "startedAt": "2026-12-28T16:02:33Z",
+    "checkedAt": "2026-12-28T16:03:01Z",
+    "checkerSha256": "dbf1917b24d77064fc4f0ac6a041b2cf6898d9342a3971b4535d2aa22e1417b9",
+    "snapshotSha256": "fc4cfacb78f4b359512020da95ae72573d71151107065367d9baba6f0f88acd7",
+    "importerSha256": "3ab6a13e486ac9a93cdbf66f440a0d9d2fb2efec7e9e7c871f2afdd94552883a",
+    "helperSha256": "37ada515c2fb8092fce64544bbffdbd5941ac6c1fb6a479a30ddebc696b281bf",
+    "validatorSha256": "2d3df14f87781e7ad717015ad671732fb76b8713261c751d05b9315b969f5d81",
+    "noticesSha256": "224d11865fd8a17ca205981a1d220139c35b7754c1e25d8dd8cfdaf240cf35d0",
+    "records": 293,
+    "coverage": {
+      "registrationsCompared": 293,
+      "retainedRegistrations": 0,
+      "retainedMethodRows": 6,
+      "listedLinksCompared": 686,
+      "linksListedBySource": 686,
+      "retainedLinks": 0
+    },
+    "frameSha256": "dff6f9a1b95dc5ea3e0978b67efa03e8a9b34a873c44bcf84ebab439f6467f3c",
+    "candidateFrameSha256": "dff6f9a1b95dc5ea3e0978b67efa03e8a9b34a873c44bcf84ebab439f6467f3c",
+    "candidateSha256": "c859944b771d570f3a48c47c3d6d7e8e10cc5254f952f83c7e7001c90e65ae7f"
+  },
+  "ECHA": {
+    "result": "unchanged",
+    "attemptedAt": "2026-12-28T16:22:05Z",
+    "note": "All 253 identities and the list edition of 4 Feb 2026 were checked against French and Norwegian publications, with a second identity and reasons comparison to Swiss publications. The direct ECHA table is unverified. ECHA's date prevails for benzo[a]pyrene. Swiss sources give additional reasons for 37 entries. Three decision links and two member lists differ. Consult ECHA CHEM for individual decisions.",
+    "comparison": {
+      "method": "authority_crosscheck",
+      "startedAt": "2026-12-28T16:21:45Z",
+      "inputs": {
+        "snapshot": "4179d9d207f01947565688e0ecbc5987f0689b34b8acaee49c911ff29cd87c43",
+        "candidate.py": "cb0a0d8fad974bdd59e1d42ad0a6e95bee1251be71784f70a04cab8495994a1a",
+        "svhc_edition.py": "afcd118829a017fced4335b4002ab10fe5778c364f4ad80725d0a72db64381f4",
+        "swiss_svhc.py": "5109453d6078b0ffa73a4adb1a54da8528c674db6157b8339d3ed194f8a76ac1",
+        "swiss-svhc-pins.json": "3fc6a970ca95e17364ce60402844f0b20e7fc6d825de99e9f9278d29d70e5db9",
+        "supplement.py": "801371ca496df648c6151982222d0728ebe1523b2a57811506075f4ef1109f5f"
+      },
+      "directEchaTable": "unverified",
+      "euCatalogue": "unchanged",
+      "edition": "edition_match",
+      "swiss": "unchanged",
+      "coverage": {
+        "workbookEntries": 247,
+        "reportEntries": 6,
+        "identities": 253,
+        "reasonsCompared": 253,
+        "additionalSwissReasons": 59,
+        "rowsWithAdditionalReasons": 37,
+        "matchingDecisionLinks": 94,
+        "differingDecisionLinks": 3,
+        "missingLocalDecisionLinks": 150,
+        "decisionDatePairs": 3,
+        "memberIdentifierDifferences": 2
+      },
+      "publications": [
+        "https://reach-info.ineris.fr/focus/svhc-et-articles",
+        "https://www.bulletin-officiel.developpement-durable.gouv.fr/documents/Bulletinofficiel-0034110/TECP2519265V.pdf",
+        "https://www.miljodirektoratet.no/aktuelt/fagmeldinger/2025/november-2025/nytt-stoff-pa-kandidatlista/",
+        "https://www.miljodirektoratet.no/aktuelt/fagmeldinger/2026/februar-2026/nye-stoffer-pa-kandidatlista/",
+        "https://www.fedlex.admin.ch/filestore/fedlex.data.admin.ch/eli/oce/2025/101/de/xlsx/fedlex-data-admin-ch-eli-oce-2025-101-de-xlsx.xlsx",
+        "https://www.anmeldestelle.admin.ch/dam/de/sd-web/7A5uWyeM7l3m/Erl%C3%A4uterungen_%C3%84nderung_Anhang_3_ChemV_IKT1.2.27_July2026.pdf"
+      ]
+    },
+    "checkedAt": "2026-12-28T16:22:05Z"
+  }
+}

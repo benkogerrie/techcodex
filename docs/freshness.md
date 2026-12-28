@@ -16,7 +16,7 @@ A user must be able to tell a current snapshot from an old one at the moment of 
 | CZ, DK, FI, LT, SK | About every four days | 8 days | Small, valid changes are published. Large ones await review |
 | PL, HU, FR, ES, IT | About every four days | 8 days | Differences are listed per registration and await review |
 | Modules 1–13, harmonised standards, vehicle safety | Daily | 72 hours | Reported and awaiting review |
-| ECHA Candidate List | Daily | 72 hours | An access block or retired endpoint leaves this unverified |
+| ECHA Candidate List | Daily | 72 hours | Edition and identities from six public sources. The direct ECHA table is separately marked unverified |
 | IE and workplace inspections | Daily | 72 hours | Two INAB samples and 24 selected official sources for NL/DE duties |
 | AT, BG, CY, EE, GR, LU, MT, PT, RO, SI | Daily | 72 hours | Directory identities and links only. Individual entries are outside this comparison |
 | Food editions and publication history | Daily | 48 hours | Compare 60 publications and 229 relations for 15 EU acts independently |
@@ -24,7 +24,7 @@ A user must be able to tell a current snapshot from an old one at the moment of 
 ## Jobs
 
 - `source-check.yml` starts `python scripts/freshness/monitor.py --publish` at 05:47 UTC. The Python runner checks the six dedicated scheduled imports, invokes the legal comparisons in `laws.mjs`, compares the food publications, inspections and reference links and rotates through up to three national scripts. An edit to an individual country importer also triggers that specific comparison in the pull request and on main. Start it manually with country codes to force specific registers. Only a separate main-branch job can write the checked artifacts after the build and endpoint tests.
-- Run `python scripts/freshness/monitor.py --out /tmp/techcodex-check.json` for a dry run. This leaves national importers and tracked files untouched. Requires Node 22, Python 3.12 with requests, beautifulsoup4, lxml and pdftotext from poppler-utils. `python -m unittest discover -s scripts/freshness` runs offline checks.
+- Run `python scripts/freshness/monitor.py --out /tmp/techcodex-check.json` for a dry run. This leaves national importers and tracked files untouched. Requires Node 22, Python 3.12 with requests, beautifulsoup4, lxml, pdfplumber 0.11.9 and pdftotext from poppler-utils. `python -m unittest discover -s scripts/freshness` runs offline checks.
 - [Source checks](https://techcodex.org/freshness) shows coverage, last successful check, differences and failures. The dated initial measurements for new sources are used only until a scheduled entry exists. Adding a source cannot renew an old check.
 - `freshness-watch.yml` reads the live site every three hours, restarts jobs older than 26 hours (weekly sources: 7 days) and keeps one issue. It comments only when the list of affected sources changes and closes the issue when all is resolved.
 
@@ -34,7 +34,7 @@ A failed attempt keeps the date of the last success. The source is immediately u
 
 If the Lithuanian distribution redirect returns HTTP 500 without a retry instruction, verify the same dataset, resource and both target URLs in the publisher’s DCAT export. The register pages must still be read. An unexpected redirect or denied request stops the check. For Germany, a timeout on the federal laws download allows an independent comparison with the [federal legal portal](https://testphase.rechtsinformationen.bund.de/). It must identify the one edition in force for the day in Berlin. The seven provisions have separate checks for their exact XML, including tables and footnotes.
 
-Run `python scripts/freshness/recheck.py FR IT LT` to compare selected national snapshots in temporary directories. The command produces a receipt only when all comparisons match, including zero changes for auto-published registers. A reviewer can record this JSON in `data/freshness/rechecks.json`. The website shows a dated note only for an identical snapshot and a later independent success. The note cannot reset the scheduled check, change a status, suppress a warning or replace a missing source. The next scheduled attempt supersedes the note.
+For a diagnostic note only, run `python scripts/freshness/recheck.py FR IT LT` to compare selected national snapshots in temporary directories. The command produces a receipt only when all comparisons match, including zero changes for auto-published registers. A reviewer can record this JSON in `data/freshness/rechecks.json`. The website shows a dated note only for an identical snapshot and a later independent success. The note cannot reset the scheduled check, change a status, suppress a warning or replace a missing source. The next scheduled attempt supersedes the note.
 
 ## Reviewed updates on 28 December 2026
 
@@ -49,3 +49,14 @@ The NANDO check sees the ten latest notifications per act. The EA check sees nam
 ## Adding or updating a source
 
 Add it to `scripts/freshness/registry.mjs`. When a reviewed snapshot is refreshed, update its pin or `snapshotAt` in the same pull request and rerun the check. Never change a pin only to silence a report.
+
+## Independent evidence
+
+From a clean checkout of main run `python -B scripts/freshness/independent_run.py` with the same dependencies as the main job. A separate scheduled runner checks for new failures and impending expiry. Healthy primary jobs normally need no extra traffic. The runner compares publications without editing the data. It writes only `data/freshness/independent.json`. Exit 2 means at least one result needs attention. Inspect the new evidence even on exit 2. Retain the previous snapshots and use the normal review, tests and deployment path for this file. Do not copy the job’s timestamps into the primary status file.
+
+- The second runner executes the FR, IT and LT importers in isolation, validates the candidate and compares all fields. Only LT retrieval timestamps are normalised. The French run also checks the list of holder publications. Of 120 French records, 99 registrations are checked and 21 remain dated COFRAC references. Of 167 Italian records, 165 are checked and two remain dated ACCREDIA references. The initial Lithuanian comparison covered 293 records and the 686 links listed by the publisher. It did not download all linked documents. Method labels remain dated reviews.
+- The ECHA comparison checks the edition and 253 identities using the French REACH service, the French ministry annex and two Norwegian notices, then compares identities and grounds with a Swiss workbook and explanatory report. EU publications support 59 additional grounds on 37 entries. The API separates inclusion and update dates. Three document targets and two sets of member identifiers differ. Verify individual decisions and group members through ECHA CHEM. A matching EU catalogue record alone cannot clear a warning. A change to this edition requires review.
+- After timeouts on inspection publications, the second runner can repeat all 24 comparisons. A partial set or an unexpected document cannot clear the warning.
+- The registry verifies timestamps, coverage and input hashes. Changed evidence stays visible until reviewed. A later failed primary attempt supersedes an earlier independent success. Neither a rebuild nor a failed comparison advances the success date. Resolve discrepancies in a reviewed change including the associated evidence.
+
+Check the deployed JSON and MCP together with `node scripts/smoke-source-checks.mjs https://techcodex.org --all-current`. Without the last option the test reports sources needing attention and checks consistency even during outages.

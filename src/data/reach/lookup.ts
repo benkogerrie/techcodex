@@ -1,3 +1,4 @@
+import { enrich } from "./corroboration";
 import oelJson from "./generated/oel.json";
 import manifestJson from "./generated/manifest.json";
 import svhcJson from "./generated/svhc.json";
@@ -103,7 +104,8 @@ export const MANIFEST = manifestJson as {
   };
 };
 
-export const allSvhc = (): SvhcRecord[] => svhcJson as SvhcRecord[];
+const reviewedSvhc = (svhcJson as SvhcRecord[]).map(enrich);
+export const allSvhc = () => reviewedSvhc;
 export const allOel = (): OelRecord[] => oelJson as OelRecord[];
 
 const CAS_RE = /^\d{1,7}-\d{2}-\d$/;
