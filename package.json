@@ -13,9 +13,10 @@
     "preview:astro": "astro preview --host 127.0.0.1 --port 4321",
     "build:nace": "node scripts/build-nace-crosswalk.mjs",
     "build:reach": "node scripts/build-reach-oel.mjs",
+    "build:machinery": "python3 scripts/machinery/import.py",
     "check:sources": "node scripts/check-sources.mjs",
     "verify": "node scripts/verify-routes.mjs",
-    "test:verification": "node --test scripts/test-rules.mjs scripts/test-scope.mjs scripts/test-data-articles.mjs scripts/test-changes.mjs scripts/rva/test-sites.mjs scripts/test-coverage.mjs",
+    "test:verification": "node --test scripts/test-rules.mjs scripts/test-scope.mjs scripts/test-data-articles.mjs scripts/test-changes.mjs scripts/rva/test-sites.mjs scripts/test-coverage.mjs scripts/test-machinery-standards.mjs",
     "verify:rva": "node scripts/rva/verify.mjs",
     "verify:mcp": "node scripts/verify-mcp.mjs"
   },
