@@ -1,3 +1,4 @@
+import { officialLink, registerLinks } from "../../src/lib/register-coverage.mjs";
 import fs from 'node:fs';
 import {gunzipSync} from 'node:zlib';
 import {words,bucket} from '../../src/lib/rva/terms.mjs';
@@ -15,8 +16,8 @@ const bodies=read('specs/v0.5/module-13-ea-rva.json').ea_directory.bodies;
 const countries=bodies.filter(x=>Object.hasOwn(policies,x.country_iso2)).map(b=>{
  const code=b.country_iso2;
  const [mode,reason,reference]=policies[code];
- const registers=b.ea_mla_scopes.filter(e=>/^https?:/.test(e.cab_database_url)).map(e=>[e.scope,e.cab_database_url]);
- return {code,name:b.country,agency:b.acronym,mode,reason,reference,directory:b.ea_annuaire_url,registers};
+ const registers=registerLinks(b);
+ return {code,name:b.country,agency:b.acronym,mode,reason,reference,directory:b.ea_annuaire_url,authorityLink:officialLink(b),registers};
 });
 if(countries.length!==27||new Set(countries.map(c=>c.code)).size!==27)throw Error('EU coverage');
 save('countries',countries);

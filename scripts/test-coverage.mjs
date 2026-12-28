@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { registerCoverage } from "../src/lib/register-coverage.mjs";
+import { registerCoverage, registerLinks } from "../src/lib/register-coverage.mjs";
 
 const { countries, comparison, totals } = registerCoverage();
 test("Compare register listings without counting directory access as indexing", () => {
@@ -25,4 +25,16 @@ test("Compare register listings without counting directory access as indexing", 
     }
   }
   assert.equal(countries.find(c => c.code === "SE").snapshot.attribution, "Source: Swedac");
+});
+test("Official links have a single protocol and redirect outdated directory entries to current registers", () => {
+  const links = registerLinks({ country_iso2: "CY", ea_mla_scopes: [
+    { scope: "Testing", cab_database_url: "http://example.org/a/http://example.org/b" },
+    { scope: "Inspection", cab_database_url: "https://example.org/inspection" },
+  ] });
+  assert.deepEqual(links, [["Inspection", "https://example.org/inspection"]]);
+  for (const code of ["LU","LV"]) {
+    const authority = countries.find(c => c.code === code);
+    const updated = registerLinks({country_iso2: code, ea_mla_scopes: [{scope: "Testing", cab_database_url: "https://example.org/old"}]});
+    assert.equal(updated[0][1], authority.authorityLink);
+  }
 });
