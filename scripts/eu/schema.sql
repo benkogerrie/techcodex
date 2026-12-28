@@ -1,0 +1,1 @@
+CREATE TABLE IF NOT EXISTS registrations(country TEXT,number TEXT,status TEXT,PRIMARY KEY(country,number));CREATE TABLE IF NOT EXISTS events(country TEXT,event TEXT,PRIMARY KEY(country,event));CREATE TABLE IF NOT EXISTS checks(country TEXT PRIMARY KEY,stamp TEXT,total INTEGER);

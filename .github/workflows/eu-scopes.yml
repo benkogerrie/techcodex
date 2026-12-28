@@ -1,0 +1,72 @@
+name: EU scope monitor
+on:
+  schedule:
+    - cron: '37 3 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['scripts/eu/*.py','.github/workflows/eu-scopes.yml']
+permissions:
+  contents: read
+concurrency: eu-scopes
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: pip install requests
+      - run: python scripts/eu/latvia.py
+      - run: python scripts/eu/belgium.py
+      - run: python scripts/eu/croatia.py
+      - run: python scripts/eu/refresh.py
+      - run: npm ci && npm run build
+      - run: |
+          node scripts/serve.mjs &
+          for i in {1..30}; do curl -fsS localhost:4321/catalog.json >/dev/null && break; sleep 1; done
+          npm run verify:mcp
+      - uses: actions/upload-artifact@v4
+        with:
+          name: eu-index
+          path: |
+            data/eu/*changes.json
+            data/eu/*.gz
+          retention-days: 2
+  publish:
+    needs: scan
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          name: eu-index
+          path: incoming
+      - run: |
+          cp incoming/{lv-changes.json,be-changes.json,lv.json.gz,be.json.gz,hr-changes.json,changes.json,hr.json.gz,se.json.gz} data/eu/
+          git add data/eu
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Refresh national register evidence for SE, HR, BE and LV'
+          git pull --rebase origin main
+          git push origin HEAD:main
+          for i in {1..32}; do
+            ok=yes
+            for key in be lv hr se; do
+              file=data/eu/$key-changes.json
+              if [ "$key" = se ]; then file=data/eu/changes.json; fi
+              curl -fsS "https://techcodex.org/eu-data/$key-changes.json" | python -c "import json,sys; assert json.load(sys.stdin)==json.load(open('$file'))" || ok=no
+            done
+            if [ "$ok" = yes ]; then exit 0; fi
+            sleep 15
+          done
+          exit 1
