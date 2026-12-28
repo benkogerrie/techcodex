@@ -73,3 +73,17 @@ const out = {
 };
 writeFileSync('public/verification.json',JSON.stringify(out));
 console.log('Verification records:',coverage.length,'requiring revision review:',coverage.filter(r=>!r.reviewedRevisionMatches).length);
+
+// Isolated failure lab. Never run on main. Do not merge this QA branch.
+if (process.env.CF_PAGES_BRANCH === 'qa/evidence-failure-ac99286') {
+  const nlPath = 'public/verification-data/NL.json';
+  const dePath = 'public/verification-data/DE.json';
+  const a = read(nlPath), b = read(dePath);
+  a.checkedAt = '2026-12-01T10:00:00Z';
+  a.snapshot = '2026-12-01';
+  b.entries['D-PL-14119-01-02'].editions.DE.sha256 = 'f'.repeat(64);
+  delete b.entries['D-PL-12007-02-05'].status;
+  writeFileSync(nlPath,JSON.stringify(a));
+  writeFileSync(dePath,JSON.stringify(b));
+  writeFileSync('public/robots.txt','User-agent: *\nDisallow: /\n');
+}
