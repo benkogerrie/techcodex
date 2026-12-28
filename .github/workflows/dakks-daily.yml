@@ -11,5 +11,5 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - run: pip install requests lxml
+      - run: pip install requests lxml selenium
       - run: python scripts/dakks/registry.py

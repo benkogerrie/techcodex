@@ -6,9 +6,20 @@ s.headers['User-Agent']='TechCodex/0.5 (https://techcodex.org/about)'
 res=s.get(URL,timeout=40)
 res.raise_for_status()
 form=html.fromstring(res.content.decode()).xpath('//form[@id="as-search-form"]')[0]
-res=s.post(URL,data=form.form_values(),headers={'Referer':URL},timeout=50)
+res=s.post(URL,data=form.form_values()+[("as_submit","Suche starten")],headers={"Origin":"https://www.dakks.de",'Referer':URL},timeout=50)
 print(res.status_code,res.url.split('?')[0],len(res.content))
-res.raise_for_status()
+if res.status_code!=200:
+ from selenium import webdriver
+ from selenium.webdriver.common.by import By
+ options=webdriver.ChromeOptions()
+ options.add_argument('--headless=new')
+ with webdriver.Chrome(options=options) as browser:
+  browser.get(URL)
+  browser.find_element(By.NAME,'as_submit').send_keys('\ue007')
+  import time
+  time.sleep(3)
+  print(browser.current_url.split('?')[0],browser.find_element(By.TAG_NAME,'body').text[-300:])
+  res._content=browser.page_source.encode()
 d=html.fromstring(res.content.decode())
 print(' '.join(d.xpath('//main')[0].text_content().split())[:1500])
 for f in d.xpath('//main//form'):
