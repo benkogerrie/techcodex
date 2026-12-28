@@ -22,7 +22,7 @@ export const GET: APIRoute = () => {
     "## Verification",
     "",
     "- [Coverage and reviewed annex entries](https://techcodex.org/verification.json). Use get_verification_coverage before verify_accreditation_scope. get_accreditation_status and get_accreditation_changes separate register snapshots from observations.",
-    "- verify_claim evaluates Data Act switching charges with exceptions or Machinery application dates. verify_batch accepts up to 20 checks. Read the claim, missing facts, restrictions and sources together.",
+    "- verify_claim evaluates Data Act switching charges with exceptions, Machinery application dates, or whether an edition of a type A or B machinery standard is cited in the Official Journal on a date ([reviewed references](https://techcodex.org/verification-data/machinery-standards.json)). verify_batch accepts up to 20 checks. Read the claim, missing facts, restrictions and sources together.",
     "",
     "## Indexes",
     "",

@@ -51,6 +51,9 @@ const cases=[
   [{...nl,standard:'EN 00000'},'not_covered'],[{...nl,asOf:'2000-01-01'},'not_covered'],
   [{...fees,asOf:'2027-01-11',customBuilt:false},'contradicted'],
   [{...machine,asOf:'2027-01-20'},'verified'],
+  [{rule:'machinery-standard',standard:'EN ISO 13849-1:2015',asOf:'2027-01-19'},'verified'],
+  [{rule:'machinery-standard',standard:'EN ISO 13849-1:2015',asOf:'2027-01-20'},'insufficient_evidence'],
+  [{rule:'machinery-standard',standard:'EN 16590-1:2014',asOf:'2025-11-15'},'contradicted'],
 ];
 for (let i=0;i<cases.length;i+=20) {
   const tests=cases.slice(i,i+20);

@@ -74,7 +74,7 @@ export const verificationTools = [
   tool("get_verification_coverage","List selected NL/DE reviewed annex rows and supported legal rules. Filter rows by exact country, registration or standard. Confirm currency separately.",coverageSchema,coverage),
   tool("get_accreditation_status","Check a published RvA notice or DAkkS status by exact registration. Only the indexed day. Never infer method scope from status.",statusSchema,getStatus),
   tool("verify_accreditation_scope","Check a selected NL/DE annex entry, activity city, edition, operation, clauses or frequency interval. Consult get_verification_coverage first. A finding only concerns this row. Missing evidence is inconclusive.",scopeSchema,verifyScope),
-  tool("verify_claim","Test the EU Data Act Art. 29(1) switching charge prohibition with Art. 31 exceptions, or the Machinery Regulation Art. 54 application date. Supply known facts only. For annexes use verify_accreditation_scope.",ruleSchema,verifyRule),
+  tool("verify_claim","Test the EU Data Act Art. 29(1) switching charge prohibition with Art. 31 exceptions, the Machinery Regulation Art. 54 application date, or whether an edition of a type A or B machinery standard is cited in the Official Journal on a date. Supply known facts only. For annexes use verify_accreditation_scope.",ruleSchema,verifyRule),
   tool("verify_batch","Evaluate 1–20 scope, rule or status claims with the same evidence checks as single calls. Unknown facts stay unresolved. Malformed input rejects the batch with an index.",batchSchema,batch),
   tool("get_accreditation_changes","Read retained NL or DE change observations and separate current notices. Observation dates do not establish historic legal status.",changesSchema,getChanges),
 ];

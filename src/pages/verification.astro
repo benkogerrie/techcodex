@@ -14,6 +14,8 @@ const examples = [
   { title: "Beverwijk · I019", label: "EN 10307", question: "Does the inspection annex list Beverwijk for EN 10307?", args: { country: "NL", registration: "I019", standard: "EN 10307", site: "Beverwijk" } },
   { title: "Cloud service", label: "Data Act · Art. 29", question: "Does the switching charge ban apply to a standard production service on 12 January 2027?", args: { ...fees, limitedTest: false } },
   { title: "Limited trial", label: "Data Act · Art. 31", question: "Does that ban apply on the same day to a temporary, non-production version provided for testing and evaluation?", args: { ...fees, limitedTest: true } },
+  { title: "EN ISO 13849-1:2015", label: "Machinery · 19 January 2027", question: "Is this older edition still cited in the Official Journal on 19 January 2027?", args: { rule: "machinery-standard", standard: "EN ISO 13849-1:2015", asOf: "2027-01-19" } },
+  { title: "One day later", label: "Machinery · 20 January 2027", question: "Does that citation carry over to the new Machinery Regulation on 20 January 2027?", args: { rule: "machinery-standard", standard: "EN ISO 13849-1:2015", asOf: "2027-01-20" } },
 ].map(({args, ...example}, i) => ({
   ...example, request: JSON.stringify({
     jsonrpc: "2.0", id: i + 1, method: "tools/call",

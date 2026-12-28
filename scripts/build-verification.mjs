@@ -4,6 +4,7 @@ import { gunzipSync } from 'node:zlib';
 import assert from 'node:assert/strict';
 import { records } from '../src/lib/verification/records.js';
 import { ruleSchema } from '../src/lib/verification/rules.js';
+import { machineryStandards, DECISIONS, LIST_FROM, LIST_REPEALED, REVIEWED } from '../src/lib/verification/machinery-standards.js';
 
 const read = path => JSON.parse(readFileSync(path, 'utf8'));
 const nl = read('public/rva-data/catalog.json');
@@ -67,9 +68,15 @@ const out = {
   version:1, checkedAt:checked, snapshot:samples,
   scope:'Selected references only. Matching revisions still require a status and restriction check. An absent row establishes no exclusion.',
   instructions:'Use verify_accreditation_scope for a specific annex claim, get_accreditation_status for snapshot notices, verify_claim for rule dates and exceptions and verify_batch for grouped claims.',
-  rules:ruleSchema.properties.rule.enum, records:coverage,
+  rules:ruleSchema.properties.rule.enum, machineryStandards:'https://techcodex.org/verification-data/machinery-standards.json', records:coverage,
   sources:'https://github.com/benkogerrie/techcodex/blob/main/docs/verification-sources.md',
   documentation:'https://github.com/benkogerrie/techcodex/blob/main/docs/verification.md',
 };
+writeFileSync('public/verification-data/machinery-standards.json',JSON.stringify({
+  title:'Type A and B references of harmonised standards under Directive 2006/42/EC',
+  scope:'Annex I, Parts One and Two of Implementing Decision (EU) 2023/1586. Type C standards, Annexes II and III and any list under Regulation (EU) 2023/1230 are not included. The until date is exclusive.',
+  source:'https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02023D1586-20260907',
+  decisions:DECISIONS, reviewedAt:REVIEWED, listFrom:LIST_FROM, listRepealed:LIST_REPEALED,
+  count:machineryStandards.length, references:machineryStandards}));
 writeFileSync('public/verification.json',JSON.stringify(out));
 console.log('Verification records:',coverage.length,'requiring revision review:',coverage.filter(r=>!r.reviewedRevisionMatches).length);

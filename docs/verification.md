@@ -48,6 +48,12 @@ This tests the Article 29(1) prohibition on an otherwise in-scope service. Deter
 
 Omit article for the general Machinery Regulation Article 54 date. Specify paragraphs of 6, 50 and 53 to resolve split dates. Check product scope, transitional cases and individual deadlines separately.
 
+```json
+{"jsonrpc":"2.0","id":6,"method":"tools/call","params":{"name":"verify_claim","arguments":{"rule":"machinery-standard","standard":"EN ISO 13849-1:2015","asOf":"2027-01-19"}}}
+```
+
+This tests whether an edition of a type A or B standard is cited in the Official Journal on the date a machine is placed on the market. Supply the EN reference with its year. Omit the year to receive `listedEditions`. A verified result concerns the citation only. It does not show which requirements the standard covers or that a machine conforms. Until 19 January 2027 the list belongs to Directive 2006/42/EC. From 20 January 2027 that list is repealed and the result is `insufficient_evidence` until a published list under Regulation (EU) 2023/1230 has been reviewed. Type C standards are outside coverage. The [reviewed references](https://techcodex.org/verification-data/machinery-standards.json) are published as JSON.
+
 ## Batches and reproducibility
 
 ```json

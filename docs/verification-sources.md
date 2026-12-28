@@ -23,3 +23,16 @@ The review used rendered authority PDFs to inspect boundaries, merged cells, sit
 4. Add paired checks, such as a boundary and a value just beyond it, or two methods with different sites. Request independent review of the record and of conclusions that should stay unresolved. Document the evidence and results in the project tracker.
 
 Before placing work, check the current registration, partial suspensions and the laboratory's own method list where applicable. A missing row in this selection gives no basis to reject a provider.
+
+## Machinery standards, reviewed on 28 December 2026
+
+The [reference set](../src/lib/verification/machinery-standards.js) covers Annex I, Parts One and Two of [Implementing Decision (EU) 2023/1586](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02023D1586-20260907). All rows were read from the English consolidated text of 7 September 2026. Changes and their dates were compared with the EUR-Lex amendment table, which lists ten changes to Part Two. That table shows no change to any reference after 7 September 2026 and before the repeal.
+
+| Point | Primary evidence | Check that changes the answer |
+| --- | --- | --- |
+| End of the list | [(EU) 2026/2015, Article 2](https://eur-lex.europa.eu/eli/dec_impl/2026/2015/oj) | The whole list is repealed from 20 January 2027. This precedes the deletion of EN ISO 13849-1:2015 that [(EU) 2024/1329, Article 3](https://eur-lex.europa.eu/eli/dec_impl/2024/1329/oj) had scheduled for 15 May 2027. Secondary sources still give the May date. |
+| Corrected types | (EU) 2024/1329, recitals 12 and 13, Annex II | EN 1127-2:2014 and EN ISO 11554:2017 moved to type B on 15 May 2024. Both were already published, as type A and type C. |
+| Parallel editions | (EU) 2026/2015, Annex | EN ISO 3744, 13855 and 14119 each have two listed editions from 7 September 2026. EN IEC 62061:2021 is listed with and without A1:2024. |
+| Deletions | (EU) 2024/1329 | Rows 89 and 90, EN 16590-1:2014 and EN 16590-2:2014, ended on 15 November 2025. |
+
+Restrictions in Article 1 concern Part Three only. Part Three (type C), the transitional Annexes II and III and lists before 2 August 2023 are not indexed. The list under Regulation (EU) 2023/1230 had not been reviewed in the Official Journal on this date. Do not index a preliminary list as published evidence. No second reviewer has checked this set yet.
