@@ -2,7 +2,7 @@ name: EU scope monitor
 on:
   push:
     branches: [codex/eu-scopes]
-    paths: ['scripts/eu/refresh.py','.github/workflows/eu-scopes.yml']
+    paths: ['scripts/eu/croatia.py','.github/workflows/eu-scopes.yml']
 permissions:
   contents: write
 jobs:
@@ -11,10 +11,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: pip install requests
-      - run: python scripts/eu/refresh.py
+      - run: python scripts/eu/croatia.py
       - run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add data/eu
-          git commit -m "Update Swedac scope index and observations"
+          git commit -m "Update HAA scope index and observations"
           git push

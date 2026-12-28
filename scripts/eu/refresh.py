@@ -49,9 +49,9 @@ def collect():
             if len(result)%100==0:print(len(result),flush=True)
     return result
 
-def publish(rows):
-    path=out/'se.json.gz'
-    feed=out/'changes.json'
+def publish(rows,key='se',attribution='Source: Swedac'):
+    path=out/(key+'.json.gz')
+    feed=out/('changes.json' if key=='se' else key+'-changes.json')
     old={x['reg']:x for x in json.loads(gzip.decompress(path.read_bytes()))} if path.exists() else {}
     new={x['reg']:x for x in rows}
     if len(new)<.97*len(old) or sum(bool(x['rows']) for x in rows)<len(rows)*.8:raise ValueError('Coverage loss')
@@ -60,8 +60,8 @@ def publish(rows):
     for reg in sorted(set(old)|set(new)) if old else []:
         a,b=old.get(reg),new.get(reg)
         def emit(kind,**extra):
-            events.append(dict(observed=stamp,registration=reg,company=(b or a)['name'],kind=kind,source=base+'/'+reg,**extra))
-        if not a:emit('new_listing')
+            events.append(dict(observed=stamp,registration=reg,company=(b or a)['name'],kind=kind,source=(b or a).get('link',base+'/'+reg),**extra))
+        if not a:emit('new_listing',status=b['status'])
         elif not b:emit('no_longer_listed')
         else:
             if a['status']!=b['status']:emit('status_changed',before=a['status'],after=b['status'])
@@ -71,7 +71,7 @@ def publish(rows):
                 emit('scope_changed',added=len(add),removed=len(sub),examplesAdded=add[:2],examplesRemoved=sub[:2])
     if len(events)>300:raise ValueError('Check mass changes')
     history=json.loads(feed.read_text())['changes'] if old else []
-    summary=dict(checkedAt=stamp,attribution='Source: Swedac',registrations=len(rows),withScope=sum(bool(x['rows']) for x in rows),scopes=sum(len(x['rows']) for x in rows),newEvents=len(events))
+    summary=dict(checkedAt=stamp,attribution=attribution,registrations=len(rows),withScope=sum(bool(x['rows']) for x in rows),scopes=sum(len(x['rows']) for x in rows),newEvents=len(events))
     print(summary)
     path.write_bytes(gzip.compress(json.dumps(rows,ensure_ascii=False).encode(),mtime=0))
     feed.write_text(json.dumps(dict(**summary,changes=events+history),ensure_ascii=False))
