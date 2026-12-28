@@ -1,0 +1,12 @@
+{
+ "id": "cra-notified-bodies",
+ "title": "Notified bodies under the Cyber Resilience Act",
+ "checkedAt": "2026-12-28T23:28:22Z",
+ "official": "https://webgate.ec.europa.eu/single-market-compliance-space/notified-bodies/notified-body-list?filter=legislationId:167953,notificationStatusId:1",
+ "source": "https://webgate.ec.europa.eu/single-market-compliance-space/notified-bodies/notified-body-list?filter=legislationId:167953,notificationStatusId:1",
+ "version": {
+  "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+ },
+ "entries": [],
+ "meaning": "A country that is not listed has no public entry at the time of the check. This does not show that nothing exists there."
+}

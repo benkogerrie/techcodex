@@ -1,6 +1,7 @@
 // One entry per independently updated source. Adding a dataset without an entry
 // here fails the tests, so no snapshot can age unnoticed.
 import { candidateEvidence, nationalEvidence, inspectionEvidence } from "./independent.mjs";
+import { LISTS } from "../progress/lists.mjs";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 const read = p => JSON.parse(readFileSync(p, "utf8"));
@@ -45,6 +46,7 @@ export const SOURCES = [
   { id: "nl-bbl-bal", covers: "Dutch Bbl and Bal decrees", modules: ["nl-bbl-bal-eu-crosswalk"], snapshotAt: "2026-12-27", official: "https://wetten.overheid.nl/BWBR0041297" },
   { id: "ea-directory", covers: "Directory of European accreditation bodies (EA)", modules: ["eu-accreditation-ea-rva"], snapshotAt: "2026-12-27", official: "https://european-accreditation.org/ea-members/directory-of-ea-members-and-mla-signatories/" },
   { id: "workplace-inspections", covers: "Workplace inspection duties in NL and DE", modules: ["workplace-inspections"], snapshotAt: "2026-12-28", official: "https://wetten.overheid.nl/BWBR0008498/" },
+  ...LISTS.map(l => ({ id: l.id, covers: l.title + " · all countries", feed: "data/progress/" + l.id + ".json", maxAgeHours: 48, workflow: "country-progress.yml", official: l.official })),
 ];
 
 /** Static facts only. Status is computed when the file is read. */
@@ -58,8 +60,8 @@ export function collect(state = { ...read("data/freshness/initial-checks.json"),
     if (s.id === "reach-candidate-list") seen = candidateEvidence(seen, measurements.ECHA);
     if (s.id === "workplace-inspections") seen = inspectionEvidence(seen, measurements.WORK);
     if (feed) {
-      const { checkedAt } = read(feed);
-      return { ...s, workflow, snapshotAt: checkedAt, checkedAt, result: "published" };
+      const { checkedAt, lastError } = read(feed);
+      return { ...s, workflow, snapshotAt: checkedAt, checkedAt, result: "published", ...(lastError && { lastError }) };
     }
     if (snapshot) {
       const raw = readFileSync(snapshot);

@@ -1,0 +1,9 @@
+{
+ "id": "eudi-wallet-assessors",
+ "readAt": "2026-12-28T23:28:14Z",
+ "source": "https://eidas.ec.europa.eu/efda/api/v2/wallet/sab/cab/published",
+ "version": {
+  "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+ },
+ "entries": []
+}
