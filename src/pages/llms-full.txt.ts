@@ -4,6 +4,7 @@ import { allModules, liveModules } from "../data/catalog";
 import { ARTICLE_MODULES, ARTICLE_TOTAL, articleUrls } from "../lib/articles";
 import { SITE } from "../data/site";
 import { textResponse } from "../lib/markdown";
+import { STANDARDS_LAWS, standardsList } from "../lib/standards";
 
 export const GET: APIRoute = () => {
   const lines: string[] = [
@@ -29,6 +30,11 @@ export const GET: APIRoute = () => {
     `Example: \`curl -s ${SITE.url}/mcp -H 'Content-Type: application/json' -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'\``,
     "",
   ];
+
+  for (const d of STANDARDS_LAWS.map(standardsList)) {
+    lines.push(`## ${d.title}`, "", d.description, "", ...d.howToRead.map(t => `- ${t}`), "",
+      `Markdown: [${d.md}](${d.md})`, `JSON: [${d.json}](${d.json})`, `HTML: [${d.html}](${d.html})`, "");
+  }
 
   for (const m of liveModules) {
     lines.push(`## ${m.title}`);

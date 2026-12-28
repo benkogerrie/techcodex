@@ -2,6 +2,7 @@ import type { APIRoute } from "astro";
 import { liveModules } from "../data/catalog";
 import { ARTICLE_MODULES, articleSitePath } from "../lib/articles";
 import { SITE } from "../data/site";
+import { STANDARDS_LAWS } from "../lib/standards";
 
 function isoDate(value: string | null | undefined): string | undefined {
   return value && /^\d{4}-\d{2}-\d{2}$/.test(value) ? value : undefined;
@@ -25,6 +26,8 @@ export const GET: APIRoute = () => {
     "/accreditations/coverage",
     "/accreditations/coverage.json",
     "/verification",
+    "/standards",
+    ...STANDARDS_LAWS.flatMap(law => [`/standards/${law}`, `/standards/${law}.md`, `/standards/${law}.json`]),
     "/verification.json",
     "/mcp",
     "/.well-known/mcp.json",

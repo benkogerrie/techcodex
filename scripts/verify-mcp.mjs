@@ -178,6 +178,8 @@ async function runSuite(call, label) {
   expect(checks.results.map(x=>x.result).join(",")==="verified,contradicted",label+" exception batch");
   const cited=await scopeCall("verify_batch",{claims:["2027-01-19","2027-01-20"].map(asOf=>({rule:"machinery-standard",standard:"EN ISO 13849-1:2015",asOf}))});
   expect(cited.results.map(x=>x.result).join(",")==="verified,insufficient_evidence",label+" machinery standard before and after repeal");
+  const shoes=await scopeCall("verify_batch",{claims:["2024-11-10","2024-11-11"].map(asOf=>({rule:"harmonised-standard",standard:"EN ISO 20345:2011",asOf}))});
+  expect(shoes.results.map(x=>x.result).join(",")==="verified,contradicted",label+" safety footwear standard before and after withdrawal");
   const outstanding=await scopeCall("verify_accreditation_scope",{country:"NL",registration:"I019",standard:"EN 10307",asOf:"2000-01-01"});
   expect(outstanding.result==="not_covered",label+" no inferred history");
   const history=await scopeCall("get_accreditation_changes",{country:"NL"});

@@ -36,3 +36,16 @@ The [data](../src/lib/verification/machinery-standards-data.js) covers all of An
 | Corrected types | (EU) 2024/1329, recitals 12 and 13, Annex II | EN 1127-2:2014 and EN ISO 11554:2017 moved to type B on 15 May 2024. Both were already published, as type A and type C. |
 
 The 113 type A and B entries were first transcribed by hand from EUR-Lex. The import produced the same references, rows, amendments and dates. Annexes II and III and lists before 2 August 2023 are not indexed. A query of the Publications Office on 28 December 2026 returned no list with Regulation (EU) 2023/1230 as its legal basis. Do not index a preliminary list as published evidence. A second Claude agent rebuilt all 941 periods from the amending acts with a separate parser and found no wrong record. It confirmed the reading of the repeal and found that editions cited in Annex I only with an amendment were confirmed too broadly, which is corrected. No human expert or lawyer has reviewed this set.
+
+## Personal protective equipment standards, reviewed on 28 December 2026
+
+The [data](../src/lib/verification/ppe-standards-data.js) covers Annexes I and II to [Implementing Decision (EU) 2023/941](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32023D0941) from 11 May 2023 and to its successor [(EU) 2026/1279](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026D1279) from 16 June 2026: 246 references in 255 listing periods. [import.py](../scripts/ppe/import.py) reads both decisions, the consolidated versions and the amending decisions. Run `npm run build:ppe` to reproduce it. An unexplained row stops the import.
+
+| Point | Primary evidence | Check that changes the answer |
+| --- | --- | --- |
+| Two annexes | (EU) 2023/941 and (EU) 2026/1279, Annex II | Annex II references are still cited, until the withdrawal date in the same row. |
+| Deferred deletions | [(EU) 2026/2505](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026D2505) | Seven entries that [(EU) 2026/1971](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026D1971) deleted remain listed until 4 March 2028, with retroactive effect. |
+| Safety footwear | [(EU) 2024/2599](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024D2599) | EN ISO 20345:2022 alone ended on 8 April 2026. The entry with A1:2024 has been listed since 8 October 2024. |
+| Notices | Annex I | Restrictions and notices are quoted in full, including nested tables such as the one for EN 795:2012. |
+
+Lists before 11 May 2023 are not indexed. A corrigendum of 23 January 2025 to row 147 of (EU) 2023/941 exists in French only and does not change this English data. A second Claude agent rebuilt the list from the original and amending acts with its own parser and found no difference in references, dates, notices or rows. It ran 5,365 queries around the boundaries without a wrong result. It also found that the public list placed rewritten entries under editions no longer listed, which is corrected. No human expert or lawyer has reviewed this set.
