@@ -18,6 +18,7 @@ const examples = [
   { title: "One day later", label: "Machinery · 20 January 2027", question: "Does that citation carry over to the new Machinery Regulation on 20 January 2027?", args: { rule: "harmonised-standard", standard: "EN ISO 13849-1:2015", asOf: "2027-01-20" } },
   { title: "EN 474-1:2022", label: "Machinery · restriction", question: "Is the earth-moving machinery standard EN 474-1:2022 cited on 28 December 2026, and is it restricted?", args: { rule: "harmonised-standard", standard: "EN 474-1:2022", asOf: "2026-12-28" } },
   { title: "EN ISO 20345:2011", label: "Safety footwear · 28 December 2026", question: "Can a manufacturer still rely on the 2011 safety footwear standard for shoes placed on the market on 28 December 2026?", args: { rule: "harmonised-standard", standard: "EN ISO 20345:2011", asOf: "2026-12-28" } },
+  { title: "Event data recorder", label: "New trucks · 28 December 2026", question: "Must every new truck over 12 tonnes have an event data recorder on 28 December 2026?", args: { rule: "vehicle-safety", requirement: "event data recorder", category: "N3", stage: "registration", asOf: "2026-12-28" } },
 ].map(({args, ...example}, i) => ({
   ...example, request: JSON.stringify({
     jsonrpc: "2.0", id: i + 1, method: "tools/call",

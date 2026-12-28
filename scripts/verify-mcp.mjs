@@ -189,6 +189,9 @@ async function runSuite(call, label) {
   expect(cited.results.map(x=>x.result).join(",")==="verified,insufficient_evidence",label+" machinery standard before and after repeal");
   const shoes=await scopeCall("verify_batch",{claims:["2024-11-10","2024-11-11"].map(asOf=>({rule:"harmonised-standard",standard:"EN ISO 20345:2011",asOf}))});
   expect(shoes.results.map(x=>x.result).join(",")==="verified,contradicted",label+" safety footwear standard before and after withdrawal");
+  const truck={rule:"vehicle-safety",requirement:"event data recorder",category:"N3",stage:"registration"};
+  const recorder=await scopeCall("verify_batch",{claims:["2029-01-06","2029-01-07"].map(asOf=>({...truck,asOf}))});
+  expect(recorder.results.map(x=>x.result).join(",")==="contradicted,verified",label+" truck event data recorder before and after the registration date");
   const outstanding=await scopeCall("verify_accreditation_scope",{country:"NL",registration:"I019",standard:"EN 10307",asOf:"2000-01-01"});
   expect(outstanding.result==="not_covered",label+" no inferred history");
   const fresh=await scopeCall("get_data_freshness",{});

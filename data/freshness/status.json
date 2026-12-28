@@ -281,5 +281,9 @@
   "result": "unchanged",
   "checkedAt": "2026-12-28T15:35:11Z",
   "attemptedAt": "2026-12-28T15:35:11Z"
+ },
+ "vehicle-safety": {
+  "result": "unchanged",
+  "checkedAt": "2026-12-28T15:12:53Z"
  }
 }

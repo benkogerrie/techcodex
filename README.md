@@ -49,6 +49,7 @@ Maintained by [Robbie Höll](https://robbie.es) — AI Architect. [LinkedIn](htt
 | `/food.json`, `/food.md` | Food law topics, dated amendments and language corrections |
 | `/openapi.json` | OpenAPI 3.1 for the read-only JSON surface |
 | `/standards/{law}` (`.md`, `.json`) | Harmonised standards by date: `machinery`, `ppe` |
+| `/vehicles/safety` (`.md`, `.json`) | Safety requirements for new vehicles by category and date |
 | `/sitemap.xml` | URL list |
 | `/robots.txt` | Allows search and AI crawlers |
 

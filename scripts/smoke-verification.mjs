@@ -60,6 +60,10 @@ const cases=[
   [{rule:'harmonised-standard',standard:'EN ISO 20345:2022',asOf:'2026-12-28'},'conditional'],
   [{rule:'harmonised-standard',standard:'EN 397:2025',asOf:'2026-12-28',law:'ppe'},'verified'],
   [{rule:'harmonised-standard',standard:'EN 71-1:2014',asOf:'2026-12-28'},'not_covered'],
+  [{rule:'vehicle-safety',requirement:'EDR',category:'N3',asOf:'2026-07-07',stage:'registration'},'contradicted'],
+  [{rule:'vehicle-safety',requirement:'EDR',category:'M1',asOf:'2026-07-07',stage:'registration'},'verified'],
+  [{rule:'vehicle-safety',requirement:'C8',category:'N3',asOf:'2026-07-07'},'conditional'],
+  [{rule:'vehicle-safety',requirement:'eCall',category:'M1',asOf:'2026-07-07'},'not_covered'],
 ];
 for (let i=0;i<cases.length;i+=20) {
   const tests=cases.slice(i,i+20);
