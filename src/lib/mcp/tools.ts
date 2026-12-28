@@ -1,3 +1,4 @@
+import { countries, equipment, inspectionSlug } from "../../data/inspections";
 import { euTool } from "./eu";
 import { rvaTools } from "./rva";
 import { referenceModules } from "../../data/reference";
@@ -361,7 +362,7 @@ async function getSection(args: Record<string, unknown>, ctx: ToolContext): Prom
   if (isFail(resolved)) return resolved;
   const { mod, section } = resolved;
   const ids = moduleIdentifiers(mod);
-  const reference = referenceModules.includes(mod);
+  const reference = referenceModules.includes(mod) || mod.slug === inspectionSlug;
   if (reference || mod.slug === ESPR_SLUG || mod.slug === ROHS_PPWR_SLUG || mod.slug === DATA_ACT_SLUG) {
     const assetPath =
       mod.slug === ESPR_SLUG
@@ -1064,6 +1065,27 @@ function lookupSubstanceTool(args: Record<string, unknown>): ToolOutcome {
 export const TOOLS: McpTool[] = [
   ...rvaTools,
   euTool,
+  {
+    name: "lookup_inspection_requirements",
+    description: "Screen workplace inspection duties in NL or DE for a passenger lift, forklift, compressor air receiver or general work equipment. Returns applicability, timing, inspector qualifications, verification steps and sources.",
+    inputSchema: {
+      type: "object", additionalProperties: false, required: ["country", "equipment"],
+      properties: {
+        country: { type: "string", enum: countries },
+        equipment: { type: "string", enum: equipment },
+      },
+    },
+    annotations: READ_ONLY_ANNOTATIONS,
+    handler(args, ctx) {
+      const country = args.country;
+      const asset = args.equipment;
+      if (Object.keys(args).length !== 2 || typeof country !== "string" ||
+          !countries.includes(country) || typeof asset !== "string" || !equipment.includes(asset)) {
+        return {ok:false, error:{code:"invalid_params", message:"Choose NL or DE and one supported equipment type."}};
+      }
+      return getSection({module: inspectionSlug, section: country.toLowerCase() + "-" + asset}, ctx);
+    },
+  },
   {
     name: "list_modules",
     description:

@@ -20,7 +20,7 @@ export const GET: APIRoute = () => {
     "",
     `Public read-only MCP at [${SITE.url}/mcp](${SITE.url}/mcp) (Streamable HTTP / JSON-RPC 2.0, no auth).`,
     `Discovery: [${SITE.url}/.well-known/mcp.json](${SITE.url}/.well-known/mcp.json)`,
-    `Tools: list_modules, get_module, get_section, search_codex, get_article, get_definition, lookup_classification, lookup_substance, search_accredited_activities, find_accredited_companies, get_accreditation_scope, compare_accreditation_scopes. get_article covers ${ARTICLE_TOTAL} full articles (Module 1: 59; Module 4: 119; Module 5: 71).`,
+    `Tools: list_modules, get_module, get_section, search_codex, get_article, get_definition, lookup_classification, lookup_inspection_requirements, lookup_substance, search_accredited_activities, find_accredited_companies, get_accreditation_scope, compare_accreditation_scopes, search_eu_accreditations. get_article covers ${ARTICLE_TOTAL} full articles (Module 1: 59; Module 4: 119; Module 5: 71).`,
     `Example: \`curl -s ${SITE.url}/mcp -H 'Content-Type: application/json' -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'\``,
     "",
   ];
