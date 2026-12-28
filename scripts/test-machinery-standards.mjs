@@ -144,3 +144,24 @@ test("spelling variants and printed short forms", () => {
   check("EN 16590-1", "2026-01-01", "insufficient_evidence");
   check("EN ISO 13849-1:2023 with EN ISO 12100:2010", "2026-12-28", "insufficient_evidence");
 });
+
+test("conflicting years in one citation are never resolved", () => {
+  for (const s of ["EN ISO 14119 with EN ISO 14119:2013/A11:2026", "EN ISO 11202 with EN ISO 11202:1995/A1:2021",
+    "EN 62841-1 with EN 62841-1:2015/AC:2015 with EN 62841-1:2099/A11:2022"]) assert.notEqual(ask(s, "2026-12-28").result, "verified", s);
+  check("EN ISO 11202 with EN ISO 11202:2010/A1:2021", "2026-12-28", "verified");
+  check("EN ISO 12100/A1:2099", "2026-12-28", "insufficient_evidence");
+});
+
+test("rows from (EU) 2026/546 never cite a version without them", () => {
+  const added = machineryStandards.filter(r => r.addedBy === "32026D0546");
+  assert.equal(added.length, 23);
+  for (const r of added) for (const day of ["2026-03-12", "2026-03-13", "2026-05-14", "2026-05-15", "2026-09-07"])
+    assert.ok(versionShowing(r, day) >= "02023D1586-20260515", r.reference);
+});
+
+test("a corrigendum to an amendment does not count as a missing amendment", () => {
+  const whole = "EN 60335-2-40:2003 with " + ["A11:2004", "A12:2005", "A1:2006", "A13:2012", "A2:2009"]
+    .map(a => "EN 60335-2-40:2003/" + a).join(" with ");
+  assert.ok(check(whole, "2026-08-01", "verified").publishedWith.includes("A13:2012/AC:2013"));
+  assert.match(check("EN ISO 4254-1:2015", "2024-06-01", "conditional").reason, /Annexes II and III may still cite/);
+});

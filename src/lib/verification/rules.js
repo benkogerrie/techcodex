@@ -164,6 +164,8 @@ function machineryStandard({ asOf, standard }) {
   // The Official Journal prints some amendments without the year of the edition.
   const editions = new Set(named.map(r => parseReference(r.reference).edition));
   const edition = ref.edition ?? (ref.amendments.length && editions.size === 1 ? [...editions][0] : null);
+  if (!edition && !named.length) return { ...known, result: "insufficient_evidence", missing: ["listing of this amendment"],
+    reason: "No indexed edition of this number is cited with this amendment. Compare listedEditions." };
   if (!edition) return listedEditions.length
     ? { ...known, result: "conditional", missing: ["edition"], reason: "The answer depends on the edition. Compare listedEditions." }
     : { ...known, result: "insufficient_evidence", missing: ["listing on this date"], reason: "Annex I lists no edition of this number on this date. Transitional Annexes II and III are not indexed." };
@@ -172,9 +174,9 @@ function machineryStandard({ asOf, standard }) {
     reason: "This edition or amendment is not among the indexed references. Transitional Annexes II and III are not indexed. Compare listedEditions." };
 
   // An edition cited with an amendment is a different entry from the edition alone.
-  // Corrigenda (AC) correct the text and do not change which edition is cited.
+  // Corrigenda (AC), also to an amendment, do not change which edition is cited.
   const unnamed = r => amendmentsOf(r).filter(a => !ref.amendments.includes(a));
-  const complete = r => unnamed(r).every(a => a.startsWith("AC"));
+  const complete = r => unnamed(r).every(a => a.split("/").at(-1).startsWith("AC"));
   const now = rows.filter(active);
   const full = now.filter(complete);
   const shown = full.length ? full : now.length ? now : rows;
@@ -213,7 +215,8 @@ function machineryStandard({ asOf, standard }) {
     (TYPE_NOTES[known.type] ?? "");
   const result = { ...known, listedUntil, restricted, publishedWith };
   if (!full.length) return { ...result, result: "conditional", missing: ["amendments applied"],
-    reason: "The Official Journal cites this edition only together with an amendment. Confirm that one of the listedEditions is applied in full." + notes };
+    reason: "Annex I cites this edition only together with an amendment. Confirm that one of the listedEditions is applied in full." +
+      (asOf < "2025-02-02" ? " Transitional Annexes II and III may still cite the edition alone. They are not indexed." : "") + notes };
   return { ...result, result: "verified", reason: "This edition is listed on the date" +
     (publishedWith.length ? ", with corrigendum " + publishedWith.join(", ") : "") + "." + notes };
 }
