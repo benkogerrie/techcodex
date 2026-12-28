@@ -1,0 +1,671 @@
+{
+  "code": "IT",
+  "source": "https://accredia.it/banche-dati/",
+  "terms": "https://accredia.it/note-legali/",
+  "basis": "Accredia restricts database reuse. Only two independently identified laboratory listings were checked individually. The additional directory facts come from two separate public MASAF publications under CC BY. No Accredia database import.",
+  "checkedAt": "2026-12-28T10:35:59Z",
+  "extent": "sample",
+  "scope": "Two metal tensile testing examples, revisions 27 and 15. 56 additional ministry codes for olive oil or wine laboratories, with no method data. Selected unambiguous single-site entries with a future printed expiry at review. Check current status and any later revisions.",
+  "records": [
+    {
+      "reg": "01199",
+      "name": "IRCM – Istituto Ricerca Controllo Materiali S.r.l.",
+      "city": "Solbiate Arno",
+      "link": "https://services.accredia.it/accredia_labsearch.jsp?ID_LINK=1734&area=310&classification=A&dipartimento=L&isRestricted=false&numeroaccr=01199",
+      "evidence": "https://www.ircm.it/ISO_17025.php",
+      "rows": [
+        "ISO 6892-1:2019 · metalli · trazione a temperatura ambiente · 3–300 kN · rev. 27",
+        "ISO 6892-2:2026 · metalli · trazione a caldo · 0–200 kN · rev. 27"
+      ]
+    },
+    {
+      "reg": "01224",
+      "name": "APM snc Analisi Prove e Materiali",
+      "city": "Rivarolo Canavese",
+      "link": "https://services.accredia.it/accredia_labsearch.jsp?ALL=true&area=310&classification=A&desc=Laboratori&dipartimento=L&numeroaccr=01224",
+      "evidence": "https://apmlaboratori.com/additive-manufacturing/",
+      "rows": [
+        "UNI EN ISO 6892-1:2020 · metalli · trazione a temperatura ambiente · 0–250 kN · rev. 15"
+      ]
+    },
+    {
+      "reg": "00009",
+      "name": "CSI Spa",
+      "city": "Pastrengo",
+      "link": "https://www.masaf.gov.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/24160",
+      "evidence": "https://www.masaf.gov.it/flex/cm/pages/ServeAttachment.php/L/IT/D/1%252F7%252Fb%252FD.2880170c866b75930cd3/P/BLOB%3AID%3D24160/E/pdf?mode=download#page=7",
+      "siteCode": "B",
+      "category": "Wine · site B · MASAF list 2026-09-23",
+      "status": "MASAF lists expiry 2028-03-07. Check current status.",
+      "rows": []
+    },
+    {
+      "reg": "00023",
+      "name": "Neotron Spa",
+      "city": "Modena",
+      "link": "https://www.masaf.gov.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/24160",
+      "evidence": "https://www.masaf.gov.it/flex/cm/pages/ServeAttachment.php/L/IT/D/1%252F8%252F8%252FD.4dc922e42ea50c28c203/P/BLOB%3AID%3D24160/E/pdf?mode=download#page=5",
+      "siteCode": "A",
+      "category": "Olive oil / Wine · site A · MASAF list 2026-09-23",
+      "status": "MASAF lists expiry 2027-12-08. Check current status.",
+      "rows": []
+    },
+    {
+      "reg": "00051",
+      "name": "Chelab Srl",
+      "city": "Resana",
+      "link": "https://www.masaf.gov.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/24160",
+      "evidence": "https://www.masaf.gov.it/flex/cm/pages/ServeAttachment.php/L/IT/D/1%252F8%252F8%252FD.4dc922e42ea50c28c203/P/BLOB%3AID%3D24160/E/pdf?mode=download#page=4",
+      "siteCode": "A",
+      "category": "Olive oil / Wine · site A · MASAF list 2026-09-23",
+      "status": "MASAF lists expiry 2029-02-20. Check current status.",
+      "rows": []
+    },
+    {
+      "reg": "00065",
+      "name": "Laboratorio chimico camera di commercio Torino",
+      "city": "Torino",
+      "link": "https://www.masaf.gov.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/24160",
+      "evidence": "https://www.masaf.gov.it/flex/cm/pages/ServeAttachment.php/L/IT/D/1%252F8%252F8%252FD.4dc922e42ea50c28c203/P/BLOB%3AID%3D24160/E/pdf?mode=download#page=3",
+      "siteCode": "A",
+      "category": "Olive oil / Wine · site A · MASAF list 2026-09-23",
+      "status": "MASAF lists expiry 2030-03-11. Check current status.",
+      "rows": []
+    },
+    {
+      "reg": "00069",
+      "name": "pH Srl",
+      "city": "Tavarnelle Val di Pesa",
+      "link": "https://www.masaf.gov.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/24160",
+      "evidence": "https://www.masaf.gov.it/flex/cm/pages/ServeAttachment.php/L/IT/D/1%252F8%252F8%252FD.4dc922e42ea50c28c203/P/BLOB%3AID%3D24160/E/pdf?mode=download#page=6",
+      "siteCode": "A",
+      "category": "Olive oil / Wine · site A · MASAF list 2026-09-23",
+      "status": "MASAF lists expiry 2030-07-09. Check current status.",
+      "rows": []
+    },
+    {
+      "reg": "00106",
+      "name": "Pa.L.Mer. Scarl",
+      "city": "Latina Scalo",
+      "link": "https://www.masaf.gov.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/24160",
+      "evidence": "https://www.masaf.gov.it/flex/cm/pages/ServeAttachment.php/L/IT/D/1%252F8%252F8%252FD.4dc922e42ea50c28c203/P/BLOB%3AID%3D24160/E/pdf?mode=download#page=9",
+      "siteCode": "B",
+      "category": "Olive oil · site B · MASAF list 2026-09-23",
+      "status": "MASAF lists expiry 2027-12-08. Check current status.",
+      "rows": []
+    },
+    {
+      "reg": "0111",
+      "name": "Istituto Zooprofilattico Sperimentale dell’Abruzzo e del Molise",
+      "city": "Teramo",
+      "link": "https://www.masaf.gov.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/24160",
+      "evidence": "https://www.masaf.gov.it/flex/cm/pages/ServeAttachment.php/L/IT/D/1%252F8%252F8%252FD.4dc922e42ea50c28c203/P/BLOB%3AID%3D24160/E/pdf?mode=download#page=8",
+      "siteCode": "A",
+      "category": "Olive oil / Wine · site A · MASAF list 2026-09-23",
+      "status": "MASAF lists expiry 2027-12-08. Check current status.",
+      "rows": []
+    },
+    {
+      "reg": "00113",
+      "name": "Lifeanalytics s.r.l.",
+      "city": "Roma",
+      "link": "https://www.masaf.gov.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/24160",
+      "evidence": "https://www.masaf.gov.it/flex/cm/pages/ServeAttachment.php/L/IT/D/1%252F8%252F8%252FD.4dc922e42ea50c28c203/P/BLOB%3AID%3D24160/E/pdf?mode=download#page=10",
+      "siteCode": "I",
+      "category": "Olive oil · site I · MASAF list 2026-09-23",
+      "status": "MASAF lists expiry 2028-07-04. Check current status.",
+      "rows": []
+    },
+    {
+      "reg": "00117",
+      "name": "Laboratorio della Struttura zootecnia, produzioni lattierocasearie e laboratori",
+      "city": "Saint Christophe",
+      "link": "https://www.masaf.gov.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/24160",
+      "evidence": "https://www.masaf.gov.it/flex/cm/pages/ServeAttachment.php/L/IT/D/1%252F7%252Fb%252FD.2880170c866b75930cd3/P/BLOB%3AID%3D24160/E/pdf?mode=download#page=3",
+      "siteCode": "A",
+      "category": "Wine · site A · MASAF list 2026-09-23",
+      "status": "MASAF lists expiry 2028-10-03. Check current status.",
+      "rows": []
+    },
+    {
+      "reg": "00129",
+      "name": "LabAnalysis Enviromental Science Srl",
+      "city": "Sestu",
+      "link": "https://www.masaf.gov.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/24160",
+      "evidence": "https://www.masaf.gov.it/flex/cm/pages/ServeAttachment.php/L/IT/D/1%252F7%252Fb%252FD.2880170c866b75930cd3/P/BLOB%3AID%3D24160/E/pdf?mode=download#page=16",
+      "siteCode": "E",
+      "category": "Wine · site E · MASAF list 2026-09-23",
+      "status": "MASAF lists expiry 2029-05-01. Check current status.",
+      "rows": []
+    },
+    {
+      "reg": "00143",
+      "name": "Bucciarelli Laboratori Srl",
+      "city": "Ascoli Piceno",
+      "link": "https://www.masaf.gov.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/24160",
+      "evidence": "https://www.masaf.gov.it/flex/cm/pages/ServeAttachment.php/L/IT/D/1%252F7%252Fb%252FD.2880170c866b75930cd3/P/BLOB%3AID%3D24160/E/pdf?mode=download#page=10",
+      "siteCode": "A",
+      "category": "Wine · site A · MASAF list 2026-09-23",
+      "status": "MASAF lists expiry 2030-02-05. Check current status.",
+      "rows": []
+    },
+    {
+      "reg": "0203",
+      "name": "ARPA DEL PIEMONTE",
+      "city": "Grugliasco",
+      "link": "https://www.masaf.gov.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/24160",
+      "evidence": "https://www.masaf.gov.it/flex/cm/pages/ServeAttachment.php/L/IT/D/1%252F7%252Fb%252FD.2880170c866b75930cd3/P/BLOB%3AID%3D24160/E/pdf?mode=download#page=3",
+      "siteCode": "D",
+      "category": "Wine · site D · MASAF list 2026-09-23",
+      "status": "MASAF lists expiry 2027-06-22. Check current status.",
+      "rows": []
+    },
+    {
+      "reg": "0261",
+      "name": "S.A.MER. – Servizi analisi chimico merceologiche",
+      "city": "Bari",
+      "link": "https://www.masaf.gov.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/24160",
+      "evidence": "https://www.masaf.gov.it/flex/cm/pages/ServeAttachment.php/L/IT/D/1%252F8%252F8%252FD.4dc922e42ea50c28c203/P/BLOB%3AID%3D24160/E/pdf?mode=download#page=11",
+      "siteCode": "A",
+      "category": "Olive oil / Wine · site A · MASAF list 2026-09-23",
+      "status": "MASAF lists expiry 2027-12-08. Check current status.",
+      "rows": []
+    },
+    {
+      "reg": "0271",
+      "name": "Agenzia regionale per la protezione ambientale delle Marche",
+      "city": "Macerata",
+      "link": "https://www.masaf.gov.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/24160",
+      "evidence": "https://www.masaf.gov.it/flex/cm/pages/ServeAttachment.php/L/IT/D/1%252F7%252Fb%252FD.2880170c866b75930cd3/P/BLOB%3AID%3D24160/E/pdf?mode=download#page=10",
+      "siteCode": "A",
+      "category": "Wine · site A · MASAF list 2026-09-23",
+      "status": "MASAF lists expiry 2027-12-08. Check current status.",
+      "rows": []
+    },
+    {
+      "reg": "00285",
+      "name": "CoRFiLaC",
+      "city": "Ragusa",
+      "link": "https://www.masaf.gov.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/24160",
+      "evidence": "https://www.masaf.gov.it/flex/cm/pages/ServeAttachment.php/L/IT/D/1%252F8%252F8%252FD.4dc922e42ea50c28c203/P/BLOB%3AID%3D24160/E/pdf?mode=download#page=16",
+      "siteCode": "A",
+      "category": "Olive oil · site A · MASAF list 2026-09-23",
+      "status": "MASAF lists expiry 2029-05-01. Check current status.",
+      "rows": []
+    },
+    {
+      "reg": "00288",
+      "name": "Marino Srl",
+      "city": "Santa Maria a Vico",
+      "link": "https://www.masaf.gov.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/24160",
+      "evidence": "https://www.masaf.gov.it/flex/cm/pages/ServeAttachment.php/L/IT/D/1%252F8%252F8%252FD.4dc922e42ea50c28c203/P/BLOB%3AID%3D24160/E/pdf?mode=download#page=10",
+      "siteCode": "A",
+      "category": "Olive oil / Wine · site A · MASAF list 2026-09-23",
+      "status": "MASAF lists expiry 2029-02-20. Check current status.",
+      "rows": []
+    },
+    {
+      "reg": "00294",
+      "name": "Centro per l’enologia Srl",
+      "city": "Grinzane Cavour",
+      "link": "https://www.masaf.gov.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/24160",
+      "evidence": "https://www.masaf.gov.it/flex/cm/pages/ServeAttachment.php/L/IT/D/1%252F7%252Fb%252FD.2880170c866b75930cd3/P/BLOB%3AID%3D24160/E/pdf?mode=download#page=4",
+      "siteCode": "A",
+      "category": "Wine · site A · MASAF list 2026-09-23",
+      "status": "MASAF lists expiry 2029-05-01. Check current status.",
+      "rows": []
+    },
+    {
+      "reg": "00302",
+      "name": "CEM Centro enologico meridionale Srl",
+      "city": "Ortona",
+      "link": "https://www.masaf.gov.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/24160",
+      "evidence": "https://www.masaf.gov.it/flex/cm/pages/ServeAttachment.php/L/IT/D/1%252F8%252F8%252FD.4dc922e42ea50c28c203/P/BLOB%3AID%3D24160/E/pdf?mode=download#page=8",
+      "siteCode": "A",
+      "category": "Olive oil / Wine · site A · MASAF list 2026-09-23",
+      "status": "MASAF lists expiry 2030-03-11. Check current status.",
+      "rows": []
+    },
+    {
+      "reg": "00322",
+      "name": "L.A.M. Laboratorio Analisi Srl a socio unico",
+      "city": "Fano",
+      "link": "https://www.masaf.gov.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/24160",
+      "evidence": "https://www.masaf.gov.it/flex/cm/pages/ServeAttachment.php/L/IT/D/1%252F8%252F8%252FD.4dc922e42ea50c28c203/P/BLOB%3AID%3D24160/E/pdf?mode=download#page=7",
+      "siteCode": "A",
+      "category": "Olive oil · site A · MASAF list 2026-09-23",
+      "status": "MASAF lists expiry 2029-12-11. Check current status.",
+      "rows": []
+    },
+    {
+      "reg": "00328",
+      "name": "Unione Italiana Vini Servizi Soc. Coop.",
+      "city": "Verona",
+      "link": "https://www.masaf.gov.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/24160",
+      "evidence": "https://www.masaf.gov.it/flex/cm/pages/ServeAttachment.php/L/IT/D/1%252F8%252F8%252FD.4dc922e42ea50c28c203/P/BLOB%3AID%3D24160/E/pdf?mode=download#page=4",
+      "siteCode": "A",
+      "category": "Olive oil / Wine · site A · MASAF list 2026-09-23",
+      "status": "MASAF lists expiry 2029-12-11. Check current status.",
+      "rows": []
+    },
+    {
+      "reg": "00341",
+      "name": "Enocontrol Scarl",
+      "city": "Alba",
+      "link": "https://www.masaf.gov.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/24160",
+      "evidence": "https://www.masaf.gov.it/flex/cm/pages/ServeAttachment.php/L/IT/D/1%252F7%252Fb%252FD.2880170c866b75930cd3/P/BLOB%3AID%3D24160/E/pdf?mode=download#page=3",
+      "siteCode": "A",
+      "category": "Wine · site A · MASAF list 2026-09-23",
+      "status": "MASAF lists expiry 2030-04-29. Check current status.",
+      "rows": []
+    },
+    {
+      "reg": "00347",
+      "name": "ISVEA Srl",
+      "city": "Poggibonsi",
+      "link": "https://www.masaf.gov.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/24160",
+      "evidence": "https://www.masaf.gov.it/flex/cm/pages/ServeAttachment.php/L/IT/D/1%252F8%252F8%252FD.4dc922e42ea50c28c203/P/BLOB%3AID%3D24160/E/pdf?mode=download#page=6",
+      "siteCode": "A",
+      "category": "Olive oil / Wine · site A · MASAF list 2026-09-23",
+      "status": "MASAF lists expiry 2027-03-04. Check current status.",
+      "rows": []
+    },
+    {
+      "reg": "00350",
+      "name": "Vassanelli Lab Srl",
+      "city": "Bussolengo",
+      "link": "https://www.masaf.gov.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/24160",
+      "evidence": "https://www.masaf.gov.it/flex/cm/pages/ServeAttachment.php/L/IT/D/1%252F8%252F8%252FD.4dc922e42ea50c28c203/P/BLOB%3AID%3D24160/E/pdf?mode=download#page=4",
+      "siteCode": "A",
+      "category": "Olive oil / Wine · site A · MASAF list 2026-09-23",
+      "status": "MASAF lists expiry 2030-07-09. Check current status.",
+      "rows": []
+    },
+    {
+      "reg": "00362",
+      "name": "Laboratorio Polo Srl",
+      "city": "Oderzo",
+      "link": "https://www.masaf.gov.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/24160",
+      "evidence": "https://www.masaf.gov.it/flex/cm/pages/ServeAttachment.php/L/IT/D/1%252F7%252Fb%252FD.2880170c866b75930cd3/P/BLOB%3AID%3D24160/E/pdf?mode=download#page=6",
+      "siteCode": "A",
+      "category": "Wine · site A · MASAF list 2026-09-23",
+      "status": "MASAF lists expiry 2030-07-09. Check current status.",
+      "rows": []
+    },
+    {
+      "reg": "0463",
+      "name": "Centro di sperimentazione Laimburg",
+      "city": "Vadena",
+      "link": "https://www.masaf.gov.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/24160",
+      "evidence": "https://www.masaf.gov.it/flex/cm/pages/ServeAttachment.php/L/IT/D/1%252F7%252Fb%252FD.2880170c866b75930cd3/P/BLOB%3AID%3D24160/E/pdf?mode=download#page=5",
+      "siteCode": "A",
+      "category": "Wine · site A · MASAF list 2026-09-23",
+      "status": "MASAF lists expiry 2027-02-05. Check current status.",
+      "rows": []
+    },
+    {
+      "reg": "00496",
+      "name": "Laboratori Vailati Srl",
+      "city": "San Paolo",
+      "link": "https://www.masaf.gov.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/24160",
+      "evidence": "https://www.masaf.gov.it/flex/cm/pages/ServeAttachment.php/L/IT/D/1%252F8%252F8%252FD.4dc922e42ea50c28c203/P/BLOB%3AID%3D24160/E/pdf?mode=download#page=4",
+      "siteCode": "A",
+      "category": "Olive oil / Wine · site A · MASAF list 2026-09-23",
+      "status": "MASAF lists expiry 2028-12-12. Check current status.",
+      "rows": []
+    },
+    {
+      "reg": "00551",
+      "name": "Brava Srl - Laboratorio enochimico Brava Srl",
+      "city": "Cormons",
+      "link": "https://www.masaf.gov.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/24160",
+      "evidence": "https://www.masaf.gov.it/flex/cm/pages/ServeAttachment.php/L/IT/D/1%252F7%252Fb%252FD.2880170c866b75930cd3/P/BLOB%3AID%3D24160/E/pdf?mode=download#page=7",
+      "siteCode": "A",
+      "category": "Wine · site A · MASAF list 2026-09-23",
+      "status": "MASAF lists expiry 2030-03-11. Check current status.",
+      "rows": []
+    },
+    {
+      "reg": "00557",
+      "name": "Adesud Srl",
+      "city": "Battipaglia",
+      "link": "https://www.masaf.gov.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/24160",
+      "evidence": "https://www.masaf.gov.it/flex/cm/pages/ServeAttachment.php/L/IT/D/1%252F8%252F8%252FD.4dc922e42ea50c28c203/P/BLOB%3AID%3D24160/E/pdf?mode=download#page=11",
+      "siteCode": "A",
+      "category": "Olive oil · site A · MASAF list 2026-09-23",
+      "status": "MASAF lists expiry 2030-04-29. Check current status.",
+      "rows": []
+    },
+    {
+      "reg": "00600",
+      "name": "ChiBi Lab Srl",
+      "city": "Pagani",
+      "link": "https://www.masaf.gov.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/24160",
+      "evidence": "https://www.masaf.gov.it/flex/cm/pages/ServeAttachment.php/L/IT/D/1%252F7%252Fb%252FD.2880170c866b75930cd3/P/BLOB%3AID%3D24160/E/pdf?mode=download#page=13",
+      "siteCode": "A",
+      "category": "Wine · site A · MASAF list 2026-09-23",
+      "status": "MASAF lists expiry 2027-06-05. Check current status.",
+      "rows": []
+    },
+    {
+      "reg": "00613",
+      "name": "Centro di Ricerca per l’Eccellenza della Birra",
+      "city": "Casalina di Deruta",
+      "link": "https://www.masaf.gov.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/24160",
+      "evidence": "https://www.masaf.gov.it/flex/cm/pages/ServeAttachment.php/L/IT/D/1%252F7%252Fb%252FD.2880170c866b75930cd3/P/BLOB%3AID%3D24160/E/pdf?mode=download#page=10",
+      "siteCode": "A",
+      "category": "Wine · site A · MASAF list 2026-09-23",
+      "status": "MASAF lists expiry 2027-09-28. Check current status.",
+      "rows": []
+    },
+    {
+      "reg": "00631",
+      "name": "Laboratorio NIRO S.R.L.",
+      "city": "Vinchiaturo",
+      "link": "https://www.masaf.gov.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/24160",
+      "evidence": "https://www.masaf.gov.it/flex/cm/pages/ServeAttachment.php/L/IT/D/1%252F8%252F8%252FD.4dc922e42ea50c28c203/P/BLOB%3AID%3D24160/E/pdf?mode=download#page=9",
+      "siteCode": "A",
+      "category": "Olive oil · site A · MASAF list 2026-09-23",
+      "status": "MASAF lists expiry 2028-03-07. Check current status.",
+      "rows": []
+    },
+    {
+      "reg": "00657",
+      "name": "Ecogam s.r.l.",
+      "city": "Grosseto",
+      "link": "https://www.masaf.gov.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/24160",
+      "evidence": "https://www.masaf.gov.it/flex/cm/pages/ServeAttachment.php/L/IT/D/1%252F8%252F8%252FD.4dc922e42ea50c28c203/P/BLOB%3AID%3D24160/E/pdf?mode=download#page=6",
+      "siteCode": "A",
+      "category": "Olive oil · site A · MASAF list 2026-09-23",
+      "status": "MASAF lists expiry 2028-07-04. Check current status.",
+      "rows": []
+    },
+    {
+      "reg": "00713",
+      "name": "C.E.A. Chemical Engineering Association S.r.l.",
+      "city": "Benevento",
+      "link": "https://www.masaf.gov.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/24160",
+      "evidence": "https://www.masaf.gov.it/flex/cm/pages/ServeAttachment.php/L/IT/D/1%252F8%252F8%252FD.4dc922e42ea50c28c203/P/BLOB%3AID%3D24160/E/pdf?mode=download#page=10",
+      "siteCode": "A",
+      "category": "Olive oil · site A · MASAF list 2026-09-23",
+      "status": "MASAF lists expiry 2029-05-01. Check current status.",
+      "rows": []
+    },
+    {
+      "reg": "00714",
+      "name": "Biomil Srl",
+      "city": "Livorno",
+      "link": "https://www.masaf.gov.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/24160",
+      "evidence": "https://www.masaf.gov.it/flex/cm/pages/ServeAttachment.php/L/IT/D/1%252F8%252F8%252FD.4dc922e42ea50c28c203/P/BLOB%3AID%3D24160/E/pdf?mode=download#page=7",
+      "siteCode": "A",
+      "category": "Olive oil / Wine · site A · MASAF list 2026-09-23",
+      "status": "MASAF lists expiry 2029-05-01. Check current status.",
+      "rows": []
+    },
+    {
+      "reg": "00717",
+      "name": "Enopiave Srl",
+      "city": "Tezze di Piave - Vazzola",
+      "link": "https://www.masaf.gov.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/24160",
+      "evidence": "https://www.masaf.gov.it/flex/cm/pages/ServeAttachment.php/L/IT/D/1%252F7%252Fb%252FD.2880170c866b75930cd3/P/BLOB%3AID%3D24160/E/pdf?mode=download#page=7",
+      "siteCode": "A",
+      "category": "Wine · site A · MASAF list 2026-09-23",
+      "status": "MASAF lists expiry 2029-05-01. Check current status.",
+      "rows": []
+    },
+    {
+      "reg": "0747",
+      "name": "Sana s.r.l.",
+      "city": "Frosinone",
+      "link": "https://www.masaf.gov.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/24160",
+      "evidence": "https://www.masaf.gov.it/flex/cm/pages/ServeAttachment.php/L/IT/D/1%252F8%252F8%252FD.4dc922e42ea50c28c203/P/BLOB%3AID%3D24160/E/pdf?mode=download#page=10",
+      "siteCode": "A",
+      "category": "Olive oil · site A · MASAF list 2026-09-23",
+      "status": "MASAF lists expiry 2027-10-22. Check current status.",
+      "rows": []
+    },
+    {
+      "reg": "00918",
+      "name": "Laboratorio Ambientale Gamma Srl",
+      "city": "Monteforte Irpino",
+      "link": "https://www.masaf.gov.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/24160",
+      "evidence": "https://www.masaf.gov.it/flex/cm/pages/ServeAttachment.php/L/IT/D/1%252F7%252Fb%252FD.2880170c866b75930cd3/P/BLOB%3AID%3D24160/E/pdf?mode=download#page=12",
+      "siteCode": "A",
+      "category": "Wine · site A · MASAF list 2026-09-23",
+      "status": "MASAF lists expiry 2028-09-08. Check current status.",
+      "rows": []
+    },
+    {
+      "reg": "00929",
+      "name": "Arace Laboratori S.r.l.",
+      "city": "San Severo",
+      "link": "https://www.masaf.gov.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/24160",
+      "evidence": "https://www.masaf.gov.it/flex/cm/pages/ServeAttachment.php/L/IT/D/1%252F8%252F8%252FD.4dc922e42ea50c28c203/P/BLOB%3AID%3D24160/E/pdf?mode=download#page=13",
+      "siteCode": "A",
+      "category": "Olive oil · site A · MASAF list 2026-09-23",
+      "status": "MASAF lists expiry 2028-10-13. Check current status.",
+      "rows": []
+    },
+    {
+      "reg": "00936",
+      "name": "Chimia Srl",
+      "city": "Bitonto",
+      "link": "https://www.masaf.gov.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/24160",
+      "evidence": "https://www.masaf.gov.it/flex/cm/pages/ServeAttachment.php/L/IT/D/1%252F8%252F8%252FD.4dc922e42ea50c28c203/P/BLOB%3AID%3D24160/E/pdf?mode=download#page=12",
+      "siteCode": "A",
+      "category": "Olive oil · site A · MASAF list 2026-09-23",
+      "status": "MASAF lists expiry 2028-11-10. Check current status.",
+      "rows": []
+    },
+    {
+      "reg": "00957",
+      "name": "Geo Labo srl",
+      "city": "Castrocielo",
+      "link": "https://www.masaf.gov.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/24160",
+      "evidence": "https://www.masaf.gov.it/flex/cm/pages/ServeAttachment.php/L/IT/D/1%252F7%252Fb%252FD.2880170c866b75930cd3/P/BLOB%3AID%3D24160/E/pdf?mode=download#page=12",
+      "siteCode": "A",
+      "category": "Wine · site A · MASAF list 2026-09-23",
+      "status": "MASAF lists expiry 2029-02-02. Check current status.",
+      "rows": []
+    },
+    {
+      "reg": "1157",
+      "name": "Neotes S.r.L.",
+      "city": "Olevano sul Tusciano",
+      "link": "https://www.masaf.gov.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/24160",
+      "evidence": "https://www.masaf.gov.it/flex/cm/pages/ServeAttachment.php/L/IT/D/1%252F8%252F8%252FD.4dc922e42ea50c28c203/P/BLOB%3AID%3D24160/E/pdf?mode=download#page=11",
+      "siteCode": "A",
+      "category": "Olive oil / Wine · site A · MASAF list 2026-09-23",
+      "status": "MASAF lists expiry 2027-02-05. Check current status.",
+      "rows": []
+    },
+    {
+      "reg": "1239",
+      "name": "Agenzia per l’innovazione nel settore agroalimentare e della pesca",
+      "city": "Jesi",
+      "link": "https://www.masaf.gov.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/24160",
+      "evidence": "https://www.masaf.gov.it/flex/cm/pages/ServeAttachment.php/L/IT/D/1%252F8%252F8%252FD.4dc922e42ea50c28c203/P/BLOB%3AID%3D24160/E/pdf?mode=download#page=8",
+      "siteCode": "A",
+      "category": "Olive oil · site A · MASAF list 2026-09-23",
+      "status": "MASAF lists expiry 2027-12-16. Check current status.",
+      "rows": []
+    },
+    {
+      "reg": "01246",
+      "name": "Artea Srl (Aria-Terra-Energia-Acqua)",
+      "city": "Ponte",
+      "link": "https://www.masaf.gov.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/24160",
+      "evidence": "https://www.masaf.gov.it/flex/cm/pages/ServeAttachment.php/L/IT/D/1%252F8%252F8%252FD.4dc922e42ea50c28c203/P/BLOB%3AID%3D24160/E/pdf?mode=download#page=11",
+      "siteCode": "A",
+      "category": "Olive oil / Wine · site A · MASAF list 2026-09-23",
+      "status": "MASAF lists expiry 2028-05-16. Check current status.",
+      "rows": []
+    },
+    {
+      "reg": "1301",
+      "name": "ATS dell'Insubria",
+      "city": "Varese",
+      "link": "https://www.masaf.gov.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/24160",
+      "evidence": "https://www.masaf.gov.it/flex/cm/pages/ServeAttachment.php/L/IT/D/1%252F7%252Fb%252FD.2880170c866b75930cd3/P/BLOB%3AID%3D24160/E/pdf?mode=download#page=5",
+      "siteCode": "B",
+      "category": "Wine · site B · MASAF list 2026-09-23",
+      "status": "MASAF lists expiry 2028-10-13. Check current status.",
+      "rows": []
+    },
+    {
+      "reg": "1306",
+      "name": "ARPA FVG - Settore Laboratorio Unico",
+      "city": "Udine",
+      "link": "https://www.masaf.gov.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/24160",
+      "evidence": "https://www.masaf.gov.it/flex/cm/pages/ServeAttachment.php/L/IT/D/1%252F8%252F8%252FD.4dc922e42ea50c28c203/P/BLOB%3AID%3D24160/E/pdf?mode=download#page=5",
+      "siteCode": "D",
+      "category": "Olive oil / Wine · site D · MASAF list 2026-09-23",
+      "status": "MASAF lists expiry 2028-10-13. Check current status.",
+      "rows": []
+    },
+    {
+      "reg": "1508",
+      "name": "Laboratorio chimico nuorese S.r.l.s.",
+      "city": "Nuoro",
+      "link": "https://www.masaf.gov.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/24160",
+      "evidence": "https://www.masaf.gov.it/flex/cm/pages/ServeAttachment.php/L/IT/D/1%252F7%252Fb%252FD.2880170c866b75930cd3/P/BLOB%3AID%3D24160/E/pdf?mode=download#page=16",
+      "siteCode": "A",
+      "category": "Wine · site A · MASAF list 2026-09-23",
+      "status": "MASAF lists expiry 2027-03-16. Check current status.",
+      "rows": []
+    },
+    {
+      "reg": "1565",
+      "name": "COSIB – laboratorio",
+      "city": "Termoli",
+      "link": "https://www.masaf.gov.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/24160",
+      "evidence": "https://www.masaf.gov.it/flex/cm/pages/ServeAttachment.php/L/IT/D/1%252F8%252F8%252FD.4dc922e42ea50c28c203/P/BLOB%3AID%3D24160/E/pdf?mode=download#page=9",
+      "siteCode": "A",
+      "category": "Olive oil · site A · MASAF list 2026-09-23",
+      "status": "MASAF lists expiry 2027-12-14. Check current status.",
+      "rows": []
+    },
+    {
+      "reg": "1572",
+      "name": "Impresa verde Asti Srl",
+      "city": "San Damiano D’Asti",
+      "link": "https://www.masaf.gov.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/24160",
+      "evidence": "https://www.masaf.gov.it/flex/cm/pages/ServeAttachment.php/L/IT/D/1%252F7%252Fb%252FD.2880170c866b75930cd3/P/BLOB%3AID%3D24160/E/pdf?mode=download#page=4",
+      "siteCode": "A",
+      "category": "Wine · site A · MASAF list 2026-09-23",
+      "status": "MASAF lists expiry 2028-02-15. Check current status.",
+      "rows": []
+    },
+    {
+      "reg": "01675",
+      "name": "Enolab Service Srl",
+      "city": "Capannoli",
+      "link": "https://www.masaf.gov.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/24160",
+      "evidence": "https://www.masaf.gov.it/flex/cm/pages/ServeAttachment.php/L/IT/D/1%252F7%252Fb%252FD.2880170c866b75930cd3/P/BLOB%3AID%3D24160/E/pdf?mode=download#page=9",
+      "siteCode": "A",
+      "category": "Wine · site A · MASAF list 2026-09-23",
+      "status": "MASAF lists expiry 2028-09-22. Check current status.",
+      "rows": []
+    },
+    {
+      "reg": "1752",
+      "name": "Tecno-Bios s.r.l.",
+      "city": "Benevento",
+      "link": "https://www.masaf.gov.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/24160",
+      "evidence": "https://www.masaf.gov.it/flex/cm/pages/ServeAttachment.php/L/IT/D/1%252F7%252Fb%252FD.2880170c866b75930cd3/P/BLOB%3AID%3D24160/E/pdf?mode=download#page=13",
+      "siteCode": "A",
+      "category": "Wine · site A · MASAF list 2026-09-23",
+      "status": "MASAF lists expiry 2027-02-17. Check current status.",
+      "rows": []
+    },
+    {
+      "reg": "01858",
+      "name": "Enologica Friulana Srl",
+      "city": "Udine",
+      "link": "https://www.masaf.gov.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/24160",
+      "evidence": "https://www.masaf.gov.it/flex/cm/pages/ServeAttachment.php/L/IT/D/1%252F7%252Fb%252FD.2880170c866b75930cd3/P/BLOB%3AID%3D24160/E/pdf?mode=download#page=7",
+      "siteCode": "A",
+      "category": "Wine · site A · MASAF list 2026-09-23",
+      "status": "MASAF lists expiry 2029-09-11. Check current status.",
+      "rows": []
+    },
+    {
+      "reg": "01905",
+      "name": "Coteca Srl – Consulenze Tecniche Agroindustriali",
+      "city": "Pisa",
+      "link": "https://www.masaf.gov.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/24160",
+      "evidence": "https://www.masaf.gov.it/flex/cm/pages/ServeAttachment.php/L/IT/D/1%252F8%252F8%252FD.4dc922e42ea50c28c203/P/BLOB%3AID%3D24160/E/pdf?mode=download#page=7",
+      "siteCode": "A",
+      "category": "Olive oil · site A · MASAF list 2026-09-23",
+      "status": "MASAF lists expiry 2029-12-19. Check current status.",
+      "rows": []
+    },
+    {
+      "reg": "02067",
+      "name": "Agrivite s.r.l.",
+      "city": "Vò",
+      "link": "https://www.masaf.gov.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/24160",
+      "evidence": "https://www.masaf.gov.it/flex/cm/pages/ServeAttachment.php/L/IT/D/1%252F7%252Fb%252FD.2880170c866b75930cd3/P/BLOB%3AID%3D24160/E/pdf?mode=download#page=6",
+      "siteCode": "A",
+      "category": "Wine · site A · MASAF list 2026-09-23",
+      "status": "MASAF lists expiry 2028-03-18. Check current status.",
+      "rows": []
+    },
+    {
+      "reg": "2070",
+      "name": "Yggdrasil Servizi s.r.l.",
+      "city": "Campomarino",
+      "link": "https://www.masaf.gov.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/24160",
+      "evidence": "https://www.masaf.gov.it/flex/cm/pages/ServeAttachment.php/L/IT/D/1%252F8%252F8%252FD.4dc922e42ea50c28c203/P/BLOB%3AID%3D24160/E/pdf?mode=download#page=9",
+      "siteCode": "A",
+      "category": "Olive oil · site A · MASAF list 2026-09-23",
+      "status": "MASAF lists expiry 2027-02-15. Check current status.",
+      "rows": []
+    },
+    {
+      "reg": "02232",
+      "name": "Lab MDL S.r.l.",
+      "city": "Oderzo",
+      "link": "https://www.masaf.gov.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/24160",
+      "evidence": "https://www.masaf.gov.it/flex/cm/pages/ServeAttachment.php/L/IT/D/1%252F7%252Fb%252FD.2880170c866b75930cd3/P/BLOB%3AID%3D24160/E/pdf?mode=download#page=6",
+      "siteCode": "A",
+      "category": "Wine · site A · MASAF list 2026-09-23",
+      "status": "MASAF lists expiry 2028-11-28. Check current status.",
+      "rows": []
+    },
+    {
+      "reg": "02245",
+      "name": "Olivolab srl",
+      "city": "Greve in Chianti",
+      "link": "https://www.masaf.gov.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/24160",
+      "evidence": "https://www.masaf.gov.it/flex/cm/pages/ServeAttachment.php/L/IT/D/1%252F8%252F8%252FD.4dc922e42ea50c28c203/P/BLOB%3AID%3D24160/E/pdf?mode=download#page=7",
+      "siteCode": "A",
+      "category": "Olive oil · site A · MASAF list 2026-09-23",
+      "status": "MASAF lists expiry 2029-01-22. Check current status.",
+      "rows": []
+    }
+  ],
+  "attribution": "Accredia · two individual checks. MASAF · Italian olive oil and wine laboratory lists, 2026-09-23 · selected, adapted facts · CC BY 3.0 IT",
+  "dataset": {
+    "title": "Laboratori vini e oli",
+    "url": "https://www.masaf.gov.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/24160",
+    "updatedAt": "2026-09-23",
+    "attribution": "MASAF · Italian olive oil and wine laboratory lists, 2026-09-23 · selected, adapted facts · CC BY 3.0 IT",
+    "license": "CC BY 3.0 IT",
+    "terms": "https://www.masaf.gov.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/6",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/it/",
+    "resources": [
+      {
+        "url": "https://www.masaf.gov.it/flex/cm/pages/ServeAttachment.php/L/IT/D/1%252F8%252F8%252FD.4dc922e42ea50c28c203/P/BLOB%3AID%3D24160/E/pdf?mode=download",
+        "sector": "Olive oil",
+        "sha256": "d7eda5fad61bde27368d4d2d9da6721b27af99e09a1917f71f1ad6eb29e1e1c3"
+      },
+      {
+        "url": "https://www.masaf.gov.it/flex/cm/pages/ServeAttachment.php/L/IT/D/1%252F7%252Fb%252FD.2880170c866b75930cd3/P/BLOB%3AID%3D24160/E/pdf?mode=download",
+        "sector": "Wine",
+        "sha256": "66debf7caadc0dafd439ecf22d987a3401b7dd8b85d7b28698ac32f9776aadb1"
+      }
+    ],
+    "checkedAt": "2026-12-28T10:52:15Z"
+  }
+}

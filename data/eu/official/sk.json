@@ -1,0 +1,32 @@
+{
+  "code": "SK",
+  "source": "https://www.snas.sk/index.php/en/oznamy-snas/zoznam-akreditacii",
+  "terms": "https://www.snas.sk/index.php/o-snas/povinne-informacie",
+  "basis": "The Slovak National Accreditation Service describes information requests. No bulk scope licence was verified. The methods below are selected facts from signed or stamped SNAS annexes hosted outside the authority’s portal.",
+  "checkedAt": "2026-12-28T10:41:58Z",
+  "extent": "sample",
+  "scope": "Two SNAS certificates with selected mechanical tests. The public AIS register did not load at review. Check current status and any replacement annex through SNAS.",
+  "records": [
+    {
+      "reg": "S-012",
+      "name": "NIPPON STEEL SLOVAKIA s. r. o.",
+      "city": "Košice",
+      "link": "https://www.sk.nipponsteel.com/svc/stream/media/downloads/sk/o-nas/laboratoria/Rozsah%20akredit%C3%A1cie_S012#page=1",
+      "rows": [
+        "STN EN ISO 6892-1 · Metals · ambient-temperature tensile test · SNAS annex 2026-10-27, item 1",
+        "STN EN ISO 6892-2 · Metals · elevated-temperature tensile test · SNAS annex 2026-10-27, item 1",
+        "STN EN ISO 148-1 · Metals · Charpy impact test · SNAS annex 2026-10-27, item 6"
+      ]
+    },
+    {
+      "reg": "S-026",
+      "name": "Výskumný ústav dopravný, a.s.",
+      "city": "Žilina",
+      "link": "https://static1.squarespace.com/static/68a86c7b37daeb0b5d0945ba/t/68d1465b2144e7111c70aa6d/1758545499278/S-026_Osved%C4%8Denie%2Bo%2Bakredit%C3%A1cii%2Brozsah%2B27.8.2025.pdf#page=2",
+      "rows": [
+        "STN EN ISO 6892-1 · Metals · tensile strength · SNAS annex 2025-08-27, item 1 and note 1",
+        "STN EN ISO 148-1 · Metals · impact test · SNAS annex 2025-08-27, item 5 and note 2"
+      ]
+    }
+  ]
+}

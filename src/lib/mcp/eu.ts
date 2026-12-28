@@ -1,10 +1,11 @@
+import { nationalResults } from "./national";
 import { partFilter } from "../rva/parts.mjs";
 import { words,bucket } from "../rva/terms.mjs";
 import { rvaTools } from "./rva";
 import { READ_ONLY_ANNOTATIONS } from "./protocol";
 import type { McpTool,ToolContext,ToolOutcome } from "./tools";
 
-type Country={code:string;name:string;agency:string;mode:string;reason:string;reference:string;directory:string;authorityLink?:string|null;registers:string[][]};
+type Country={code:string;name:string;agency:string;mode:string;supplemental?:{hasCategories:boolean};reason:string;reference:string;directory:string;authorityLink?:string|null;registers:string[][]};
 const translations:Record<string,string[]>={
  water:["water","Wasser","water","vatten","voda","ūdens"],
  air:["lucht","Luft","air","luft","zrak","gaiss"],
@@ -16,7 +17,7 @@ const translations:Record<string,string[]>={
  metals:["metalen","Metalle","metals","metaller","metali","metāli"]
 };
 const string={type:"string",maxLength:100,minLength:1};
-const properties={concept:{type:"string",enum:Object.keys(translations),description:"Translate one listed concept into a local search term. Use instead of query."},query:string,company:string,location:string,standard:string,registration:string,
+const properties={category:{...string,description:"Filter recorded directory categories in one supplemental source with hasCategories. Categories are not evidence of methods."},browse:{type:"boolean",description:"List the records available for one additional national source. Use one country with references or register mode."},concept:{type:"string",enum:Object.keys(translations),description:"Translate one listed concept into a local search term. Use instead of query."},query:string,company:string,location:string,standard:string,registration:string,
  countries:{type:"array",items:{type:"string",pattern:"^[A-Z]{2}$"},minItems:1,maxItems:27,uniqueItems:true},
  offset:{type:"integer",minimum:0},limit:{type:"integer",minimum:1,maximum:5}};
 const invalid=(message:string):ToolOutcome=>({ok:false,error:{code:"invalid_params",message}});
@@ -32,7 +33,7 @@ function statusOf(registration?: {statusLabel?: string, restricted?: boolean, ev
  return registration.restricted ? "Registration restricted" : "Listed";
 }
 async function search(args:Record<string,unknown>,ctx:ToolContext):Promise<ToolOutcome>{
- const {concept,countries,offset=0,limit=3,...filters}=args as {countries?:string[],offset?:number,limit?:number,[key:string]:any};
+ const {concept,countries,browse=false,offset=0,limit=3,...filters}=args as {browse?:boolean,countries?:string[],offset?:number,limit?:number,[key:string]:any};
  if(!Number.isSafeInteger(limit)||!Number.isSafeInteger(offset)||limit<1||limit>5||offset<0||
   Object.entries(filters).some(([k,v])=>!Object.hasOwn(properties,k)||typeof v!=="string"||v.length>100||!normalize(v)))return invalid("Invalid filter or pagination");
  if(concept!==undefined&&(typeof concept!=="string"||!Object.hasOwn(translations,concept)||filters.query))return invalid("Invalid concept or simultaneous query");
@@ -49,11 +50,19 @@ async function search(args:Record<string,unknown>,ctx:ToolContext):Promise<ToolO
  if(countries&&(!Array.isArray(countries)||countries.length===0||countries.length>27||new Set(countries).size!==countries.length||
    countries.some(code=>!all.some(c=>c.code===code))))return invalid("Use distinct EU country codes");
  const selected=all.filter(c=>!countries||countries.includes(c.code));
- if(!concept&&!Object.keys(filters).length)return {ok:true,data:{countries:selected,coverage:"https://techcodex.org/accreditations/coverage.json"}};
+ if(filters.category && (selected.length!==1 || !selected[0].supplemental?.hasCategories))return invalid("Select one national source with recorded categories");
+ if(typeof browse!=="boolean" || (browse && (selected.length!==1 || !["register","references"].includes(selected[0].mode))))return invalid("Browse one country with references or register mode");
+ if(!browse&&!concept&&!Object.keys(filters).length)return {ok:true,data:{countries:selected,coverage:"https://techcodex.org/accreditations/coverage.json"}};
  if(filters.registration&&selected.length!==1)return invalid("Select one country for a registration");
  const sources=selected.filter(c=>c.mode!=="directory");
  const results=await Promise.all(sources.map(async c=>{
   const country=c.code;
+  if(c.mode==="references" || c.mode==="register"){
+    try {
+      const data=await load("official-"+country.toLowerCase());
+      return nationalResults(c,data,filters,concept as string|undefined,offset,limit);
+    } catch {return {country,error:"National source unavailable",authorityLink:c.authorityLink};}
+  }
   const localTerm=concept?translations[concept][['NL','DE','BE','SE','HR','LV'].indexOf(country)]:filters.query;
   const localFilters=localTerm?{...filters,query:localTerm}:filters;
   const localTerms=[...new Set<string>([...partFilter(localTerm).terms,...reference.terms])];
@@ -102,6 +111,6 @@ async function search(args:Record<string,unknown>,ctx:ToolContext):Promise<ToolO
   }catch{return {country,error:"Index unavailable"}}
  }));
  return {ok:true,data:{results,notSearched:selected.filter(c=>c.mode==="directory").map(({code,agency,reason,directory,authorityLink})=>({code,agency,reason,directory,authorityLink})),
- warning:"Independent index. BELAC covers listed fields and products in nine categories. Croatia and Latvia provide summaries. In BE and LV the accreditation scheme is inferred from official code legends. Listed is not confirmation of current accreditation. Verify status, sites, method and exclusions with the authority. Terms match a row or PDF page, including possible exclusions. German page searches cannot confirm standard parts or editions. An exact designation match does not establish accreditation. Only indexed countries were searched. Pagination applies per authority."}};
+ warning:"Independent index. BELAC covers listed fields and products in nine categories. Croatia and Latvia provide summaries. In BE and LV the accreditation scheme is inferred from official code legends. Listed is not confirmation of current accreditation. Verify status, sites, method and exclusions with the authority. Terms match a row or PDF page, including possible exclusions. German page searches cannot confirm standard parts or editions. An exact designation match does not establish accreditation. Countries with extent sample include selected references only. A lookup URL is unverified until opened. Missing results do not prove absence. Pagination applies per authority."}};
 }
-export const euTool:McpTool={name:"search_eu_accreditations",description:"Search indexed EU accreditation authorities by local scope words, standard, company, registered location or exact registration. Omit filters for all 27 authorities, register links and coverage. Limit and offset per country. Use concept for a limited local vocabulary or query for literal terms.",inputSchema:{type:"object",properties,additionalProperties:false},annotations:READ_ONLY_ANNOTATIONS,handler:search};
+export const euTool:McpTool={name:"search_eu_accreditations",description:"Search national indexes and selected certificate references by scope, standard, company, city or registration. For samples check the scope and follow the authority lookup for other records. Omit filters for all 27 authorities, register links and coverage. Limit and offset per country. Use concept for a limited local vocabulary or query for literal terms.",inputSchema:{type:"object",properties,additionalProperties:false},annotations:READ_ONLY_ANNOTATIONS,handler:search};

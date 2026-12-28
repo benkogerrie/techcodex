@@ -2,20 +2,22 @@
 import Base from "../../layouts/Base.astro";
 import { registerCoverage } from "../../lib/register-coverage.mjs";
 const { comparison, countries, totals, readingGuide } = registerCoverage();
-const { indexed, listed, overlap, gaps } = totals;
+const { indexed, listed, overlap, gaps, selected, searchable } = totals;
 const count = (n: number) => n.toLocaleString("en-GB");
 const inCommon = (codes: string[]) => codes.filter(code => indexed.includes(code));
 const filters = [
   ["all", "All EU authorities", countries.length], ["gap", "Index gaps", gaps.length],
-  ["indexed", "Indexed here", indexed.length], ["both", "In common", overlap.length],
+  ["indexed", "Indexes", indexed.length], ["selected", "Selected records", selected.length],
+  ["both", "In common", overlap.length],
 ];
 ---
 <Base title="EU register coverage" description="Compare EU accreditation register coverage and see the evidence available in each TechCodex index." canonicalPath="/accreditations/coverage">
 <div class="wrap coverage">
   <p class="kicker"><a href="/accreditations">Accreditation search</a> / Coverage</p>
   <h1>EU register coverage</h1>
-  <p class="lede">TechCodex indexes {indexed.length} national registers. Three other search services together list {listed.length} EU registers. We share {overlap.length} of those and link you to the authorities for the remaining {gaps.length}.</p>
+  <p class="lede">Search records from {searchable.length} EU authorities. We have {indexed.length} national indexes and selected records for {selected.length} more countries. The comparison counts only national indexes as shared coverage.</p>
   <nav class="meta-row" aria-label="Coverage resources">
+    <a href="#new">New sources</a>
     <a href="#depth">What the indexes contain</a>
     <a href="#example">One method, two limits</a>
     <a href="/accreditations/coverage.json">Coverage JSON</a>
@@ -42,15 +44,15 @@ const filters = [
     </tr></thead>
     <tbody>
       {countries.map(c => (
-        <tr data-indexed={c.snapshot ? "yes" : "no"} data-list={c.listedBy.join(" ")}>
+        <tr data-indexed={indexed.includes(c.code) ? "yes" : "no"} data-selected={c.mode==="references"?"yes":"no"} data-list={c.listedBy.join(" ")}>
           <th scope="row"><span class="code">{c.code}</span> {c.name} <small>{c.agency}</small></th>
-          <td data-label="TechCodex">{c.snapshot ? <a class="indexed" href={"#"+c.code}>Indexed</a> : <span class="muted">Directory</span>}</td>
+          <td data-label="TechCodex">{c.mode==="directory" ? <span class="muted">Directory</span> : <a class={c.mode==="references"?"sample":"indexed"} href={"#"+c.code}>{c.mode==="references"?"Selected":c.mode==="register"?"Register entries":"Indexed"}</a>}</td>
           {comparison.services.map(s => <td data-provider={s.name} data-label={s.name}>
             {c.listedBy.includes(s.name) ? "Listed" : <span aria-label="Unconfirmed">—</span>}
           </td>)}
           <td data-label="Official source">
             <div class="links">
-              {c.authorityLink && <a href={c.authorityLink}>{c.linkNote ? "LASA home ↗" : c.agency + " ↗"}</a>}
+              {c.authorityLink && c.authorityLink!==c.eaProfile && <a href={c.authorityLink}>{c.code==="LT" ? "LASA directory ↗" : c.agency + " ↗"}</a>}
               <a href={c.eaProfile} aria-label={"EA profile for " + c.name}>EA profile ↗</a>
               {c.linkNote && <small>{c.linkNote}</small>}
             </div>
@@ -59,6 +61,31 @@ const filters = [
       ))}
     </tbody>
   </table>
+  <section id="new">
+    <h2>New sources by country</h2>
+    <p class="measure">These eleven snapshots are separate from the six scheduled feeds. A national directory can supply names and registration numbers without covering every test method. A selection of certificates has no national denominator. Follow the links to confirm current status and any exclusions.</p>
+    <div class="snapshots">
+      {countries.filter(c=>c.supplemental).map(c=>{
+        const s=c.supplemental!;
+        return <article id={c.code}>
+          <h3>{c.name} <small>{c.agency}</small></h3>
+          <p class="fraction">{count(s.registrations)} <span>{s.extent==="sample"?"selected registrations":"directory entries"}</span></p>
+          <p>{s.scope}</p>
+          <p class="note">{count(s.references)} method references across {count(s.withDetails)} registrations<br/>
+            Checked <time datetime={s.checkedAt}>{s.checkedAt.slice(0,10)}</time> UTC</p>
+          <details>
+            <summary>Source and reuse</summary>
+            <p>{s.basis}</p>
+            {s.attribution && <p>{s.attribution}</p>}
+            <a href={s.source}>{c.code==="ES"?"EA profile":"Authority"}</a> {c.code!=="ES" && <a href={s.terms}>Source notes</a>}
+            {s.dataset?.url && <a href={s.dataset.url}> Open dataset</a>}
+            {s.dataset?.licenseUrl && <a href={s.dataset.licenseUrl}> {s.dataset.license}</a>}
+          </details>
+          <div class="meta-row"><a href={"/accreditations?country="+c.code}>Browse records</a> <a href={s.path}>JSON</a></div>
+        </article>;
+      })}
+    </div>
+  </section>
   <section id="depth">
     <h2>What the indexes contain</h2>
     <p class="measure">{readingGuide}</p>
@@ -104,11 +131,11 @@ const filters = [
     const name = service.value;
     for (const cell of document.querySelectorAll<HTMLElement>("[data-provider]"))
       cell.hidden = Boolean(name && cell.dataset.provider !== name);
-    const counts = {all: 0, indexed: 0, both: 0, gap: 0};
+    const counts = {all: 0, indexed: 0, both: 0, gap: 0, selected: 0};
     for (const row of rows) {
       const listed = name ? row.dataset.list!.split(" ").includes(name) : Boolean(row.dataset.list);
       const indexed = row.dataset.indexed === "yes";
-      const flags = {all: true, indexed, both: listed && indexed, gap: listed && !indexed};
+      const flags = {all: true, indexed, selected: row.dataset.selected==="yes", both: listed && indexed, gap: listed && !indexed};
       for (const key of Object.keys(flags) as (keyof typeof flags)[]) if (flags[key]) counts[key]++;
       row.hidden = !flags[selected as keyof typeof flags];
     }
@@ -118,7 +145,7 @@ const filters = [
       btn.querySelector("b")!.textContent = String(counts[filter]);
     }
     summary.textContent = (name || "All three services together") + " · " + (counts.gap + counts.both) +
-      " listed · " + counts.both + " shared with TechCodex · " + counts.gap + " listed but only linked here";
+      " listed · " + counts.both + " shared with TechCodex · " + counts.gap + " without a national index here";
     summary.hidden = false;
   }
   for (const button of buttons) button.addEventListener("click", () => { selected = button.dataset.filter!; update(); });
@@ -130,7 +157,7 @@ const filters = [
 <style>
   [hidden] {display:none!important}
   .controls,.controls div,.controls label {display:flex;align-items:center;gap:.45rem;flex-wrap:wrap}
-  .controls {justify-content:space-between;border-top:1px solid var(--rule);padding-top:1rem}
+  .controls {row-gap:.8rem;justify-content:space-between;border-top:1px solid var(--rule);padding-top:1rem}
   button,select,.controls label {font:inherit;font-size:.86rem}
   button,select {background:var(--excerpt);color:var(--navy);border:1px solid var(--rule);padding:.55rem .7rem;cursor:pointer}
   button b {margin-left:.3em;font-variant-numeric:tabular-nums}
@@ -153,6 +180,10 @@ const filters = [
   article,.limits div {background:var(--excerpt);border:1px solid var(--rule);border-top:3px solid var(--navy);padding:1rem}
   article {scroll-margin-top:1rem;display:flex;flex-direction:column}
   article:target {outline:2px solid var(--oxblood)}
+  article .meta-row {margin:.8rem 0 0;justify-content:space-between}
+  article details {font-size:.87rem;overflow-wrap:anywhere}
+  article summary {cursor:pointer;color:var(--navy);margin:.6rem 0}
+  .sample {color:var(--oxblood)}
   article h3,article p {margin:0 0 .65rem}
   article .note {margin:auto 0 0}
   .fraction {font:600 1.55rem var(--serif);color:var(--navy)}

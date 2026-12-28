@@ -21,7 +21,7 @@ export const GET: APIRoute = () => {
     "",
     `Public read-only MCP at [${SITE.url}/mcp](${SITE.url}/mcp) (Streamable HTTP / JSON-RPC 2.0, no auth).`,
     `Discovery: [${SITE.url}/.well-known/mcp.json](${SITE.url}/.well-known/mcp.json)`,
-    `- [EU register coverage](${SITE.url}/accreditations/coverage.json) — national sources, dates, evidence depth and a dated service comparison. Unlisted and directory-only cases need official checks.`,
+    `- [EU register coverage](${SITE.url}/accreditations/coverage.json) — national sources, dates, evidence depth and a dated service comparison. For search_eu_accreditations, references mode is a sample. Use browse=true with one references or register country. Check the original authority for omissions, restrictions and current status.`,
     `[Verification coverage](${SITE.url}/verification.json) · [Examples](${SITE.url}/verification). Review exceptions, missing facts, document versions and registration dates. Data Act 29 and 31 return paired excerpts.`,
     `Tools: ${TOOL_NAMES.join(", ")}. get_article covers ${ARTICLE_TOTAL} full articles (Module 1: 59; Module 4: 119; Module 5: 71).`,
     `Example: \`curl -s ${SITE.url}/mcp -H 'Content-Type: application/json' -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'\``,

@@ -1,0 +1,1220 @@
+{
+  "code": "FI",
+  "source": "https://www.finas.fi/sites/en/operators/Pages/default.aspx",
+  "terms": "https://www.finlex.fi/fi/lainsaadanto/1961/404",
+  "basis": "FINAS, Finnish Safety and Chemicals Agency (Tukes). Factual identifiers, organisation names and links to public decisions under Act 920/2005 §7. Finnish Copyright Act §§9 and 49 and Directive (EU) 2019/1024, arts. 1(6) and 3, support reuse of public decision facts. Independent works and third-party rights remain outside this index.",
+  "checkedAt": "2026-12-28T10:45:10Z",
+  "extent": "directory",
+  "scope": "Published decisions found under T000–T999 in the FINAS English operator search, including medical laboratories. One entry per registration. Selected sites and methods only for T002, T027, T057, T259. T259 refers to VTT FutureHub (TE21). Check the latest annex for scope, sites and status.",
+  "records": [
+    {
+      "reg": "T001",
+      "name": "Eurofins Expert Services Oy",
+      "city": "",
+      "link": "https://www.finas.fi/Scopes/T001%20M135%202026.pdf",
+      "evidence": "https://www.finas.fi/sites/en/operators/Pages/default.aspx?k=T001",
+      "rows": []
+    },
+    {
+      "reg": "T002",
+      "name": "SSAB Europe Oy, Raahe Steel Works Testing laboratories",
+      "city": "Raahe",
+      "link": "https://www.finas.fi/Scopes/T002%20M29%202026.pdf",
+      "evidence": "https://www.finas.fi/sites/en/operators/Pages/default.aspx?k=T002",
+      "rows": [
+        "SFS-EN ISO 6892-1:2019 · Tensile test on metals",
+        "SFS-EN ISO 6892-2:2018 · Tensile test on metals at elevated temperature",
+        "SFS-EN ISO 6506-1:2014 · Brinell hardness of metals",
+        "SFS-EN ISO 6507-1:2023 · Vickers hardness of metals"
+      ]
+    },
+    {
+      "reg": "T003",
+      "name": "Finnish Environment Institute&nbsp; Research Infrastructure, Nature Solutions, Marine and Freshwater Solutions",
+      "city": "",
+      "link": "https://www.finas.fi/Scopes/T003%20M48%202026.pdf",
+      "evidence": "https://www.finas.fi/sites/en/operators/Pages/default.aspx?k=T003",
+      "rows": []
+    },
+    {
+      "reg": "T004",
+      "name": "SGS Fimko Ltd",
+      "city": "",
+      "link": "https://www.finas.fi/Scopes/T004_M80_2026.pdf",
+      "evidence": "https://www.finas.fi/sites/en/operators/Pages/default.aspx?k=T004",
+      "rows": []
+    },
+    {
+      "reg": "T006",
+      "name": "Customs Laboratory",
+      "city": "",
+      "link": "https://www.finas.fi/Scopes/T006%20M41%202026.pdf",
+      "evidence": "https://www.finas.fi/sites/en/operators/Pages/default.aspx?k=T006",
+      "rows": []
+    },
+    {
+      "reg": "T007",
+      "name": "Alko Inc., Alcohol Control Laboratory (ACL)",
+      "city": "",
+      "link": "https://www.finas.fi/Scopes/T007%20M35%202026.pdf",
+      "evidence": "https://www.finas.fi/sites/en/operators/Pages/default.aspx?k=T007",
+      "rows": []
+    },
+    {
+      "reg": "T010",
+      "name": "SSAB Europe Oy, Raahe Steel Works, Analysis laboratories",
+      "city": "",
+      "link": "https://www.finas.fi/Scopes/T010%20M24%202025.pdf",
+      "evidence": "https://www.finas.fi/sites/en/operators/Pages/default.aspx?k=T010",
+      "rows": []
+    },
+    {
+      "reg": "T011",
+      "name": "Kiwa Oy",
+      "city": "",
+      "link": "https://www.finas.fi/Scopes/T011_M34_2026.pdf",
+      "evidence": "https://www.finas.fi/sites/en/operators/Pages/default.aspx?k=T011",
+      "rows": []
+    },
+    {
+      "reg": "T013",
+      "name": "Finnish Institute of Occupational Health, Laboratories",
+      "city": "",
+      "link": "https://www.finas.fi/Scopes/T013%20M54%202026.pdf",
+      "evidence": "https://www.finas.fi/sites/en/operators/Pages/default.aspx?k=T013",
+      "rows": []
+    },
+    {
+      "reg": "T014",
+      "name": "Finnish Food Authority, Laboratory and Research",
+      "city": "",
+      "link": "https://www.finas.fi/Scopes/T014%20M56%202026.pdf",
+      "evidence": "https://www.finas.fi/sites/en/operators/Pages/default.aspx?k=T014",
+      "rows": []
+    },
+    {
+      "reg": "T022",
+      "name": "Valio Ltd, R&D, Chemistry and Microbiology and Regional Laboratories",
+      "city": "",
+      "link": "https://www.finas.fi/Scopes/T022%20A27%202026.pdf",
+      "evidence": "https://www.finas.fi/sites/en/operators/Pages/default.aspx?k=T022",
+      "rows": []
+    },
+    {
+      "reg": "T024",
+      "name": "Natural Resources Institute Finland",
+      "city": "",
+      "link": "https://www.finas.fi/Scopes/T024%20M31%202026.pdf",
+      "evidence": "https://www.finas.fi/sites/en/operators/Pages/default.aspx?k=T024",
+      "rows": []
+    },
+    {
+      "reg": "T025",
+      "name": "Eurofins Labtium Oy",
+      "city": "",
+      "link": "https://www.finas.fi/Scopes/T025%20A42%202026.pdf",
+      "evidence": "https://www.finas.fi/sites/en/operators/Pages/default.aspx?k=T025",
+      "rows": []
+    },
+    {
+      "reg": "T027",
+      "name": "Metlab Ltd",
+      "city": "Tampere",
+      "link": "https://www.finas.fi/Scopes/T027%20A21%202026.pdf",
+      "evidence": "https://www.finas.fi/sites/en/operators/Pages/default.aspx?k=T027",
+      "rows": [
+        "SFS-EN ISO 6892-1:2019 · Tensile test on metals",
+        "SFS-EN ISO 6892-2:2026 · Tensile test on metals at elevated temperature",
+        "SFS-EN ISO 6508-1:2024 · Rockwell hardness of metals"
+      ]
+    },
+    {
+      "reg": "T029",
+      "name": "Rejlers Rakentaminen Oy, Betonitestauspalvelut",
+      "city": "",
+      "link": "https://www.finas.fi/Scopes/T029%20M22%202026.pdf",
+      "evidence": "https://www.finas.fi/sites/en/operators/Pages/default.aspx?k=T029",
+      "rows": []
+    },
+    {
+      "reg": "T033",
+      "name": "Neste Oyj, Oil Products, Refining, Quality Control",
+      "city": "",
+      "link": "https://www.finas.fi/Scopes/T033%20M29%202026.pdf",
+      "evidence": "https://www.finas.fi/sites/en/operators/Pages/default.aspx?k=T033",
+      "rows": []
+    },
+    {
+      "reg": "T038",
+      "name": "NG Nordic Finland Oy, Riihimäki laboratory",
+      "city": "",
+      "link": "https://www.finas.fi/Scopes/T038%20M24%202026.pdf",
+      "evidence": "https://www.finas.fi/sites/en/operators/Pages/default.aspx?k=T038",
+      "rows": []
+    },
+    {
+      "reg": "T039",
+      "name": "Eurofins Environment Testing Finland Ltd",
+      "city": "",
+      "link": "https://www.finas.fi/Scopes/T039%20M57%202026.pdf",
+      "evidence": "https://www.finas.fi/sites/en/operators/Pages/default.aspx?k=T039",
+      "rows": []
+    },
+    {
+      "reg": "T043",
+      "name": "Fimlab Laboratories Ltd",
+      "city": "",
+      "link": "https://www.finas.fi/Scopes/T043%2039%202026.pdf",
+      "evidence": "https://www.finas.fi/sites/en/operators/Pages/default.aspx?k=T043",
+      "rows": []
+    },
+    {
+      "reg": "T047",
+      "name": "Environmental Research of Savo-Karjala, Laboratory",
+      "city": "",
+      "link": "https://www.finas.fi/Scopes/T047%20M47%202026.pdf",
+      "evidence": "https://www.finas.fi/sites/en/operators/Pages/default.aspx?k=T047",
+      "rows": []
+    },
+    {
+      "reg": "T054",
+      "name": "Kymen Ympäristölaboratorio Oy",
+      "city": "",
+      "link": "https://www.finas.fi/Scopes/T054%20M42%202026.pdf",
+      "evidence": "https://www.finas.fi/sites/en/operators/Pages/default.aspx?k=T054",
+      "rows": []
+    },
+    {
+      "reg": "T055",
+      "name": "HUS Group, the joint authority for Helsinki and Uusimaa, Diagnostic Center",
+      "city": "",
+      "link": "https://www.finas.fi/Scopes/T055_M45_2026.pdf",
+      "evidence": "https://www.finas.fi/sites/en/operators/Pages/default.aspx?k=T055",
+      "rows": []
+    },
+    {
+      "reg": "T057",
+      "name": "SSAB Europe Oy, Hämeenlinna Works, Laboratories and mechanical testing",
+      "city": "Hämeenlinna",
+      "link": "https://www.finas.fi/Scopes/T057%20M26%202026.pdf",
+      "evidence": "https://www.finas.fi/sites/en/operators/Pages/default.aspx?k=T057",
+      "rows": [
+        "SFS-EN ISO 6892-1:2019 · Tensile test on metals",
+        "SFS-EN 13523-2:2021 · Gloss of organically coated flat steel",
+        "SFS-EN ISO 2808:2019 · Film thickness on organically coated flat steel"
+      ]
+    },
+    {
+      "reg": "T058",
+      "name": "MetropoliLab Ltd",
+      "city": "",
+      "link": "https://www.finas.fi/Scopes/T058%20M38%202026%20k01.pdf",
+      "evidence": "https://www.finas.fi/sites/en/operators/Pages/default.aspx?k=T058",
+      "rows": []
+    },
+    {
+      "reg": "T064",
+      "name": "KVVY Tutkimus Oy",
+      "city": "",
+      "link": "https://www.finas.fi/Scopes/T064%20M45%202026.pdf",
+      "evidence": "https://www.finas.fi/sites/en/operators/Pages/default.aspx?k=T064",
+      "rows": []
+    },
+    {
+      "reg": "T070",
+      "name": "SYNLAB Suomi Ltd",
+      "city": "",
+      "link": "https://www.finas.fi/Scopes/T070%20M50%202025%20etusivu.pdf",
+      "evidence": "https://www.finas.fi/sites/en/operators/Pages/default.aspx?k=T070",
+      "rows": []
+    },
+    {
+      "reg": "T072",
+      "name": "The joint county authority for ISLAB laboratories",
+      "city": "",
+      "link": "https://www.finas.fi/Scopes/T072%20M37%202026.pdf",
+      "evidence": "https://www.finas.fi/sites/en/operators/Pages/default.aspx?k=T072",
+      "rows": []
+    },
+    {
+      "reg": "T073",
+      "name": "Finnish Institute for Verification of the Chemical Weapons Convention VERIFIN",
+      "city": "",
+      "link": "https://www.finas.fi/Scopes/T073%20M23%202025.pdf",
+      "evidence": "https://www.finas.fi/sites/en/operators/Pages/default.aspx?k=T073",
+      "rows": []
+    },
+    {
+      "reg": "T074",
+      "name": "Fevia Fin Lab Oy Ab, Laboratory",
+      "city": "",
+      "link": "https://www.finas.fi/Scopes/T074%20M29%202026.pdf",
+      "evidence": "https://www.finas.fi/sites/en/operators/Pages/default.aspx?k=T074",
+      "rows": []
+    },
+    {
+      "reg": "T077",
+      "name": "Finnish Institute for Health and Welfare",
+      "city": "",
+      "link": "https://www.finas.fi/Scopes/T077_M39_2026.pdf",
+      "evidence": "https://www.finas.fi/sites/en/operators/Pages/default.aspx?k=T077",
+      "rows": []
+    },
+    {
+      "reg": "T079",
+      "name": "National Bureau of Investigation Forensic laboratory",
+      "city": "",
+      "link": "https://www.finas.fi/Scopes/T079%20M44%202026.pdf",
+      "evidence": "https://www.finas.fi/sites/en/operators/Pages/default.aspx?k=T079",
+      "rows": []
+    },
+    {
+      "reg": "T089",
+      "name": "Eurofins Scientific Finland Ltd",
+      "city": "",
+      "link": "https://www.finas.fi/Scopes/T089_M46_2026.pdf",
+      "evidence": "https://www.finas.fi/sites/en/operators/Pages/default.aspx?k=T089",
+      "rows": []
+    },
+    {
+      "reg": "T096",
+      "name": "Eurofins Agro Testing Finland Ltd.",
+      "city": "",
+      "link": "https://www.finas.fi/Scopes/T096%20M32%202026%20.pdf",
+      "evidence": "https://www.finas.fi/sites/en/operators/Pages/default.aspx?k=T096",
+      "rows": []
+    },
+    {
+      "reg": "T101",
+      "name": "Water and Environment Research of South-West Finland, Laboratory",
+      "city": "",
+      "link": "https://www.finas.fi/Scopes/T101%20M34%202026.pdf",
+      "evidence": "https://www.finas.fi/sites/en/operators/Pages/default.aspx?k=T101",
+      "rows": []
+    },
+    {
+      "reg": "T106",
+      "name": "SeiLab Oy",
+      "city": "",
+      "link": "https://www.finas.fi/Scopes/T106_M36_2026.pdf",
+      "evidence": "https://www.finas.fi/sites/en/operators/Pages/default.aspx?k=T106",
+      "rows": []
+    },
+    {
+      "reg": "T108",
+      "name": "Ålands landskapsregering, Ålands miljö- och hälsoskyddsmyndighet, Laboratoriet",
+      "city": "",
+      "link": "https://www.finas.fi/Scopes/T108%20M26%202026.pdf",
+      "evidence": "https://www.finas.fi/sites/en/operators/Pages/default.aspx?k=T108",
+      "rows": []
+    },
+    {
+      "reg": "T111",
+      "name": "Eurofins Nab Labs Ltd",
+      "city": "",
+      "link": "https://www.finas.fi/Scopes/T111%20M54%202026.pdf",
+      "evidence": "https://www.finas.fi/sites/en/operators/Pages/default.aspx?k=T111",
+      "rows": []
+    },
+    {
+      "reg": "T113",
+      "name": "NordLab joint county authority",
+      "city": "",
+      "link": "https://www.finas.fi/Scopes/T113%20A30%202026.pdf",
+      "evidence": "https://www.finas.fi/sites/en/operators/Pages/default.aspx?k=T113",
+      "rows": []
+    },
+    {
+      "reg": "T114",
+      "name": "ScanLab Oy",
+      "city": "",
+      "link": "https://www.finas.fi/Scopes/T114%20M43%202026.pdf",
+      "evidence": "https://www.finas.fi/sites/en/operators/Pages/default.aspx?k=T114",
+      "rows": []
+    },
+    {
+      "reg": "T119",
+      "name": "Finnish Red Cross Blood Service",
+      "city": "",
+      "link": "https://www.finas.fi/Scopes/T119%20M40%202026.pdf",
+      "evidence": "https://www.finas.fi/sites/en/operators/Pages/default.aspx?k=T119",
+      "rows": []
+    },
+    {
+      "reg": "T124",
+      "name": "Wellbeing services county of Southwest Finland, Turku University Hospital, Tyks Laboratories, Clinical chemistry",
+      "city": "",
+      "link": "https://www.finas.fi/Scopes/T124%20M31%202026.pdf",
+      "evidence": "https://www.finas.fi/sites/en/operators/Pages/default.aspx?k=T124",
+      "rows": []
+    },
+    {
+      "reg": "T131",
+      "name": "Eurofins Ahma Ltd, Laboratories and sampling",
+      "city": "",
+      "link": "https://www.finas.fi/Scopes/T131%20A43%202026.pdf",
+      "evidence": "https://www.finas.fi/sites/en/operators/Pages/default.aspx?k=T131",
+      "rows": []
+    },
+    {
+      "reg": "T133",
+      "name": "Snellmans Köttförädling Ab, Laboratorium",
+      "city": "",
+      "link": "https://www.finas.fi/Scopes/T133%20A30%202026.pdf",
+      "evidence": "https://www.finas.fi/sites/en/operators/Pages/default.aspx?k=T133",
+      "rows": []
+    },
+    {
+      "reg": "T147",
+      "name": "LUVYLab Ltd",
+      "city": "",
+      "link": "https://www.finas.fi/Scopes/T147%20A31%202026.pdf",
+      "evidence": "https://www.finas.fi/sites/en/operators/Pages/default.aspx?k=T147",
+      "rows": []
+    },
+    {
+      "reg": "T148",
+      "name": "Wellbeing services county of Southwest Finland, Turku University Hospital, Tyks Laboratories, Clinical microbiology",
+      "city": "",
+      "link": "https://www.finas.fi/Scopes/T148%20M27%202026.pdf",
+      "evidence": "https://www.finas.fi/sites/en/operators/Pages/default.aspx?k=T148",
+      "rows": []
+    },
+    {
+      "reg": "T150",
+      "name": "The Wellbeing services county of Southwest Finland, Tyks Hospital Services, Result group for Diagnostic and pharmaceutical services, Tyks Service area of Medical Imaging, Responsibility area of Clinical Physiology, Nuclear Medicine and PET",
+      "city": "",
+      "link": "https://www.finas.fi/Scopes/T150%20M24%202025.pdf",
+      "evidence": "https://www.finas.fi/sites/en/operators/Pages/default.aspx?k=T150",
+      "rows": []
+    },
+    {
+      "reg": "T156",
+      "name": "SGS Fimko Oy, Laboratory",
+      "city": "",
+      "link": "https://www.finas.fi/Scopes/T156_M33_2026.pdf",
+      "evidence": "https://www.finas.fi/sites/en/operators/Pages/default.aspx?k=T156",
+      "rows": []
+    },
+    {
+      "reg": "T167",
+      "name": "Radiation and Nuclear Safety Authority (STUK) Measurements and environmental radiation monitoring",
+      "city": "",
+      "link": "https://www.finas.fi/Scopes/T167_M28_2026.pdf",
+      "evidence": "https://www.finas.fi/sites/en/operators/Pages/default.aspx?k=T167",
+      "rows": []
+    },
+    {
+      "reg": "T170",
+      "name": "Finnish Medicines Agency Fimea, Laboratory",
+      "city": "",
+      "link": "https://www.finas.fi/Scopes/T170%20M24%202026.pdf",
+      "evidence": "https://www.finas.fi/sites/en/operators/Pages/default.aspx?k=T170",
+      "rows": []
+    },
+    {
+      "reg": "T171",
+      "name": "Vita Laboratoriot Oy",
+      "city": "",
+      "link": "https://www.finas.fi/Scopes/T171%20M49%202026.pdf",
+      "evidence": "https://www.finas.fi/sites/en/operators/Pages/default.aspx?k=T171",
+      "rows": []
+    },
+    {
+      "reg": "T173",
+      "name": "HKFoods Finland Oy, Laboratories",
+      "city": "",
+      "link": "https://www.finas.fi/Scopes/T173%20M35%202026.pdf",
+      "evidence": "https://www.finas.fi/sites/en/operators/Pages/default.aspx?k=T173",
+      "rows": []
+    },
+    {
+      "reg": "T177",
+      "name": "Wellbeing Services County of South Ostrobothnia, Clinical Chemistry and Microbiology",
+      "city": "",
+      "link": "https://www.finas.fi/Scopes/T177_M34_2026.pdf",
+      "evidence": "https://www.finas.fi/sites/en/operators/Pages/default.aspx?k=T177",
+      "rows": []
+    },
+    {
+      "reg": "T179",
+      "name": "DOSECO Oy",
+      "city": "",
+      "link": "https://www.finas.fi/Scopes/T179_A17_2024.pdf",
+      "evidence": "https://www.finas.fi/sites/en/operators/Pages/default.aspx?k=T179",
+      "rows": []
+    },
+    {
+      "reg": "T185",
+      "name": "Atria Suomi Oy, Laboratories",
+      "city": "",
+      "link": "https://www.finas.fi/Scopes/T185%20M25%202026.pdf",
+      "evidence": "https://www.finas.fi/sites/en/operators/Pages/default.aspx?k=T185",
+      "rows": []
+    },
+    {
+      "reg": "T187",
+      "name": "Oy Hortilab Ab",
+      "city": "",
+      "link": "https://www.finas.fi/Scopes/T187%20M15%202026.pdf",
+      "evidence": "https://www.finas.fi/sites/en/operators/Pages/default.aspx?k=T187",
+      "rows": []
+    },
+    {
+      "reg": "T194",
+      "name": "Wärtsilä Finland Oy, Global Technical Services, Component and System Experts, Environmental",
+      "city": "",
+      "link": "https://www.finas.fi/Scopes/T194_A16_2025.pdf",
+      "evidence": "https://www.finas.fi/sites/en/operators/Pages/default.aspx?k=T194",
+      "rows": []
+    },
+    {
+      "reg": "T195",
+      "name": "Eurofins Contesta Oy",
+      "city": "",
+      "link": "https://www.finas.fi/Scopes/T195%20A24%202026.pdf",
+      "evidence": "https://www.finas.fi/sites/en/operators/Pages/default.aspx?k=T195",
+      "rows": []
+    },
+    {
+      "reg": "T196",
+      "name": "Oy Testmill Ltd",
+      "city": "",
+      "link": "https://www.finas.fi/Scopes/T196%20M31%202026.pdf",
+      "evidence": "https://www.finas.fi/sites/en/operators/Pages/default.aspx?k=T196",
+      "rows": []
+    },
+    {
+      "reg": "T197",
+      "name": "South-Eastern Finland University of Applied Sciences Ltd., Bio-Based and Circular Economy Research Unit, KymiLabs",
+      "city": "",
+      "link": "https://www.finas.fi/Scopes/T197%20M27%202026.pdf",
+      "evidence": "https://www.finas.fi/sites/en/operators/Pages/default.aspx?k=T197",
+      "rows": []
+    },
+    {
+      "reg": "T205",
+      "name": "Net-Foodlab Ltd",
+      "city": "",
+      "link": "https://www.finas.fi/Scopes/T205%20M29%202026.pdf",
+      "evidence": "https://www.finas.fi/sites/en/operators/Pages/default.aspx?k=T205",
+      "rows": []
+    },
+    {
+      "reg": "T212",
+      "name": "Wellbeing services county of Southwest Finland, Tyks Hospital Services, Division for diagnostic and pharmaceutical services, Tyks Service division of Medical imaging, Department of Clinical neurophysiology",
+      "city": "",
+      "link": "https://www.finas.fi/Scopes/T212%20M23%202025.pdf",
+      "evidence": "https://www.finas.fi/sites/en/operators/Pages/default.aspx?k=T212",
+      "rows": []
+    },
+    {
+      "reg": "T220",
+      "name": "DEKRA Industrial Oy, Metal laboratory",
+      "city": "",
+      "link": "https://www.finas.fi/Scopes/T220_M27_2026.pdf",
+      "evidence": "https://www.finas.fi/sites/en/operators/Pages/default.aspx?k=T220",
+      "rows": []
+    },
+    {
+      "reg": "T225",
+      "name": "HSY Helsinki Region Environmental Services Authority, Water treatment,&nbsp; Laboratory",
+      "city": "",
+      "link": "https://www.finas.fi/Scopes/T225%20M19%202026.pdf",
+      "evidence": "https://www.finas.fi/sites/en/operators/Pages/default.aspx?k=T225",
+      "rows": []
+    },
+    {
+      "reg": "T229",
+      "name": "Akukon Ltd",
+      "city": "",
+      "link": "https://www.finas.fi/Scopes/T229_A20_2026.pdf",
+      "evidence": "https://www.finas.fi/sites/en/operators/Pages/default.aspx?k=T229",
+      "rows": []
+    },
+    {
+      "reg": "T232",
+      "name": "A-Insinöörit Suunnittelu Oy, Teollisuus- ja talotekniikka - toimiala, Ympäristöyksikkö, Päästömittaustoiminta",
+      "city": "",
+      "link": "https://www.finas.fi/Scopes/T232%20M17%202026.pdf",
+      "evidence": "https://www.finas.fi/sites/en/operators/Pages/default.aspx?k=T232",
+      "rows": []
+    },
+    {
+      "reg": "T236",
+      "name": "UTAC Automotive Testing Finland Ltd, Testing laboratory",
+      "city": "",
+      "link": "https://www.finas.fi/Scopes/T236%20A24%202026.pdf",
+      "evidence": "https://www.finas.fi/sites/en/operators/Pages/default.aspx?k=T236",
+      "rows": []
+    },
+    {
+      "reg": "T237",
+      "name": "Telatek Service Oy, NDT laboratory",
+      "city": "",
+      "link": "https://www.finas.fi/Scopes/T237_M14_2025.pdf",
+      "evidence": "https://www.finas.fi/sites/en/operators/Pages/default.aspx?k=T237",
+      "rows": []
+    },
+    {
+      "reg": "T242",
+      "name": "Lukoil Lubricants Europe GmbH, Suomen sivuliike, Laboratory",
+      "city": "",
+      "link": "https://www.finas.fi/Scopes/T242_M17_2026.pdf",
+      "evidence": "https://www.finas.fi/sites/en/operators/Pages/default.aspx?k=T242",
+      "rows": []
+    },
+    {
+      "reg": "T245",
+      "name": "Wellbeing Services County of Satakunta, Division of Special and Hospital Services, Area of responsibility for Shared Services, Laboratories and Infectious Diseases Unit, Laboratories of Clinical Chemistry and Microbiology",
+      "city": "",
+      "link": "https://www.finas.fi/Scopes/T245_M20_2026.pdf",
+      "evidence": "https://www.finas.fi/sites/en/operators/Pages/default.aspx?k=T245",
+      "rows": []
+    },
+    {
+      "reg": "T251",
+      "name": "Kesko Corporation Quality- and Development department, Laboratory",
+      "city": "",
+      "link": "https://www.finas.fi/Scopes/T251_M15_2026.pdf",
+      "evidence": "https://www.finas.fi/sites/en/operators/Pages/default.aspx?k=T251",
+      "rows": []
+    },
+    {
+      "reg": "T259",
+      "name": "VTT Technical Research Centre of Finland Ltd., Materials & energy",
+      "city": "Espoo",
+      "link": "https://www.finas.fi/Scopes/T259%20M26%202026.pdf",
+      "evidence": "https://www.finas.fi/sites/en/operators/Pages/default.aspx?k=T259",
+      "rows": [
+        "SFS-EN ISO 6892-1:2019 · Tensile test on metals at TE21",
+        "SFS-EN ISO 6892-2:2018 · Tensile test on metals at TE21",
+        "SFS-EN ISO 6507-1:2023 · Vickers hardness of metals at TE21"
+      ]
+    },
+    {
+      "reg": "T260",
+      "name": "Sitowise Oy, Acoustics",
+      "city": "",
+      "link": "https://www.finas.fi/Scopes/T260%20A15%202026.pdf",
+      "evidence": "https://www.finas.fi/sites/en/operators/Pages/default.aspx?k=T260",
+      "rows": []
+    },
+    {
+      "reg": "T262",
+      "name": "Kontram Oy, Technical Service",
+      "city": "",
+      "link": "https://www.finas.fi/Scopes/T262%20M10%202026.pdf",
+      "evidence": "https://www.finas.fi/sites/en/operators/Pages/default.aspx?k=T262",
+      "rows": []
+    },
+    {
+      "reg": "T266",
+      "name": "Bimelix Ltd, Bimelix Biomedical Laboratory",
+      "city": "",
+      "link": "https://www.finas.fi/Scopes/T266%20M10%202025.pdf",
+      "evidence": "https://www.finas.fi/sites/en/operators/Pages/default.aspx?k=T266",
+      "rows": []
+    },
+    {
+      "reg": "T267",
+      "name": "Nokian Tyres plc, Testing Laboratory",
+      "city": "",
+      "link": "https://www.finas.fi/Scopes/T267%20M18%202025.pdf",
+      "evidence": "https://www.finas.fi/sites/en/operators/Pages/default.aspx?k=T267",
+      "rows": []
+    },
+    {
+      "reg": "T272",
+      "name": "Mitta Oy, Concrete and hazardous substances laboratory",
+      "city": "",
+      "link": "https://www.finas.fi/Scopes/T272%20M17%202026.pdf",
+      "evidence": "https://www.finas.fi/sites/en/operators/Pages/default.aspx?k=T272",
+      "rows": []
+    },
+    {
+      "reg": "T274",
+      "name": "BD Testing Inc. Testing Laboratory",
+      "city": "",
+      "link": "https://www.finas.fi/Scopes/T274%20M13%202026.pdf",
+      "evidence": "https://www.finas.fi/sites/en/operators/Pages/default.aspx?k=T274",
+      "rows": []
+    },
+    {
+      "reg": "T275",
+      "name": "Toptester Ltd",
+      "city": "",
+      "link": "https://www.finas.fi/Scopes/T275%20A08%202025.pdf",
+      "evidence": "https://www.finas.fi/sites/en/operators/Pages/default.aspx?k=T275",
+      "rows": []
+    },
+    {
+      "reg": "T276",
+      "name": "Zenner Engineers Acoustics and HVAC laboratory",
+      "city": "",
+      "link": "https://www.finas.fi/Scopes/T276%20M12%202026.pdf",
+      "evidence": "https://www.finas.fi/sites/en/operators/Pages/default.aspx?k=T276",
+      "rows": []
+    },
+    {
+      "reg": "T279",
+      "name": "Tikka Spikes Oy, Type Approval Laboratory",
+      "city": "",
+      "link": "https://www.finas.fi/Scopes/T279%20A07%202026.pdf",
+      "evidence": "https://www.finas.fi/sites/en/operators/Pages/default.aspx?k=T279",
+      "rows": []
+    },
+    {
+      "reg": "T281",
+      "name": "Borealis Polymers Oy, Laboratory Services, Base Chemicals' Quality Control Laboratory",
+      "city": "",
+      "link": "https://www.finas.fi/Scopes/T281%20A06%202026.pdf",
+      "evidence": "https://www.finas.fi/sites/en/operators/Pages/default.aspx?k=T281",
+      "rows": []
+    },
+    {
+      "reg": "T284",
+      "name": "Ensto Finland Oy, Ensto Laboratory",
+      "city": "",
+      "link": "https://www.finas.fi/Scopes/T284%20A15%202026.pdf",
+      "evidence": "https://www.finas.fi/sites/en/operators/Pages/default.aspx?k=T284",
+      "rows": []
+    },
+    {
+      "reg": "T287",
+      "name": "Verkotan Ltd.",
+      "city": "",
+      "link": "https://www.finas.fi/Scopes/T287%20M21%202026.pdf",
+      "evidence": "https://www.finas.fi/sites/en/operators/Pages/default.aspx?k=T287",
+      "rows": []
+    },
+    {
+      "reg": "T290",
+      "name": "Eurofins Electric & Electronics Finland Oy",
+      "city": "",
+      "link": "https://www.finas.fi/Scopes/T290%20A21%202025.pdf",
+      "evidence": "https://www.finas.fi/sites/en/operators/Pages/default.aspx?k=T290",
+      "rows": []
+    },
+    {
+      "reg": "T292",
+      "name": "Blueprint Genetics Oy",
+      "city": "",
+      "link": "https://www.finas.fi/Scopes/T292_M10_2026.pdf",
+      "evidence": "https://www.finas.fi/sites/en/operators/Pages/default.aspx?k=T292",
+      "rows": []
+    },
+    {
+      "reg": "T293",
+      "name": "Turku University of Applied Sciences, Laboratories",
+      "city": "",
+      "link": "https://www.finas.fi/Scopes/T293_M07_2024.pdf",
+      "evidence": "https://www.finas.fi/sites/en/operators/Pages/default.aspx?k=T293",
+      "rows": []
+    },
+    {
+      "reg": "T295",
+      "name": "Oy Keskuslaboratorio – Centrallaboratorium Ab, KCL Laboratory",
+      "city": "",
+      "link": "https://www.finas.fi/Scopes/T295_M09_2025.pdf",
+      "evidence": "https://www.finas.fi/sites/en/operators/Pages/default.aspx?k=T295",
+      "rows": []
+    },
+    {
+      "reg": "T296",
+      "name": "FläktGroup Finland Oy, Palolaboratorio",
+      "city": "",
+      "link": "https://www.finas.fi/Scopes/T296_M06_2026.pdf",
+      "evidence": "https://www.finas.fi/sites/en/operators/Pages/default.aspx?k=T296",
+      "rows": []
+    },
+    {
+      "reg": "T297",
+      "name": "Nokia Solutions and Networks Oy, Type Approval",
+      "city": "",
+      "link": "https://www.finas.fi/Scopes/T297%20M12%202026.pdf",
+      "evidence": "https://www.finas.fi/sites/en/operators/Pages/default.aspx?k=T297",
+      "rows": []
+    },
+    {
+      "reg": "T298",
+      "name": "Etteplan Finland Oy, Test Laboratory",
+      "city": "",
+      "link": "https://www.finas.fi/Scopes/T298%20M24%202026.pdf",
+      "evidence": "https://www.finas.fi/sites/en/operators/Pages/default.aspx?k=T298",
+      "rows": []
+    },
+    {
+      "reg": "T299",
+      "name": "A-Insinöörit Suunnittelu Oy, Akustiikkasuunnittelu",
+      "city": "",
+      "link": "https://www.finas.fi/Scopes/T299_M09_2026.pdf",
+      "evidence": "https://www.finas.fi/sites/en/operators/Pages/default.aspx?k=T299",
+      "rows": []
+    },
+    {
+      "reg": "T300",
+      "name": "Tampere University Foundation sr, Faculty of Built Environment, Fire laboratory",
+      "city": "",
+      "link": "https://www.finas.fi/Scopes/T300_M07_2025.pdf",
+      "evidence": "https://www.finas.fi/sites/en/operators/Pages/default.aspx?k=T300",
+      "rows": []
+    },
+    {
+      "reg": "T301",
+      "name": "Savonia University of Applied Sciences Ltd, Research and Testing Services",
+      "city": "",
+      "link": "https://www.finas.fi/Scopes/T301%20M14%202026.pdf",
+      "evidence": "https://www.finas.fi/sites/en/operators/Pages/default.aspx?k=T301",
+      "rows": []
+    },
+    {
+      "reg": "T302",
+      "name": "Ramboll Finland Ltd., Air & Climate FI",
+      "city": "",
+      "link": "https://www.finas.fi/Scopes/T302_M10_2026.pdf",
+      "evidence": "https://www.finas.fi/sites/en/operators/Pages/default.aspx?k=T302",
+      "rows": []
+    },
+    {
+      "reg": "T303",
+      "name": "Seinäjoki University of Applied Sciences, Concrete Laboratory",
+      "city": "",
+      "link": "https://www.finas.fi/Scopes/T303_M07_2026.pdf",
+      "evidence": "https://www.finas.fi/sites/en/operators/Pages/default.aspx?k=T303",
+      "rows": []
+    },
+    {
+      "reg": "T306",
+      "name": "Turvanasta Oy, Testing laboratory",
+      "city": "",
+      "link": "https://www.finas.fi/Scopes/T306%20A06%202025.pdf",
+      "evidence": "https://www.finas.fi/sites/en/operators/Pages/default.aspx?k=T306",
+      "rows": []
+    },
+    {
+      "reg": "T307",
+      "name": "PBM Asiantuntijat Oy, PBM Arctic",
+      "city": "",
+      "link": "https://www.finas.fi/Scopes/T307%20M12%202026.pdf",
+      "evidence": "https://www.finas.fi/sites/en/operators/Pages/default.aspx?k=T307",
+      "rows": []
+    },
+    {
+      "reg": "T308",
+      "name": "Karelia University of Applied Sciences Ltd, Building and Construction Materials Laboratory",
+      "city": "",
+      "link": "https://www.finas.fi/Scopes/T308%20A06%202025.pdf",
+      "evidence": "https://www.finas.fi/sites/en/operators/Pages/default.aspx?k=T308",
+      "rows": []
+    },
+    {
+      "reg": "T309",
+      "name": "Mineral Research Laboratory Mila Ltd",
+      "city": "",
+      "link": "https://www.finas.fi/Scopes/T309%20A11%202025.pdf",
+      "evidence": "https://www.finas.fi/sites/en/operators/Pages/default.aspx?k=T309",
+      "rows": []
+    },
+    {
+      "reg": "T310",
+      "name": "Eastern Uusimaa Police Department, Forensic and Crime Scene Investigation Centre",
+      "city": "",
+      "link": "https://www.finas.fi/Scopes/T310_A09_2025.pdf",
+      "evidence": "https://www.finas.fi/sites/en/operators/Pages/default.aspx?k=T310",
+      "rows": []
+    },
+    {
+      "reg": "T311",
+      "name": "IDEXX Laboratories Oy, Movet",
+      "city": "",
+      "link": "https://www.finas.fi/Scopes/T311%20A08%202025.pdf",
+      "evidence": "https://www.finas.fi/sites/en/operators/Pages/default.aspx?k=T311",
+      "rows": []
+    },
+    {
+      "reg": "T312",
+      "name": "Biodiversity Unit of the University of Turku, Aerobiology laboratory",
+      "city": "",
+      "link": "https://www.finas.fi/Scopes/T312%20A06%202025.pdf",
+      "evidence": "https://www.finas.fi/sites/en/operators/Pages/default.aspx?k=T312",
+      "rows": []
+    },
+    {
+      "reg": "T313",
+      "name": "Eleforss Oy",
+      "city": "",
+      "link": "https://www.finas.fi/Scopes/T313%20M11%202026.pdf",
+      "evidence": "https://www.finas.fi/sites/en/operators/Pages/default.aspx?k=T313",
+      "rows": []
+    },
+    {
+      "reg": "T314",
+      "name": "Labroc Oy",
+      "city": "",
+      "link": "https://www.finas.fi/Scopes/T314%20M23%202026.pdf",
+      "evidence": "https://www.finas.fi/sites/en/operators/Pages/default.aspx?k=T314",
+      "rows": []
+    },
+    {
+      "reg": "T316",
+      "name": "Southwestern Finland Police Department, Forensic and Crime Scene Investigation Centre",
+      "city": "",
+      "link": "https://www.finas.fi/Scopes/T316_A05_2025.pdf",
+      "evidence": "https://www.finas.fi/sites/en/operators/Pages/default.aspx?k=T316",
+      "rows": []
+    },
+    {
+      "reg": "T318",
+      "name": "Eurofins bestLab Oy",
+      "city": "",
+      "link": "https://www.finas.fi/Scopes/T318%20M14%202026.pdf",
+      "evidence": "https://www.finas.fi/sites/en/operators/Pages/default.aspx?k=T318",
+      "rows": []
+    },
+    {
+      "reg": "T319",
+      "name": "Central Finland Police Department, Forensic Investigation Centre",
+      "city": "",
+      "link": "https://www.finas.fi/Scopes/T319_A05_2025.pdf",
+      "evidence": "https://www.finas.fi/sites/en/operators/Pages/default.aspx?k=T319",
+      "rows": []
+    },
+    {
+      "reg": "T320",
+      "name": "University of Eastern Finland, Brain Research Unit, Biomarker Laboratory",
+      "city": "",
+      "link": "https://www.finas.fi/Scopes/T320%20M08%202026.pdf",
+      "evidence": "https://www.finas.fi/sites/en/operators/Pages/default.aspx?k=T320",
+      "rows": []
+    },
+    {
+      "reg": "T321",
+      "name": "Geenidiagnostiikkalaboratorio, Itä-Suomen Genomikeskus, Itä-Suomen yliopisto",
+      "city": "",
+      "link": "https://www.finas.fi/Scopes/T321%20A06%202026.pdf",
+      "evidence": "https://www.finas.fi/sites/en/operators/Pages/default.aspx?k=T321",
+      "rows": []
+    },
+    {
+      "reg": "T323",
+      "name": "Wellbeing services county of Southwest Finland, Turku university hospital, Tyks Laboratories, Pathology",
+      "city": "",
+      "link": "https://www.finas.fi/Scopes/T323%20A11%202025.pdf",
+      "evidence": "https://www.finas.fi/sites/en/operators/Pages/default.aspx?k=T323",
+      "rows": []
+    },
+    {
+      "reg": "T324",
+      "name": "Wellbeing services county of Southwest Finland, Turku university hospital, Tyks Laboratories, Genomics",
+      "city": "",
+      "link": "https://www.finas.fi/Scopes/T324%20A11%202026.pdf",
+      "evidence": "https://www.finas.fi/sites/en/operators/Pages/default.aspx?k=T324",
+      "rows": []
+    },
+    {
+      "reg": "T325",
+      "name": "Helsinki Police Department, Forensic and Crime Scene Investigation Centre",
+      "city": "",
+      "link": "https://www.finas.fi/Scopes/T325_A04_2026.pdf",
+      "evidence": "https://www.finas.fi/sites/en/operators/Pages/default.aspx?k=T325",
+      "rows": []
+    },
+    {
+      "reg": "T326",
+      "name": "ALS Finland Oy,  Environmental",
+      "city": "",
+      "link": "https://www.finas.fi/Scopes/T326%20M12%202026.pdf",
+      "evidence": "https://www.finas.fi/sites/en/operators/Pages/default.aspx?k=T326",
+      "rows": []
+    },
+    {
+      "reg": "T327",
+      "name": "Coronaria Diagnostiikka Oy, Patologian laboratorio",
+      "city": "",
+      "link": "https://www.finas.fi/Scopes/T327%20A06%202026.pdf",
+      "evidence": "https://www.finas.fi/sites/en/operators/Pages/default.aspx?k=T327",
+      "rows": []
+    },
+    {
+      "reg": "T328",
+      "name": "AFRY Finland Oy, Building Physics & Expert Services, Laboratory",
+      "city": "",
+      "link": "https://www.finas.fi/Scopes/T328_A09_2026.pdf",
+      "evidence": "https://www.finas.fi/sites/en/operators/Pages/default.aspx?k=T328",
+      "rows": []
+    },
+    {
+      "reg": "T329",
+      "name": "FTF Fuel Testing Finland Oy",
+      "city": "",
+      "link": "https://www.finas.fi/Scopes/T329_A11_2026.pdf",
+      "evidence": "https://www.finas.fi/sites/en/operators/Pages/default.aspx?k=T329",
+      "rows": []
+    },
+    {
+      "reg": "T330",
+      "name": "Lapland Police Department, Forensic and Crime Scene Investigation Centre",
+      "city": "",
+      "link": "https://www.finas.fi/Scopes/T330_A05_2026.pdf",
+      "evidence": "https://www.finas.fi/sites/en/operators/Pages/default.aspx?k=T330",
+      "rows": []
+    },
+    {
+      "reg": "T331",
+      "name": "Western Uusimaa Police Department, Forensic and Crime Scene Investigation Centre",
+      "city": "",
+      "link": "https://www.finas.fi/Scopes/T331_A04_2026.pdf",
+      "evidence": "https://www.finas.fi/sites/en/operators/Pages/default.aspx?k=T331",
+      "rows": []
+    },
+    {
+      "reg": "T332",
+      "name": "Southeastern Finland Police Department, Forensic and Crime Scene Investigation Centre",
+      "city": "",
+      "link": "https://www.finas.fi/Scopes/T332_M08_2024.pdf",
+      "evidence": "https://www.finas.fi/sites/en/operators/Pages/default.aspx?k=T332",
+      "rows": []
+    },
+    {
+      "reg": "T333",
+      "name": "Nightingale Health Finland Oy, Laboratorio",
+      "city": "",
+      "link": "https://www.finas.fi/Scopes/T333%20M10%202026.pdf",
+      "evidence": "https://www.finas.fi/sites/en/operators/Pages/default.aspx?k=T333",
+      "rows": []
+    },
+    {
+      "reg": "T334",
+      "name": "Oulu Police Department, Forensic and Crime Scene Investigation Centre",
+      "city": "",
+      "link": "https://www.finas.fi/Scopes/T334_A08_2026.pdf",
+      "evidence": "https://www.finas.fi/sites/en/operators/Pages/default.aspx?k=T334",
+      "rows": []
+    },
+    {
+      "reg": "T335",
+      "name": "Häme Police Department, Forensic and Crime Scene Investigation Centre",
+      "city": "",
+      "link": "https://www.finas.fi/Scopes/T335_M05_2025.pdf",
+      "evidence": "https://www.finas.fi/sites/en/operators/Pages/default.aspx?k=T335",
+      "rows": []
+    },
+    {
+      "reg": "T337",
+      "name": "Top Analytica Oy Ab",
+      "city": "",
+      "link": "https://www.finas.fi/Scopes/T337_M04_2026.pdf",
+      "evidence": "https://www.finas.fi/sites/en/operators/Pages/default.aspx?k=T337",
+      "rows": []
+    },
+    {
+      "reg": "T338",
+      "name": "Eastern Finland Police Department, Forensic and Crime Scene Investigation Centre",
+      "city": "",
+      "link": "https://www.finas.fi/Scopes/T338_A05_2023.pdf",
+      "evidence": "https://www.finas.fi/sites/en/operators/Pages/default.aspx?k=T338",
+      "rows": []
+    },
+    {
+      "reg": "T339",
+      "name": "Ålands Hälso- och Sjukvård, Laboratoriet",
+      "city": "",
+      "link": "https://www.finas.fi/Scopes/T339%20M04%202025.pdf",
+      "evidence": "https://www.finas.fi/sites/en/operators/Pages/default.aspx?k=T339",
+      "rows": []
+    },
+    {
+      "reg": "T340",
+      "name": "ASBE (Asbestianalyysi) Oy",
+      "city": "",
+      "link": "https://www.finas.fi/Scopes/T340%20A03%202023.pdf",
+      "evidence": "https://www.finas.fi/sites/en/operators/Pages/default.aspx?k=T340",
+      "rows": []
+    },
+    {
+      "reg": "T341",
+      "name": "Ostrobothnia Police Department, Forensic Investigation Centre",
+      "city": "",
+      "link": "https://www.finas.fi/Scopes/T341_M06_2026.pdf",
+      "evidence": "https://www.finas.fi/sites/en/operators/Pages/default.aspx?k=T341",
+      "rows": []
+    },
+    {
+      "reg": "T342",
+      "name": "CRS Laboratories Oy",
+      "city": "",
+      "link": "https://www.finas.fi/Scopes/T342_M05_2026.pdf",
+      "evidence": "https://www.finas.fi/sites/en/operators/Pages/default.aspx?k=T342",
+      "rows": []
+    },
+    {
+      "reg": "T343",
+      "name": "Wellbeing services county of North Savo, KUH-Diagnostic Imaging Center, Unit of Clinical Pathology",
+      "city": "",
+      "link": "https://www.finas.fi/Scopes/T343%20M07%202026.pdf",
+      "evidence": "https://www.finas.fi/sites/en/operators/Pages/default.aspx?k=T343",
+      "rows": []
+    },
+    {
+      "reg": "T345",
+      "name": "ABB Oy, IEC LV Motors, Test Laboratory",
+      "city": "",
+      "link": "https://www.finas.fi/Scopes/T345_M05_2025.pdf",
+      "evidence": "https://www.finas.fi/sites/en/operators/Pages/default.aspx?k=T345",
+      "rows": []
+    },
+    {
+      "reg": "T349",
+      "name": "Lapland wellbeing services, County health services, Non-psychiatric health care, Health care support services, Pathology, screening, and laboratory services, Pathology lks",
+      "city": "",
+      "link": "https://www.finas.fi/Scopes/T349%20M06%202026.pdf",
+      "evidence": "https://www.finas.fi/sites/en/operators/Pages/default.aspx?k=T349",
+      "rows": []
+    },
+    {
+      "reg": "T350",
+      "name": "Outokumpu Stainless Oy, Tornio operations, Laboratories",
+      "city": "",
+      "link": "https://www.finas.fi/Scopes/T350%20M06%202026.pdf",
+      "evidence": "https://www.finas.fi/sites/en/operators/Pages/default.aspx?k=T350",
+      "rows": []
+    },
+    {
+      "reg": "T351",
+      "name": "University of Turku, Finnish Functional Genomics Centre",
+      "city": "",
+      "link": "https://www.finas.fi/Scopes/T351%20M05%202026.pdf",
+      "evidence": "https://www.finas.fi/sites/en/operators/Pages/default.aspx?k=T351",
+      "rows": []
+    },
+    {
+      "reg": "T353",
+      "name": "Kuusakoski Oy",
+      "city": "",
+      "link": "https://www.finas.fi/Scopes/T353_M05_2025.pdf",
+      "evidence": "https://www.finas.fi/sites/en/operators/Pages/default.aspx?k=T353",
+      "rows": []
+    },
+    {
+      "reg": "T355",
+      "name": "Martela Oyj, Furniture testing laboratory",
+      "city": "",
+      "link": "https://www.finas.fi/Scopes/T355_A05_2025.pdf",
+      "evidence": "https://www.finas.fi/sites/en/operators/Pages/default.aspx?k=T355",
+      "rows": []
+    },
+    {
+      "reg": "T356",
+      "name": "Biosafe - Biological Safety Solutions Ltd/Oy",
+      "city": "",
+      "link": "https://www.finas.fi/Scopes/T356%20A02%202026.pdf",
+      "evidence": "https://www.finas.fi/sites/en/operators/Pages/default.aspx?k=T356",
+      "rows": []
+    },
+    {
+      "reg": "T357",
+      "name": "Rauma EMClab Oy",
+      "city": "",
+      "link": "https://www.finas.fi/Scopes/T357%20M06%202026.pdf",
+      "evidence": "https://www.finas.fi/sites/en/operators/Pages/default.aspx?k=T357",
+      "rows": []
+    },
+    {
+      "reg": "T358",
+      "name": "LAB University of Applied Sciences Ltd., Furniture testing laboratory",
+      "city": "",
+      "link": "https://www.finas.fi/Scopes/T358%20A03%202026.pdf",
+      "evidence": "https://www.finas.fi/sites/en/operators/Pages/default.aspx?k=T358",
+      "rows": []
+    },
+    {
+      "reg": "T359",
+      "name": "Insinööritoimisto KJ Oy",
+      "city": "",
+      "link": "https://www.finas.fi/Scopes/T359%20A03%202026.pdf",
+      "evidence": "https://www.finas.fi/sites/en/operators/Pages/default.aspx?k=T359",
+      "rows": []
+    },
+    {
+      "reg": "T360",
+      "name": "Jilab Inc",
+      "city": "",
+      "link": "https://www.finas.fi/Scopes/T360%20A01%202024.pdf",
+      "evidence": "https://www.finas.fi/sites/en/operators/Pages/default.aspx?k=T360",
+      "rows": []
+    },
+    {
+      "reg": "T361",
+      "name": "EJOT Sormat Oy, TECLAB",
+      "city": "",
+      "link": "https://www.finas.fi/Scopes/T361%20M03%202026.pdf",
+      "evidence": "https://www.finas.fi/sites/en/operators/Pages/default.aspx?k=T361",
+      "rows": []
+    },
+    {
+      "reg": "T362",
+      "name": "Aellia Finland Oy",
+      "city": "",
+      "link": "https://www.finas.fi/Scopes/T362%20M03%202026.pdf",
+      "evidence": "https://www.finas.fi/sites/en/operators/Pages/default.aspx?k=T362",
+      "rows": []
+    },
+    {
+      "reg": "T363",
+      "name": "Ubikon Oy, Software Testing Laborory",
+      "city": "",
+      "link": "https://www.finas.fi/Scopes/T363%20M03%202026.pdf",
+      "evidence": "https://www.finas.fi/sites/en/operators/Pages/default.aspx?k=T363",
+      "rows": []
+    },
+    {
+      "reg": "T364",
+      "name": "Frictape Net Ltd",
+      "city": "",
+      "link": "https://www.finas.fi/Scopes/T364%20A01%202025.pdf",
+      "evidence": "https://www.finas.fi/sites/en/operators/Pages/default.aspx?k=T364",
+      "rows": []
+    },
+    {
+      "reg": "T365",
+      "name": "Nondest Oy",
+      "city": "",
+      "link": "https://www.finas.fi/Scopes/T365%20M02%202026.pdf",
+      "evidence": "https://www.finas.fi/sites/en/operators/Pages/default.aspx?k=T365",
+      "rows": []
+    },
+    {
+      "reg": "T366",
+      "name": "Vita Laboratoriot Oy",
+      "city": "",
+      "link": "https://www.finas.fi/Scopes/T366%20M02%202026.pdf",
+      "evidence": "https://www.finas.fi/sites/en/operators/Pages/default.aspx?k=T366",
+      "rows": []
+    },
+    {
+      "reg": "T367",
+      "name": "Nordic Laboratories Oy",
+      "city": "",
+      "link": "https://www.finas.fi/Scopes/T367%20M02%202026.pdf",
+      "evidence": "https://www.finas.fi/sites/en/operators/Pages/default.aspx?k=T367",
+      "rows": []
+    },
+    {
+      "reg": "T368",
+      "name": "Ravitsemuksen ja terveyden tutkimusinstituutti Oy",
+      "city": "",
+      "link": "https://www.finas.fi/Scopes/T368_A01_2026.pdf",
+      "evidence": "https://www.finas.fi/sites/en/operators/Pages/default.aspx?k=T368",
+      "rows": []
+    },
+    {
+      "reg": "T369",
+      "name": "A-Insinöörit Suunnittelu Oy, Valaistus",
+      "city": "",
+      "link": "https://www.finas.fi/Scopes/T369_A01_2026.pdf",
+      "evidence": "https://www.finas.fi/sites/en/operators/Pages/default.aspx?k=T369",
+      "rows": []
+    }
+  ]
+}
