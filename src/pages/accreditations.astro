@@ -16,16 +16,17 @@ const info=policies as Record<string,string[]>;
 <p>Search the Netherlands, Germany, Sweden, Croatia, Latvia and Belgium. The directory below links to all 27 EU authorities. Country means accrediting authority, not location.</p>
 <form>
 <label>Authority<select name="country"><option value="">All six indexes</option>{countries.filter(c=>info[c.country_iso2][0]!=="directory").map(c=><option value={c.country_iso2}>{c.country}</option>)}</select></label>
+<label>Translate a topic<select name="concept"><option value="">Use literal words</option>{["water","air","soil","concrete","food","electricity","calibration","metals"].map(x=><option value={x}>{x}</option>)}</select></label>
 <label>Activity<input name="query" placeholder="Legionella" maxlength="100"/></label>
 <label>Standard<input name="standard" placeholder="ISO 17025" maxlength="100"/></label>
 <label>Organisation<input name="company" maxlength="100"/></label>
 <label>Registered location<input name="location" maxlength="100"/></label>
 <button>Search scopes</button>
 </form>
-<p>Use local words or a standard number. Results can include exclusions or separate rows on a page. Check the original scope, site and status before relying on a match.</p>
+<p>Choose one translated topic or enter literal local words. Translation uses one term per authority and may miss variants. Results can include exclusions or separate rows on a page. Check the original scope, site and status before relying on a match.</p>
 <p role="status"></p><div id="results"></div>
 <h2>Coverage and changes</h2>
-<p>Independent service. Source: Swedac · {se.withScope} registrations with scope rows. Source: Hrvatska akreditacijska agencija (HAA) · {hr.withScope} with scope summaries. Source: LATAK (CC0) · {lv.withScope} scope summaries. Source: FOD Economie / BELAC · {be.withScope} registrations from nine categories with listed fields and products. Swedish data covers active scope rows. A disappearance alone does not establish a suspension or withdrawal.</p>
+<p>Independent service. Source: Swedac · {se.withScope} registrations with scope rows. Source: Hrvatska akreditacijska agencija (HAA) · {hr.withScope} with scope summaries. Source: LATAK (CC0) · {lv.withScope} scope summaries. Source: FOD Economie / BELAC · {be.withScope} registrations from nine categories with listed fields and products. Scheme labels come from the <a href="https://economie.fgov.be/sites/default/files/Files/Publications/files/Belac-EN/2-002-EN.pdf#page=7">BELAC</a> and <a href="https://www.latak.gov.lv/lv/speka-esosas-akreditacijas">LATAK</a> registration codes. Swedish data covers active scope rows. A disappearance alone does not establish a suspension or withdrawal.</p>
 <ul>{[["Sweden","eu-data/se",se],["Croatia","eu-data/hr",hr],["Latvia","eu-data/lv",lv],["Belgium","eu-data/be",be]].map(([label,key,feed]:any)=><li><a href={`/${key}-changes.json`}>{label}</a> · {feed.checkedAt} · {feed.newEvents} new events</li>)}
 <li><a href="/modules/nl-rva-scopes/changes">Netherlands</a> · <a href="/modules/de-dakks-scopes/changes">Germany</a></li></ul>
 <h2>National registers</h2>
@@ -61,7 +62,7 @@ button{color:white;background:#164b64;cursor:pointer}details,article,#results :g
     for(const g of groups){
       const section=document.createElement("section");target.append(section);
       const add=(parent:Element,tag:string,text:string)=>{const el=document.createElement(tag);el.textContent=text;parent.append(el);return el};
-      add(section,"h3",g.country+" · "+(g.error||g.total+" matches"));
+      add(section,"h3",g.country+" · "+(g.error||g.total+" matches"+(g.localTerm?" · "+g.localTerm:"")));
       if(g.attribution)add(section,"p",g.attribution);
       for(const row of g.results||[]){
         const el=add(section,"article","");
@@ -80,6 +81,7 @@ button{color:white;background:#164b64;cursor:pointer}details,article,#results :g
   e.preventDefault();version++;results.replaceChildren();
   const args:any={};
   for(const [k,v] of new FormData(form))if(String(v).trim())args[k]=String(v).trim();
+  if(args.query&&args.concept){status.textContent='Choose a topic or enter literal words, not both.';return}
   const {country,...filters}=args;
   if(!Object.keys(filters).length){status.textContent="Enter at least one search term.";return}
   if(country)filters.countries=[country];
