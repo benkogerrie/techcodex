@@ -11,18 +11,18 @@ def collect():
     s.mount('https://',HTTPAdapter(max_retries=Retry(total=4,backoff_factor=2,status_forcelist=[429,500,502,503,504])))
     def get(path,sort,skip=0):
         time.sleep(.65)
-        r=s.get(ROOT+'backend/Rest/Akreditacija/Registar'+path,params=dict(culture='hr',sort=sort,top=20,skip=skip),timeout=75)
+        r=s.get(ROOT+'backend/Rest/Akreditacija/Registar'+path,params=dict(culture='hr',sort=sort,top=50,skip=skip),timeout=75)
         r.raise_for_status()
         return r.json()
     byreg={}
     count=None
     seen=set()
     while count is None or len(seen)<count:
-        data=get('Browse/RecordsAndTotalCount','AkreditornoTijelo asc',len(seen))
+        data=get('Browse/RecordsAndTotalCount','BrojPotvrde asc',len(seen))
         count=data['TotalCount']
         if not data['Records']:raise ValueError('Missing HAA records')
         for d in data['Records']:
-            if d['ID'] in seen:raise ValueError('Duplicate HAA record')
+            if d['ID'] in seen:raise ValueError('Duplicate HAA record at '+str(len(seen)))
             seen.add(d['ID'])
             reg=str(d['BrojPotvrde'])
             expiry=datetime.datetime.strptime(d['DatumIsteka'].rstrip('.'),'%d.%m.%Y').date()
@@ -34,7 +34,7 @@ def collect():
     sort='DatumSuspenzijePovlacenja desc'
     n=get(path+'TotalCount',sort)['TotalCount']
     notices=[]
-    for i in range(0,n,20):notices.extend(get(path,sort,i)['Records'])
+    for i in range(0,n,50):notices.extend(get(path,sort,i)['Records'])
     if len(notices)!=n:raise ValueError('Status coverage')
     for d in sorted(notices,key=lambda d:d['DatumSuspenzijePovlacenja']):
         reg=str(d['BrojPotvrde'])
