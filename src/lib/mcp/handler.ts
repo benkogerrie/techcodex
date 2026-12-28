@@ -58,7 +58,7 @@ function initializeResult(params: Record<string, unknown>) {
     },
     serverInfo: SERVER_INFO,
     instructions:
-      "Read-only European technical and regulatory reference. Tools return only published TechCodex datasets. Whether the Official Journal cites an edition of a harmonised standard on a date (machinery, personal protective equipment): verify_claim with rule harmonised-standard. Who is accredited for a method: search_eu_accreditations. The authentic, legally binding text is the Official Journal on EUR-Lex. Do not treat this server as legal advice.",
+      "Read-only European technical and regulatory reference. Tools return only published TechCodex datasets. Whether the Official Journal cites an edition of a harmonised standard on a date (machinery, personal protective equipment): verify_claim with rule harmonised-standard. For EU food labelling, find the topic with search_codex and use lookup_food_law. Who is accredited for a method: search_eu_accreditations. The authentic, legally binding text is the Official Journal on EUR-Lex. Do not treat this server as legal advice.",
   };
 }
 

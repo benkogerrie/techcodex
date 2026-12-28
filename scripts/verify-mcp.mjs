@@ -110,7 +110,7 @@ async function runSuite(call, label) {
   const names = tools.map((t) => t.name).sort();
   expect(listed.status === 200, `${label} tools/list HTTP 200`);
   expect(
-    names.join(",") === "compare_accreditation_scopes,find_accredited_companies,get_accreditation_changes,get_accreditation_scope,get_accreditation_status,get_article,get_definition,get_module,get_section,get_verification_coverage,list_modules,lookup_classification,lookup_inspection_requirements,lookup_substance,search_accredited_activities,search_codex,search_eu_accreditations,verify_accreditation_scope,verify_batch,verify_claim",
+    names.join(",") === "compare_accreditation_scopes,find_accredited_companies,get_accreditation_changes,get_accreditation_scope,get_accreditation_status,get_article,get_definition,get_module,get_section,get_verification_coverage,list_modules,lookup_classification,lookup_food_law,lookup_inspection_requirements,lookup_substance,search_accredited_activities,search_codex,search_eu_accreditations,verify_accreditation_scope,verify_batch,verify_claim",
     `${label} tools/list names`,
     names,
   );
@@ -141,7 +141,7 @@ async function runSuite(call, label) {
   }));
   const moduleData = toolPayload(modules.json?.result);
   expect(!modules.json?.result?.isError, `${label} list_modules not isError`);
-  expect(moduleData?.count === 16, `${label} list_modules count`, moduleData?.count);
+  expect(moduleData?.count === 17, `${label} list_modules count`, moduleData?.count);
   expect(moduleData?.techcodex?.version === "0.5.0", `${label} list_modules techcodex.version`, moduleData?.techcodex?.version);
   for (const [slug, section, key, count] of [
     ["eu-nando-notified-bodies", "notified-bodies", "notified_bodies", 517],

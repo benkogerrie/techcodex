@@ -1,3 +1,5 @@
+import { compactArticle } from "./compact.js";
+import { foodTool } from "./food";
 import { verificationTools } from "./verification";
 import { dataArticle } from "../verification/data-articles.js";
 import { countries, equipment, inspectionSlug } from "../../data/inspections";
@@ -155,7 +157,7 @@ export function moduleIdentifiers(mod: ModuleDoc | PlannedModule): {
   consolidationId: string | null;
 } {
   const celex = mod.officialSource?.celex ?? null;
-  if (!isLive(mod)) {
+  if (!isLive(mod) || mod.slug === "eu-food-law") {
     return { celex, consolidationId: null };
   }
   for (const section of mod.sections) {
@@ -396,6 +398,12 @@ async function getSection(args: Record<string, unknown>, ctx: ToolContext): Prom
     };
   }
   const payload = sectionToJson(mod, section);
+  if (mod.slug === "eu-food-law") {
+    const details = section.dataset as { sources: { kind:string; celex?:string }[] };
+    const reading = details.sources.filter(s => s.kind === "consolidated").at(-1);
+    return { ok:true, data:{ ...payload, dataset:details,
+      section:{...payload.section, consolidationId:reading?.celex ?? null, officialSource:section.source} } };
+  }
   return {
     ok: true,
     data: {
@@ -426,6 +434,8 @@ function resolveArticleModule(raw: Record<string, unknown>): ModuleDoc | ToolFai
 }
 
 async function getArticle(args: Record<string, unknown>, ctx: ToolContext): Promise<ToolOutcome> {
+  if (args.compact !== undefined && typeof args.compact !== "boolean")
+    return { ok:false, error:{code:"invalid_params", message:"compact must be a boolean."} };
   const mod = resolveModule(args);
   const number = (asString(args.article) ?? asString(args.number) ?? asString(args.id))?.replace(/^article[ -]+/i, "");
   if (!isFail(mod) && mod.slug === DATA_ACT_SLUG && (number === "29" || number === "31")) {
@@ -494,7 +504,7 @@ async function getArticle(args: Record<string, unknown>, ctx: ToolContext): Prom
       },
     };
   }
-  return { ok: true, data: payload };
+  return { ok: true, data: args.compact ? compactArticle(payload) : payload };
 }
 
 async function getDefinition(args: Record<string, unknown>, ctx: ToolContext): Promise<ToolOutcome> {
@@ -932,6 +942,7 @@ function search(args: Record<string, unknown>): ToolOutcome {
       techcodex: { version: SITE.version, disclaimer: SITE.disclaimer },
       query,
       count: hits.length,
+      ...(!moduleFilter || moduleFilter === REACH_SLUG ? exposureCoverage(query) : {}),
       hits,
     },
   };
@@ -1016,6 +1027,21 @@ function lookupClassificationTool(args: Record<string, unknown>): ToolOutcome {
   };
 }
 
+// An external reference is not an indexed substance or a negative finding.
+function exposureCoverage(query: string) {
+  if (!/\b(asbestos|asbest)\b/i.test(query)) return {};
+  return {
+    coverageGap: {
+      topic: "Asbestos exposure at work",
+      message: "Occupational limits for asbestos are outside this dataset. See Article 8 of Directive 2009/148/EC as amended by Article 1(7) of Directive (EU) 2023/2668. Check the applicable date and national implementation.",
+      sources: [
+        { celex: "32009L0148", url: "https://eur-lex.europa.eu/eli/dir/2009/148/oj/eng" },
+        { celex: "32023L2668", url: "https://eur-lex.europa.eu/eli/dir/2023/2668/oj/eng" },
+      ],
+    },
+  };
+}
+
 function lookupSubstanceTool(args: Record<string, unknown>): ToolOutcome {
   const cas = asString(args.cas) ?? asString(args.casNumber);
   const ec = asString(args.ec) ?? asString(args.ecNumber);
@@ -1067,6 +1093,7 @@ function lookupSubstanceTool(args: Record<string, unknown>): ToolOutcome {
       query: query ?? null,
       count: hits.length,
       provenance: note,
+      ...(exact || hits.length ? {} : exposureCoverage(name ?? query ?? "")),
       hits,
     },
   };
@@ -1074,6 +1101,7 @@ function lookupSubstanceTool(args: Record<string, unknown>): ToolOutcome {
 
 export const TOOLS: McpTool[] = [
   ...verificationTools,
+  foodTool,
   ...rvaTools,
   euTool,
   {
@@ -1162,7 +1190,7 @@ export const TOOLS: McpTool[] = [
   {
     name: "search_codex",
     description:
-      "Keyword search across live modules, including the Machinery Regulation (59 articles, 38 Article 3 definitions, Annex I), the EU AI Act (119 articles including 4a/60a/75a–75d, 70 Article 3 definitions, Art. 5, Annex I/III, GPAI Arts. 51–56, timeline), the EU Cyber Resilience Act (71 articles including unconsolidated EHDS 32025R0327 Art. 104 on Arts. 13/31/32, 51 Article 3 definitions, Annex I/III/IV, Arts. 13/14/24, timeline), the EU Battery Regulation (68 Article 3(1) definitions, Annex I including hexavalent chromium, Art. 8, Art. 59–60, Annex XII, Digital Battery Passport Annex XIII, timeline), the EU NIS2 Directive (41 Article 6 definitions, Annex I/II sectors, Art. 21/23/34, Implementing Regulation 32024R2690), the EU Ecodesign for Sustainable Products Regulation (58 Article 2 definitions, Digital Product Passport, 32026R1778, 32026D1736, Annex VII CN codes, Working Plan 52025DC0187), EU RoHS 2011/65/EU (28 Article 3 definitions, Annex I/II/III/IV, pin 02011L0065-20260701) and PPWR (EU) 2025/40 (71 Article 3 definitions, PFAS 25 ppb / 250 ppb / 50 ppm, 32026R2859), the EU Data Act 2023/2854 (43 Article 2 definitions, IoT data sharing, FRAND, Art. 13 blacklist/greylist, B2G exceptional need, cloud switching, 32026H2394), NACE Rev. 2.1 codes and correspondence, and REACH SVHC / EU OEL records (substance name, CAS, EC). Returns ranked hits with snippets and exact source references from the published datasets only. For CN/HS/CPA code lookup use lookup_classification. For exact CAS/EC substance lookup use lookup_substance. For RvA scope records use search_accredited_activities or find_accredited_companies. For full article verbatim text use get_article.",
+      "Keyword search covers selected food labelling provisions (use lookup_food_law for details) and live modules including the Machinery Regulation (59 articles, 38 Article 3 definitions, Annex I), the EU AI Act (119 articles including 4a/60a/75a–75d, 70 Article 3 definitions, Art. 5, Annex I/III, GPAI Arts. 51–56, timeline), the EU Cyber Resilience Act (71 articles including unconsolidated EHDS 32025R0327 Art. 104 on Arts. 13/31/32, 51 Article 3 definitions, Annex I/III/IV, Arts. 13/14/24, timeline), the EU Battery Regulation (68 Article 3(1) definitions, Annex I including hexavalent chromium, Art. 8, Art. 59–60, Annex XII, Digital Battery Passport Annex XIII, timeline), the EU NIS2 Directive (41 Article 6 definitions, Annex I/II sectors, Art. 21/23/34, Implementing Regulation 32024R2690), the EU Ecodesign for Sustainable Products Regulation (58 Article 2 definitions, Digital Product Passport, 32026R1778, 32026D1736, Annex VII CN codes, Working Plan 52025DC0187), EU RoHS 2011/65/EU (28 Article 3 definitions, Annex I/II/III/IV, pin 02011L0065-20260701) and PPWR (EU) 2025/40 (71 Article 3 definitions, PFAS 25 ppb / 250 ppb / 50 ppm, 32026R2859), the EU Data Act 2023/2854 (43 Article 2 definitions, IoT data sharing, FRAND, Art. 13 blacklist/greylist, B2G exceptional need, cloud switching, 32026H2394), NACE Rev. 2.1 codes and correspondence, and REACH SVHC / EU OEL records (substance name, CAS, EC). Returns ranked hits with snippets and exact source references from the published datasets only. For CN/HS/CPA code lookup use lookup_classification. For exact CAS/EC substance lookup use lookup_substance. For RvA scope records use search_accredited_activities or find_accredited_companies. For full article verbatim text use get_article.",
     inputSchema: {
       type: "object",
       additionalProperties: false,
@@ -1203,6 +1231,7 @@ export const TOOLS: McpTool[] = [
           type: "string",
           description: 'Article number, e.g. "3", "4a", "Article 4a", "75a", "25a", "54", or "article-25a".',
         },
+        compact: { type: "boolean", description: "Omit the second marked text and identical aliases. Default false." },
         number: { type: "string", description: "Alias of article." },
         slug: { type: "string", description: "Alias of module." },
       },

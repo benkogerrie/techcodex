@@ -38,6 +38,20 @@ export const GET: APIRoute = () => {
       { name: "sections", description: "Query sections of a live module" },
     ],
     paths: {
+      "/food.json": {
+        get: {
+          tags: ["catalog"], operationId: "getFoodLabelling",
+          summary: "Food topics, provision links, corrections and language editions",
+          description: "Selected EU food labelling provisions, publication roles, Dutch and English source links and checksums. Inspect the cited acts and national implementation for each decision.",
+          responses: {
+            "200": { description: "Selected EU and Dutch sources", content: { "application/json": { schema: {
+              type: "object", required: ["reviewed", "topics", "limits", "editions"],
+              properties: { reviewed: {type:"string",format:"date"}, topics: {type:"array",items:{type:"object"}},
+                limits:{type:"string"}, editions:{type:"object"} },
+            } } } },
+          },
+        },
+      },
       "/accreditations/coverage.json": {
         get: {
           tags: ["catalog"],

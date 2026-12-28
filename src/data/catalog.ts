@@ -1,3 +1,4 @@
+import { foodModule } from "./food";
 import { inspections } from "./inspections";
 import { referenceModules } from "./reference";
 import type { ModuleDoc, PlannedModule } from "../lib/types";
@@ -66,6 +67,7 @@ export const liveModules: ModuleDoc[] = [
   dataActModuleSlim,
   ...referenceModules,
   inspections,
+  foodModule,
 ];
 
 export const allModules: Array<ModuleDoc | PlannedModule> = [

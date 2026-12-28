@@ -18,17 +18,45 @@ def date(s):
     try:return datetime.datetime.strptime(s,'%d-%m-%Y').date().isoformat()
     except ValueError:return None
 
+# Literal descriptions in a location legend. These specify a work setting,
+# never a town or an entitlement to operate at a particular customer address.
+ON_SITE = {
+    'op locatie', 'op locatie bij de klant', 'op locatie (bij de klant)',
+    'op locatie bij klant', 'op locatie van de klant', 'locatie klant',
+    'op locatie (on site)', 'op locatie bij klant (on site)',
+    'op locatie bij de klant (on site)', 'on site', 'on-site',
+    'on site at the customer', 'on-site at the customer', 'on-site at customer',
+    'on-site with customer', 'on-site (customer)', 'on-site (at the customer)',
+    'on-site, at location of the customer', 'on location (at the customer)',
+    'on customer’s location', 'on-site calibrations',
+}
+MOBILE = {
+    'mobiele locatie', 'mobiel lab', 'mobiel laboratorium', 'mobiele laboratorium',
+    'in een mobiel laboratorium', 'meetwagen', 'mobiele locatie (meetwagen)',
+    'mobiele locatie (mobiel laboratorium)', 'mobiel lab adres n.v.t.',
+    'mobile location', 'mobile laboratory', 'mobile lab', 'mobile lab. address n/a',
+    'mobile location (mobile laboratoria)',
+}
+
 def site_legend(sites, pages):
-    """Keep only unambiguous Dutch postcode and town facts for code lookups."""
+    """Keep a Dutch postcode and town or an explicitly named work setting."""
     legend=[]
+    # Splitting a compound key in the row could point to a different location.
+    fragments={part for code in sites if re.search(r'[\s,;]',code)
+               for part in re.split(r'[\s,;]+',code)}
     for code,address in sites.items():
-        if not address or not re.fullmatch(r'[A-Za-z0-9._-]{1,32}',code):
+        if not address or code in fragments or not re.fullmatch(r'[A-Za-z0-9._-]{1,32}',code):
+            continue
+        folded=address.casefold()
+        if folded in ON_SITE or folded in MOBILE:
+            legend.append([code, address, pages[code], 'mobile' if folded in MOBILE else 'on_site'])
             continue
         # Reject truncated addresses, footnotes and combined addresses.
         if len(re.findall(r'\b[1-9]\d{3}\s*[A-Z]{2}\b', address))!=1:
             continue
-        value=re.sub(r'(?i)\s+(?:the netherlands|netherlands|nederland)$','',address)
-        m=re.search(r"\b([1-9]\d{3})\s*([A-Z]{2})\s+((?:[^\W\d_]|[ .’'()-])+)$",value)
+        # L086 EN and K127 EN use "The Nederlands" and "Netherland".
+        value=re.sub(r'(?i),?\s+(?:(?:the )?netherlands?|the nederlands|nederland)$','',address)
+        m=re.search(r"\b([1-9]\d{3})\s*([A-Z]{2}),?\s+((?:[^\W\d_]|[ .’'()-])+)$",value)
         if m and any(c.isalpha() for c in m[3]):
             legend.append([code, f'{m[1]} {m[2]} {m[3]}',pages[code]])
     return legend
@@ -46,6 +74,7 @@ def extract(path):
               start=date(dates[1]) if dates else None,end=date(dates[2]) if dates else None,
               sha256=hashlib.sha256(path.read_bytes()).hexdigest(),pages=len(pdf))
     rows=[]; sites={}; site_pages={}; headers={}; fallback=[]; empty=[]
+    merged=[]; table_count=0
     for page in pdf:
         num=page.number+1
         raw=page.get_text()
@@ -83,6 +112,12 @@ def extract(path):
                     if c is None and prev[i] and table.rows[line_index].cells[i] is None:cells[i]=prev[i]
                 prev=cells
                 fields=[fact(c) for c in cells]
+                # The older scope extraction carries some merged cells. Never
+                # use that carry as printed evidence for an additional site.
+                # Count only table rows, since packing inserts keyword rows.
+                if labels and re.match('(?i)locati|site',labels[-1]) and not line[-1] and fields[-1]:
+                    merged.append(table_count)
+                table_count+=1
                 flags=terms(' '.join(c for c in cells if len(c)>150))
                 rows.append([num,labels,fields,'',flags])
         if len(rows)==before:
@@ -96,6 +131,7 @@ def extract(path):
     for row in rows:
         if row[1] and re.match('(?i)locati',row[1][-1]):
             row[3]=sites.get(row[2][-1],'')
+    if merged: info['siteMerged']=merged
     return dict(**info,sites=sites,siteLegend=site_legend(sites,site_pages),
                 rows=rows,keywordPages=fallback,emptyPages=empty)
 

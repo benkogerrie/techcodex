@@ -1,3 +1,4 @@
+import { foodHits } from "../food/index.js";
 import { liveModules } from "../../data/catalog";
 import {
   AI_ACT_CONSOLIDATION_ID,
@@ -5,6 +6,7 @@ import {
   aiActSourceRef,
 } from "../../data/ai-act/meta";
 import {
+  ARTICLE_113,
   DEFINITIONS as AI_ACT_DEFINITIONS,
   GPAI_ARTICLES,
   definitionUrls as aiActDefinitionUrls,
@@ -195,6 +197,7 @@ function record(
 function buildIndex(): IndexedRecord[] {
   const out: IndexedRecord[] = [];
   for (const mod of liveModules) {
+    if (mod.slug === "eu-food-law") continue; // Indexed with edition and language identifiers in foodHits.
     const moduleText = [
       mod.title,
       mod.shortTitle,
@@ -707,19 +710,34 @@ export function searchCodex(query: string, opts: { limit?: number; module?: stri
   const limit = Math.min(Math.max(opts.limit ?? 10, 1), 50);
   const moduleFilter = opts.module?.trim();
 
+  // The date provision has a generic title. Keep ordinary classification and
+  // provider searches lexical, and show both branches of point (c) together.
+  const highRiskDates = /\bhigh[\s‑–-]+risk\b/.test(queryLower) &&
+    /\b(ai|artificial intelligence)\b/.test(queryLower) &&
+    (/\b(application dates?|dates? of application|apply from|deadlines?|timeline)\b/.test(queryLower) ||
+      (/\bwhen\b/.test(queryLower) && /\b(apply|applies|applicable|start|effect|mandatory)\b/.test(queryLower)));
+
   const ranked: SearchHit[] = [];
   for (const rec of INDEX) {
     if (moduleFilter && rec.module.slug !== moduleFilter && rec.module.id !== moduleFilter) {
       continue;
     }
-    const score = scoreRecord(rec, tokens, queryLower);
+    const dateProvision = highRiskDates && rec.module.slug === AI_ACT_SLUG &&
+      rec.kind === "article" && rec.id === "article-113";
+    const score = scoreRecord(rec, tokens, queryLower) + (dateProvision ? 200 : 0);
     if (score <= 0) continue;
-    ranked.push(hit(rec, score, tokens, queryLower));
+    const result = hit(rec, score, tokens, queryLower);
+    if (dateProvision) {
+      const c = ARTICLE_113.items.find(item => item.label === "(c)");
+      if (c?.points?.length) result.snippet = [c.text, ...c.points.map(p => p.text)].join(" ");
+    }
+    ranked.push(result);
   }
+  ranked.push(...foodHits(q, moduleFilter) as SearchHit[]);
   ranked.sort((a, b) => b.score - a.score || a.title.localeCompare(b.title));
   return ranked.slice(0, limit);
 }
 
 export function searchIndexSize(): number {
-  return INDEX.length;
+  return INDEX.length + foodHits("food").length;
 }

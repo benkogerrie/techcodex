@@ -26,6 +26,7 @@ export const GET: APIRoute = () => {
     "/accreditations/coverage",
     "/accreditations/coverage.json",
     "/verification",
+    "/food", "/food.md", "/food.json",
     "/standards",
     ...STANDARDS_LAWS.flatMap(law => [`/standards/${law}`, `/standards/${law}.md`, `/standards/${law}.json`]),
     "/verification.json",
