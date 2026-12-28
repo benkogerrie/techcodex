@@ -1,5 +1,6 @@
 """Offline regression tests. All synthetic changes stay in memory."""
 import unittest
+from extract import site_legend
 from check_live import matches
 from unittest.mock import patch
 from refresh import compare, previous, read, DATA
@@ -7,6 +8,13 @@ from source import snapshot, index, statuses, SUSPENDED, WITHDRAWN
 import json
 
 class Refresh(unittest.TestCase):
+    def test_site_legend(self):
+        examples = {"A": "Road 4 1948 RJ Beverwijk The Netherlands",
+                    "B": "2984BM Ridderkerk Nederland",
+                    "C": "", "D": "1948 RJ Beverwijk 2984 BM Ridderkerk",
+                    "E": "1948 RJ Beverw…", "F": "Unknown"}
+        self.assertEqual(site_legend(examples, dict.fromkeys(examples, 1)),
+                         [["A", "1948 RJ Beverwijk", 1], ["B", "2984 BM Ridderkerk", 1]])
     def setUp(self):
         self.old = dict(registration_number='L999',organization_name='Example',rva_detail_url='https://www.rva.nl/alle-geaccrediteerden/l999/',status_events=[],scope_pdf_urls=[{'lang':'NL'}])
     def test_production_contract(self):

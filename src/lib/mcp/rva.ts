@@ -1,5 +1,5 @@
 import { german } from "./dakks";
-import { words, bucket, stride } from "../rva/terms.mjs";
+import { words, bucket, stride, compactLabelQuery } from "../rva/terms.mjs";
 import { READ_ONLY_ANNOTATIONS } from "./protocol";
 import type { McpTool, ToolContext, ToolFail, ToolOutcome } from "./tools";
 
@@ -92,6 +92,7 @@ type Doc = {
   events: unknown[];
 };
 type RecordRow = [number, string[], string[], string, string[]];
+type SiteGroup = { rows: number[]; sites: { code: string; place: string; page: number }[] };
 type Annex = { rows: RecordRow[]; standards: string[]; reviewPages: number[] };
 const invalid = (message: string): ToolFail => ({
   ok: false,
@@ -186,9 +187,10 @@ async function run(
     return res.json();
   };
   try {
-    const { documents, date } = (await load("catalog")) as {
+    const { documents, date, siteGroups = {} } = (await load("catalog")) as {
       documents: Doc[];
       date: string;
+      siteGroups?: Record<number, SiteGroup[]>;
     };
     const candidates = documents
       .map((doc, id) => ({ doc, id }))
@@ -212,6 +214,8 @@ async function run(
     const siteTerms = words(location).map((w: string) => "site:" + w);
     const keys = new Set<string>([...terms, ...refs, ...siteTerms]);
     if (keys.size > 11) return invalid("Too many search terms");
+    const compactKey = compactLabelQuery(standard);
+    if (compactKey) keys.add(compactKey);
     await Promise.all(
       [...new Set([...keys].map(bucket))].map(async (b) => {
         const posting = (await load("terms-" + b)) as Record<string, number[]>;
@@ -239,21 +243,42 @@ async function run(
         .map((t) => byDoc.get(id)?.get(t) ?? [])
         .sort((a, b) => a.length - b.length);
       const rest = lists.slice(1).map((l) => new Set(l));
+      // Posting lists are row-based. Do not combine a town from one site
+      // with the postcode of another site in the same scope row.
+      const excluded = new Set<number>();
+      if (siteTerms.length > 1)
+        for (const group of siteGroups[id] ?? [])
+          if (!group.sites.some(s => contains(s.place, location)))
+            for (const i of group.rows) excluded.add(i);
       const rows = lists.length
-        ? lists[0].filter((i) => rest.every((set) => set.has(i)))
+        ? lists[0].filter((i) => !excluded.has(i) && rest.every((set) => set.has(i)))
         : null;
+      const aliases = compactKey && byDoc.get(id)?.get(compactKey);
+      if (aliases?.length && rows) {
+        const conditions = [...terms, ...siteTerms].map(t => new Set(byDoc.get(id)?.get(t)));
+        const seen = new Set(rows);
+        for (const i of aliases)
+          if (!seen.has(i) && !excluded.has(i) && conditions.every(set => set.has(i)))
+            rows.push(i);
+        rows.sort((a, b) => a - b);
+      }
       return { id, doc, rows, count: rows?.length ?? doc.entries };
     });
-    function evidence(d: Doc, a: Annex, i: number) {
+    function evidence(id: number, a: Annex, i: number) {
+      const d = documents[id];
       const [page, columns, values, site, extra] = a.rows[i];
+      const mapped = siteGroups[id]?.find(g => g.rows.includes(i))?.sites
+        .filter(s => !location || contains(s.place, location));
+      const address = site || mapped?.map(s => s.place).join("; ");
       return {
         page,
         link: d.url + "#page=" + page,
         kind: values.length ? "table" : "page_keywords",
         columns,
         values,
-        locationBasis: site ? "row_site" : "registration_city_only",
-        site: site || undefined,
+        locationBasis: address ? "row_site" : "registration_city_only",
+        site: address || undefined,
+        siteEvidence: mapped?.map(s => ({ ...s, link: d.url + "#page=" + s.page })),
         pageTerms: !values.length ? extra.slice(0, 40) : undefined,
         matchedKeywords: extra.length
           ? [...terms, ...refs].filter((t) =>
@@ -296,7 +321,7 @@ async function run(
             refs,
             methods,
             count: g.count,
-            example: g.count ? evidence(g.doc, a, start) : null,
+            example: g.count ? evidence(g.id, a, start) : null,
           };
         }),
       );
@@ -348,7 +373,7 @@ async function run(
           annex(g.id).then((a) => ({
             ...(kind === 2 ? {} : { registration: g.doc }),
             ...(kind === 1 ? { matchingEntries: g.count } : {}),
-            ...evidence(g.doc, a, i),
+            ...evidence(g.id, a, i),
           })),
         );
       }

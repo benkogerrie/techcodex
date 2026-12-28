@@ -18,6 +18,8 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const STATIC_PATHS = [
   "/",
   "/about",
+  "/verification",
+  "/verification.json",
   "/llms.txt",
   "/llms-full.txt",
   "/catalog.json",
@@ -32,6 +34,8 @@ const MEDIA_TYPE_RE = /[A-Za-z0-9][\w!#$&^.+-]*\/[A-Za-z0-9][\w!#$&^.+-]*/g;
 const HEADER_PROBE_PATHS = [
   "/",
   "/about",
+  "/verification",
+  "/verification.json",
   "/llms.txt",
   "/llms-full.txt",
   "/catalog.json",
@@ -176,7 +180,7 @@ function checkHeadersFile(filePath) {
     return;
   }
   for (const path of HEADER_PROBE_PATHS) {
-    if (path === "/" || path === "/about") continue;
+    if (expectedMediaType(path) === "text/html") continue; // Pages supplies HTML by default.
     const values = contentTypesForPath(rules, path);
     const expected = expectedMediaType(path);
     if (values.length !== 1) {

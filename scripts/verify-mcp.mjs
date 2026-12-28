@@ -110,7 +110,7 @@ async function runSuite(call, label) {
   const names = tools.map((t) => t.name).sort();
   expect(listed.status === 200, `${label} tools/list HTTP 200`);
   expect(
-    names.join(",") === "compare_accreditation_scopes,find_accredited_companies,get_accreditation_scope,get_article,get_definition,get_module,get_section,list_modules,lookup_classification,lookup_inspection_requirements,lookup_substance,search_accredited_activities,search_codex,search_eu_accreditations",
+    names.join(",") === "compare_accreditation_scopes,find_accredited_companies,get_accreditation_changes,get_accreditation_scope,get_accreditation_status,get_article,get_definition,get_module,get_section,get_verification_coverage,list_modules,lookup_classification,lookup_inspection_requirements,lookup_substance,search_accredited_activities,search_codex,search_eu_accreditations,verify_accreditation_scope,verify_batch,verify_claim",
     `${label} tools/list names`,
     names,
   );
@@ -167,6 +167,21 @@ async function runSuite(call, label) {
         dataset.timing && dataset.inspector && dataset.url, label + " inspection " + country + equipment);
     }
   }
+  const review = await scopeCall("get_verification_coverage",{});
+  expect(review.records.length>=22 && review.rules.includes("data-act-switching"),label+" coverage");
+  const pair = await scopeCall("get_article",{module:"eu-data-act-2023-2854",article:"29"});
+  expect(pair.relatedArticle.article_number==="31" && pair.article.kind==="section_excerpt",label+" linked exception");
+  const switchArgs={rule:"data-act-switching",asOf:"2027-01-12",limitedTest:false,switchingCharge:true};
+  const checkRule = await scopeCall("verify_claim",switchArgs);
+  expect(checkRule.result==="conditional" && checkRule.evidence[0].celex===pair.consolidationId,label+" Data Act version + missing exception facts");
+  const checks=await scopeCall("verify_batch",{claims:[{...switchArgs,customBuilt:false},{...switchArgs,limitedTest:true}]});
+  expect(checks.results.map(x=>x.result).join(",")==="verified,contradicted",label+" exception batch");
+  const outstanding=await scopeCall("verify_accreditation_scope",{country:"NL",registration:"I019",standard:"EN 10307",asOf:"2000-01-01"});
+  expect(outstanding.result==="not_covered",label+" no inferred history");
+  const history=await scopeCall("get_accreditation_changes",{country:"NL"});
+  expect(!!history.checkedAt && !!history.retention,label+" change observations");
+  const register=await scopeCall("get_accreditation_status",{country:"DE",registration:"D-PL-14119-01-02"});
+  expect(register.checkedAt===review.checkedAt.DE,label+" status date");
   const directoryEU=await scopeCall("search_eu_accreditations",{});
   expect(directoryEU.countries.length===27,label+" EU authority directory");
   const across=await scopeCall("search_eu_accreditations",{standard:"ISO 17025",limit:1});
@@ -450,6 +465,8 @@ async function runSuite(call, label) {
     arguments: { module: "eu-machinery-regulation-2023-1230", article: "54" },
   }));
   const article54Data = toolPayload(article54.json?.result);
+  const staged=await scopeCall("verify_claim",{rule:"machinery-application",article:"50(1)",asOf:"2026-10-20"});
+  expect(staged.result==="verified" && staged.evidence[0].celex===article54Data.article.consolidationId,label+" Machinery schedule pin");
   expect(article54Data?.article?.article_number === "54", `${label} get_article 54`);
   expect(String(article54Data?.article?.verbatim_text || "").includes("20 January 2027"), `${label} get_article 54 date`);
 

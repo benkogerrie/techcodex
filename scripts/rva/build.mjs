@@ -2,7 +2,8 @@
 import fs from "node:fs";
 import { gunzipSync } from "node:zlib";
 import { createHash } from "node:crypto";
-import { words, bucket, stride } from "../../src/lib/rva/terms.mjs";
+import { words, bucket, stride, compactLabelKeys } from "../../src/lib/rva/terms.mjs";
+import { resolveSites } from "./sites.mjs";
 const source = process.argv[2] || "data/rva";
 const target = process.argv[3] || "public/rva-data";
 const { documents, parts, date } = JSON.parse(
@@ -18,6 +19,7 @@ if (date !== summary.date || documents.length !== summary.editions ||
 const directory = new Map(regs.map((r) => [r.registration_number, r]));
 const lookup = Array.from({ length: 512 }, () => Object.create(null));
 const catalog = [];
+const siteGroups = {};
 const seen = new Set();
 fs.mkdirSync(target, { recursive: true });
 function save(name, value) {
@@ -49,10 +51,14 @@ for (const [file, hash] of parts) {
       throw Error(tag);
     seen.add(tag);
     const standards = new Set();
+    const { groups, byRow } = resolveSites(d, rows);
+    if (groups.length) siteGroups[id] = groups;
     rows.forEach(([page, labels, cells, location, extra], i) => {
       const text = [...cells, ...extra].join(" ");
       const tokens = new Set(words(text));
-      for (const w of words(location || r.postal_code_city || ""))
+      for (const key of compactLabelKeys(cells)) tokens.add(key);
+      const places = byRow.get(i)?.map(s => s.place).join(" ");
+      for (const w of words(places || location || r.postal_code_city || ""))
         tokens.add("site:" + w);
       for (const term of tokens) {
         (lookup[bucket(term)][term] ??= []).push(id * stride + i);
@@ -72,7 +78,7 @@ for (const [file, hash] of parts) {
         }
     });
     save(tag, { ...d, rows, standards: [...standards].sort() });
-    const { keywordPages, emptyPages, reviewPages, ...meta } = d;
+    const { keywordPages, emptyPages, reviewPages, siteLegend, ...meta } = d;
     const extensions = r.status_events
       .flatMap((event) => event.lines)
       .map((s) => s.match(/verlengd tot (\d{2})-(\d{2})-(\d{4})/i))
@@ -109,7 +115,7 @@ if (
     seen.size !== regs.reduce((n, r) => n + r.scope_pdf_urls.length, 0))
 )
   throw Error("Incomplete scope snapshot");
-save("catalog", { date, documents: catalog });
+save("catalog", { date, documents: catalog, siteGroups });
 save("changes", { ...summary, changes });
 lookup.forEach((v, i) => save("terms-" + i, v));
 console.log(

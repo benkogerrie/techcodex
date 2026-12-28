@@ -32,6 +32,14 @@ class Monitor(unittest.TestCase):
         self.assertFalse(due('DE',day.isoformat(),day))
         self.assertTrue(due('DE',day.isoformat(),day+datetime.timedelta(days=28)))
 
+    def test_reviewed_editions_checked_daily(self):
+        from extract import DAILY
+        self.assertIn("D-PL-14119-01-02-DE", DAILY)
+        today=datetime.date(2026,12,28)
+        for key in DAILY:
+            self.assertFalse(due(key, today.isoformat(), today))
+            self.assertTrue(due(key, today.isoformat(), today+datetime.timedelta(days=1)))
+
     def test_invalid_source(self):
         with self.assertRaises(ValueError):parse(html.fromstring('<div><div class="mod-as-list-teaser"></div></div>'))
 

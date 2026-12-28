@@ -1,3 +1,4 @@
+import { TOOL_NAMES } from "../lib/mcp/tools";
 import type { APIRoute } from "astro";
 import { allModules, liveModules } from "../data/catalog";
 import { ARTICLE_MODULES, ARTICLE_TOTAL, articleUrls } from "../lib/articles";
@@ -20,7 +21,8 @@ export const GET: APIRoute = () => {
     "",
     `Public read-only MCP at [${SITE.url}/mcp](${SITE.url}/mcp) (Streamable HTTP / JSON-RPC 2.0, no auth).`,
     `Discovery: [${SITE.url}/.well-known/mcp.json](${SITE.url}/.well-known/mcp.json)`,
-    `Tools: list_modules, get_module, get_section, search_codex, get_article, get_definition, lookup_classification, lookup_inspection_requirements, lookup_substance, search_accredited_activities, find_accredited_companies, get_accreditation_scope, compare_accreditation_scopes, search_eu_accreditations. get_article covers ${ARTICLE_TOTAL} full articles (Module 1: 59; Module 4: 119; Module 5: 71).`,
+    `[Verification coverage](${SITE.url}/verification.json) · [Examples](${SITE.url}/verification). Review exceptions, missing facts, document versions and registration dates. Data Act 29 and 31 return paired excerpts.`,
+    `Tools: ${TOOL_NAMES.join(", ")}. get_article covers ${ARTICLE_TOTAL} full articles (Module 1: 59; Module 4: 119; Module 5: 71).`,
     `Example: \`curl -s ${SITE.url}/mcp -H 'Content-Type: application/json' -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'\``,
     "",
   ];

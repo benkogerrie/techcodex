@@ -11,3 +11,5 @@ _worker.bundle
 
 /public/rva-data/
 /public/dakks-data/
+/public/verification-data/
+/public/verification.json

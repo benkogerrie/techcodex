@@ -1,0 +1,168 @@
+---
+import Base from "../layouts/Base.astro";
+import { SITE } from "../data/site";
+
+const planegg = {
+  country: "DE", registration: "D-PL-14119-01-02", site: "Planegg",
+  standard: "EN 50413", unit: "GHz", quantity: "field_strength", operation: "measurement",
+};
+const fees = { rule: "data-act-switching", asOf: "2027-01-12", switchingCharge: true, customBuilt: false };
+const examples = [
+  { title: "Planegg · 40 GHz", label: "EN 50413", question: "Does this entry cover a field strength measurement at 40 GHz in Planegg?", args: { ...planegg, frequency: 40 } },
+  { title: "Planegg · 60 GHz", label: "EN 50413", question: "Does the same entry cover a field strength measurement at 60 GHz in Planegg?", args: { ...planegg, frequency: 60 } },
+  { title: "Dortmund · 6 GHz", label: "EN 50413", question: "Does this specific Dortmund entry establish a 6 GHz range?", args: { country: "DE", registration: "D-PL-12012-01-01", site: "Dortmund", standard: "EN 50413", frequency: 6, unit: "GHz" } },
+  { title: "Beverwijk · I019", label: "EN 10307", question: "Does the inspection annex list Beverwijk for EN 10307?", args: { country: "NL", registration: "I019", standard: "EN 10307", site: "Beverwijk" } },
+  { title: "Cloud service", label: "Data Act · Art. 29", question: "Does the switching charge ban apply to a standard production service on 12 January 2027?", args: { ...fees, limitedTest: false } },
+  { title: "Limited trial", label: "Data Act · Art. 31", question: "Does that ban apply on the same day to a temporary, non-production version provided for testing and evaluation?", args: { ...fees, limitedTest: true } },
+].map(({args, ...example}, i) => ({
+  ...example, request: JSON.stringify({
+    jsonrpc: "2.0", id: i + 1, method: "tools/call",
+    params: { name: "rule" in args ? "verify_claim" : "verify_accreditation_scope", arguments: args },
+  }, null, 2),
+}));
+const docs = SITE.github + "/blob/main/docs/";
+---
+
+<Base title="Verify a claim" canonicalPath="/verification"
+  description="Test an accreditation entry, frequency limit or Data Act exception using the public TechCodex MCP server. Inspect each source and the exact JSON request.">
+  <div class="wrap verify">
+    <p class="kicker"><a href="/">TechCodex</a> / Verification</p>
+    <h1>Verify a claim</h1>
+    <p class="lede">Choose an example to run a read-only check on the public MCP server.
+      Compare 40 and 60 GHz to see where the laboratory’s limit changes the answer.</p>
+    <div class="workbench">
+      <section aria-label="Example checks" class="examples">
+        {examples.map((item, i) => (
+          <button type="button" aria-pressed={i === 0 ? "true" : "false"} aria-controls="finding"
+              data-question={item.question} data-request={item.request}>
+            <strong>{item.title}</strong><span>{item.label}</span>
+          </button>
+        ))}
+      </section>
+      <article id="finding">
+        <h2 id="question">{examples[0].question}</h2>
+        <p id="verdict" role="status">Waiting for the server…</p>
+        <noscript>Enable JavaScript to run the check or submit the JSON request below to /mcp.</noscript>
+        <div id="basis"></div>
+        <details id="request">
+          <summary>Request JSON · POST /mcp</summary>
+          <pre>{examples[0].request}</pre>
+        </details>
+        <details id="response" hidden>
+          <summary>Response JSON</summary><pre></pre>
+        </details>
+      </article>
+    </div>
+    <p class="note"><strong>Scope of each check.</strong> Results apply only to the named entry or rule and the supplied facts.
+      Missing evidence leaves a question open. Confirm current registration, site and method with the authority before choosing a provider.</p>
+    <div class="meta-row">
+      <a href="/verification.json">Coverage JSON</a>
+      <a href="/mcp">MCP server</a>
+      <a href={docs + "verification.md"}>Agent guide</a>
+      <a href={docs + "verification-sources.md"}>Source register</a>
+      <a href="/accreditations">Search accreditations</a>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .verify { overflow-wrap: anywhere; }
+  .workbench { display: grid; grid-template-columns: minmax(13rem, 1fr) minmax(0, 2.45fr); gap: 1.15rem; align-items: start; margin-block: 1.5rem; }
+  .examples { display: grid; gap: .42rem; }
+  button, article { background: var(--excerpt); border: 1px solid var(--rule); }
+  button { font: inherit; color: var(--navy); text-align: left; padding: .72rem .92rem; cursor: pointer; }
+  button:hover { border-color: var(--navy); }
+  button[aria-pressed=true] { background: var(--navy); color: var(--excerpt); border-color: var(--navy); }
+  button:focus-visible, summary:focus-visible { outline: 3px solid var(--oxblood); outline-offset: 2px; }
+  button span { display: block; font-size: .79rem; }
+  article { padding: clamp(1rem, 2.5vw, 1.65rem); }
+  h2 { margin: 0 0 .75rem; }
+  #verdict { display: inline-block; font-weight: 600; margin: 0; padding: .25rem .55rem; background: var(--paper-2); color: var(--navy); }
+  #verdict[data-result=verified] { background: var(--live-bg); color: var(--live); }
+  #verdict[data-result=contradicted] { background: #f3e2d9; color: var(--oxblood); }
+  #basis { font-size: .94rem; }
+  #basis :global(p) { margin: .7rem 0; }
+  #basis :global(.meta) { color: var(--muted); font-size: .85rem; }
+  details { margin-top: .9rem; border-top: 1px solid var(--rule); padding-top: .75rem; }
+  summary { font: .83rem var(--mono); color: var(--navy); cursor: pointer; }
+  pre { font: .8rem/1.5 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; padding: .8rem; background: var(--paper); max-height: 23rem; overflow: auto; }
+  @media (max-width: 720px) {
+    .workbench { grid-template-columns: minmax(0, 1fr); gap: .8rem; }
+    .examples { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .35rem; }
+    button { font-size: .9rem; padding: .6rem; }
+    button span { font-size: .72rem; }
+    :global(nav.site) { flex-wrap: wrap; }
+  }
+</style>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>(".examples button");
+  const verdict = document.querySelector("#verdict") as HTMLElement;
+  const basis = document.querySelector("#basis")!;
+  const response = document.querySelector("#response") as HTMLDetailsElement;
+  let active: AbortController | undefined;
+  const labels = new Map([
+    ["verified", "Verified for these criteria"], ["contradicted", "Contradicted by this entry or rule"],
+    ["conditional", "Conditional"], ["insufficient_evidence", "Insufficient evidence"], ["not_covered", "Outside reviewed coverage"],
+  ]);
+  function line(text: string, muted = false) {
+    const p = document.createElement("p");
+    p.textContent = text;
+    if (muted) p.className = "meta";
+    basis.append(p);
+    return p;
+  }
+  function link(label: string, source: string, text = "") {
+    const url = new URL(source);
+    if (url.protocol !== "https:" || !["www.dakks.de", "www.rva.nl", "eur-lex.europa.eu"].includes(url.hostname)) return;
+    const a = document.createElement("a");
+    a.href = url.href;
+    a.textContent = label;
+    const p = line("");
+    p.append(a);
+    if (text) p.append(" · " + text);
+  }
+  async function check(button: HTMLButtonElement) {
+    active?.abort();
+    const controller = active = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 15000);
+    buttons.forEach(b => b.setAttribute("aria-pressed", String(b === button)));
+    document.querySelector("#question")!.textContent = button.dataset.question!;
+    document.querySelector("#request pre")!.textContent = button.dataset.request!;
+    basis.replaceChildren();
+    response.hidden = true;
+    verdict.textContent = "Checking…";
+    delete verdict.dataset.result;
+    try {
+      const http = await fetch("/mcp", {method: "POST", headers: {"Content-Type": "application/json"},
+        body: button.dataset.request, signal: controller.signal});
+      const rpc = await http.json();
+      if (active !== controller) return;
+      const data = rpc.result?.structuredContent;
+      if (!http.ok || rpc.error || rpc.result?.isError || !labels.has(data?.result)) throw Error();
+      verdict.dataset.result = data.result;
+      verdict.textContent = labels.get(data.result)!;
+      line(data.reason);
+      if (data.missing?.length) line("Still needed — " + data.missing.join(", "));
+      for (const e of data.evidence ?? []) {
+        link(e.citation ?? (e.registration + " · page " + e.page + " · row " + e.row), e.url, e.finding);
+        if (e.legend) link("Site details · page " + e.legendPage, e.legend);
+        for (const restriction of e.restrictions ?? []) line(restriction, true);
+      }
+      if (data.status?.evidence?.[0]?.url)
+        link("Official register", data.status.evidence[0].url, data.status.reason);
+      if (data.unchecked?.length) line("Check separately — " + data.unchecked.join(", "), true);
+      line(data.scope, true);
+      if (data.asOf && data.checkedAt) line("As of " + data.asOf + " · Source checked " + data.checkedAt, true);
+      response.querySelector("pre")!.textContent = JSON.stringify(rpc, null, 2);
+      response.hidden = false;
+    } catch {
+      if (active !== controller) return;
+      basis.replaceChildren();
+      delete verdict.dataset.result;
+      verdict.textContent = "Check unavailable. Choose an example to retry.";
+    } finally { clearTimeout(timeout); }
+  }
+  buttons.forEach(button => button.addEventListener("click", () => check(button)));
+  check(buttons[0]);
+</script>

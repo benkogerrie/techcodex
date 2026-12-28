@@ -1,3 +1,4 @@
+import { TOOL_NAMES } from "../lib/mcp/tools";
 import type { APIRoute } from "astro";
 import { SITE } from "../data/site";
 import { allModules } from "../data/catalog";
@@ -29,22 +30,13 @@ export const GET: APIRoute = () => {
       transport: "streamable-http",
       protocol: "JSON-RPC 2.0",
       auth: false,
-      tools: [
-        "list_modules",
-        "get_module",
-        "get_section",
-        "search_codex",
-        "get_article",
-        "get_definition",
-        "lookup_classification",
-        "lookup_inspection_requirements",
-        "lookup_substance",
-        "search_accredited_activities",
-        "find_accredited_companies",
-        "get_accreditation_scope",
-        "compare_accreditation_scopes",
-        "search_eu_accreditations",
-      ],
+      tools: TOOL_NAMES,
+      verification: {
+        coverage: SITE.url + "/verification.json",
+        examples: SITE.url + "/verification",
+        maxBatch: 20,
+        outcomes: ["verified","contradicted","conditional","insufficient_evidence","not_covered"],
+      },
       get_article: {
         modules: [
           "eu-machinery-regulation-2023-1230",
