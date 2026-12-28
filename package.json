@@ -16,10 +16,11 @@
     "build:reach": "node scripts/build-reach-oel.mjs",
     "build:machinery": "python3 scripts/machinery/import.py",
     "build:ppe": "python3 scripts/ppe/import.py",
+    "build:vehicles": "python3 scripts/vehicles/import.py",
     "check:freshness": "python3 scripts/freshness/monitor.py",
     "check:sources": "node scripts/check-sources.mjs",
     "verify": "node scripts/verify-routes.mjs",
-    "test:verification": "node --test scripts/test-rules.mjs scripts/test-scope.mjs scripts/test-data-articles.mjs scripts/test-changes.mjs scripts/rva/test-sites.mjs scripts/test-coverage.mjs scripts/test-machinery-standards.mjs scripts/test-ppe-standards.mjs scripts/test-freshness.mjs",
+    "test:verification": "node --test scripts/test-rules.mjs scripts/test-scope.mjs scripts/test-data-articles.mjs scripts/test-changes.mjs scripts/rva/test-sites.mjs scripts/test-coverage.mjs scripts/test-machinery-standards.mjs scripts/test-ppe-standards.mjs scripts/test-freshness.mjs scripts/test-vehicle-safety.mjs",
     "verify:rva": "node scripts/rva/verify.mjs",
     "verify:mcp": "node scripts/verify-mcp.mjs"
   },

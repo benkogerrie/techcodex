@@ -37,6 +37,7 @@ export const SOURCES = [
   { id: "data-act", covers: "Data Act (EU) 2023/2854", check: "M10", modules: ["eu-data-act-2023-2854"], celex: "32023R2854" },
   { id: "standards-machinery", covers: "Harmonised standards for machinery, Directive 2006/42/EC", snapshotAt: "2026-12-28", celex: "32023D1586" },
   { id: "standards-ppe", covers: "Harmonised standards for personal protective equipment", snapshotAt: "2026-12-28", celex: "32026D1279" },
+  { id: "vehicle-safety", covers: "Vehicle safety requirements, Regulation (EU) 2019/2144, Annex II", snapshotAt: "2026-12-28", celex: "32019R2144" },
   { id: "nando", covers: "Notified bodies (NANDO) · seven RSS feeds", modules: ["eu-nando-notified-bodies"], snapshotAt: "2026-12-28", official: "https://webgate.ec.europa.eu/single-market-compliance-space/notified-bodies" },
   { id: "nl-bbl-bal", covers: "Dutch Bbl and Bal decrees", modules: ["nl-bbl-bal-eu-crosswalk"], snapshotAt: "2026-12-27", official: "https://wetten.overheid.nl/BWBR0041297" },
   { id: "ea-directory", covers: "Directory of European accreditation bodies (EA)", modules: ["eu-accreditation-ea-rva"], snapshotAt: "2026-12-27", official: "https://european-accreditation.org/ea-members/directory-of-ea-members-and-mla-signatories/" },

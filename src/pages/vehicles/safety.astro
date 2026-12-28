@@ -1,0 +1,52 @@
+---
+import Base from "../../layouts/Base.astro";
+import { grouped, lines, remarks, vehicleSafetyList } from "../../lib/vehicles";
+const d = vehicleSafetyList();
+const jsonLd = [{
+  "@context": "https://schema.org", "@type": "Dataset", name: d.title, description: d.description, url: d.html,
+  dateModified: d.reviewedAt, isAccessibleForFree: true, isBasedOn: d.officialSource,
+  distribution: [
+    { "@type": "DataDownload", encodingFormat: "application/json", contentUrl: d.json },
+    { "@type": "DataDownload", encodingFormat: "text/markdown", contentUrl: d.md },
+  ],
+}];
+---
+
+<Base title={d.title} description={d.description} canonicalPath="/vehicles/safety" markdownPath="/vehicles/safety.md" jsonLd={jsonLd}>
+  <div class="wrap">
+    <p class="kicker"><a href="/">TechCodex</a> / Vehicle safety</p>
+    <h1>{d.title}</h1>
+    <p class="lede">{d.description}</p>
+    <p>{d.law} · Reviewed {d.reviewedAt} · Coverage from {d.coverageFrom} ·
+      <a href="/vehicles/safety.md">Markdown</a> · <a href="/vehicles/safety.json">JSON</a> · <a href={d.officialSource}>Official source</a></p>
+    <ul>{d.howToRead.map(t => <li>{t}</li>)}</ul>
+    <p>{Object.entries(d.categories).map(([k, v], i) => <>{i > 0 && " · "}<strong>{k}</strong> {v}</>)}</p>
+    {grouped(d).map(g => (
+      <section>
+        <h2>{g.title}</h2>
+        <div class="scroll" tabindex="0" role="region" aria-label={g.title}>
+          <table>
+            <thead><tr><th>Requirement</th><th>Categories and dates</th><th>Acts</th><th>Official conditions and notes</th></tr></thead>
+            <tbody>
+              {g.rows.map(e => (
+                <tr id={e.code}>
+                  <td>{e.code} {e.name}</td>
+                  <td>{lines(e).map(l => <p><strong>{l.categories}</strong>: {l.text}</p>)}</td>
+                  <td>{e.regulatoryActs.join("; ") || "—"}</td>
+                  <td>{remarks(e).map(t => <p>{t}</p>)}{!remarks(e).length && "—"}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    ))}
+  </div>
+</Base>
+
+<style>
+  .scroll { overflow-x: auto; }
+  table { min-width: 60rem; }
+  td { vertical-align: top; }
+  td p { margin: 0 0 0.4rem; }
+</style>

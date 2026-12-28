@@ -62,6 +62,15 @@ FILTER(?d >= "2026-01-01"^^xsd:date) ?e cdm:expression_belongs_to_work ?a ; cdm:
 await check("standards-machinery", () => decisions(/2006\/42|2023\/1230|2023\/1586|\bmachinery\b/i, "scripts/machinery/import.py"));
 await check("standards-ppe", () => decisions(/2016\/425|2023\/941\b|2026\/1279|protective equipment/i, "scripts/ppe/import.py"));
 
+// Annex II of the vehicle safety regulation: any amending or correcting act not yet reviewed.
+await check("vehicle-safety", async () => {
+  const query = `PREFIX cdm: <http://publications.europa.eu/ontology/cdm#> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT DISTINCT ?c WHERE { ?b cdm:resource_legal_id_celex "32019R2144"^^xsd:string . ?a cdm:resource_legal_amends_resource_legal|cdm:resource_legal_corrects_resource_legal ?b ; cdm:resource_legal_id_celex ?c }`;
+  const rows = JSON.parse(await get("https://publications.europa.eu/webapi/rdf/sparql?query=" + encodeURIComponent(query), { headers: { Accept: "application/sparql-results+json" } })).results.bindings.map(r => r.c.value);
+  const known = readFileSync("scripts/vehicles/import.py", "utf8").match(/REVIEWED_ACTS = \[([^\]]+)\]/)[1].match(/3\d{4}R\d{4}(?:R\(\d\d\))?/g);
+  if (!known.every(c => rows.includes(c))) throw Error("Incomplete list of acts for Regulation (EU) 2019/2144");
+  return rows.filter(c => !known.includes(c)).map(c => "New act " + c);
+});
 await check("nando", async () => {
   const differences = [];
   const update = JSON.parse(readFileSync("data/freshness/nando-supplement.json","utf8"));

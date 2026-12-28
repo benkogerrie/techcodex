@@ -4,8 +4,10 @@ import { SITE } from "../data/site";
 import { allModules, liveModules } from "../data/catalog";
 import { textResponse } from "../lib/markdown";
 import { STANDARDS_LAWS, standardsList } from "../lib/standards";
+import { vehicleSafetyList } from "../lib/vehicles";
 
 export const GET: APIRoute = () => {
+  const vehicles = vehicleSafetyList();
   const lines: string[] = [
     `# ${SITE.name}`,
     "",
@@ -31,13 +33,17 @@ export const GET: APIRoute = () => {
     "## Verification",
     "",
     "- [Coverage and reviewed annex entries](https://techcodex.org/verification.json). Use get_verification_coverage before verify_accreditation_scope. get_accreditation_status and get_accreditation_changes separate register snapshots from observations.",
-    "- verify_claim evaluates Data Act switching charges with exceptions, Machinery application dates, or whether an edition of a harmonised standard is cited in the Official Journal on a date (rule harmonised-standard). verify_batch accepts up to 20 checks. Read the claim, missing facts, restrictions and sources together.",
+    "- verify_claim evaluates Data Act switching charges with exceptions, Machinery application dates, or whether an edition of a harmonised standard is cited in the Official Journal on a date (rule harmonised-standard), or whether a safety requirement applies to new vehicles of a category on a date (rule vehicle-safety). verify_batch accepts up to 20 checks. Read the claim, missing facts, restrictions and sources together.",
     "",
     "## Harmonised standards by date",
     "",
     "Which editions the Official Journal cites for CE marking, from when, until when and with which official notice. Full lists, readable without MCP:",
     "",
     ...STANDARDS_LAWS.map(standardsList).map(d => `- [${d.title}](${d.md}) — ${d.law}, ${d.count} listing periods. [JSON](${d.json}) · [HTML](${d.html})`),
+    "",
+    "## Vehicle safety dates",
+    "",
+    `- [${vehicles.title}](${vehicles.md}) — ${vehicles.description} [JSON](${vehicles.json}) · [HTML](${vehicles.html})`,
     "",
     "## Indexes",
     "",

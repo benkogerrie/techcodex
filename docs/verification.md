@@ -61,6 +61,18 @@ For machinery, until 19 January 2027 the list belongs to Directive 2006/42/EC. F
 
 The complete lists are published at [/standards](https://techcodex.org/standards) as HTML, Markdown and JSON.
 
+```json
+{"jsonrpc":"2.0","id":8,"method":"tools/call","params":{"name":"verify_claim","arguments":{"rule":"vehicle-safety","requirement":"event data recorder","category":"N3","stage":"registration","asOf":"2026-12-28"}}}
+```
+
+This tests whether Annex II to Regulation (EU) 2019/2144 applies a safety requirement to new vehicles of one category on a date, from 6 July 2022. `requirement` is a row code or a name. Common abbreviations such as ISA, AEB and EDR work. A partial name, or several matching rows, gives `conditional` with `candidates`. Repeat the check with one code.
+
+`stage` separates approval of new types from registration of every new vehicle. Without it, the result is `verified` once the registration date has been reached, and `conditional` between the two dates. For units and components, `registration` means placing on the market. Where a note or the third column splits a category, for example by mass, steering or equipment, `branches` gives the dates for each case. The result is decided only when all branches agree. Code A prints no type-approval date, so that question stays `insufficient_evidence`.
+
+A `verified` result concerns the table. Each listed act has its own scope and exemptions. A row can regulate equipment without requiring it on every vehicle. Only the limits in the listed acts for rows A21, A26, A27, C4, C7, D10 and F10 and the IF marks in Regulation (EU) 2018/858 are included as branches.
+
+The rule covers the general safety table only. Emissions, eCall, two-wheelers, tractors, the applicable series of amendments to each UN Regulation, and the special rules for small series, individual approval, special purpose and end-of-series vehicles need a separate check. The complete table is at [/vehicles/safety](https://techcodex.org/vehicles/safety).
+
 ## Batches and reproducibility
 
 ```json

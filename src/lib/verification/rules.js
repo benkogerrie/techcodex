@@ -1,10 +1,12 @@
 // Fixed propositions evaluated against cited editions. Unknown facts stay unknown.
 import { LAWS, harmonisedStandard } from "./harmonised-standards.js";
+import { CATEGORIES, STAGES, vehicleSafety } from "./vehicle-safety.js";
 const CHECKED = "2026-12-28";
 const DATA = "data-act-switching";
 const MACHINERY = "machinery-application";
 const STANDARD = "harmonised-standard";
 const MACHINERY_ALIAS = "machinery-standard"; // Same rule with law fixed to machinery.
+const VEHICLE = "vehicle-safety";
 const BAN = "2027-01-12";
 const DEFAULT_DATE = "2027-01-20";
 const flag = description => ({ type: "boolean", description });
@@ -14,7 +16,7 @@ export const ruleSchema = {
   additionalProperties: false,
   required: ["rule", "asOf"],
   properties: {
-    rule: { type: "string", enum: [DATA, MACHINERY, STANDARD, MACHINERY_ALIAS] },
+    rule: { type: "string", enum: [DATA, MACHINERY, STANDARD, MACHINERY_ALIAS, VEHICLE] },
     asOf: { type: "string", format: "date", description: "YYYY-MM-DD, evaluated against the pinned schedule." },
     switchingCharge: flag("Data Act Art. 2(36) switching charge for a mandated switching action, excluding standard service fees and early termination penalties."),
     limitedTest: flag("Art. 31(2): limited-duration non-production version provided for testing and evaluation. All criteria required."),
@@ -23,6 +25,9 @@ export const ruleSchema = {
     article: { type: "string", maxLength: 12, description: "Machinery Art. 54 schedule. Use e.g. 26, 6(7), 50(1), 53(3) as strings. Omit for the general date." },
     standard: { type: "string", maxLength: 400, description: "harmonised-standard only. EN reference with edition, e.g. EN ISO 20345:2011 or EN 1:2020 with EN 1:2020/A1:2024. asOf is the date of placing on the market." },
     law: { type: "string", enum: Object.keys(LAWS), description: "harmonised-standard only, optional. machinery: Directive 2006/42/EC. ppe: Regulation (EU) 2016/425, personal protective equipment." },
+    requirement: { type: "string", maxLength: 120, description: "vehicle-safety only. Row of Annex II to Regulation (EU) 2019/2144 by code or name, e.g. E5, event data recorder, ISA, AEB." },
+    category: { type: "string", enum: Object.keys(CATEGORIES), description: "vehicle-safety only. M1 car, N1 van up to 3.5 t, N2/N3 truck, M2/M3 bus, O1–O4 trailer, STU separate technical unit, or component." },
+    stage: { type: "string", enum: Object.keys(STAGES), description: "vehicle-safety only, optional. type-approval: new types. registration: every new vehicle, or placing units and components on the market." },
   },
 };
 
@@ -35,11 +40,17 @@ function validate(args) {
       throw new Error("Invalid " + key);
     if ((args.rule !== MACHINERY && key === "article") || (![STANDARD, MACHINERY_ALIAS].includes(args.rule) && key === "standard") ||
         (args.rule !== STANDARD && key === "law") ||
+        (args.rule !== VEHICLE && ["requirement", "category", "stage"].includes(key)) ||
         (args.rule !== DATA && type === "boolean")) throw new Error("Argument does not belong to this rule: " + key);
   }
   if (!Object.hasOwn(args, "rule")) throw new Error("Missing rule");
   if (args.law !== undefined && !Object.hasOwn(LAWS, args.law)) throw new Error("Unknown law. Use " + Object.keys(LAWS).join(" or "));
   if ([STANDARD, MACHINERY_ALIAS].includes(args.rule) && !Object.hasOwn(args, "standard")) throw new Error("Missing standard");
+  if (args.rule === VEHICLE) {
+    for (const key of ["requirement", "category"]) if (!Object.hasOwn(args, key)) throw new Error("Missing " + key);
+    if (!Object.hasOwn(CATEGORIES, args.category)) throw new Error("Unknown category. Use " + Object.keys(CATEGORIES).join(", "));
+    if (args.stage !== undefined && !Object.hasOwn(STAGES, args.stage)) throw new Error("Unknown stage. Use " + Object.keys(STAGES).join(" or "));
+  }
   const day = args.asOf;
   if (!Object.hasOwn(args, "asOf") || !/^[1-9]\d{3}-\d{2}-\d{2}$/.test(day) ||
       !Number.isFinite(Date.parse(day)) || new Date(day).toISOString().slice(0, 10) !== day)
@@ -138,6 +149,7 @@ export function verifyRule(args) {
   const { rule, asOf } = args;
   const result = rule === DATA ? switching(args) : rule === MACHINERY ? machinery(args) :
     rule === STANDARD ? harmonisedStandard(args) :
+    rule === VEHICLE ? vehicleSafety(args) :
     rule === MACHINERY_ALIAS ? harmonisedStandard({ ...args, law: "machinery" }) : {
     claim: "No supported proposition.", result: "not_covered", evidence: [], reason: "Unknown rule.",
   };
