@@ -21,6 +21,8 @@ export const GET: APIRoute = () => {
     "/",
     "/about",
     "/accreditations",
+    "/accreditations/links",
+    "/accreditations/review",
     "/accreditations/coverage",
     "/accreditations/coverage.json",
     "/verification",

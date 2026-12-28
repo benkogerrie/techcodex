@@ -14,6 +14,13 @@ const read = name => JSON.parse(fs.readFileSync(source + "/" + name + ".json"));
 const regs = read("register");
 const summary = read("summary");
 const changes = read("changes");
+// L099 (Dutch), p. 6, row 122 breaks the last letter onto its own line.
+// Keep the original extraction intact for the next refresh and comparison.
+const qlipIssue="017a218355c4d6a0d10072c8769d53cb9630b07fb719f6e1de3cf24788bc58c8";
+const joinProduct = text => text.replace(/\bzuigelingenvoedin g\b/g,"zuigelingenvoeding");
+for(const e of changes) if(e.registration==="L099" && e.hash===qlipIssue){
+  e.examplesAdded=e.examplesAdded.map(joinProduct);
+}
 if (date !== summary.date || documents.length !== summary.editions ||
     regs.length !== summary.registrations || summary.withAnnex !== regs.filter(r=>r.scope_pdf_urls.length).length)
   throw Error("Inconsistent RvA snapshot");
@@ -37,6 +44,9 @@ for (const [file, hash] of parts) {
     const rows = JSON.parse(line);
     const id = catalog.length;
     const d = documents[id];
+    if(d.reg==="L099" && d.sha256===qlipIssue){
+      for(const row of rows) if(row[0]===6 && row[2][0]==="122")row[2]=row[2].map(joinProduct);
+    }
     const r = directory.get(d.reg);
     const tag = d.reg + "-" + d.lang;
     if (

@@ -3,7 +3,7 @@ import { partFilter, partKeys } from "../rva/parts.mjs";
 
 // A record link is a route to evidence, never a successful live check.
 type RecordRef = {officialLinks?:{url:string;kind:string;checkedAt:string;check:string;note?:string}[];revision?:string;documentHash?:string;siteCode?:string;checkedAt?:string;restricted?:boolean;status?:string;category?:string;reg:string; name:string; city:string; link:string; rows:string[]; evidence?:string};
-type Source = {attribution?:string; dataset?:{url:string;checkedAt:string};code:string; checkedAt:string; scope:string; source:string; extent:string; records:RecordRef[]};
+type Source = {notices?:{reg:string;source:string;status:string;checkedAt:string}[];attribution?:string; dataset?:{url:string;checkedAt:string};code:string; checkedAt:string; scope:string; source:string; extent:string; records:RecordRef[]};
 type Input = {category?:string;registration?:string; query?:string; standard?:string; company?:string; location?:string};
 type Authority = {code:string; agency:string; directory:string; authorityLink?:string|null};
 const topics = ["water","air","soil","concrete","food","electricity","calibration","metals"];
@@ -33,11 +33,11 @@ function lookup(c:Authority, filters:Input, term?:string, siteCode?:string) {
     FR:"In Cofrac EasySearch use n° accréditation for a registration, par nom for a name, or dans les attestations/annexes techniques for a method.",
     ES:"Open ENAC’s search from its EA profile. Use the registration number and check the latest anexo técnico and site.",
     DK:"Use the DANAK case number or organisation name. Check the published method table separately.",
-    SK:"Open the accreditation list from SNAS, search by certificate number and check the latest annex.",
+    SK:"Use Číslo osvedčenia in the SNAS valid report. Check restrictions, overlapping decisions and the applicable annex.",
     HU:"Use the NAH accreditation number and check the decision, any suspension and the current detailed scope.",
   };
   let note: string|undefined=instructions[c.code];
-  if(c.code==="IT" && /^\d{5}$/.test(reg)){
+  if(c.code==="IT" && siteCode!=="" && /^\d{5}$/.test(reg)){
     const site=siteCode || "A";
     url="https://services.accredia.it/accredia_labsearch.jsp?ID_LINK=1734&area=310&classification="+site+"&dipartimento=L&isRestricted=false&numeroaccr="+reg;
     kind="lookup";
@@ -86,7 +86,9 @@ export function nationalResults(c:Authority, data:Source, filters:Input, concept
     return terms.every(t=>available.has(t)) || Boolean(concept &&
       available.has(concept) && reference.terms.every((t:string)=>available.has(t)));
   };
-  const site=c.code==="IT" && filters.registration ? data.records.find(r=>id(r.reg)===id(filters.registration!))?.siteCode : undefined;
+  const sites=c.code==="IT" && filters.registration ? data.records.filter(r=>id(r.reg)===id(filters.registration!)) : [];
+  // Avoid steering to a single laboratory site when a number has multiple sites.
+  const site=sites.length>1 ? "" : sites[0]?.siteCode;
   const lookupRoute=lookup(c,filters,localTerm,site);
   if(filters.registration && (c.code==="DK" || c.code==="PL")){
     const found=data.records.find(r=>id(r.reg)===id(filters.registration!));
@@ -94,6 +96,16 @@ export function nationalResults(c:Authority, data:Source, filters:Input, concept
       lookupRoute.url=c.code==="PL" && found.rows.length && found.evidence ? found.evidence : found.link;
       lookupRoute.kind="lookup";
     }
+  }
+  let statusNotice=filters.registration ? data.notices?.find(n=>id(n.reg)===id(filters.registration!)) : undefined;
+  if(filters.registration && !statusNotice){
+    const held=data.records.find(r=>r.restricted && id(r.reg)===id(filters.registration!));
+    if(held?.status)statusNotice={reg:held.reg,status:held.status,source:held.officialLinks?.[0]?.url??held.evidence??held.link,checkedAt:held.officialLinks?.[0]?.checkedAt??held.checkedAt??data.checkedAt};
+  }
+  if(statusNotice && !data.records.some(r=>r.reg===statusNotice!.reg)){
+    lookupRoute.url=statusNotice.source;
+    lookupRoute.note=statusNotice.status+" Notice checked "+statusNotice.checkedAt.slice(0,10)+". This is not a scope result.";
+    lookupRoute.kind="notice";
   }
   const selected=data.extent==="sample";
   const results=[];
@@ -103,7 +115,12 @@ export function nationalResults(c:Authority, data:Source, filters:Input, concept
     if(record.restricted && !filters.registration) continue;
     if(filters.registration && id(record.reg)!==id(filters.registration)) continue;
     if(filters.category && !normalize(record.category??"").includes(normalize(filters.category))) continue;
-    if(filters.company && !normalize(record.name).includes(normalize(filters.company))) continue;
+    if(filters.company){
+      const name=normalize(record.name), company=normalize(filters.company);
+      // A spelling such as B.2.C can also appear on the certificate as B2C.
+      const exact=company.replaceAll(" ","");
+      if(!company || (!name.includes(company) && !(exact.length>=3 && name.replaceAll(" ","")===exact)))continue;
+    }
     if(filters.location && !normalize(record.city).includes(normalize(filters.location))) continue;
     // Keep method, conditions and exceptions in the same factual reference.
     const rows = terms.length ? record.rows.filter(match) : record.rows;
@@ -111,7 +128,7 @@ export function nationalResults(c:Authority, data:Source, filters:Input, concept
     if(total++<offset || results.length===limit) continue;
     const stamp=record.checkedAt ?? (data.dataset && data.dataset.url===record.link ? data.dataset.checkedAt : data.checkedAt);
     results.push({
-      reg:record.reg,name:record.name,office:record.city,link:record.link,source:record.evidence,
+      reg:record.reg,siteCode:record.siteCode,name:record.name,office:record.city,link:record.link,source:record.evidence,
       kind:rows.length?"source_reference":"register_entry",checkedAt:stamp,
       evidence:rows.join(" · "),status:record.status ?? "Check current status", checkStatus:true,
       restricted:record.restricted, category:record.category,
@@ -125,7 +142,7 @@ export function nationalResults(c:Authority, data:Source, filters:Input, concept
     checkedAt:data.checkedAt,scope:data.scope,recordsSearched:data.records.length,restrictedCount,
     browseCount:data.records.length-restrictedCount,
     attribution:data.attribution ?? "Source: "+c.agency+" · "+(selected?"Selected references":"Register entries"),
-    lookup:lookupRoute, total,nextOffset:offset+limit<total?offset+limit:null,results,
+    lookup:lookupRoute, statusNotice,total,nextOffset:offset+limit<total?offset+limit:null,results,
     warning:selected?"Selected references only. No match is inconclusive. Use the authority for other records and current status.":"Coverage is limited to the described population. Confirm methods and restrictions with the authority.",
   };
 }

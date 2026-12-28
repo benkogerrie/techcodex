@@ -30,17 +30,35 @@ def compare(before,after,stamp,deltas=None):
                 event(kind,language=lang,before=a,after=b,url=new['files'].get(lang),**(deltas or {}).get(reg+'-'+lang,{}))
     return events
 
+def apply_holds(summary, rows, blocked):
+    """Report only searchable editions while retaining the source totals."""
+    summary.update(sourceEditions=summary["indexed"], sourcePages=summary["pages"],
+                   withheld=len(blocked))
+    for key, d in blocked.items():
+        lang=key.rsplit("-",1)[1]
+        summary["indexed"]-=1
+        summary["editions"][lang]-=1
+        summary["pages"]-=len(d["pages"])
+        summary["ocrPages"]-=len(d.get("ocr",[]))
+        summary["emptyPages"]-=sum(not page for page in d["pages"])
+    summary["withAnnex"]=sum(any(r["reg"]+"-"+lang not in blocked for lang in r["digests"]) for r in rows)
+
+
 def snapshot(rows,previous,initial=False,deltas=None):
     stamp=datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='seconds')
     byreg={r['reg']:r for r in rows}
     require(len(byreg)==len(rows)>8000 and len(rows)>=.97*len(previous),'Unexpected register size')
     for r in rows:r['digests']={}
     indexed=pages=empty=ocr=0
+    holds={(x["edition"],x["sha256"]) for x in json.loads((OUT/"withheld.json").read_text())}
+    blocked={}
     for part in sorted(OUT.glob('part-*.json.gz')):
         for key,d in read(part,{}).items():
             reg,lang=key.rsplit('-',1)
             require(d['url']==byreg[reg]['files'][lang],key)
             byreg[reg]['digests'][lang]=dict(sha=d['sha'],pages=len(d['pages']))
+            if (key,d["sha"]) in holds:
+                blocked[key]=d
             indexed+=1
             pages+=len(d['pages'])
             ocr+=len(d.get('ocr',[]))
@@ -54,6 +72,7 @@ def snapshot(rows,previous,initial=False,deltas=None):
     summary=dict(checkedAt=stamp,registrations=len(rows),withAnnex=sum(bool(r['digests']) for r in rows),
                  linked=linked,indexed=indexed,pages=pages,emptyPages=empty,ocrPages=ocr,states=collections.Counter(r['status'] for r in rows),
                  editions=collections.Counter(l for r in rows for l in r['digests']),newEvents=len(events),recent=min(len(events+history),50),notices=len(notices))
+    apply_holds(summary, rows, blocked)
     print(summary)
     for name,value in [('changes',events+history),('summary',summary),('notices',notices)]:
         (OUT/(name+'.json')).write_text(json.dumps(value,ensure_ascii=False,indent=2)+'\n')
