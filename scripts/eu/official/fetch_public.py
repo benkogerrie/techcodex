@@ -5,13 +5,13 @@ from urllib.parse import urlsplit
 import requests
 
 
-def fetch_public(url, *, session=None, params=None, expected=(200,)):
+def fetch_public(url, *, session=None, params=None, expected=(200,), connect=8):
     """Retry one transient failure. Never retry content checks or follow redirects."""
     get = session.get if session is not None else requests.get
     host = urlsplit(url).hostname
     for attempt in range(2):
         try:
-            response = get(url, params=params, timeout=(8, 24), allow_redirects=False)
+            response = get(url, params=params, timeout=(connect, 24), allow_redirects=False)
         except requests.exceptions.SSLError:
             raise
         except (requests.Timeout, requests.ConnectionError, requests.exceptions.ChunkedEncodingError) as error:

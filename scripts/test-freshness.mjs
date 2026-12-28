@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
@@ -101,4 +102,19 @@ test("all 27 member routes, module and language coverage, including recent failu
   const p = plan([{...failed,checkedAt:"2026-12-22T11:58:00Z"}],now);
   assert.equal(p.restart.length,0);
   assert.equal(p.problems.length,1);
+});
+
+test("independent comparisons are evidence for the same failed snapshot only", () => {
+  const state = { "fr-register": {result:"unverified", lastError:{at:"2025-12-28T15:34:00Z",message:"HTTP 403"}} };
+  const entry = (receipt, result = state) => collect(result, {FR:receipt}).find(s => s.id === "fr-register");
+  const receipt = {result:"unchanged", checkedAt:"2025-12-28T15:40:00Z"};
+  const raw = readFileSync("data/eu/official/fr.json");
+  const matching = {...receipt, records:JSON.parse(raw).records.length, snapshotSha256:createHash("sha256").update(raw).digest("hex")};
+  const item = entry(matching);
+  assert.match(item.note,/separate check/);
+  assert.equal(evaluate(item).status, "unverified");
+  assert.equal(item.checkedAt, undefined);
+  for (const bad of [{result:"changed"}, {records:0}, {snapshotSha256:"bad"}, {checkedAt:"2025-12-27T00:00:00Z"}, {checkedAt:"2099-01-01T00:00:00Z"}])
+    assert.equal(entry({...matching,...bad}).note,undefined);
+  assert.equal(entry(matching,{"fr-register":{result:"unchanged"}}).note,undefined);
 });

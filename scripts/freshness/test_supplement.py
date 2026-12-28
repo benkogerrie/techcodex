@@ -12,6 +12,24 @@ class Supplement(unittest.TestCase):
     def setUp(self):
         self.pins = json.loads(s.PINS.read_bytes())
 
+    def test_independent_german_source_on_timeout_only(self):
+        sections = [v for v in self.pins["workplace"]["sources"] if "decree" in v.get("xml", {})]
+        self.assertEqual(len(sections), 7)
+        for spec in sections:
+            src = spec["xml"]
+            self.assertIn(src["section"], s.bund.PINS[src["decree"]]["sections"])
+        with patch("supplement.bund.compare",return_value="unchanged") as backup:
+            with patch("supplement.fetch",side_effect=s.requests.ConnectTimeout()):
+                self.assertEqual(s.structured(spec, {})["result"], "unchanged")
+            with patch("supplement.fetch",side_effect=s.Incomplete("HTTP 403")):
+                self.assertEqual(s.guarded(s.structured,spec,{})["result"], "unverified")
+            with patch("supplement.fetch",return_value=b"data"), patch("supplement.german_signature",return_value="changed"):
+                self.assertEqual(s.structured(spec,{})["result"], "changed")
+            self.assertEqual(backup.call_count, 1)
+        for error in (RuntimeError("encrypted"), s.zlib.error("corrupt"), EOFError()):
+            with patch("supplement.fetch", side_effect=s.requests.ConnectTimeout()), patch("supplement.bund.compare", side_effect=error):
+                self.assertEqual(s.guarded(s.structured, spec, {})["result"], "unverified")
+
     def test_inventory(self):
         policies = json.loads((s.ROOT / "data/eu/policies.json").read_bytes())
         expected = {code for code, (mode, *_) in policies.items() if mode == "directory" and

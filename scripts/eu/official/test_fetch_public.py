@@ -21,6 +21,7 @@ class PublicationChecks(unittest.TestCase):
         with patch("requests.get", side_effect=[requests.ConnectTimeout(), reply(200, b"%PDF")]) as get:
             self.assertEqual(it.publisher(url), b"%PDF")
             self.assertEqual(get.call_count, 2)
+            self.assertEqual(get.call_args.kwargs["timeout"], (20, 24))
             self.assertFalse(get.call_args.kwargs["allow_redirects"])
         sleep.assert_called_once()
 
@@ -66,6 +67,24 @@ class PublicationChecks(unittest.TestCase):
                 lt.main()
             get.assert_called_once()
             self.assertFalse(get.call_args.kwargs["allow_redirects"])
+        sleep.assert_not_called()
+
+    def test_lithuanian_catalogue_dcat_requires_the_same_resource_and_both_urls(self, sleep):
+        xml = b'''<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:dcat="http://www.w3.org/ns/dcat#">
+        <dcat:Dataset rdf:about="https://data.gov.lt/datasets/417/"><dcat:distribution>
+        <dcat:Distribution rdf:about="https://data.gov.lt/datasets/417/resource/7371">
+        <dcat:accessURL rdf:resource="http://db.nab.lt/ais/accreditation"/>
+        <dcat:downloadURL rdf:resource="http://db.nab.lt/ais/accreditation"/>
+        </dcat:Distribution></dcat:distribution></dcat:Dataset></rdf:RDF>'''
+        session = Mock()
+        session.get.side_effect = [reply(500), reply(200, xml)]
+        lt.verify_catalogue(session)
+        self.assertEqual(session.get.call_args.args[0], "https://data.gov.lt/datasets/417/dcat-ap.rdf")
+        for changed in (xml.replace(b"417", b"418", 1), xml.replace(b"7371", b"7372"),
+                        xml.replace(b"db.nab.lt", b"example.org", 1), xml.replace(b"downloadURL", b"other")):
+            session.get.side_effect = [reply(500), reply(200, changed)]
+            with self.assertRaisesRegex(ValueError, "DCAT distribution target"):
+                lt.verify_catalogue(session)
         sleep.assert_not_called()
 
     def test_lithuanian_catalogue_reports_http_failure(self, sleep):
