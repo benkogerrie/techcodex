@@ -1,3 +1,4 @@
+import { partFilter } from "../rva/parts.mjs";
 import { words, bucket } from "../rva/terms.mjs";
 import type { ToolContext, ToolOutcome } from "./tools";
 
@@ -11,7 +12,10 @@ const describe = (d:Entry)=>({...d,statusLabel:status[d.status],
 export async function german(kind:number, args:Record<string,unknown>, regs:string[], ctx:ToolContext):Promise<ToolOutcome>{
   const {company="",location="",query="",standard="",language,limit=6,offset=0}=args as {
     company?:string;location?:string;query?:string;standard?:string;language?:string;limit?:number;offset?:number};
-  const terms=[...new Set(tokenize(query+" "+standard))];
+  const activity=partFilter(query.toLowerCase().replaceAll("ß","ss"));
+  const reference=partFilter(standard.toLowerCase().replaceAll("ß","ss"));
+  const hasPart=activity.hasPart || reference.hasPart;
+  const terms=[...new Set<string>([...activity.pageTerms, ...reference.pageTerms])];
   if(language==="NL" || terms.some(w=>w.length<2)||terms.length>8||new Set(regs).size!==regs.length||
     regs.some(r=>!/^[A-Z0-9-]{8,40}$/.test(r))||!(regs.length||terms.length||location||company))
     return {ok:false,error:{code:"invalid_params",message:"Use distinct DAkkS IDs, company, location or up to eight words of at least two characters. Editions DE and EN."}};
@@ -24,7 +28,8 @@ export async function german(kind:number, args:Record<string,unknown>, regs:stri
   try{
     const {catalog,checkedAt}=await load<{catalog:Entry[];checkedAt:string}>("catalog");
     const ok=(data:object):ToolOutcome=>({ok:true,data:{country:"DE",checkedAt,
-      warning:"DAkkS page keywords can come from different rows or exclusions. Numbers are candidates only. Check status, site, restrictions and exact methods in the official register and PDF.",...data}});
+      unverifiedPart:hasPart || undefined,
+      warning:(hasPart?"Only the base reference was searched. The requested part and edition require manual verification. ":"")+"DAkkS page keywords can come from different rows or exclusions. Numbers are candidates only. Check status, site, restrictions and exact methods in the official register and PDF.",...data}});
     const postings=new Map<string,number[]>();
     await Promise.all([...new Set(terms.map(bucket))].map(async b=>{
       const table=await load<Record<string,number[]>>("terms-"+b);
@@ -58,7 +63,7 @@ export async function german(kind:number, args:Record<string,unknown>, regs:stri
       if(!cache.has(d.part))cache.set(d.part,load("part-"+d.part));
       return (await cache.get(d.part)!)[d.reg+"-"+d.lang];
     }
-    const evidence=(d:Entry,page:number,text:string)=>({page,ocr:d.ocr?.includes(page)??false,link:d.url+"#page="+page,matched:terms,
+    const evidence=(d:Entry,page:number,text:string)=>({page,kind:"page_keywords",referenceMatch:hasPart?"candidate":undefined,ocr:d.ocr?.includes(page)??false,link:d.url+"#page="+page,matched:terms,
       keywords:text.split(" ").filter(t=>t.length>=6&&!/^\d+$/.test(t)).slice(0,32),
       referenceNumbers:text.split(" ").filter(t=>/^\d{4,6}$/.test(t)&&!(+t>=1900&&+t<=2100)).slice(0,40)});
     if(kind===3){

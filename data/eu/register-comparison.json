@@ -1,0 +1,24 @@
+{
+  "observedOn": "2026-12-28",
+  "unit": "EU country of the accreditation body. A public listing does not establish how many laboratories, methods or active scopes a service covers. Unconfirmed countries remain unknown.",
+  "services": [
+    {
+      "name": "ScopeMatch",
+      "source": "https://scopematch.eu/",
+      "basis": "Accreditation bodies identified on the service page",
+      "countries": ["BE", "DE", "ES", "FR", "HU", "IT", "NL"]
+    },
+    {
+      "name": "FindTestingLabs",
+      "source": "https://findtestinglabs.com/api/v1/stats",
+      "basis": "Accreditation bodies in the public statistics, excluding non-EU authorities",
+      "countries": ["DE", "DK", "ES", "FI", "FR", "IE", "IT", "NL", "PL", "SE"]
+    },
+    {
+      "name": "LabCoda",
+      "source": "https://labcoda.com/en/laboratorium/",
+      "basis": "Countries listed for laboratory scope searches, including partial coverage",
+      "countries": ["CZ", "DE", "ES", "FR", "IT", "LT", "PL", "SK"]
+    }
+  ]
+}

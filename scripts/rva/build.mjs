@@ -3,6 +3,7 @@ import fs from "node:fs";
 import { gunzipSync } from "node:zlib";
 import { createHash } from "node:crypto";
 import { words, bucket, stride, compactLabelKeys } from "../../src/lib/rva/terms.mjs";
+import { partKeys } from "../../src/lib/rva/parts.mjs";
 import { resolveSites } from "./sites.mjs";
 const source = process.argv[2] || "data/rva";
 const target = process.argv[3] || "public/rva-data";
@@ -57,6 +58,7 @@ for (const [file, hash] of parts) {
       const text = [...cells, ...extra].join(" ");
       const tokens = new Set(words(text));
       for (const key of compactLabelKeys(cells)) tokens.add(key);
+      for (const key of partKeys(cells)) tokens.add(key);
       const places = byRow.get(i)?.map(s => s.place).join(" ");
       for (const w of words(places || location || r.postal_code_city || ""))
         tokens.add("site:" + w);

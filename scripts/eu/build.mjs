@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import {gunzipSync} from 'node:zlib';
 import {words,bucket} from '../../src/lib/rva/terms.mjs';
+import {partKeys} from "../../src/lib/rva/parts.mjs";
 const read=p=>JSON.parse(fs.readFileSync(p));
 const out='public/eu-data/';
 fs.mkdirSync(out,{recursive:true});
@@ -35,7 +36,7 @@ for(const c of countries.filter(c=>c.mode==='rows')){
       items=items.map(x=>"Scheme from registration code · ISO "+(["15189","17029"].includes(scheme)?"":"IEC ")+scheme+" · "+x);
    }
    if(items.length>=100000)throw Error(d.reg);
-   items.forEach((s,i)=>{for(const t of new Set(words(s)))(index[bucket(t)][t]??=[]).push(id*100000+i)});
+   items.forEach((s,i)=>{for(const t of new Set([...words(s),...partKeys([s])]))(index[bucket(t)][t]??=[]).push(id*100000+i)});
    save(key+'-'+id,items);
    return {...d,size:items.length};
  });

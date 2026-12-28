@@ -18,6 +18,9 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const STATIC_PATHS = [
   "/",
   "/about",
+  "/accreditations",
+  "/accreditations/coverage",
+  "/accreditations/coverage.json",
   "/verification",
   "/verification.json",
   "/llms.txt",
@@ -34,6 +37,9 @@ const MEDIA_TYPE_RE = /[A-Za-z0-9][\w!#$&^.+-]*\/[A-Za-z0-9][\w!#$&^.+-]*/g;
 const HEADER_PROBE_PATHS = [
   "/",
   "/about",
+  "/accreditations",
+  "/accreditations/coverage",
+  "/accreditations/coverage.json",
   "/verification",
   "/verification.json",
   "/llms.txt",

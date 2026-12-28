@@ -1,3 +1,4 @@
+import { partFilter, partKeys } from "../rva/parts.mjs";
 import { german } from "./dakks";
 import { words, bucket, stride, compactLabelQuery } from "../rva/terms.mjs";
 import { READ_ONLY_ANNOTATIONS } from "./protocol";
@@ -173,8 +174,10 @@ async function run(
     return invalid("Use distinct RvA numbers such as L106");
   if (!(regs.length || query || standard || location || company))
     return invalid("Supply a search filter");
-  const terms: string[] = [...new Set<string>(words(query))];
-  const refs: string[] = [...new Set<string>(words(standard))];
+  const activity = partFilter(query);
+  const reference = partFilter(standard);
+  const terms: string[] = [...new Set<string>(activity.terms)];
+  const refs: string[] = [...new Set<string>(reference.terms)];
   if (terms.length + refs.length > 8)
     return invalid("Use at most eight activity and standard terms");
   const assets = ctx.env?.ASSETS;
@@ -214,7 +217,7 @@ async function run(
     const siteTerms = words(location).map((w: string) => "site:" + w);
     const keys = new Set<string>([...terms, ...refs, ...siteTerms]);
     if (keys.size > 11) return invalid("Too many search terms");
-    const compactKey = compactLabelQuery(standard);
+    const compactKey = reference.hasPart ? null : compactLabelQuery(standard);
     if (compactKey) keys.add(compactKey);
     await Promise.all(
       [...new Set([...keys].map(bucket))].map(async (b) => {
@@ -234,9 +237,12 @@ async function run(
         lists.get(key)!.push(packed % stride);
       }
     const groups = candidates.map(({ id, doc }) => {
+      const schemeMatch = reference.hasPart
+        ? refs.every(t => t.startsWith("part:") ? partKeys([doc.standard]).has(t) : words(doc.standard).includes(t))
+        : contains(doc.standard, standard);
       const rowTerms = [
         ...terms,
-        ...(contains(doc.standard, standard) ? [] : refs),
+        ...(schemeMatch ? [] : refs),
         ...siteTerms,
       ];
       const lists = rowTerms
@@ -274,6 +280,7 @@ async function run(
         page,
         link: d.url + "#page=" + page,
         kind: values.length ? "table" : "page_keywords",
+        referenceMatch: reference.hasPart || activity.hasPart ? "exact" : undefined,
         columns,
         values,
         locationBasis: address ? "row_site" : "registration_city_only",

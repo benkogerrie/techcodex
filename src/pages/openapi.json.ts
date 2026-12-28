@@ -38,6 +38,24 @@ export const GET: APIRoute = () => {
       { name: "sections", description: "Query sections of a live module" },
     ],
     paths: {
+      "/accreditations/coverage.json": {
+        get: {
+          tags: ["catalog"],
+          summary: "EU register coverage",
+          description: "Authority links and national snapshot counts. Service listings are dated observations. A directory entry cannot establish accreditation.",
+          operationId: "getAccreditationCoverage",
+          responses: {
+            "200": { description: "Register comparison", content: { "application/json": { schema: {
+              type: "object", required: ["countries", "comparison", "totals", "readingGuide"],
+              properties: {
+                countries: { type: "array", items: { type: "object", required: ["code", "mode", "eaProfile", "snapshot", "listedBy"] } },
+                comparison: { type: "object" }, totals: { type: "object" }, readingGuide: { type: "string" },
+              },
+            } } } },
+            "404": notFoundResponse,
+          },
+        },
+      },
       "/verification.json": {
         get: {
           tags: ["catalog"],
