@@ -13,13 +13,16 @@ import time
 import unicodedata
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
+from io import BytesIO
+from zipfile import BadZipFile, ZipFile
+from zoneinfo import ZoneInfo
 from pathlib import Path
 from urllib.parse import urljoin, urlsplit
 
 import requests
 from bs4 import BeautifulSoup
-from lxml import html
+from lxml import etree, html
 
 ROOT = Path(__file__).resolve().parents[2]
 PINS = ROOT / "data/freshness/supplement-pins.json"
@@ -81,6 +84,9 @@ def fetch(url):
                 if url.startswith("http://publications.europa.eu/resource/cellar/"):
                     url = "https:" + url[5:]
                 continue
+            if r.status_code in (502,503,504) and _ == 0:
+                time.sleep(3)
+                continue
             if r.status_code != 200:
                 raise Incomplete(f"HTTP {r.status_code}")
             result = bytearray()
@@ -107,7 +113,7 @@ def guarded(fn, *args):
         return fn(*args)
     except Incomplete as exc:
         detail = str(exc)
-    except (requests.RequestException, OSError, subprocess.SubprocessError, html.etree.Error, ValueError,
+    except (requests.RequestException, OSError, subprocess.SubprocessError, etree.Error, BadZipFile, ValueError,
             TypeError, LookupError, AttributeError) as exc:
         detail = type(exc).__name__
     return report("unverified", f"Could not compare the official source ({detail}).")
@@ -177,6 +183,96 @@ def content(raw, spec):
     return digest
 
 
+def xml_document(raw):
+    parser = etree.XMLParser(resolve_entities=False, no_network=True, load_dtd=False)
+    return etree.fromstring(raw, parser=parser)
+
+
+def xml_signature(node):
+    # Include headings, references, tables, values, units and footnotes.
+    return sha(etree.tostring(node, method="c14n", with_comments=False))
+
+
+def bwb_version(raw, code, today):
+    root = xml_document(raw)
+
+    def field(name):
+        values = root.xpath("//*[local-name()=$name]/text()", name=name)
+        if len(values) != 1:
+            raise Incomplete("ambiguous SRU result")
+        return values[0].strip()
+
+    if field("numberOfRecords") != "1" or field("identifier") != code:
+        raise Incomplete("unexpected SRU decree")
+    uri = field("toestand")
+    match = re.fullmatch(r"https?://wetten.overheid.nl/id/" + code + r"/(\d{4}-\d{2}-\d{2})/(\d+)", uri)
+    if not match or match[1] != field("geldigheidsperiode_startdatum"):
+        raise Incomplete("invalid SRU edition")
+    if not date.fromisoformat(match[1]) <= today <= date.fromisoformat(field("geldigheidsperiode_einddatum")):
+        raise Incomplete("SRU edition out of force")
+    version = match[1] + "_" + match[2]
+    url = f"https://repository.officiele-overheidspublicaties.nl/bwb/{code}/{version}/xml/{code}_{version}.xml"
+    if field("locatie_toestand") != url:
+        raise Incomplete("unexpected BWB publication location")
+    return uri, url
+
+
+def bwb_signature(raw, spec, uri):
+    root = xml_document(raw)
+    if root.tag != "toestand" or root.get("bwb-id") != spec["id"] or root.get("bwb-ng-vast-deel") != uri:
+        raise Incomplete("BWB document and SRU record disagree")
+    articles = {}
+    for node in root.iter("artikel"):
+        number = node.findtext("kop/nr")
+        if number in spec["articles"]:
+            if number in articles or node.get("status") != "goed" or len(norm(" ".join(node.itertext()))) < 40:
+                raise Incomplete("ambiguous or incomplete BWB article")
+            articles[number] = xml_signature(node)
+    if set(articles) != set(spec["articles"]):
+        raise Incomplete("missing BWB article")
+    return signature(articles)
+
+
+def german_signature(raw, source):
+    with ZipFile(BytesIO(raw)) as archive:
+        if archive.namelist() != [source["decree"] + ".xml"]:
+            raise Incomplete("unexpected German XML archive")
+        with archive.open(archive.namelist()[0]) as member:
+            data = member.read(MAX_BYTES + 1)
+    if len(data) > MAX_BYTES:
+        raise Incomplete("XML size limit")
+    root = xml_document(data)
+    if root.tag != "dokumente" or root.get("doknr") != source["decree"]:
+        raise Incomplete("wrong German decree")
+    sections = [n for n in root.findall("norm") if n.findtext("metadaten/enbez") == source["section"]]
+    if len(sections) != 1 or sections[0].find("textdaten/text/Content") is None:
+        raise Incomplete("missing or ambiguous German section")
+    section = sections[0]
+    past(section.attrib.pop("builddate"), "%Y%m%d%H%M%S")
+    return xml_signature(section)
+
+
+def structured(spec, cache):
+    source = spec["xml"]
+    if spec["selector"] == "articles":
+        today = now().astimezone(ZoneInfo("Europe/Amsterdam")).date()
+        uri, url = bwb_version(fetch(source["sru"] + today.isoformat()), spec["id"], today)
+        if url != source["url"]:
+            return report("changed", "The current SRU edition differs from the reviewed BWB XML.")
+        digest = bwb_signature(fetch(url), spec, uri)
+    else:
+        url = source["url"]
+        if url not in cache:
+            try:
+                cache[url] = fetch(url)
+            except (Incomplete, requests.RequestException) as exc:
+                cache[url] = exc
+        if isinstance(cache[url], Exception):
+            raise cache[url]
+        digest = german_signature(cache[url], source)
+    return report("unchanged" if digest == source["sha256"] else "changed", "Official XML comparison.")
+
+
 def publication(spec):
     observed = content(fetch(spec["url"]), spec)
     return report("unchanged" if observed == spec["sha256"] else "changed", "Publication comparison.")
@@ -191,7 +287,18 @@ def workplace(pins):
         groups.setdefault(urlsplit(spec["url"]).netloc, []).append(spec)
 
     def visit(group):
-        return [(s["id"], guarded(publication, s)) for s in group]
+        cache, results = {}, []
+        for source in group:
+            code = source["id"]
+            item = guarded(structured, source, cache) if "xml" in source else guarded(publication, source)
+            print("inspection", code, item["result"], item["note"], flush=True)
+            # The Dutch web view is an independent official source. Never
+            # replace an observed change with a successful secondary check.
+            if source["selector"] == "articles" and "xml" in source and item["result"] == "unverified":
+                item = guarded(publication, source)
+                print("inspection", code, "wetten", item["result"], item["note"], flush=True)
+            results.append((code, item))
+        return results
 
     with ThreadPoolExecutor(max_workers=4) as pool:
         results = [r for group in pool.map(visit, groups.values()) for r in group]

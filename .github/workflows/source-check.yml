@@ -11,9 +11,9 @@ on:
         default: ''
   push:
     branches: [main]
-    paths: ['scripts/freshness/**', 'scripts/eu/official/**', 'scripts/check-food.py', 'src/lib/food/**', 'data/freshness/*-pins.json', 'data/freshness/food-publications.json', '.github/workflows/source-check.yml']
+    paths: ['scripts/freshness/**', 'scripts/eu/official/**', 'scripts/check-food.py', 'src/lib/food/**', 'data/freshness/*-pins.json', 'data/freshness/nando-supplement.json', 'data/freshness/food-publications.json', '.github/workflows/source-check.yml']
   pull_request:
-    paths: ['scripts/freshness/**', 'scripts/eu/official/**', 'scripts/check-food.py', 'src/lib/food/**', 'data/freshness/*-pins.json', 'data/freshness/food-publications.json', '.github/workflows/source-check.yml']
+    paths: ['scripts/freshness/**', 'scripts/eu/official/**', 'scripts/check-food.py', 'src/lib/food/**', 'data/freshness/*-pins.json', 'data/freshness/nando-supplement.json', 'data/freshness/food-publications.json', '.github/workflows/source-check.yml']
 permissions:
   contents: read
 concurrency:

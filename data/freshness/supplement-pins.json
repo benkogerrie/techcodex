@@ -89,7 +89,13 @@
         "selector": ".jnhtml",
         "minimum": 567,
         "marker": "Arbeitsstätte",
-        "sha256": "a2774015ca6d607f575fbdf7b4b0e5ef31b31188f273b0051eb7d03f84311897"
+        "sha256": "a2774015ca6d607f575fbdf7b4b0e5ef31b31188f273b0051eb7d03f84311897",
+        "xml": {
+          "url": "https://www.gesetze-im-internet.de/arbst_ttv_2004/xml.zip",
+          "decree": "BJNR217910004",
+          "section": "§ 4",
+          "sha256": "7b88ecdea6fe9a24e788b7c3938d3b12ffbc4d47444b285c437c4b586f1d2dce"
+        }
       },
       {
         "id": "betrsichv-14",
@@ -97,7 +103,13 @@
         "selector": ".jnhtml",
         "minimum": 1428,
         "marker": "Montagebedingungen",
-        "sha256": "ac02568d5175c91a38cbe513c6b10a8fd7137337ae00ba93e26a31ce7e23e999"
+        "sha256": "ac02568d5175c91a38cbe513c6b10a8fd7137337ae00ba93e26a31ce7e23e999",
+        "xml": {
+          "url": "https://www.gesetze-im-internet.de/betrsichv_2015/xml.zip",
+          "decree": "BJNR004910015",
+          "section": "§ 14",
+          "sha256": "4d85be0837c3fadc277e0a2176eb3dd05b595db4bd65a4fd4178ec66ff94237f"
+        }
       },
       {
         "id": "betrsichv-2",
@@ -105,7 +117,13 @@
         "selector": ".jnhtml",
         "minimum": 1301,
         "marker": "Arbeitsmittel",
-        "sha256": "d2f5f6be08b6910e8892231ab79dba921e2c3642ee45ec3bdbc6eff2cd814ba3"
+        "sha256": "d2f5f6be08b6910e8892231ab79dba921e2c3642ee45ec3bdbc6eff2cd814ba3",
+        "xml": {
+          "url": "https://www.gesetze-im-internet.de/betrsichv_2015/xml.zip",
+          "decree": "BJNR004910015",
+          "section": "§ 2",
+          "sha256": "76dd482e85c2292b671e6a7b55237c58755c22ee73550ee041af609ce7e6b08c"
+        }
       },
       {
         "id": "betrsichv-3",
@@ -113,7 +131,13 @@
         "selector": ".jnhtml",
         "minimum": 1994,
         "marker": "Gefährdungsbeurteilung",
-        "sha256": "8002977c2c26590efc13fb173120e06144e1f47d0c0da14159546ef936f8bdf1"
+        "sha256": "8002977c2c26590efc13fb173120e06144e1f47d0c0da14159546ef936f8bdf1",
+        "xml": {
+          "url": "https://www.gesetze-im-internet.de/betrsichv_2015/xml.zip",
+          "decree": "BJNR004910015",
+          "section": "§ 3",
+          "sha256": "545baca089b8ef7a1070fda78afe92ad7ec53aa8fde8f50f22b763e68795eaf9"
+        }
       },
       {
         "id": "betrsichv-annex-2",
@@ -121,7 +145,13 @@
         "selector": ".jnhtml",
         "minimum": 22259,
         "marker": "Überwachungsstellen",
-        "sha256": "98a7f4f672d4597e74c0f6fc810c1338563368f317a815bb1347d9c7f19a19ed"
+        "sha256": "98a7f4f672d4597e74c0f6fc810c1338563368f317a815bb1347d9c7f19a19ed",
+        "xml": {
+          "url": "https://www.gesetze-im-internet.de/betrsichv_2015/xml.zip",
+          "decree": "BJNR004910015",
+          "section": "Anhang 2",
+          "sha256": "c67c4b3af8f56a21fbc4be347ac191c5e721f13a9c72e8e96a621648ce578e72"
+        }
       },
       {
         "id": "betrsichv-annex-3",
@@ -129,7 +159,13 @@
         "selector": ".jnhtml",
         "minimum": 4243,
         "marker": "Krane",
-        "sha256": "b9ae88cc23def4ce41f2c18d2432ddfad414aec5e497851887f34bfb267cfa14"
+        "sha256": "b9ae88cc23def4ce41f2c18d2432ddfad414aec5e497851887f34bfb267cfa14",
+        "xml": {
+          "url": "https://www.gesetze-im-internet.de/betrsichv_2015/xml.zip",
+          "decree": "BJNR004910015",
+          "section": "Anhang 3",
+          "sha256": "3cad01e902bede5256a5c16a86344d47d3c4835db9ec9c87ae58936817a85798"
+        }
       },
       {
         "id": "psa-bv-2",
@@ -137,7 +173,13 @@
         "selector": ".jnhtml",
         "minimum": 536,
         "marker": "Schutzausrüstungen",
-        "sha256": "66ea536efd71aa026493322bb944f10c802832c2658a716380b72fa8353f3044"
+        "sha256": "66ea536efd71aa026493322bb944f10c802832c2658a716380b72fa8353f3044",
+        "xml": {
+          "url": "https://www.gesetze-im-internet.de/psa-bv/xml.zip",
+          "decree": "BJNR184110996",
+          "section": "§ 2",
+          "sha256": "696905d4fc300df6f83815db1ad9b7d763d2aede1455715a38b68d55d6b0a1f7"
+        }
       },
       {
         "id": "nla-pressure",
@@ -191,7 +233,12 @@
           "8.3"
         ],
         "marker": "BWBR0008498",
-        "sha256": "fa8eb4aa23938cff2ac5338cd9a6016a5d38988c2c3c1dfadac46446816ba426"
+        "sha256": "fa8eb4aa23938cff2ac5338cd9a6016a5d38988c2c3c1dfadac46446816ba426",
+        "xml": {
+          "sru": "https://zoekservice.overheid.nl/sru/Search?x-connection=BWB&operation=searchRetrieve&version=1.2&query=dcterms.identifier==BWBR0008498%20AND%20overheidbwb.geldigheidsdatum=",
+          "url": "https://repository.officiele-overheidspublicaties.nl/bwb/BWBR0008498/2026-08-01_0/xml/BWBR0008498_2026-08-01_0.xml",
+          "sha256": "36d0e8ae3a2887cedaa70d3cc68c252ae10926e87f5e92d508cd7fe6992bb709"
+        }
       },
       {
         "id": "BWBR0041297",
@@ -205,7 +252,12 @@
           "6.36"
         ],
         "marker": "BWBR0041297",
-        "sha256": "5c608228a8703f2bef13a5054b862329ce8f012e3936e50d9cd7d252b8a9134c"
+        "sha256": "5c608228a8703f2bef13a5054b862329ce8f012e3936e50d9cd7d252b8a9134c",
+        "xml": {
+          "sru": "https://zoekservice.overheid.nl/sru/Search?x-connection=BWB&operation=searchRetrieve&version=1.2&query=dcterms.identifier==BWBR0041297%20AND%20overheidbwb.geldigheidsdatum=",
+          "url": "https://repository.officiele-overheidspublicaties.nl/bwb/BWBR0041297/2026-12-18_0/xml/BWBR0041297_2026-12-18_0.xml",
+          "sha256": "2ecdfb0345cead4b0f1fa66ba3ec95166a860611fcc1d45866ac5cc79c0af4d7"
+        }
       }
     ]
   },

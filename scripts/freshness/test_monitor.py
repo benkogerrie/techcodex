@@ -1,5 +1,7 @@
 """Offline regression checks for handoff, failure isolation and source coverage."""
 import unittest
+import contextlib
+import io
 from unittest.mock import patch
 from pathlib import Path
 import tempfile
@@ -14,7 +16,7 @@ class Monitor(unittest.TestCase):
         self.assertEqual(len(groups["feeds"]), 6)
         self.assertEqual(len(groups["supplement"]), 13)
         self.assertEqual(len(groups["national"]), 10)
-        self.assertEqual(len(groups["laws"]), 15)
+        self.assertEqual(len(groups["laws"] - {"vehicle-safety"}), 15)
 
     def test_failed_comparison(self):
         old = {"result":"unchanged", "checkedAt":"2026-12-27T00:00:00Z"}
@@ -30,7 +32,8 @@ class Monitor(unittest.TestCase):
             self.assertNotIn("lastError", monitor.merge(changed, {"result":"unchanged"}, now))
 
     def test_partial_check(self):
-        _, results = monitor.run_group({"foo","bar"},lambda: {"foo":{"result":"unchanged"}})
+        with contextlib.redirect_stderr(io.StringIO()):
+            _, results = monitor.run_group({"foo","bar"},lambda: {"foo":{"result":"unchanged"}})
         self.assertEqual([x["result"] for x in results.values()],["unverified"]*2)
 
     def test_editions(self):
@@ -44,6 +47,16 @@ class Monitor(unittest.TestCase):
             change = check_editions()
             self.assertEqual(change["result"],"changed")
             self.assertEqual(change["different"],["NL:32012R1047R(02)"])
+
+    def test_polish_temporary_paths(self):
+        def sample(key, page=2, rows=True):
+            path = "https://bip.pca.gov.pl/storage/file/e-accreditations/2026/12/28/" + key*32
+            record = {"reg":"AB 342","rows":["Tensile"] if rows else [],"link":path+"/AB%20342.pdf#page="+str(page),
+                      "evidence":"https://bip.pca.gov.pl/wykazy-i-archiwa/akredytacje-aktywne/laboratoria-badawcze/AB%20342,podmiot.html"}
+            return {"code":"PL","records":[record]}
+        self.assertEqual(monitor.national.compare(sample("a"),sample("b"))[2],[])
+        self.assertEqual(monitor.national.compare(sample("a"),sample("b",3))[2],["AB 342"])
+        self.assertEqual(monitor.national.compare(sample("a"),sample("b",rows=False))[2],["AB 342"])
 
     def test_rotation(self):
         self.assertEqual(monitor.national.selection(["fr","FR","LT"], {}),["FR","LT"])

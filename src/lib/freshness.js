@@ -46,7 +46,6 @@ const byTool = {
   lookup_substance: ["reach-oel", "reach-candidate-list"], lookup_classification: ["nace"],
 };
 const byRule = {
-  "vehicle-safety": ["vehicle-safety"],
   "harmonised-standard": ["standards-machinery", "standards-ppe"], "machinery-standard": ["standards-machinery"],
   "machinery-application": ["machinery"], "data-act-switching": ["data-act"],
 };

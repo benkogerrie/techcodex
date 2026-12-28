@@ -121,7 +121,43 @@ for(const [cc,reg,host] of [["IT","02310","www.provincia.tn.it"],["FR","1-1828",
 const sk=await call("SK","S-023");
 assert.ok(sk.results[0].restricted && sk.lookup.url.startsWith("https://ais.snas.sk/"));
 const pl=await call("PL","AB 001");
-assert.ok(pl.results[0].officialLinks.some(e=>e.kind==="annex" && e.documentHash.length===64));
+const poland=await get("/eu-data/official-pl.json");
+const profiles=index.links.filter(r=>r.country==="PL");
+const active=new Map(profiles.map(r=>[r.reg,r]));
+assert.equal(active.size,profiles.length);
+assert.equal(active.size,poland.records.filter(r=>!r.restricted).length);
+const pins=readFileSync("scripts/eu/official/pl.py","utf8");
+const limits=JSON.parse(readFileSync("data/eu/review/pl-limits.json","utf8"));
+const reviewed=new Map(JSON.parse(readFileSync("data/eu/review/pl-annexes.json","utf8")).map(([id,,,day,hash])=>[id,[day,hash]]));
+for(const n of limits) reviewed.set(n.reg,[n.checkedAt,n.sha256]);
+assert.equal(poland.records.filter(r=>r.restricted).length,limits.length);
+for(const r of poland.records){
+  const suffix=r.reg.startsWith("AB")?"badawcze":"wzorcujace";
+  const profile="https://bip.pca.gov.pl/wykazy-i-archiwa/akredytacje-aktywne/laboratoria-"+suffix+"/"+encodeURIComponent(r.reg)+",podmiot.html";
+  assert.equal(r.link,profile);
+  if(r.restricted)assert.ok(!active.has(r.reg) && !r.rows.length);
+  else {
+    const target=active.get(r.reg);
+    assert.ok(target.kind==="profile" && target.url===profile && target.check==="listed");
+  }
+  assert.equal(r.officialLinks.length,1);
+  const [route]=r.officialLinks;
+  assert.ok(route.url===profile && route.kind==="profile" && route.check==="listed" && route.note.includes("annex"));
+  if(r.rows.length){
+    assert.equal(r.evidence,profile);
+    assert.equal(route.documentHash,r.documentHash);
+    assert.equal(route.documentCheckedAt,poland.checkedAt);
+    assert.ok(pins.includes('"'+r.reg+'": ("'+route.documentHash+'", '+route.documentPage+','));
+  }else assert.deepEqual([route.documentCheckedAt,route.documentHash],reviewed.get(r.reg));
+}
+assert.deepEqual(pl.results[0].officialLinks,poland.records.find(r=>r.reg==="AB 001").officialLinks);
+for(const reg of ["AB 342","AB 792","AB 1869"]){
+  const match=await call("PL",reg,"ISO 6892-1");
+  const row=poland.records.find(r=>r.reg===reg);
+  assert.ok(match.total===1 && match.lookup.url===row.link && match.results[0].link===row.link);
+  assert.deepEqual(match.results[0].officialLinks,row.officialLinks);
+}
+assert.equal((await call("PL","AB 342","ISO 6892-2")).total,0);
 assert.equal((await call("PL","AB 001","ISO 6892-1")).total,0);
 assert.equal((await call("LT","LA.01.138","EN 1388-2")).total,1);
 assert.equal((await call("LT","LA.01.138","EN 1388-3")).total,0);

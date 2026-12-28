@@ -1,11 +1,10 @@
 """Orchestrate the daily comparison. Run from the repository root.
 Without --publish, keep register files untouched and print the measurements.
-Only --publish stages eligible changes for the workflow's separate validation job.
+Only --publish prepares eligible changes for the workflow’s validation steps.
 """
 import argparse
 import json
 import os
-import shutil
 import subprocess
 import sys
 import tempfile
@@ -23,7 +22,7 @@ FOOD = {"food-editions", "food-publications"}
 def coverage():
     program = 'import {SOURCES} from "./scripts/freshness/registry.mjs"; console.log(JSON.stringify(SOURCES))'
     sources = json.loads(subprocess.check_output(["node", "--input-type=module", "-e", program], timeout=20))
-    groups = {key: set() for key in ["feeds", "national", "supplement", "laws", "vehicles"]}
+    groups = {key: set() for key in ["feeds", "national", "supplement", "laws"]}
     for source in sources:
         name = source["id"]
         if name in FOOD:
@@ -37,8 +36,6 @@ def coverage():
             workflow = Path(".github/workflows", source["workflow"]).read_text()
             if "python " not in workflow or "cron:" not in workflow:
                 raise ValueError(f"No scheduled Python importer for {name}")
-        elif name == "vehicle-safety":
-            group = "vehicles"
         elif name in {"ie-register", "workplace-inspections", "reach-candidate-list"} or name.endswith("-directory") and "country" in source:
             group = "supplement"
         elif name.endswith("-register"):
@@ -72,21 +69,6 @@ def extra_checks():
 def publications():
     from food_publications import check_publications
     return {"food-publications": check_publications()}
-
-
-def vehicles():
-    # Keep the optional vehicle importer isolated from the working tree.
-    with tempfile.TemporaryDirectory() as tmp:
-        root = Path(tmp)
-        script = Path("scripts/vehicles/import.py")
-        target = Path("src/lib/verification/vehicle-safety-data.js")
-        (root / script.parent).mkdir(parents=True)
-        (root / target.parent).mkdir(parents=True)
-        shutil.copyfile(script, root / script)
-        subprocess.run([sys.executable, script], cwd=root, check=True, timeout=600)
-        same = (root / target).read_bytes() == target.read_bytes()
-        return {"vehicle-safety": {"result": "unchanged" if same else "changed",
-                                   "note": "Rebuilt the indexed Annex II editions from the Publications Office."}}
 
 
 def merge(previous, value, now):
@@ -131,8 +113,6 @@ def main():
     print("Source groups", {key: len(ids) for key, ids in groups.items()}, "food", len(FOOD), "rotation", codes, flush=True)
     jobs = [(groups["laws"], law_checks), (groups["supplement"], extra_checks),
             ({"food-editions"}, lambda: {"food-editions": check_editions()}), ({"food-publications"}, publications)]
-    if groups["vehicles"]:
-        jobs.append((groups["vehicles"], vehicles))
     with ThreadPoolExecutor(max_workers=4) as pool:
         running = [pool.submit(run_group, keys, fn) for keys, fn in jobs]
         if args.publish:

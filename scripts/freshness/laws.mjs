@@ -64,12 +64,19 @@ await check("standards-ppe", () => decisions(/2016\/425|2023\/941\b|2026\/1279|p
 
 await check("nando", async () => {
   const differences = [];
-  for (const c of spec("module-11-nando").check_sources.rss_checks) {
+  const update = JSON.parse(readFileSync("data/freshness/nando-supplement.json","utf8"));
+  for (const base of spec("module-11-nando").check_sources.rss_checks) {
+    const c = base.legislation_id === update.legislation_id ? { ...base, ...update.evidence.rss } : base;
+    if (c.url !== base.url) throw Error("Unexpected NANDO feed URL");
     const xml = await get(c.url);
     if (!/<rss|<channel/.test(xml)) throw Error("Unexpected NANDO feed " + c.legislation_id);
     const known = new Set(c.baseline_guids ?? []);
     const fresh = [...xml.matchAll(/<guid[^>]*>([^<]+)<\/guid>/g)].map(m => m[1].trim()).filter(g => !known.has(g));
-    if (fresh.length) differences.push(decodeURIComponent(new URL(c.url).searchParams.get("name")).replace(".xml", "") + ": " + fresh.length + (fresh.length === 10 ? " or more" : "") + " newer notifications");
+    const title = new URL(c.url).searchParams.get("name").replace(".xml", "");
+    if (fresh.length) differences.push(title + ": " + fresh.length + (fresh.length === 10 ? " or more" : "") + " newer notifications");
+    else if ((xml.match(/<item[\s>]/g) || []).length !== c.baseline_items ||
+             createHash("sha256").update(xml).digest("hex") !== c.baseline_sha256)
+      differences.push(title + ": feed changed without a new notification ID. Review the existing entries.");
   }
   return differences;
 });

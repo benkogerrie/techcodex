@@ -15,6 +15,19 @@ const linkHosts={
   ES:"www.juntadeandalucia.es", FR:"tools.cofrac.fr", CZ:"www.cai.cz", DK:"registry.danak.dk",
   PL:"bip.pca.gov.pl", HU:"nah.gov.hu", LT:"db.nab.lt",
 };
+// These three editions are the reviewed method pins in scripts/eu/official/pl.py.
+// The authority rotates the storage paths even when the document is unchanged.
+const pcaMethods = {
+  "AB 342": ["dc99d3f77ebb41e7e217fb0f0f50c0a2b09cc8ece5ed4582b8ff3f1eee5ebb1f", 2],
+  "AB 792": ["ede86667be111cacd2348ea4cba22b688f472f0f45a317156e0692700fab6191", 5],
+  "AB 1869": ["10b9752c2a8eef9296cddacfd6dfbf5c4f725b20e55036e5a6ff70ac469b688d", 2],
+};
+function pcaProfile(reg){
+  if(!/^(AB|AP) [0-9]{3,4}$/.test(reg))throw Error("Invalid PCA number "+reg);
+  const section=reg.startsWith("AB")?"badawcze":"wzorcujace";
+  return "https://bip.pca.gov.pl/wykazy-i-archiwa/akredytacje-aktywne/laboratoria-"+section+"/"+encodeURIComponent(reg)+",podmiot.html";
+}
+
 function validateLinks(code,record){
   const links=record.officialLinks ?? [];
   if(!Array.isArray(links) || new Set(links.map(l=>l.url)).size!==links.length)throw Error("Duplicate source link "+code);
@@ -24,7 +37,13 @@ function validateLinks(code,record){
     // allowlist of these two exact destinations and a visible transport notice.
     const transport=code==="LT" ? /^http:\/\/db\.nab\.lt\/ais\/(document|accreditation)\/[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/.test(entry.url)
         && (entry.kind==="profile" ? u.pathname==="/ais/accreditation/"+record.authorityId : entry.kind==="document" && u.pathname.startsWith("/ais/document/")) : secure(entry.url);
-    if (code==="PL" || code==="HU"){
+    if (code==="PL" && entry.kind==="profile"){
+      if(entry.url!==pcaProfile(record.reg) || entry.url!==record.link || (record.evidence && record.evidence!==entry.url) ||
+         entry.check!=="listed" || !dated(entry.documentCheckedAt) || !/^[a-f0-9]{64}$/.test(entry.documentHash) ||
+         (record.rows.length && (entry.documentPage!==pcaMethods[record.reg]?.[1] ||
+           entry.documentHash!==pcaMethods[record.reg]?.[0] || record.documentHash!==entry.documentHash)))
+        throw Error("Invalid PCA profile or document evidence "+record.reg);
+    } else if (code==="PL" || code==="HU"){
       const validPath=code==="PL" ?
         /^\/storage\/file\/e-accreditations\/\d{4}\/\d{2}\/\d{2}\/[a-f0-9]{32}\/(AB|AP)%20\d{3,4}\.pdf$/.test(u.pathname) &&
           decodeURIComponent(u.pathname.split("/").at(-1))===record.reg+".pdf" :
@@ -115,6 +134,35 @@ export function applyPolishNotices(data, notices){
   return data;
 }
 
+// Validate the historical PDF references before switching the public route.
+// Keep each digest and original review date separate from the profile listing.
+function routePcaProfiles(data){
+  for(const r of data.records){
+    const profile=r.rows.length?r.evidence:r.link;
+    if(profile!==pcaProfile(r.reg))throw Error("Check PCA profile "+r.reg);
+    const annex=r.officialLinks?.[0];
+    if(annex && (r.officialLinks.length!==1 || annex.kind!=="annex" || r.rows.length))
+      throw Error("Review overlapping PCA document evidence "+r.reg);
+    let documentHash=annex?.documentHash, documentPage;
+    if(r.rows.length){
+      const pin=pcaMethods[r.reg], doc=new URL(r.link);
+      if(!pin || doc.hash!=="#page="+pin[1] || (r.documentHash && r.documentHash!==pin[0]))throw Error("Review PCA method edition "+r.reg);
+      [documentHash,documentPage]=pin;
+      doc.hash="";
+      validateLinks("PL",{...r,officialLinks:[{kind:"annex",url:doc.href,documentHash,checkedAt:data.checkedAt,check:"opened"}]});
+      r.link=profile;
+      r.documentHash=documentHash;
+    }
+    if(!documentHash)continue;
+    const documentCheckedAt=annex?.checkedAt ?? data.checkedAt;
+    const page=documentPage ? " See page "+documentPage+" of that edition." : "";
+    r.officialLinks=[{kind:"profile",url:profile,check:"listed",checkedAt:r.restricted?documentCheckedAt:data.checkedAt,
+      documentHash,documentCheckedAt,documentPage,
+      note:"Open the numbered annex on the PCA profile. The digest identifies the reviewed PDF."+page+" Check the edition and any restrictions before use."}];
+  }
+  data.scope+=" PCA links lead to registration profiles. Document hashes refer to the dated annex checks.";
+}
+
 export function readNational(code) {
   if (!additional.includes(code)) return null;
   const raw = readFileSync("data/eu/official/" + code.toLowerCase() + ".json", "utf8");
@@ -132,6 +180,10 @@ export function readNational(code) {
       throw Error("Invalid status notice "+code);
     // These are dated notices, never new registration or method results.
     data.notices=rows.filter(n=>!current.has(n.reg)).map(n=>({...n,checkedAt:notices.checkedAt}));
+  }
+  if(code==="PL"){
+    validateSource(code,data);
+    routePcaProfiles(data);
   }
   return validateSource(code, data);
 }

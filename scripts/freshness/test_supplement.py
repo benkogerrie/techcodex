@@ -58,6 +58,46 @@ class Supplement(unittest.TestCase):
                          source.replace("3.4", "3.6")):
             self.assertEqual(s.guarded(s.dutch_articles, rejected, spec)["result"], "unverified")
 
+    def test_bwb_identity_dates_and_full_provisions(self):
+        spec = {"id": "BWBR0008498", "articles": ["3.4"]}
+        uri = "http://wetten.overheid.nl/id/BWBR0008498/2021-01-01/0"
+        url = ("https://repository.officiele-overheidspublicaties.nl/bwb/BWBR0008498/"
+               "2021-01-01_0/xml/BWBR0008498_2021-01-01_0.xml")
+        source = (f"<sru><numberOfRecords>1</numberOfRecords><identifier>BWBR0008498</identifier>"
+                  f"<toestand>{uri}</toestand><locatie_toestand>{url}</locatie_toestand>"
+                  "<geldigheidsperiode_startdatum>2021-01-01</geldigheidsperiode_startdatum>"
+                  "<geldigheidsperiode_einddatum>9999-12-31</geldigheidsperiode_einddatum></sru>")
+        today = s.date(2026, 12, 28)
+        self.assertEqual(s.bwb_version(source, spec["id"], today), (uri, url))
+        for bad in (source.replace("9999", "2022"), source.replace("repository.", "other."),
+                    source.replace("BWBR0008498", "BWBR1111111")):
+            with self.assertRaises(s.Incomplete):
+                s.bwb_version(bad, spec["id"], today)
+        text = (f'<toestand bwb-id="BWBR0008498" bwb-ng-vast-deel="{uri}">'
+                '<artikel status="goed"><kop><nr>3.4</nr></kop>'
+                '<lid>Illustrative provision with an interval of 12 months.</lid></artikel></toestand>')
+        self.assertNotEqual(s.bwb_signature(text, spec, uri), s.bwb_signature(text.replace("12 months", "10 months"), spec, uri))
+        with self.assertRaises(s.Incomplete):
+            s.bwb_signature(text.replace("3.4", "3.5"), spec, uri)
+
+    def test_official_zip_compares_the_designated_section(self):
+        source = {"decree": "BJNR0000", "section": "§ 4"}
+        def digest(paragraph, builddate="20251201090000"):
+            buf = s.BytesIO()
+            with s.ZipFile(buf, "w") as archive:
+                archive.writestr("BJNR0000.xml", (
+                    f'<dokumente doknr="BJNR0000"><norm builddate="{builddate}">'
+                    '<metadaten><enbez>§ 4</enbez></metadaten>'
+                    f'<textdaten><text><Content>{paragraph}</Content></text></textdaten></norm></dokumente>'))
+            return s.german_signature(buf.getvalue(), source)
+        self.assertEqual(digest("12 months"), digest("12 months", "20251201091000"))
+        self.assertNotEqual(digest("12 months"), digest("18 months"))
+        with self.assertRaises(s.Incomplete):
+            digest("12 months", "20991201090000")
+        source["section"] = "§ 5"
+        with self.assertRaises(s.Incomplete):
+            digest("12 months")
+
     def test_partial_outage_does_not_hide_changed_publication(self):
         pins = self.pins["workplace"]
         pins["sources"] = pins["sources"][:2]

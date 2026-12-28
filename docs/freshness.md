@@ -30,6 +30,12 @@ A user must be able to tell a current snapshot from an old one at the moment of 
 
 A failed attempt keeps the date of the last success. The source is immediately unverified, or remains changed if an earlier difference is still unresolved. The last attempt throttles retries. A successful comparison clears the failure.
 
+## Reviewed updates on 28 December 2026
+
+The 27 December NANDO API snapshot contains 517 notifications. The public supplement adds three Dutch entries under Regulation 2023/1230, bringing the two publication sets to 520 notifications. The 63 public entries under this regulation include NB 1869. Its RSS title conflicts with the end date on the detail page and PDF, so the record calls for confirmation. API-only metadata remains empty. The dated PDF list is evidence of this comparison. Each run compares the seven RSS feeds against their reviewed identifiers and hashes.
+
+PCA rotates the download paths for its Polish annexes. The index leads to each official profile and keeps the reviewed document hash, page where available and verification date. A URL change alone leaves the method comparison unchanged only if the official profile, registration, page, method labels and pinned PDF evidence still match. The comparison covers the directory and three pinned method registrations. The other PDF hashes and the 19 partial suspensions remain dated reviews.
+
 ## Limits
 
 The NANDO check sees the ten latest notifications per act. The EA check sees names and acronyms. The check for harmonised standards searches the titles of decisions based on Regulation (EU) No 1025/2012. Registers can change between two checks. No status confirms an individual accreditation.
