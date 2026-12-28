@@ -53,7 +53,7 @@ async function search(args:Record<string,unknown>,ctx:ToolContext):Promise<ToolO
    for(const n of postings){const id=Math.floor(n/100000);if(!first.has(id))first.set(id,n%100000)}
    const ids=list.map((_:unknown,id:number)=>id).filter((id:number)=>{
       const r=list[id];
-      return (!terms.length||first.has(id))&&(!filters.registration?r.status==="Active"&&r.size:r.reg===filters.registration)&&
+      return (!terms.length||first.has(id))&&(!filters.registration?["Active","Listed"].includes(r.status)&&r.size:r.reg===filters.registration)&&
         (!filters.company||normalize(r.name).includes(normalize(filters.company)))&&(!filters.location||normalize(r.city).includes(normalize(filters.location)));
    });
    const results=await Promise.all(ids.slice(offset,offset+limit).map(async (id:number)=>{
@@ -65,6 +65,6 @@ async function search(args:Record<string,unknown>,ctx:ToolContext):Promise<ToolO
   }catch{return {country,error:"Index unavailable"}}
  }));
  return {ok:true,data:{results,notSearched:selected.filter(c=>c.mode==="directory").map(({code,agency,reason,directory})=>({code,agency,reason,directory})),
- warning:"Independent index. Verify status, sites, method and exclusions with the authority. Terms match a row or PDF page, including possible exclusions. Only indexed countries were searched. Pagination applies per authority."}};
+ warning:"Independent index. BELAC covers listed fields and products in nine categories. Croatia and Latvia provide summaries. Listed is not confirmation of current accreditation. Verify status, sites, method and exclusions with the authority. Terms match a row or PDF page, including possible exclusions. Only indexed countries were searched. Pagination applies per authority."}};
 }
 export const euTool:McpTool={name:"search_eu_accreditations",description:"Search indexed EU accreditation authorities by local scope words, standard, company, registered location or exact registration. Omit filters for all 27 authorities, register links and coverage. Limit and offset per country. No automatic translation.",inputSchema:{type:"object",properties,additionalProperties:false},annotations:READ_ONLY_ANNOTATIONS,handler:search};

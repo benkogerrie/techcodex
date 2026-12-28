@@ -1,7 +1,7 @@
 // No public HTTP endpoint. Only read TechCodex release assets.
 export default {
  async scheduled(controller,env){
-   for(const code of ["NL","DE","SE","HR"]){
+   for(const code of ["NL","DE","SE","HR","BE","LV"]){
      const result=await fetch("https://techcodex.org/eu-data/archive-"+code+".json",{cache:"no-store"});
      if(!result.ok)throw Error(code+" unavailable");
      const {stamp,entries,changes}=await result.json();

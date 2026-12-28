@@ -5,14 +5,14 @@
     "https://akkreditierung-austria.gv.at/"
   ],
   "BE": [
-    "directory",
-    "No verified permission for bulk indexing of scopes. See official directory.",
-    "https://economie.fgov.be/"
+    "rows",
+    "FOD Economie / BELAC. Nine register categories. Listed fields and products only. Check status and the official annex.",
+    "https://economie.fgov.be/nl/gebruiksvoorwaarden"
   ],
   "BG": [
     "directory",
-    "No verified permission for bulk indexing of scopes. See official directory.",
-    "http://www.nab-bas.bg/"
+    "Public information access procedure identified. Scope licensing needs confirmation.",
+    "https://www.nab-bas.bg/za-ia-bsa/dostap-do-informatsiya.html"
   ],
   "HR": [
     "rows",
@@ -70,8 +70,8 @@
     "https://accredia.it/banche-dati/"
   ],
   "LV": [
-    "directory",
-    "The national dataset is CC0. Source connection not yet verified.",
+    "rows",
+    "LATAK CC0 1.0. Scope summaries and status notices. Registrations with restrictions require direct lookup.",
     "https://data.gov.lv/dati/lv/dataset/akreditetas-institucijas"
   ],
   "LT": [

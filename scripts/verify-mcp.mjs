@@ -163,9 +163,13 @@ async function runSuite(call, label) {
   const directoryEU=await scopeCall("search_eu_accreditations",{});
   expect(directoryEU.countries.length===27,label+" EU authority directory");
   const across=await scopeCall("search_eu_accreditations",{standard:"ISO 17025",limit:1});
-  expect(across.results.length===4 && across.notSearched.length===23 && across.results.every(g=>g.total>0&&g.results[0].link.startsWith("https://")),label+" EU search across indexed authorities");
+  expect(across.results.length===6 && across.notSearched.length===21 && across.results.filter(g=>!['BE','LV'].includes(g.country)).every(g=>g.total>0&&g.results[0].link.startsWith("https://")),label+" EU search across indexed authorities");
   const singleEU=await scopeCall("search_eu_accreditations",{countries:["IE"],standard:"17025"});
   expect(singleEU.results.length===0&&singleEU.notSearched.length===1,label+" coverage is explicit");
+  for(const country of ['BE','LV']){
+    const sample=await scopeCall("search_eu_accreditations",{countries:[country],registration:country==='LV'?'I-124':'681-PT'});
+    expect(sample.results[0].results[0]?.link.startsWith("https://"),label+" register ID source "+country);
+  }
   const german = await scopeCall("get_section",{module:"de-dakks-scopes",section:"changes"});
   expect(german?.dataset?.indexed>7000,label+" German scope coverage");
   const deCompanies = await scopeCall("find_accredited_companies",{country:"DE",standard:"ISO 17025",limit:2});

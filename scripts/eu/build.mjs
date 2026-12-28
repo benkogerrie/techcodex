@@ -37,7 +37,7 @@ for(const c of countries.filter(c=>c.mode==='rows')){
  save(key+'-changes',feed);
 }
 
-for(const code of ["NL","DE","SE","HR"]){
+for(const code of ["NL","DE","SE","HR","BE","LV"]){
  const key=code.toLowerCase(),dir=code==="NL"?"rva":code==="DE"?"dakks":"eu";
  const prefix='public/'+dir+'-data/';
  const feed=read(prefix+(dir==='eu'?key+'-':'')+'changes.json');
