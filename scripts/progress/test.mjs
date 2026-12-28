@@ -48,11 +48,15 @@ test("a changed format never reads as no wallets or not certified", () => {
   for (const fn of [v => { v.Capabilities[0].IsCertified = "true"; }, v => { delete v.Capabilities[0].IsCertified; }, v => { delete v.Capabilities[0].Function; }, v => { v.Capabilities = []; }])
     assert.throws(() => wallets(broken(fn)), /unknown format/);
   assert.throws(() => wallets(broken(v => { delete v.WalletVersion; })), /version number/);
+  assert.throws(() => wallets(broken(v => { delete v.WalletStatus; })), /status/);
+  const twice = structuredClone(w); twice.VersionedWalletList.push(twice.VersionedWalletList[0]);
+  assert.throws(() => wallets({ CertifiedWalletList: [twice] }), /Duplicate wallet version/);
 });
 test("zero needs an empty feed for the same act", () => {
   const feed = (title, items = "") => `<?xml version="1.0"?><rss version="2.0"><channel><title>${title}</title>${items}</channel></rss>`;
   assert.equal(feedIsEmpty(feed("Nando: Regulation (EU) 2024/2847")), true);
   assert.equal(feedIsEmpty(feed("Nando: Regulation (EU) 2024/2847", "<item><title>x</title></item>")), false);
+  for (const item of ["<item/>", "<ITEM></ITEM>", "<r:item></r:item>"]) assert.equal(feedIsEmpty(feed("Nando: Regulation (EU) 2024/2847", item)), false);
   assert.throws(() => feedIsEmpty(feed("Nando: 2014/68/EU")), /Unexpected/);
   assert.throws(() => feedIsEmpty("<rss><channel><title>2024/2847</title>"), /Unexpected/);
 });
@@ -102,9 +106,15 @@ test("versions and changes are kept, and a failure never renews the date", async
   assert.match(message(r), /Croatia: HR EUDI changed \(version v0\.1, 1 of 2 functions claimed, 0 certified → version v0\.2, 1 of 2 functions claimed, 1 certified\)/);
   assert.equal(saved(), 2);
   await at(5, as(6, []));
+  await at(5, as(6, []), l.id);
+  await at(5, as(6, []), l.id + ":other");
   assert.match(read().lastError.message, /1 of 1 entries disappeared/);
   assert.equal(read().entries.length, 1);
-  r = await at(6, as(6, []), l.id);
+  const code = l.id + ":" + "6".repeat(9);
+  assert.ok(read().lastError.message.endsWith("(" + code + ")"));
+  await at(6, as(4, []), l.id + ":" + "4".repeat(9));
+  assert.match(read().lastError.message, /older list/);
+  r = await at(6, as(6, []), code);
   assert.match(message(r), /no longer listed/);
   const history = JSON.parse(readFileSync(join(out, "history.json")));
   assert.deepEqual(history.map(h => [h.country, h.change, h.fields]), [["HR", "changed", ["versions"]], ["HR", "removed", undefined]]);

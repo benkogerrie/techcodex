@@ -63,8 +63,9 @@ export async function update(dir, lists = LISTS, reader = readList, clock = stam
     const before = existsSync(path) ? JSON.parse(readFileSync(path, "utf8")) : null;
     try {
       const { entries: rows, version } = await reader(l), entries = sorted(rows);
-      // A maintainer can accept one reviewed list by hand. See docs/freshness.md.
-      if (accept !== l.id) plausible(before, entries, version);
+      // A maintainer can accept one reviewed loss by hand, for exactly this content.
+      const content = l.id + ":" + version.sha256.slice(0, 12);
+      try { plausible(before, entries, version, accept === content); } catch (e) { throw Error(e.message + " (" + content + ")"); }
       const now = clock(), found = before?.checkedAt ? changes(before.entries, entries) : [];
       if (!before?.checkedAt || found.length || before.version.sha256 !== version.sha256)
         save(join("versions", l.id + "-" + now.slice(0, 10) + "-" + version.sha256.slice(0, 8) + ".json"), { id: l.id, readAt: now, source: l.url, version, entries });

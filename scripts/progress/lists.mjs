@@ -86,10 +86,12 @@ export function wallets(list) {
       versions: w.VersionedWalletList.map(v => {
         const all = v.Capabilities;
         if (!filled(v.WalletVersion)) throw Error("Wallet without a version number");
+        if (!filled(v.WalletStatus)) throw Error("Wallet without a status");
+        if (w.VersionedWalletList.filter(x => x.WalletVersion === v.WalletVersion).length > 1) throw Error("Duplicate wallet version");
         if (!Array.isArray(all) || !all.length || all.some(c => !filled(c?.Function) || typeof c.IsSupported !== "boolean" || typeof c.IsCertified !== "boolean"))
           throw Error("Wallet functions in an unknown format");
         const on = key => all.filter(c => c[key]).map(c => c.Function).sort();
-        return { version: v.WalletVersion, status: String(v.WalletStatus ?? "").split("/").at(-1) || null, provider: english(v.WalletProvider?.TEName),
+        return { version: v.WalletVersion, status: v.WalletStatus.split("/").at(-1), provider: english(v.WalletProvider?.TEName),
           // Claimed by the country. Only "certified" rests on an assessment.
           functions: all.length, claimed: on("IsSupported"), certified: on("IsCertified"), note: v.Notes?.slice(0, 600) ?? null };
       }).sort((x, y) => x.version < y.version ? -1 : 1) };
@@ -137,15 +139,15 @@ export function complete({ total, rows }) {
 }
 /** True only if the publisher's feed is the one for this act and holds no notification. */
 export function feedIsEmpty(xml, legislation = "2024/2847") {
-  const title = xml.match(/<rss[\s\S]*?<channel>[\s\S]*?<title>([^<]*)<\/title>/)?.[1];
+  const title = xml.match(/<rss[^>]*>\s*<channel>\s*<title>([^<]*)<\/title>/)?.[1];
   if (!title?.includes(legislation) || !/<\/channel>\s*<\/rss>\s*$/.test(xml)) throw Error("Unexpected NANDO feed");
-  return !/<item[\s>]/.test(xml);
+  return !/<(\w+:)?item\b/i.test(xml);
 }
 
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 export const sorted = rows => [...rows].sort((a, b) => a.country < b.country ? -1 : a.country > b.country ? 1 : a.key < b.key ? -1 : 1);
 /** Refuse results that point at a fault at the source rather than at progress. */
-export function plausible(before, entries, version = {}) {
+export function plausible(before, entries, version = {}, reviewed = false) {
   if (!before?.checkedAt) return;
   const old = before.version ?? {};
   if (old.sequence !== undefined) {
@@ -153,6 +155,8 @@ export function plausible(before, entries, version = {}) {
     if (version.sequence === old.sequence && version.sha256 !== old.sha256) throw Error("The list changed without a new sequence number");
   }
   const was = before.entries.length, gone = before.entries.filter(e => !entries.some(x => x.key === e.key)).length;
+  // A reviewer can approve a loss, never an older or silently altered list.
+  if (reviewed) return;
   if ((was && !entries.length) || (gone >= 2 && gone > was / 5)) throw Error(`${gone} of ${was} entries disappeared at once. Review before use`);
 }
 export function changes(before, after) {

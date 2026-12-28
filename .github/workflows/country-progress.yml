@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       accept:
-        description: List id whose unusual change was reviewed and may be stored once. Normally empty.
+        description: Reviewed loss to store once, as list-id:content from the error. Normally empty.
         default: ''
   pull_request:
     paths: ['scripts/progress/**', '.github/workflows/country-progress.yml']
@@ -40,6 +40,9 @@ jobs:
           path: data/progress
           retention-days: 7
           if-no-files-found: error
+      - name: Fail a pull request that could not read every list
+        if: github.event_name == 'pull_request'
+        run: if [ -f data/progress/failed.md ]; then cat data/progress/failed.md; exit 1; fi
   publish:
     needs: read
     if: github.ref == 'refs/heads/main'
