@@ -48,4 +48,4 @@ The [data](../src/lib/verification/ppe-standards-data.js) covers Annexes I and I
 | Safety footwear | [(EU) 2024/2599](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024D2599) | EN ISO 20345:2022 alone ended on 8 April 2026. The entry with A1:2024 has been listed since 8 October 2024. |
 | Notices | Annex I | Restrictions and notices are quoted in full, including nested tables such as the one for EN 795:2012. |
 
-Lists before 11 May 2023 are not indexed.
+Lists before 11 May 2023 are not indexed. A corrigendum of 23 January 2025 to row 147 of (EU) 2023/941 exists in French only and does not change this English data. A second Claude agent rebuilt the list from the original and amending acts with its own parser and found no difference in references, dates, notices or rows. It ran 5,365 queries around the boundaries without a wrong result. It also found that the public list placed rewritten entries under editions no longer listed, which is corrected. No human expert or lawyer has reviewed this set.

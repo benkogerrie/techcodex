@@ -27,7 +27,7 @@ export const GET: APIRoute = () => {
     "",
     "## Harmonised standards by date",
     "",
-    "Which edition gives a presumption of conformity for CE marking, from when, until when and with which official restriction. Full lists, readable without MCP:",
+    "Which editions the Official Journal cites for CE marking, from when, until when and with which official notice. Full lists, readable without MCP:",
     "",
     ...STANDARDS_LAWS.map(standardsList).map(d => `- [${d.title}](${d.md}) — ${d.law}, ${d.count} listing periods. [JSON](${d.json}) · [HTML](${d.html})`),
     "",

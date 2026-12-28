@@ -58,6 +58,12 @@ export const LAWS = {
   },
 };
 
+// The Official Journal can replace an entry without a gap, to change its notice or
+// add a corrigendum. The edition itself then stays listed.
+export const continuation = (list, r) => r.until && list.records.find(o => o !== r && o.reference === r.reference && o.from === r.until &&
+  r.publishedWith.every(a => o.publishedWith.includes(a)) &&
+  o.publishedWith.every(a => r.publishedWith.includes(a) || a.split("/").at(-1).startsWith("AC")));
+
 const familyIn = (list, family) => list.records.filter(r => parseReference(r.reference).family === family);
 
 export function harmonisedStandard({ asOf, standard, law }) {
@@ -125,7 +131,7 @@ function check(list, ref, unread, scope, asOf, standard) {
       ...(r.restrictions.length ? { restrictions: r.restrictions } : {}) }];
     if (r.addedBy !== list.base && r.addedBy !== celex) found.push(evidence(r.addedBy, "Annex", "Added this entry on " + r.from + "."));
     if (r.typeCorrected) found.push(evidence(r.typeCorrected.by, "Annex II", "Type corrected from " + r.typeCorrected.previously + " to " + r.type + " on " + r.typeCorrected.from + ". The reference was already listed."));
-    if (r.until && r.until !== list.ends?.date && r.endedBy !== celex) found.push(evidence(r.endedBy, "End date", "This entry ends on " + r.until + "."));
+    if (r.until && r.until !== list.ends?.date && r.endedBy !== celex) found.push(evidence(r.endedBy, "End date", continuation(list, r) ? "This entry was replaced on " + r.until + ". The edition stays listed." : "This entry ends on " + r.until + "."));
     if (r.supersededDeletion) found.push(evidence(r.supersededDeletion.by, "Art. 3", "Scheduled deletion on " + r.supersededDeletion.date + ". The earlier repeal of the whole list on " + list.ends.date + " comes first."));
     return found;
   })];
@@ -144,12 +150,12 @@ function check(list, ref, unread, scope, asOf, standard) {
   for (let r; listedUntil && (r = chain.find(x => x.from <= listedUntil && (!x.until || x.until > listedUntil)));) listedUntil = r.until;
   const restricted = now.some(r => shown.includes(r) && r.restrictions.length);
   const later = chain.find(r => r.from > asOf && r.restrictions.length);
-  const corrected = full.length && !full.some(r => r.until === listedUntil) && chain.find(r => r.from > asOf && unnamed(r).length);
+  const corrected = full.length && !full.some(r => r.until === listedUntil) && chain.find(r => r.from > asOf && unnamed(r).some(a => !full.some(f => amendmentsOf(f).includes(a))));
   const publishedWith = [...new Set(shown.filter(r => r !== past).flatMap(unnamed))];
   const notes = (listedUntil ? " Last day: the day before " + listedUntil + "." : " No end date is published.") +
     (restricted ? " An official restriction applies. Read restrictions in the evidence before relying on it." : "") +
     (later && !restricted ? " A restriction applies from " + later.from + "." : "") +
-    (corrected ? " From " + corrected.from + " the entry also names " + unnamed(corrected).join(", ") + "." : "") +
+    (corrected ? " From " + corrected.from + " the entry also names " + unnamed(corrected).filter(a => !publishedWith.includes(a)).join(", ") + "." : "") +
     (asOf > REVIEWED ? " Projected from acts reviewed on " + REVIEWED + ". Recheck later amendments." : "") + details.note;
   const result = { ...known, listedUntil, restricted, publishedWith };
   if (!full.length) return { ...result, result: "conditional", missing: ["amendments applied"],

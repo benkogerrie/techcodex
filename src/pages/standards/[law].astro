@@ -1,12 +1,9 @@
 ---
 import Base from "../../layouts/Base.astro";
-import { STANDARDS_LAWS, standardsList, type StandardsLaw } from "../../lib/standards";
+import { STANDARDS_LAWS, grouped, standardsList, type StandardsLaw } from "../../lib/standards";
 export const getStaticPaths = () => STANDARDS_LAWS.map(law => ({ params: { law } }));
 const d = standardsList(Astro.params.law as StandardsLaw);
-const groups = [
-  { title: `Listed on ${d.reviewedAt}`, rows: d.entries.filter(e => e.listedOnReviewDate) },
-  { title: `No longer listed on ${d.reviewedAt}`, rows: d.entries.filter(e => !e.listedOnReviewDate) },
-];
+const groups = grouped(d);
 const jsonLd = [{
   "@context": "https://schema.org", "@type": "Dataset", name: d.title, description: d.description, url: d.html,
   dateModified: d.reviewedAt, isAccessibleForFree: true, isBasedOn: d.officialSource,
@@ -35,7 +32,7 @@ const jsonLd = [{
               {g.rows.map(e => (
                 <tr>
                   <td>{[e.reference, ...e.publishedWith].join(" with ")}</td>
-                  <td>{e.from}</td><td>{e.until ?? "none published"}</td>
+                  <td>{e.from}</td><td>{e.endSource ? <a href={e.endSource.url}>{e.until}</a> : e.until ?? "none published"}</td>
                   <td>{e.restrictions.join(" ") || "—"}</td>
                   <td><a href={e.source.url}>{e.source.citation}</a></td>
                 </tr>

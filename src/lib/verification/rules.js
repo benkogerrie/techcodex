@@ -21,7 +21,7 @@ export const ruleSchema = {
     customBuilt: flag("Art. 31(1): most main features custom-built to meet an individual customer's specific needs OR all components developed for that customer."),
     broadCatalogue: flag("Service offered at broad commercial scale via the provider's service catalogue."),
     article: { type: "string", maxLength: 12, description: "Machinery Art. 54 schedule. Use e.g. 26, 6(7), 50(1), 53(3) as strings. Omit for the general date." },
-standard: { type: "string", maxLength: 400, description: "harmonised-standard only. EN reference with edition, e.g. EN ISO 20345:2011 or EN 1:2020 with EN 1:2020/A1:2024. asOf is the date of placing on the market." },
+    standard: { type: "string", maxLength: 400, description: "harmonised-standard only. EN reference with edition, e.g. EN ISO 20345:2011 or EN 1:2020 with EN 1:2020/A1:2024. asOf is the date of placing on the market." },
     law: { type: "string", enum: Object.keys(LAWS), description: "harmonised-standard only, optional. machinery: Directive 2006/42/EC. ppe: Regulation (EU) 2016/425, personal protective equipment." },
   },
 };

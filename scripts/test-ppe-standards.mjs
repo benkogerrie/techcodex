@@ -75,6 +75,20 @@ test("every citation follows its own dates", () => {
   }
 });
 
+test("a rewritten entry is not reported as an ended edition", () => {
+  const x = check("EN ISO 12402-2:2020", "2026-01-01", "verified");
+  assert.ok(x.evidence.some(e => e.finding === "This entry was replaced on 2026-06-16. The edition stays listed."));
+  const machine = check("EN 15997:2011", "2023-08-02", "verified", "machinery");
+  assert.doesNotMatch(machine.reason, /also names/);
+  assert.match(check("EN 50365:2023", "2024-10-08", "verified").reason, /From 2025-05-16 the entry also names AC:2024-09/);
+});
+
+test("publishedWith can be repeated in its short form", () => {
+  check("EN ISO 20345:2022 with A1:2024", "2026-12-28", "verified");
+  check("EN ISO 20345:2022 with A9:2024", "2026-12-28", "insufficient_evidence");
+  check("DIN EN 397:2025 with A1:2024", "2026-12-28", "insufficient_evidence");
+});
+
 test("the law is found from the number, or requested", () => {
   assert.equal(check("EN ISO 20345:2011", "2024-01-01", "verified").indexedLaw, "ppe");
   assert.equal(check("EN 474-1:2022", "2026-12-28", "verified").indexedLaw, "machinery");
