@@ -1,11 +1,12 @@
 {
-  "checkedAt": "2026-12-28T00:54:14+00:00",
+  "checkedAt": "2026-12-28T01:01:30+00:00",
   "registrations": 8713,
   "withAnnex": 8535,
   "linked": 9722,
   "indexed": 9722,
   "pages": 57868,
-  "emptyPages": 255,
+  "emptyPages": 0,
+  "ocrPages": 255,
   "states": {
     "A": 8531,
     "Z": 112,
