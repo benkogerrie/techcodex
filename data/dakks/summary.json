@@ -1,0 +1,22 @@
+{
+  "checkedAt": "2026-12-28T00:54:14+00:00",
+  "registrations": 8713,
+  "withAnnex": 8535,
+  "linked": 9722,
+  "indexed": 9722,
+  "pages": 57868,
+  "emptyPages": 255,
+  "states": {
+    "A": 8531,
+    "Z": 112,
+    "R": 66,
+    "T": 4
+  },
+  "editions": {
+    "DE": 8363,
+    "EN": 1359
+  },
+  "newEvents": 0,
+  "recent": 0,
+  "notices": 182
+}
