@@ -18,9 +18,6 @@ const changes = read("changes");
 // Keep the original extraction intact for the next refresh and comparison.
 const qlipIssue="017a218355c4d6a0d10072c8769d53cb9630b07fb719f6e1de3cf24788bc58c8";
 const joinProduct = text => text.replace(/\bzuigelingenvoedin g\b/g,"zuigelingenvoeding");
-for(const e of changes) if(e.registration==="L099" && e.hash===qlipIssue){
-  e.examplesAdded=e.examplesAdded.map(joinProduct);
-}
 if (date !== summary.date || documents.length !== summary.editions ||
     regs.length !== summary.registrations || summary.withAnnex !== regs.filter(r=>r.scope_pdf_urls.length).length)
   throw Error("Inconsistent RvA snapshot");
