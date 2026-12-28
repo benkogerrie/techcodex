@@ -1,0 +1,101 @@
+---
+import { readFileSync } from "node:fs";
+import Base from "../../layouts/Base.astro";
+const index=JSON.parse(readFileSync("public/eu-data/source-links.json","utf8"));
+const fmt=(n:number)=>n.toLocaleString("en-GB");
+const countries=index.authorities.filter((x:any)=>x.links);
+---
+<Base title="Accreditation source links" description="Find a source document or check a list of links against public accreditation registers." canonicalPath="/accreditations/links">
+<div class="wrap finder">
+  <p class="kicker"><a href="/">TechCodex</a> / <a href="/accreditations">Accreditations</a> / Sources</p>
+  <h1>Find a source link</h1>
+  <p class="lede">{fmt(index.uniqueTargets)} distinct links for {fmt(index.registrations)} registration numbers across {countries.length} EU authorities. Each entry leads to a source document, scope or register profile.</p>
+  <nav class="meta-row"><a href="#directories">Authority directories</a> <a href="/accreditations/coverage#link-study">Compare coverage</a> <a href="/eu-data/source-links.json">Source links JSON</a></nav>
+  <form id="match">
+    <label>Authority<select name="authority"><option value="">All indexed links</option>{countries.map((c:any)=><option value={c.country}>{c.name} · {c.agency}</option>)}</select></label>
+    <label>Registration number or source URLs<textarea autocomplete="off" rows="2" placeholder="1-7209" spellcheck="false"></textarea></label>
+    <button type="submit">Find links</button>
+  </form>
+  <p class="help">Paste one registration number or URL per line. Matching runs in this browser. Pasted links are never visited or sent to a server. We ignore PDF page fragments and keep version parameters.</p>
+  <div class="examples"><strong>Examples</strong><button data-cc="FR" data-reg="1-7209">French annex</button><button data-cc="DK" data-reg="04-0445">Danish profile</button><button data-cc="NL" data-reg="L208">Dutch scope</button><button id="reset">Clear</button></div>
+  <p id="count-links" role="status">Loading the index…</p>
+  <details id="miss" hidden><summary></summary><pre></pre></details>
+  <div id="output"></div>
+  <button id="more" hidden>Show more links</button>
+  <p class="help">“Listed” means the source or index supplied a link. “Opened” means the document or record was individually checked on the date shown. A listing cannot confirm current accreditation. Check the latest annex, status, exclusions and location. A missing link is inconclusive.</p>
+  <h2 id="directories">Authority directories</h2>
+  <p>Use a national register for additional records, suspended registrations and recent changes. Links to the Lithuanian register use HTTP. Verify its documents with the issuer.</p>
+  <div class="directories">
+    {index.authorities.map((c:any)=><a href={c.directory}>{c.name} · {c.country==="ES"?"ENAC via EA":c.agency} ↗</a>)}
+  </div>
+  <h3>Outside the EU</h3>
+  <p>These two additional directories are linked for manual checks. They are outside the EU index.</p>
+  <div class="directories">{index.externalDirectories.map((c:any)=><a href={c.directory}>{c.country==="GB"?"United Kingdom":"United States"} · {c.agency} ↗</a>)}</div>
+  <p class="help">Sources include the official authorities, certificate holders and the public datasets credited on the <a href="/accreditations/coverage#new">coverage page</a>. Información obtenida del Portal de la Junta de Andalucía.</p>
+</div>
+</Base>
+<style>
+  .finder {overflow-wrap:anywhere;padding-bottom:2rem}
+  form {display:grid;grid-template-columns:1fr 1.7fr auto;align-items:end;gap:1rem;margin-top:1.75rem;background:var(--paper-2);padding:1.1rem;border-top:3px solid var(--navy)}
+  form label {color:var(--navy);font-weight:550;font-size:.95rem;min-width:0}
+  textarea,select,button {border:1px solid var(--rule);background:var(--excerpt);color:var(--navy);border-radius:.2rem;font:1rem var(--sans);padding:.6rem .8rem;min-height:44px}
+  select,textarea {display:block;width:100%;margin-top:.35rem;box-sizing:border-box;height:4.15rem}
+  textarea {font: .95rem var(--mono);resize:vertical}
+  button,summary {cursor:pointer} button:hover{border-color:var(--navy)}
+  button[type=submit] {background:var(--navy);color:white;min-height:4.15rem}
+  .help,#output :global(small) {font-size:.92rem;color:var(--muted);max-width:52rem}
+  .examples,.directories {display:flex;flex-wrap:wrap;gap:.45rem;align-items:center}
+  .examples strong {margin-right:.5rem} .directories {gap:.6rem 1.2rem}
+  #count-links {font-weight:600;margin:1.6rem 0 .7rem}
+  #output :global(article) {display:grid;grid-template-columns:1fr 2fr 1fr;gap:.45rem 1rem;padding:1rem 0;border-top:1px solid var(--rule);align-items:center}
+  #output :global(small) {display:block}
+  #miss {padding:.6rem 1rem;background:var(--paper-2)}
+  pre {white-space:pre-wrap;overflow-wrap:anywhere;max-height:14rem;overflow:auto}
+  @media(max-width:720px){form,#output :global(article){grid-template-columns:1fr}select,button[type=submit]{height:auto;min-height:44px}}
+</style>
+<script>
+  import {matchLinks} from "../../lib/link-match.mjs";
+  type Row={country:string;reg:string;url:string;kind:string;check:string;checkedAt:string};
+  const form=document.querySelector<HTMLFormElement>("#match")!;
+  const field=form.querySelector("textarea")!, selector=form.querySelector("select")!;
+  const output=document.getElementById("output")!,status=document.getElementById("count-links")!;
+  const more=document.getElementById("more")!,miss=document.getElementById("miss")!;
+  const names:Record<string,string>={annex:"Annex",certificate:"Certificate",scope:"Scope",profile:"Register profile",decision:"Decision",holder:"Issuer document at holder",document:"Document"};
+  let rows:Row[]=[],selected:Row[]=[],offset=0;
+  function show(){
+    for(const r of selected.slice(offset,offset+12)){
+      const item=document.createElement("article");
+      const ref=document.createElement("a");
+      ref.href="/accreditations?"+new URLSearchParams({country:r.country,reg:r.reg});
+      ref.textContent=r.country+" · "+r.reg;
+      const direct=document.createElement("a"),source=new URL(r.url);
+      direct.href=r.url;direct.target="_blank";direct.rel="noopener noreferrer";
+      direct.textContent=names[r.kind]+" · "+source.host+(source.protocol==="http:"?" · HTTP":"")+" ↗";
+      const check=document.createElement("small");
+      check.textContent=(r.check==="opened"?"Opened":"Listed")+" "+r.checkedAt.slice(0,10);
+      item.append(ref,direct,check);output.append(item);
+    }
+    offset+=12;more.hidden=offset>=selected.length;
+  }
+  function search(){
+    if(!rows.length)return;
+    const match=matchLinks(rows,selector.value,field.value);
+    selected=match.results;offset=0;output.replaceChildren();
+    status.textContent=selected.length.toLocaleString("en-GB")+" source links"+(match.total?" · "+(match.total-match.missing.length)+" of "+match.total+" distinct inputs matched":"");
+    miss.hidden=!match.missing.length;
+    miss.querySelector("summary")!.textContent=match.missing.length+" unmatched · check the national register";
+    miss.querySelector("pre")!.textContent=match.missing.join("\n");
+    show();
+  }
+  form.onsubmit=e=>{e.preventDefault();search()};
+  selector.onchange=search;more.onclick=show;
+  document.getElementById("reset")!.onclick=()=>{form.reset();search()};
+  document.querySelectorAll<HTMLButtonElement>("[data-cc]").forEach(b=>b.onclick=()=>{
+    selector.value=b.dataset.cc!;field.value=b.dataset.reg!;search();
+  });
+  const params=new URLSearchParams(location.search);
+  if(Array.from(selector.options).some(o=>o.value===params.get("country")))selector.value=params.get("country")!;
+  field.value=params.get("reg")??"";
+  fetch("/eu-data/source-links.json").then(res=>res.json()).then(data=>{rows=data.links;search()})
+    .catch(()=>{status.textContent="Link index unavailable. Please try the authority directories below."});
+</script>

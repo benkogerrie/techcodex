@@ -64,6 +64,12 @@ def main():
     if [r["reg"] for r in keep] != ["69/LE814", "98/LE258"]:
         raise ValueError("Check separately reviewed examples")
     items = listing()
+    reviewed = {(r["reg"], r["name"], r["evidence"]): r["officialLinks"]
+                for r in data["records"] if r["link"] == SOURCE and r.get("officialLinks")}
+    for row in items:
+        key = (row["reg"], row["name"], row["evidence"])
+        if key in reviewed:
+            row["officialLinks"] = reviewed[key]
     now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     data["basis"] = (
         "ENAC portal content is restricted. Two independently checked annexes are hosted by the laboratories. "

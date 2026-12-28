@@ -2,7 +2,7 @@ import { words } from "../rva/terms.mjs";
 import { partFilter, partKeys } from "../rva/parts.mjs";
 
 // A record link is a route to evidence, never a successful live check.
-type RecordRef = {siteCode?:string;checkedAt?:string;restricted?:boolean;status?:string;category?:string;reg:string; name:string; city:string; link:string; rows:string[]; evidence?:string};
+type RecordRef = {officialLinks?:{url:string;kind:string;checkedAt:string;check:string;note?:string}[];revision?:string;documentHash?:string;siteCode?:string;checkedAt?:string;restricted?:boolean;status?:string;category?:string;reg:string; name:string; city:string; link:string; rows:string[]; evidence?:string};
 type Source = {attribution?:string; dataset?:{url:string;checkedAt:string};code:string; checkedAt:string; scope:string; source:string; extent:string; records:RecordRef[]};
 type Input = {category?:string;registration?:string; query?:string; standard?:string; company?:string; location?:string};
 type Authority = {code:string; agency:string; directory:string; authorityLink?:string|null};
@@ -54,9 +54,6 @@ function lookup(c:Authority, filters:Input, term?:string, siteCode?:string) {
     if(filters.standard || term)q.set("accred_text",[filters.standard,term].filter(Boolean).join(" "));
     url="https://www.cai.cz/en/?"+q.toString();
     kind="lookup";
-  } else if(c.code==="DK" && /^04-\d{4}$/.test(reg)){
-    url="https://registry.danak.dk/registry/"+Number(reg.slice(3));
-    kind="lookup";
   } else if(c.code==="FR" && /^1-\d{3,5}$/.test(reg)){
     note="Try the numbered Cofrac annex. If unavailable, check the current registration in EasySearch.";
     url="https://tools.cofrac.fr/annexes/sect1/"+reg+".pdf";
@@ -91,6 +88,13 @@ export function nationalResults(c:Authority, data:Source, filters:Input, concept
   };
   const site=c.code==="IT" && filters.registration ? data.records.find(r=>id(r.reg)===id(filters.registration!))?.siteCode : undefined;
   const lookupRoute=lookup(c,filters,localTerm,site);
+  if(filters.registration && (c.code==="DK" || c.code==="PL")){
+    const found=data.records.find(r=>id(r.reg)===id(filters.registration!));
+    if(found){
+      lookupRoute.url=c.code==="PL" && found.rows.length && found.evidence ? found.evidence : found.link;
+      lookupRoute.kind="lookup";
+    }
+  }
   const selected=data.extent==="sample";
   const results=[];
   let total=0;
@@ -111,6 +115,7 @@ export function nationalResults(c:Authority, data:Source, filters:Input, concept
       kind:rows.length?"source_reference":"register_entry",checkedAt:stamp,
       evidence:rows.join(" · "),status:record.status ?? "Check current status", checkStatus:true,
       restricted:record.restricted, category:record.category,
+      revision:record.revision,documentHash:record.documentHash,officialLinks:record.officialLinks,
       referenceMatch:activity.hasPart||reference.hasPart?"exact":undefined,
       selected, authority:c.agency,
     });

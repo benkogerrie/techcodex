@@ -1,4 +1,4 @@
-"""Refresh the public PCA BIP testing directory. Requires requests and beautifulsoup4."""
+"""Refresh PCA BIP testing and calibration directories. Requires requests and beautifulsoup4."""
 import hashlib
 import json
 import re
@@ -11,6 +11,7 @@ from bs4 import BeautifulSoup
 
 BASE = "https://bip.pca.gov.pl"
 DIRECTORY = BASE + "/wykazy-i-archiwa/akredytacje-aktywne/laboratoria-badawcze"
+CALIBRATION = BASE + "/wykazy-i-archiwa/akredytacje-aktywne/laboratoria-wzorcujace"
 TARGET = Path(__file__).resolve().parents[3] / "data/eu/official/pl.json"
 
 # Hand-checked annex editions. Never carry the method labels over to an
@@ -35,14 +36,16 @@ def document(session, url):
     return BeautifulSoup(res.content, "html.parser")
 
 
-def listing(session):
+def listing(session, directory=DIRECTORY):
     # This is the public, anonymous "Szukaj" form with no filters.
-    page = document(session, DIRECTORY)
+    if directory not in (DIRECTORY, CALIBRATION):
+        raise ValueError("Check PCA publication")
+    page = document(session, directory)
     form = page.find("searchaccreditations")
     url = urljoin(BASE, json.loads(form[":form-url"]))
-    if url != DIRECTORY + "/search-form.html":
+    if url != directory + "/search-form.html":
         raise ValueError("Check PCA publication and form changes")
-    headers = {"Accept": "application/json", "X-Requested-With": "XMLHttpRequest", "Referer": DIRECTORY}
+    headers = {"Accept": "application/json", "X-Requested-With": "XMLHttpRequest", "Referer": directory}
     csrf = page.find("meta", attrs={"name": "csrf-token"})
     if csrf:
         headers["X-CSRF-TOKEN"] = csrf["content"]
@@ -88,25 +91,55 @@ def record(session, item):
     return result
 
 
-def main():
-    with requests.Session() as session:
-        records = [record(session, r) for r in listing(session)]
+def calibration_record(item):
+    # Keep only the public accreditation number, link, category and clear
+    # organisational labels. Some AP business names identify individuals.
+    reg = item["number"]
+    link = urljoin(BASE, quote(item["url"], safe="/,"))
+    if not (re.fullmatch(r"AP \d{3,4}", reg)
+            and link == CALIBRATION + "/" + quote(reg) + ",podmiot.html"):
+        raise ValueError("Check PCA calibration reference " + reg)
+    title = " ".join(item["organization"].split())
+    company = re.search(
+        r"\b(?:sp\.?\s*z\s*o\.?\s*o\.?|spółka z ograniczoną odpowiedzialnością|"
+        r"spółka akcyjna|s\.\s*a\.)\s*$", title, re.I)
+    institution = re.match(
+        r"^(?:Instytut |Okręgowy Urząd Miar |Główny Urząd Miar|Urząd Dozoru Technicznego|"
+        r"Transportowy Dozór Techniczny|Centralne Laboratorium Ochrony Radiologicznej)", title)
+    if not (company or institution) or re.search(r"@|https?://|\d{2}-\d{3}\b|\b(?:ul|al)\.\s", title, re.I):
+        title = "PCA calibration laboratory " + reg
+    return dict(reg=reg, name=title, city="", link=link, category="Calibration laboratory", rows=[])
+
+
+def snapshot(session, testing, calibration):
+    records = [record(session, r) for r in testing]
+    records.extend(calibration_record(r) for r in calibration)
+    if not testing or not calibration or len({r["reg"] for r in records}) != len(records):
+        raise ValueError("Incomplete or overlapping PCA publication")
     covered = {r["reg"] for r in records if r["rows"]}
     for code in sorted(set(REVIEWED) - covered):
         print(f"{code}: check for a changed annex or registration", file=sys.stderr)
-    snapshot = {
+    stamp = datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
+    return {
         "code": "PL", "source": DIRECTORY,
+        "dataset": {"url": CALIBRATION, "title": "PCA BIP · Laboratoria wzorcujące", "checkedAt": stamp},
         "terms": "https://api.sejm.gov.pl/eli/acts/DU/2021/1641/text.html",
         "basis": "PCA Public Information Bulletin (BIP). No specific reuse conditions identified for the directory. See the Polish Open Data Act, Article 11(5), subject to Article 6. Only directory facts and selected method labels are retained.",
-        "checkedAt": datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z"),
+        "checkedAt": stamp,
         "extent": "directory",
-        "scope": f"All {len(records):,} entries returned by the PCA active testing laboratory directory. Selected method examples for {len(covered)} registrations. Check annexes for partial suspensions, sites and limits.",
+        "scope": f"All {len(testing):,} testing (AB) and {len(calibration):,} calibration (AP) entries in the PCA active directories. AP profiles use generic labels where organisational identity is unclear and supply no method data. Selected testing methods for {len(covered)} registrations. Check annexes for current status, partial suspensions, sites and limits.",
         "records": records,
     }
+
+
+def save(snapshot):
     TARGET.parent.mkdir(parents=True, exist_ok=True)
-    TARGET.write_text(json.dumps(snapshot, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+    temporary = TARGET.with_suffix(".json.tmp")
+    temporary.write_text(json.dumps(snapshot, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+    temporary.replace(TARGET)
     print(snapshot["scope"])
 
 
 if __name__ == "__main__":
-    main()
+    with requests.Session() as session:
+        save(snapshot(session, listing(session), listing(session, CALIBRATION)))

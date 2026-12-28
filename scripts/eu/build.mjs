@@ -1,3 +1,4 @@
+import { sourceLinks } from "./source-links.mjs";
 import { readNational, nationalSummary } from "../../src/lib/national-sources.mjs";
 import { officialLink, registerLinks } from "../../src/lib/register-coverage.mjs";
 import fs from 'node:fs';
@@ -62,3 +63,6 @@ for(const code of ["NL","DE","SE","HR","BE","LV"]){
  if(rows.length!==new Set(rows.map(r=>r[0])).size)throw Error('Duplicate authority registrations '+code);
  save('archive-'+code,{stamp:feed.checkedAt,entries:rows,changes:feed.changes.map(e=>[e.observed,e.registration,e.kind,e.language,e.status])});
 }
+
+save("source-links",sourceLinks(countries));
+save("link-comparison",read("data/eu/link-comparison.json"));

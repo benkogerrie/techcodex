@@ -1,5 +1,6 @@
 """Refresh public ČIA decision references. Requires requests and beautifulsoup4."""
 import json
+from html import unescape
 from pathlib import Path
 import re
 import sys
@@ -62,8 +63,40 @@ WITHHOLD_NAME = {"1065", "1231", "1475", "1478", "1555", "1576", "1622",
                  "2263", "2290", "2368", "2401", "8177"}
 
 
+def identity(reg, title, certificate):
+    # WordPress substitutes typographical punctuation in the visible headings.
+    label = unescape(title).translate(str.maketrans({
+        "–": "-", "—": "-", "‑": "-", "“": '"', "”": '"', "„": '"', "’": "'",
+    }))
+    return reg, " ".join(label.split()), certificate
+
+
+def profile_links(doc):
+    # Certificate details are POST buttons. The map on the same results page
+    # publishes the official deep links, including records without coordinates.
+    # Decode the two public JSON arrays only. Never evaluate publisher scripts.
+    result = {}
+    for script in doc.find_all("script", src=False):
+        body = script.string or ""
+        for match in re.finditer(r"window\.caiMap(?:Missing)?Points\s*=\s*(?=\[)", body):
+            entries, _ = json.JSONDecoder().raw_decode(body, match.end())
+            for entry in entries:
+                reg = str(entry.get("subject_number", ""))
+                if reg in WITHHOLD_NAME:
+                    continue
+                url = entry.get("url", "")
+                if not re.fullmatch(r"https://www\.cai\.cz/en/\?subjekt=[a-z0-9-]+", url):
+                    raise ValueError("Check ČIA map profile URL " + reg)
+                key = identity(reg, entry["title"], entry["certificate_number"])
+                # The same grant can have multiple official map links, e.g.
+                # separate facilities for 4080. Keep each distinct destination.
+                result.setdefault(key, set()).add(url)
+    return result
+
+
 def parse(page):
     doc = BeautifulSoup(page, "html.parser")
+    profiles = profile_links(doc)
     total = int(doc.select_one(".row-count .content").get_text(strip=True))
     items = []
     for item in doc.select(".views-row .subject-title-link"):
@@ -72,7 +105,8 @@ def parse(page):
         if not (sep and title and re.fullmatch(r"\d{3,5}(?:\.\d+)?", reg)):
             raise ValueError("Check ČIA facility format")
         certificate = item.find_parent(class_="views-row").select_one(".osvedceni .content")
-        items.append((reg, title, certificate.get_text(strip=True) if certificate else ""))
+        number = certificate.get_text(strip=True) if certificate else ""
+        items.append((reg, title, number, profiles.get(identity(reg, title, number), set())))
     if not items:
         raise ValueError("Missing ČIA directory page")
     links = [a["href"] for a in doc.select('a[href*="paged="]') if "per_page=50" in a["href"]]
@@ -116,11 +150,15 @@ def listing():
 def snapshot(items):
     records = []
     seen = {}
-    for reg, title, certificate in items:
+    stamp = datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
+    profiles = {}
+    for reg, title, certificate, urls in items:
         if not title or not certificate or re.search(r"@|https?://|www\.", title, re.I):
             raise ValueError("Check ČIA registration " + reg)
         # Some facilities hold multiple certificates. The number lookup
         # exposes all of them. A repeated number must have the same owner.
+        if urls and reg not in WITHHOLD_NAME:
+            profiles.setdefault(reg, set()).update(urls)
         if reg in seen:
             if title != seen[reg] or reg in REVIEWED:
                 raise ValueError("Check multiple ČIA listings for " + reg)
@@ -137,14 +175,23 @@ def snapshot(items):
         records.append(row)
     if not records:
         raise ValueError("No ČIA records")
+    if not profiles:
+        raise ValueError("No ČIA map profiles found")
+    for record in records:
+        urls = profiles.get(record["reg"])
+        if urls:
+            record["officialLinks"] = [
+                dict(url=url, kind="profile", checkedAt=stamp, check="listed")
+                for url in sorted(urls)
+            ]
     detailed = sum(bool(r["rows"]) for r in records)
     return {
         "code": "CZ", "source": DIRECTORY,
         "terms": "https://e-sbirka.gov.cz/sb/2000/121",
         "basis": "ČIA publishes accreditation grants under Act 22/1997 §16(5). This index uses public grant facts under the official-work provisions of Act 121/2000 §§3(a) and 94. No general licence for scope annexes is assumed.",
-        "checkedAt": datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z"),
+        "checkedAt": stamp,
         "extent": "directory",
-        "scope": f"{len(records):,} distinct facility numbers from all {len(items):,} default ČIA listings across categories. Personal-name-only entries use a facility label. Selected mechanical tests for {detailed} facilities. Check current status and replacement certificates.",
+        "scope": f"{len(records):,} distinct facility numbers from all {len(items):,} default ČIA listings across categories. Direct profiles for {len(profiles):,} numbers matched by number, certificate and holder on the published map. Personal-name-only entries use a facility label. Selected mechanical tests for {detailed} facilities. Check current status and replacement certificates.",
         "records": records,
     }
 

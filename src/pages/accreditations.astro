@@ -20,6 +20,7 @@ const typeName=(mode:string)=>mode==="references"?"Selected records":mode==="reg
   <h1>EU accreditation search</h1>
   <p class="lede">Search {totals.indexed.length} national indexes and selected records from {totals.selected.length} more authorities. Compare methods, limits and locations against the source documents.</p>
   <nav class="meta-row" aria-label="Accreditation resources">
+    <a href="/accreditations/links">Find a source link</a>
     <a href="/accreditations/coverage">Compare register coverage</a>
     <a href="#sources">Browse new sources</a>
     <a href="#registers">All 27 EU authorities</a>
@@ -155,6 +156,7 @@ const typeName=(mode:string)=>mode==="references"?"Selected records":mode==="reg
 
 <script>
   type Entry = {
+    officialLinks?:{url:string;kind:string;check:string;checkedAt:string;note?:string}[];
     reg:string; name:string; office?:string; status?:string; restricted?:boolean; link?:string; evidence?:string;
     page?:number; site?:string; locationBasis?:string; columns?:string[]; values?:string[];
     category?:string; kind?:string; checkedAt?:string; checkStatus?:boolean; reviewPage?:boolean;
@@ -195,7 +197,14 @@ const typeName=(mode:string)=>mode==="references"?"Selected records":mode==="reg
     }
     const scope=link(row.link,(["SK","ES"].includes(row.country)?"Source document":"Official source")+(row.page?" · p. "+row.page:""));
     if(!scope)add(parent,"span","No direct scope link supplied");
-    if(row.source!==row.link)link(row.source,row.kind==="source_reference"?"Supporting evidence":"Register entry");
+    if(row.source!==row.link)link(row.source,row.country==="ES" && row.kind==="register_entry"?"Technical annex":row.kind==="source_reference"?"Supporting evidence":"Register entry");
+    for(const entry of row.officialLinks??[]){
+      const label=entry.kind[0].toUpperCase()+entry.kind.slice(1);
+      const note=entry.url.startsWith("http://")?" · HTTP":"";
+      const tag=entry.check==="opened"?"checked":"listed";
+      link(entry.url,label+note+" · "+tag+" "+entry.checkedAt.slice(0,10));
+      if(entry.note)add(parent,"span",entry.note,"meta");
+    }
   }
   function basis(row:Picked){
     const labels:Record<string,string>={source_reference:"Selected evidence",register_entry:"Registration details",table:"Annex row",page_keywords:"Page keywords",scope_row:"Scope row",summary:"Scope summary",listed_fields:"Listed fields"};
@@ -433,8 +442,13 @@ const typeName=(mode:string)=>mode==="references"?"Selected records":mode==="reg
   window.addEventListener("hashchange",()=>{
     if(location.hash==="#it-fr-es") comparePriority();
   });
-  const countryParam=new URLSearchParams(location.search).get("country");
-  if(countryParam)browseCountry(countryParam.toUpperCase());
+  const params=new URLSearchParams(location.search);
+  const countryParam=params.get("country")?.toUpperCase(), regParam=params.get("reg");
+  if(countryParam && regParam && regParam.length<=100 && Array.from(authority.options).some(o=>o.value===countryParam)){
+    authority.value=countryParam;showCategory();
+    (form.elements.namedItem("registration") as HTMLInputElement).value=regParam;
+    browseVersion=version+1;form.requestSubmit();
+  } else if(countryParam)browseCountry(countryParam);
   else if(location.hash==="#it-fr-es") comparePriority();
   else if(location.hash==="#l208") {
     document.querySelector<HTMLButtonElement>('[data-reg="L208"][data-part="1"]')!.click();

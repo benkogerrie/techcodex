@@ -2,10 +2,10 @@
   "code": "FR",
   "source": "https://tools.cofrac.fr/fr/easysearch/",
   "terms": "https://www.cofrac.fr/mentions-legales/",
-  "basis": "Individual checks of three Cofrac annexes under its personal-use terms. The separate ministry directory is published under Licence Ouverte 2.0. Only distinct Organisme and Org Cofrac pairs are retained.",
+  "basis": "Individual checks of Cofrac documents. The ministry directory is published under Licence Ouverte 2.0. Only organisational identifiers and names are retained from it.",
   "checkedAt": "2026-12-28T10:35:32Z",
   "extent": "sample",
-  "scope": "Selected metal tensile testing references from three French laboratories. 13 certification bodies named in the ministry’s building diagnostics directory of 2026-12-27 have identifiers only. Verify each scope, edition and current status with Cofrac.",
+  "scope": "Selected metal tests from four laboratory annexes. The ministry’s building diagnostics list of 2026-12-27 adds 13 certification bodies. Certificate links alone establish no test methods. Check revisions and restrictions with Cofrac.",
   "records": [
     {
       "reg": "1-2005",
@@ -30,6 +30,22 @@
       ]
     },
     {
+      "reg": "1-7209",
+      "name": "LSF Inspection et Services",
+      "city": "Ciry-Salsogne",
+      "link": "https://tools.cofrac.fr/annexes/sect1/1-7209.pdf#page=4",
+      "evidence": "https://tools.cofrac.fr/en/organismes/fiche.php?entite_id=12134071",
+      "checkedAt": "2026-12-28T11:41:48Z",
+      "revision": "2",
+      "documentHash": "5fd852215342368eb0c4076e09019877092c985e2f8f212e4f84cbea00d7e930",
+      "status": "Rev. 2 supersedes rev. 1 from 30 June 2026. Verify current status and GEN INF 16 geographical exclusions.",
+      "rows": [
+        "NF EN ISO 6892-1 · métaux · traction à température ambiante · méthodes A et B · rév. 2, p. 4",
+        "NF EN ISO 148-1 · métaux · essai de choc · température ambiante à −80 °C, et point distinct à −196 °C · rév. 2, p. 4",
+        "NF EN ISO 6507-1 · métaux · dureté Vickers HV5 et HV10 · rév. 2, p. 4"
+      ]
+    },
+    {
       "reg": "1-7322",
       "name": "Institut Mecasem",
       "city": "Ostwald",
@@ -45,7 +61,16 @@
       "kind": "register_entry",
       "city": "",
       "link": "https://www.data.gouv.fr/datasets/annuaire-des-diagnostiqueurs-immobiliers",
-      "rows": []
+      "rows": [],
+      "officialLinks": [
+        {
+          "url": "https://tools.cofrac.fr/annexes/sect4/4-0057.pdf",
+          "kind": "certificate",
+          "check": "opened",
+          "checkedAt": "2026-12-28T11:40:41Z",
+          "note": "ID and holder matched. Cofrac rev. 37 shows 2025-03-27 to 2028-09-30. Check the technical annex and current status."
+        }
+      ]
     },
     {
       "reg": "4-0081",
@@ -53,7 +78,16 @@
       "kind": "register_entry",
       "city": "",
       "link": "https://www.data.gouv.fr/datasets/annuaire-des-diagnostiqueurs-immobiliers",
-      "rows": []
+      "rows": [],
+      "officialLinks": [
+        {
+          "url": "https://tools.cofrac.fr/annexes/sect4/4-0081.pdf",
+          "kind": "certificate",
+          "check": "opened",
+          "checkedAt": "2026-12-28T11:40:41Z",
+          "note": "ID and holder matched. Cofrac rev. 25 shows 2026-01-01 to 2030-12-31. Check the technical annex and current status. Check GEN INF 16 geographical exclusions."
+        }
+      ]
     },
     {
       "reg": "4-0085",
@@ -61,7 +95,16 @@
       "kind": "register_entry",
       "city": "",
       "link": "https://www.data.gouv.fr/datasets/annuaire-des-diagnostiqueurs-immobiliers",
-      "rows": []
+      "rows": [],
+      "officialLinks": [
+        {
+          "url": "https://tools.cofrac.fr/annexes/sect4/4-0085.pdf",
+          "kind": "certificate",
+          "check": "opened",
+          "checkedAt": "2026-12-28T11:40:41Z",
+          "note": "ID and holder matched. Cofrac rev. 28 shows 2026-04-01 to 2031-03-31. Check the technical annex and current status. Check GEN INF 16 geographical exclusions."
+        }
+      ]
     },
     {
       "reg": "4-0087",
@@ -69,7 +112,16 @@
       "kind": "register_entry",
       "city": "",
       "link": "https://www.data.gouv.fr/datasets/annuaire-des-diagnostiqueurs-immobiliers",
-      "rows": []
+      "rows": [],
+      "officialLinks": [
+        {
+          "url": "https://tools.cofrac.fr/annexes/sect4/4-0087.pdf",
+          "kind": "certificate",
+          "check": "opened",
+          "checkedAt": "2026-12-28T11:40:41Z",
+          "note": "ID and holder matched. Cofrac rev. 27 shows 2026-01-01 to 2030-12-31. Check the technical annex and current status. Check GEN INF 16 geographical exclusions."
+        }
+      ]
     },
     {
       "reg": "4-0094",
@@ -77,7 +129,16 @@
       "kind": "register_entry",
       "city": "",
       "link": "https://www.data.gouv.fr/datasets/annuaire-des-diagnostiqueurs-immobiliers",
-      "rows": []
+      "rows": [],
+      "officialLinks": [
+        {
+          "url": "https://tools.cofrac.fr/annexes/sect4/4-0094.pdf",
+          "kind": "certificate",
+          "check": "opened",
+          "checkedAt": "2026-12-28T11:40:41Z",
+          "note": "ID and holder matched. Cofrac rev. 23 shows 2026-07-01 to 2031-06-30. Check the technical annex and current status. Check GEN INF 16 geographical exclusions."
+        }
+      ]
     },
     {
       "reg": "4-0522",
@@ -85,7 +146,16 @@
       "kind": "register_entry",
       "city": "",
       "link": "https://www.data.gouv.fr/datasets/annuaire-des-diagnostiqueurs-immobiliers",
-      "rows": []
+      "rows": [],
+      "officialLinks": [
+        {
+          "url": "https://tools.cofrac.fr/annexes/sect4/4-0522.pdf",
+          "kind": "certificate",
+          "check": "opened",
+          "checkedAt": "2026-12-28T11:40:41Z",
+          "note": "ID and holder matched. Cofrac rev. 27 shows 2026-12-01 to 2031-11-30. Check the technical annex and current status. Check GEN INF 16 geographical exclusions."
+        }
+      ]
     },
     {
       "reg": "4-0540",
@@ -93,7 +163,16 @@
       "kind": "register_entry",
       "city": "",
       "link": "https://www.data.gouv.fr/datasets/annuaire-des-diagnostiqueurs-immobiliers",
-      "rows": []
+      "rows": [],
+      "officialLinks": [
+        {
+          "url": "https://tools.cofrac.fr/annexes/sect4/4-0540.pdf",
+          "kind": "certificate",
+          "check": "opened",
+          "checkedAt": "2026-12-28T11:40:41Z",
+          "note": "ID and holder matched. Cofrac rev. 22 shows 2024-09-01 to 2029-05-31. Check the technical annex and current status."
+        }
+      ]
     },
     {
       "reg": "4-0557",
@@ -101,7 +180,16 @@
       "kind": "register_entry",
       "city": "",
       "link": "https://www.data.gouv.fr/datasets/annuaire-des-diagnostiqueurs-immobiliers",
-      "rows": []
+      "rows": [],
+      "officialLinks": [
+        {
+          "url": "https://tools.cofrac.fr/annexes/sect4/4-0557.pdf",
+          "kind": "certificate",
+          "check": "opened",
+          "checkedAt": "2026-12-28T11:40:41Z",
+          "note": "ID and holder matched. Cofrac rev. 15 shows 2026-03-01 to 2031-02-28. Check the technical annex and current status. Check GEN INF 16 geographical exclusions."
+        }
+      ]
     },
     {
       "reg": "4-0590",
@@ -109,7 +197,16 @@
       "kind": "register_entry",
       "city": "",
       "link": "https://www.data.gouv.fr/datasets/annuaire-des-diagnostiqueurs-immobiliers",
-      "rows": []
+      "rows": [],
+      "officialLinks": [
+        {
+          "url": "https://tools.cofrac.fr/annexes/sect4/4-0590.pdf",
+          "kind": "certificate",
+          "check": "opened",
+          "checkedAt": "2026-12-28T11:40:41Z",
+          "note": "ID and holder matched. Cofrac rev. 17 shows 2025-12-09 to 2030-06-30. Check the technical annex and current status. Check GEN INF 16 geographical exclusions."
+        }
+      ]
     },
     {
       "reg": "4-0624",
@@ -117,7 +214,16 @@
       "kind": "register_entry",
       "city": "",
       "link": "https://www.data.gouv.fr/datasets/annuaire-des-diagnostiqueurs-immobiliers",
-      "rows": []
+      "rows": [],
+      "officialLinks": [
+        {
+          "url": "https://tools.cofrac.fr/annexes/sect4/4-0624.pdf",
+          "kind": "certificate",
+          "check": "opened",
+          "checkedAt": "2026-12-28T11:40:41Z",
+          "note": "ID and holder matched. Cofrac rev. 6 shows 2024-09-01 to 2029-07-31. Check the technical annex and current status."
+        }
+      ]
     },
     {
       "reg": "4-0634",
@@ -125,7 +231,16 @@
       "kind": "register_entry",
       "city": "",
       "link": "https://www.data.gouv.fr/datasets/annuaire-des-diagnostiqueurs-immobiliers",
-      "rows": []
+      "rows": [],
+      "officialLinks": [
+        {
+          "url": "https://tools.cofrac.fr/annexes/sect4/4-0634.pdf",
+          "kind": "certificate",
+          "check": "opened",
+          "checkedAt": "2026-12-28T11:40:41Z",
+          "note": "ID and holder matched. Cofrac rev. 4 shows 2024-10-01 to 2029-09-30. Check the technical annex and current status."
+        }
+      ]
     },
     {
       "reg": "4-0646",
@@ -133,7 +248,16 @@
       "kind": "register_entry",
       "city": "",
       "link": "https://www.data.gouv.fr/datasets/annuaire-des-diagnostiqueurs-immobiliers",
-      "rows": []
+      "rows": [],
+      "officialLinks": [
+        {
+          "url": "https://tools.cofrac.fr/annexes/sect4/4-0646.pdf",
+          "kind": "certificate",
+          "check": "opened",
+          "checkedAt": "2026-12-28T11:40:41Z",
+          "note": "ID and holder matched. Cofrac rev. 3 shows 2026-05-01 to 2031-04-30. Check the technical annex and current status. Check GEN INF 16 geographical exclusions."
+        }
+      ]
     },
     {
       "reg": "4-0653",
@@ -141,7 +265,16 @@
       "kind": "register_entry",
       "city": "",
       "link": "https://www.data.gouv.fr/datasets/annuaire-des-diagnostiqueurs-immobiliers",
-      "rows": []
+      "rows": [],
+      "officialLinks": [
+        {
+          "url": "https://tools.cofrac.fr/annexes/sect4/4-0653.pdf",
+          "kind": "certificate",
+          "check": "opened",
+          "checkedAt": "2026-12-28T11:40:41Z",
+          "note": "ID and holder matched. Cofrac rev. 1 shows 2025-07-22 to 2029-01-31. Check the technical annex and current status. Check GEN INF 16 geographical exclusions."
+        }
+      ]
     }
   ],
   "attribution": "Cofrac · selected annexes. Ministère de la Cohésion des territoires · Annuaire des diagnostiqueurs immobiliers · 2026-12-27 · Licence Ouverte 2.0",
