@@ -1,0 +1,171 @@
+---
+import Base from "../../layouts/Base.astro";
+import { registerCoverage } from "../../lib/register-coverage.mjs";
+const { comparison, countries, totals, readingGuide } = registerCoverage();
+const { indexed, listed, overlap, gaps } = totals;
+const count = (n: number) => n.toLocaleString("en-GB");
+const inCommon = (codes: string[]) => codes.filter(code => indexed.includes(code));
+const filters = [
+  ["all", "All EU authorities", countries.length], ["gap", "Index gaps", gaps.length],
+  ["indexed", "Indexed here", indexed.length], ["both", "In common", overlap.length],
+];
+---
+<Base title="EU register coverage" description="Compare EU accreditation register coverage and see the evidence available in each TechCodex index." canonicalPath="/accreditations/coverage">
+<div class="wrap coverage">
+  <p class="kicker"><a href="/accreditations">Accreditation search</a> / Coverage</p>
+  <h1>EU register coverage</h1>
+  <p class="lede">TechCodex indexes {indexed.length} national registers. Three other search services together list {listed.length} EU registers. We share {overlap.length} of those and link you to the authorities for the remaining {gaps.length}.</p>
+  <nav class="meta-row" aria-label="Coverage resources">
+    <a href="#depth">What the indexes contain</a>
+    <a href="#example">One method, two limits</a>
+    <a href="/accreditations/coverage.json">Coverage JSON</a>
+  </nav>
+
+  <div class="controls" hidden>
+    <div role="group" aria-label="Filter by coverage">
+      {filters.map(([id,label,n]) => <button type="button" data-filter={id} aria-pressed={id === "all" ? "true" : "false"}>{label} <b>{n}</b></button>)}
+    </div>
+    <label>Compare with
+      <select id="service">
+        <option value="">All three services</option>
+        {comparison.services.map(s => <option value={s.name}>{s.name}</option>)}
+      </select>
+    </label>
+  </div>
+  <p class="note" id="reading">Each row represents one accreditation authority, regardless of where a laboratory operates. A dash means we could not confirm a listing on the pages reviewed on {comparison.observedOn}. <a href="#sources">See sources</a></p>
+  <p class="summary" aria-live="polite" id="summary" hidden></p>
+  <table class="matrix" aria-label="EU register comparison" aria-describedby="reading">
+    <thead><tr>
+      <th scope="col">Authority</th><th scope="col">TechCodex</th>
+      {comparison.services.map(s => <th scope="col" data-provider={s.name}>{s.name}</th>)}
+      <th scope="col">Official source</th>
+    </tr></thead>
+    <tbody>
+      {countries.map(c => (
+        <tr data-indexed={c.snapshot ? "yes" : "no"} data-list={c.listedBy.join(" ")}>
+          <th scope="row"><span class="code">{c.code}</span> {c.name} <small>{c.agency}</small></th>
+          <td data-label="TechCodex">{c.snapshot ? <a class="indexed" href={"#"+c.code}>Indexed</a> : <span class="muted">Directory</span>}</td>
+          {comparison.services.map(s => <td data-provider={s.name} data-label={s.name}>
+            {c.listedBy.includes(s.name) ? "Listed" : <span aria-label="Unconfirmed">—</span>}
+          </td>)}
+          <td data-label="Official source"><a href={c.authorityLink ?? c.eaProfile}>{c.linkNote ? "LASA home ↗" : c.authorityLink ? c.agency + " ↗" : "EA profile ↗"}</a>{c.linkNote && <small>{c.linkNote}</small>}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+  <section id="depth">
+    <h2>What the indexes contain</h2>
+    <p class="measure">{readingGuide}</p>
+    <div class="snapshots">
+      {countries.filter(c => c.snapshot).map(c => {
+        const s = c.snapshot!;
+        return <article id={c.code}>
+          <h3>{c.name} <small>{c.agency}</small></h3>
+          <p class="fraction">{count(s.covered)} <span>of {count(s.registrations)} registrations</span></p>
+          <p><strong>{s.unit}</strong> · {s.detail}</p>
+          <p class="note"><a href={c.authorityLink ?? c.eaProfile}>{s.attribution}</a><br/>Checked <time datetime={s.checkedAt}>{s.checkedAt.slice(0,10)}</time> UTC</p>
+        </article>;
+      })}
+    </div>
+  </section>
+  <section id="example">
+    <h2>One method, two limits</h2>
+    <p class="measure">Would a search for ISO 6892-1 tell you whether a 500 kN test fits the stated force range? In the <a href="https://www.rva.nl/wp-content/uploads/scopes_files/home/rva-ftp/L208-sce.pdf#page=2">RvA annex for L208, page 2</a>, two rows refer to that part at 23 ± 5 °C. Only the first reaches 500 kN.</p>
+    <div class="limits">
+      <div><strong>Row 1 · 1,000 kN maximum</strong><br/>500 kN is within the stated maximum.</div>
+      <div><strong>Row 2 · 250 kN maximum</strong><br/>500 kN exceeds this maximum.</div>
+    </div>
+    <p class="measure">In our 2026-12-28 spot check, the ScopeMatch and FindTestingLabs verification responses each returned a standard match without both force limits. TechCodex returned both rows. A negative control exposed an error in our own search. It treated row 3, which refers to part 2, as evidence for part 3. We now test these parts separately.</p>
+    <p class="note measure">This example compares one query across three endpoints. A force check alone cannot establish accreditation for a job. Verify the current method, location, restrictions and status with the authority.</p>
+    <a href="/accreditations#l208">Compare these two entries →</a> · <a href="https://www.rva.nl/alle-geaccrediteerden/l208/">Current RvA record</a>
+  </section>
+  <section id="sources">
+    <h2>How we compared coverage</h2>
+    <p class="measure">Our register list starts with the <a href="https://european-accreditation.org/ea-members/directory-of-ea-members-and-mla-signatories/">European co-operation for Accreditation directory</a>. Our search indexes use national sources. We reviewed the services below separately on {comparison.observedOn} and recorded which EU authorities they name. A register may be partially covered. The figures measure reach across authorities. They cannot tell us the share of all laboratories or methods found.</p>
+    <ul>{comparison.services.map(s => <li><a href={s.source}>{s.name}</a> · {s.basis}. {s.countries.length} EU registers, {inCommon(s.countries).length} shared with TechCodex.</li>)}</ul>
+  </section>
+</div>
+</Base>
+
+<script>
+  const panel = document.querySelector<HTMLElement>(".controls")!;
+  const buttons = panel.querySelectorAll<HTMLButtonElement>("[data-filter]");
+  const service = document.querySelector<HTMLSelectElement>("#service")!;
+  const rows = document.querySelectorAll<HTMLTableRowElement>(".matrix tbody tr");
+  const summary = document.querySelector<HTMLElement>("#summary")!;
+  let selected = "all";
+  function update() {
+    const name = service.value;
+    for (const cell of document.querySelectorAll<HTMLElement>("[data-provider]"))
+      cell.hidden = Boolean(name && cell.dataset.provider !== name);
+    const counts = {all: 0, indexed: 0, both: 0, gap: 0};
+    for (const row of rows) {
+      const listed = name ? row.dataset.list!.split(" ").includes(name) : Boolean(row.dataset.list);
+      const indexed = row.dataset.indexed === "yes";
+      const flags = {all: true, indexed, both: listed && indexed, gap: listed && !indexed};
+      for (const key of Object.keys(flags) as (keyof typeof flags)[]) if (flags[key]) counts[key]++;
+      row.hidden = !flags[selected as keyof typeof flags];
+    }
+    for (const btn of buttons) {
+      const filter = btn.dataset.filter as keyof typeof counts;
+      btn.setAttribute("aria-pressed", String(filter === selected));
+      btn.querySelector("b")!.textContent = String(counts[filter]);
+    }
+    summary.textContent = (name || "All three services together") + " · " + (counts.gap + counts.both) +
+      " listed · " + counts.both + " shared with TechCodex · " + counts.gap + " listed but only linked here";
+    summary.hidden = false;
+  }
+  for (const button of buttons) button.addEventListener("click", () => { selected = button.dataset.filter!; update(); });
+  service.addEventListener("change", update);
+  panel.hidden = false;
+  update();
+</script>
+
+<style>
+  [hidden] {display:none!important}
+  .controls,.controls div,.controls label {display:flex;align-items:center;gap:.45rem;flex-wrap:wrap}
+  .controls {justify-content:space-between;border-top:1px solid var(--rule);padding-top:1rem}
+  button,select,.controls label {font:inherit;font-size:.86rem}
+  button,select {background:var(--excerpt);color:var(--navy);border:1px solid var(--rule);padding:.55rem .7rem;cursor:pointer}
+  button b {margin-left:.3em;font-variant-numeric:tabular-nums}
+  button[aria-pressed=true] {background:var(--navy);color:white;border-color:var(--navy)}
+  button:hover,select:hover {border-color:var(--navy)}
+  .note,.muted,small {color:var(--muted)}
+  .note,.summary {font-size:.86rem}
+  .summary {color:var(--navy);font-weight:600;margin-bottom:0}
+  .matrix th[scope=row] {background:transparent;color:var(--ink);font:inherit;font-weight:600;text-transform:none;letter-spacing:normal}
+  .matrix thead th {position:sticky;top:0;letter-spacing:.04em}
+  .matrix :is(th,td) {vertical-align:middle}
+  .code {font: .8rem var(--mono);color:var(--muted);margin-right:.4rem}
+  small {font: .78rem var(--sans);margin-left:.3rem}
+  .indexed {color:var(--live);background:var(--live-bg);padding:.15em .4em;font-weight:600}
+  .snapshots,.limits {display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem}
+  article,.limits div {background:var(--excerpt);border:1px solid var(--rule);border-top:3px solid var(--navy);padding:1rem}
+  article {scroll-margin-top:1rem;display:flex;flex-direction:column}
+  article:target {outline:2px solid var(--oxblood)}
+  article h3,article p {margin:0 0 .65rem}
+  article .note {margin:auto 0 0}
+  .fraction {font:600 1.55rem var(--serif);color:var(--navy)}
+  .fraction span {font: .87rem var(--sans)}
+  .limits {grid-template-columns:repeat(2,1fr);max-width:var(--measure)}
+  .limits div:first-child {border-top-color:var(--live)}
+  .limits div:last-child {border-top-color:var(--oxblood)}
+  li {margin-bottom:.4rem}
+  @media(max-width:960px) {
+    .snapshots {grid-template-columns:repeat(2,1fr)}
+    .matrix thead {display:none}
+    .matrix,.matrix tbody {display:block;background:transparent}
+    .matrix tbody {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}
+    .matrix tr {display:block;border:1px solid var(--rule);background:var(--excerpt)}
+    .matrix th[scope=row] {display:block;background:var(--paper-2)}
+    .matrix tr td {display:flex;justify-content:space-between;align-items:center;padding:.34rem .6rem;border:0}
+    .matrix tr td:before {content:attr(data-label);font-size:.82rem;color:var(--muted)}
+    .controls label {margin-top:.4rem}
+  }
+  @media(max-width:635px) {
+    .matrix tbody,.snapshots,.limits {grid-template-columns:1fr}
+    .controls div {display:grid;grid-template-columns:1fr 1fr;width:100%}
+    button {padding:.6rem .25rem;font-size:.82rem}
+    .controls label {width:100%;justify-content:space-between}
+  }
+</style>

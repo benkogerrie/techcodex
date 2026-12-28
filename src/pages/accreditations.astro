@@ -1,5 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
+import { officialLink } from "../lib/register-coverage.mjs";
 import policies from "../../data/eu/policies.json";
 import se from "../../data/eu/changes.json";
 import lv from "../../data/eu/lv-changes.json";
@@ -10,82 +11,344 @@ const countries=ea.ea_directory.bodies.filter(b=>Object.hasOwn(policies,b.countr
 const info=policies as Record<string,string[]>;
 ---
 <Base title="EU accreditation search" description="Search indexed accreditation scopes and find national registers in all 27 EU countries." canonicalPath="/accreditations">
-<main class="wrap">
-<p class="kicker"><a href="/">TechCodex</a> / Accreditation</p>
-<h1>EU accreditation search</h1>
-<p>Search the Netherlands, Germany, Sweden, Croatia, Latvia and Belgium. The directory below links to all 27 EU authorities. Country means accrediting authority, not location.</p>
-<form>
-<label>Authority<select name="country"><option value="">All six indexes</option>{countries.filter(c=>info[c.country_iso2][0]!=="directory").map(c=><option value={c.country_iso2}>{c.country}</option>)}</select></label>
-<label>Translate a topic<select name="concept"><option value="">Use literal words</option>{["water","air","soil","concrete","food","electricity","calibration","metals"].map(x=><option value={x}>{x}</option>)}</select></label>
-<label>Activity<input name="query" placeholder="Legionella" maxlength="100"/></label>
-<label>Standard<input name="standard" placeholder="ISO 17025" maxlength="100"/></label>
-<label>Organisation<input name="company" maxlength="100"/></label>
-<label>Registered location<input name="location" maxlength="100"/></label>
-<button>Search scopes</button>
-</form>
-<p>Choose one translated topic or enter literal local words. Translation uses one term per authority and may miss variants. Results can include exclusions or separate rows on a page. Check the original scope, site and status before relying on a match.</p>
-<p role="status"></p><div id="results"></div>
+<div class="wrap search-page">
+  <p class="kicker"><a href="/">TechCodex</a> / Accreditation</p>
+  <h1>EU accreditation search</h1>
+  <p class="lede">Compare records from the Netherlands, Germany, Sweden, Croatia, Latvia and Belgium. Choose an authority by the country of accreditation. The organisation may work elsewhere.</p>
+  <nav class="meta-row" aria-label="Accreditation resources">
+    <a href="/accreditations/coverage">Compare register coverage</a>
+    <a href="#registers">All 27 EU authorities</a>
+    <a href="/verification">Verify a reviewed entry</a>
+  </nav>
+
+  <form id="scope-search" aria-label="Search scope records">
+    <label>Authority<select name="country"><option value="">All six indexes</option>{countries.filter(c=>info[c.country_iso2][0]!=="directory").map(c=><option value={c.country_iso2}>{c.country}</option>)}</select></label>
+    <label>Registration<input name="registration" placeholder="L208" maxlength="100"/></label>
+    <label>Standard<input name="standard" placeholder="ISO 6892-1" maxlength="100"/></label>
+    <label>Organisation<input name="company" maxlength="100"/></label>
+    <label>Translate a topic<select name="concept"><option value="">Use literal words</option>{["water","air","soil","concrete","food","electricity","calibration","metals"].map(x=><option value={x}>{x}</option>)}</select></label>
+    <label>Activity<input name="query" placeholder="Metals" maxlength="100"/></label>
+    <label>Location<input name="location" maxlength="100"/></label>
+    <button class="primary" type="submit">Search scopes</button>
+    <button type="reset">Reset filters</button>
+  </form>
+  <p class="help">Choose a translated topic or enter words in the source language. Translations use one term per authority and can miss variants. Select one authority when searching by registration.</p>
+  <div class="examples">
+    <strong>Try a search</strong>
+    <button data-example="NL" data-reg="" data-part="1">NL · ISO 6892-1</button>
+    <button data-example="NL" data-reg="L208" data-part="1">NL · L208 · ISO 6892-1</button>
+    <button data-example="NL" data-reg="L208" data-part="3">NL · L208 · ISO 6892-3</button>
+    <button data-example="DE" data-reg="D-PL-18304-01-01" data-part="1">DE · Böllhoff · ISO 6892-1</button>
+  </div>
+  <noscript>Enable JavaScript for search and comparison, or open a national register below.</noscript>
+
+  <div id="selection" hidden>
+    <strong id="count" role="status"></strong>
+    <a id="jump" href="#comparison">Compare selected entries</a>
+    <button id="clear" type="button">Clear selection</button>
+  </div>
+  <p role="status" id="feedback"></p>
+  <div id="results"></div>
+  <section id="comparison" hidden aria-labelledby="compare-title">
+    <h2 tabindex="-1" id="compare-title">Compare scope entries</h2>
+    <p id="compare-note">Selections stay here while you search. Compare the actual activity, limits and site. A shared reference alone cannot establish equivalence. Scroll across the table to see all entries. Open the authority’s record to check exclusions, footnotes and current status.</p>
+    <div id="matrix" tabindex="0" role="region" aria-label="Selected scope entries, scroll horizontally to compare"></div>
+  </section>
 <p><a href="/verification">Verify a reviewed method or site</a> · <a href="/verification.json">View supported annex rows</a></p>
 <h2>Coverage and changes</h2>
 <p>Independent service. Source: Swedac · {se.withScope} registrations with scope rows. Source: Hrvatska akreditacijska agencija (HAA) · {hr.withScope} with scope summaries. Source: LATAK (CC0) · {lv.withScope} scope summaries. Source: FOD Economie / BELAC · {be.withScope} registrations from nine categories with listed fields and products. Scheme labels come from the <a href="https://economie.fgov.be/sites/default/files/Files/Publications/files/Belac-EN/2-002-EN.pdf#page=7">BELAC</a> and <a href="https://www.latak.gov.lv/lv/speka-esosas-akreditacijas">LATAK</a> registration codes. Swedish data covers active scope rows. A disappearance alone does not establish a suspension or withdrawal.</p>
 <ul>{[["Sweden","eu-data/se",se],["Croatia","eu-data/hr",hr],["Latvia","eu-data/lv",lv],["Belgium","eu-data/be",be]].map(([label,key,feed]:any)=><li><a href={`/${key}-changes.json`}>{label}</a> · {feed.checkedAt} · {feed.newEvents} new events</li>)}
 <li><a href="/modules/nl-rva-scopes/changes">Netherlands</a> · <a href="/modules/de-dakks-scopes/changes">Germany</a></li></ul>
-<h2>National registers</h2>
+<h2 id="registers">National registers</h2>
 <p>Directory entries link to national sources via European co-operation for Accreditation. Countries marked “Directory only” are excluded from scope search and change detection.</p>
 {countries.map(c=>{
  const [mode,note,ref]=info[c.country_iso2];
  return <details><summary>{c.country} · {c.acronym} — {mode==="directory"?"Directory only":"Indexed"}</summary>
- <p>{note} <a href={ref}>Source</a> · <a href={c.ea_annuaire_url}>EA profile</a></p>
- <ul>{c.ea_mla_scopes.filter(e=>/^https?:/.test(e.cab_database_url||"")).map(e=><li><a href={e.cab_database_url}>{e.scope}</a></li>)}</ul></details>
+ <p>{note} {officialLink(c) && <a href={officialLink(c)!}>National authority</a>} · <a href={ref}>Source notes</a> · <a href={c.ea_annuaire_url}>EA profile</a></p>
+ <ul>{c.ea_mla_scopes.filter(e=>/^https:\/\//.test(e.cab_database_url||"")).map(e=><li><a href={e.cab_database_url}>{e.scope}</a></li>)}</ul></details>
 })}
 <p><a href="/eu-data/countries.json">Coverage JSON</a> · MCP tool <code>search_eu_accreditations</code></p>
-</main>
+</div>
 </Base>
+
 <style>
-main{padding-block:2rem;overflow-wrap:anywhere}form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(15rem,100%),1fr));gap:1rem;margin-block:1.75rem;align-items:end}
-input,select,button{box-sizing:border-box;font:inherit;width:100%;padding:.68rem;border:1px solid #8794a5;border-radius:.35rem;display:block;margin-top:.35rem;color:inherit;background:transparent}
-button{color:white;background:#164b64;cursor:pointer}details,article,#results :global(article){border-top:1px solid #8794a555;padding-block:1rem}summary{cursor:pointer}#results :global(button){max-width:14rem}
+  .search-page { overflow-wrap: anywhere; }
+  form { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .9rem; align-items: end; }
+  label { color: var(--navy); font-size: .92rem; font-weight: 500; }
+  input, select, .search-page :global(button) { font: 1rem var(--sans); color: var(--navy); background: var(--excerpt); padding: .6rem .8rem; min-height: 44px; border: 1px solid var(--rule); border-radius: .2rem; }
+  input, select { display: block; width: 100%; margin-top: .2rem; }
+  .search-page :global(button), summary { cursor: pointer; }
+  .search-page :global(button:hover) { border-color: var(--navy); }
+  .search-page :global(button:disabled) { color: var(--muted); cursor: default; }
+  .search-page :global(:focus-visible) { outline: 3px solid var(--oxblood); outline-offset: 2px; }
+  form button.primary, .search-page :global(button[aria-pressed=true]) { color: var(--excerpt); background: var(--navy); border-color: var(--navy); }
+  .help, .examples, #compare-note { font-size: .91rem; color: var(--muted); }
+  .examples, #selection:not([hidden]), #results :global(.actions) { display: flex; gap: .5rem 1rem; align-items: center; flex-wrap: wrap; }
+  .examples button, #selection button, #matrix :global(button) { font-size: .87rem; }
+  #selection { position: sticky; top: 0; z-index: 3; background: var(--paper-2); padding: .5rem .85rem; margin-block: 1.15rem; border-block: 1px solid var(--rule); font-size: .92rem; }
+  #selection button { margin-left: auto; }
+  #comparison, #compare-title, #results :global(button) { scroll-margin-block: 7rem; }
+  details, #results :global(article) { border-top: 1px solid var(--rule); padding-block: 1rem; }
+  #results :global(article p) { margin: .45rem 0; }
+  #results :global(.actions) { margin-top: .7rem; }
+  #results :global(.meta), #matrix :global(dt) { color: var(--muted); font-size: .85rem; }
+  #matrix { max-width: 100%; overflow: auto; max-height: 68vh; margin-block: 1rem; }
+  #matrix :global(table) { border-collapse: separate; border-spacing: 0; margin: 0; table-layout: fixed; }
+  #matrix :global(th), #matrix :global(td) { border-right: 1px solid var(--rule); }
+  #matrix :global(thead th) { position: sticky; top: 0; z-index: 1; background: var(--navy); color: var(--excerpt); font-size: .84rem; letter-spacing: 0; text-transform: none; }
+  #matrix :global(th:first-child) { width: 9rem; position: sticky; left: 0; }
+  #matrix :global(thead th:first-child) { z-index: 2; }
+  #matrix :global(a) { display: block; }
+  #matrix :global(dl) { margin: 0; }
+  #matrix :global(dd) { margin: 0 0 .45rem; }
+  #matrix :global(dd:last-child) { margin: 0; }
+  #results :global(.warning), #matrix :global(.warning) { color: var(--oxblood); }
+  @media (max-width: 720px) {
+    :global(nav.site) { flex-wrap: wrap; }
+    form { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7rem; }
+    form label:first-child { grid-column: span 2; }
+    label { font-size: .84rem; }
+    input, select, form button { padding-inline: .4rem; }
+    .examples { gap: .4rem; }
+    .examples strong { width: 100%; }
+    .examples button { font-size: .78rem; padding-inline: .5rem; }
+    #selection { padding: .4rem; font-size: .83rem; }
+    #selection button { padding: .4rem; margin-left: 0; }
+    #matrix :global(th:first-child) { width: 6rem; padding: .5rem .33rem; letter-spacing: 0; font-size: .68rem; }
+    #matrix :global(table) { font-size: .85rem; }
+  }
 </style>
+
 <script>
- const form=document.querySelector("main form") as HTMLFormElement;
- const status=document.querySelector('[role="status"]')!;
- const results=document.querySelector("#results")!;
- let version=0;
- async function search(filters:Record<string,unknown>,target:Element,id:number){
-   status.textContent="Searching…";
-   try{
-    const response=await fetch("/mcp",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({jsonrpc:"2.0",id:1,method:"tools/call",params:{name:"search_eu_accreditations",arguments:filters}})});
-    const rpc=await response.json();
-    if(id!==version)return;
-    const groups=rpc.result?.structuredContent?.results;
-    if(!groups)throw Error(rpc.error?.message||"Check filters");
-    status.textContent="";
-    for(const g of groups){
-      const section=document.createElement("section");target.append(section);
-      const add=(parent:Element,tag:string,text:string)=>{const el=document.createElement(tag);el.textContent=text;parent.append(el);return el};
-      add(section,"h3",g.country+" · "+(g.error||g.total+" matches"+(g.localTerm?" · "+g.localTerm:"")));
-      if(g.attribution)add(section,"p",g.attribution);
-      for(const row of g.results||[]){
-        const el=add(section,"article","");
-        add(el,"strong",row.reg+" · "+row.name);
-        add(el,"p",[row.office,row.status,row.evidence].filter(Boolean).join(" · "));
-        (add(el,"a","Verify with authority") as HTMLAnchorElement).href=row.link;
-      }
-      if(g.nextOffset!=null){
-        const more=add(section,"button","More from "+g.country);
-        more.onclick=()=>{more.remove();search({...filters,countries:[g.country],offset:g.nextOffset},section,id)};
-      }
+  type Entry = {
+    reg:string; name:string; office?:string; status?:string; restricted?:boolean; link?:string; evidence?:string;
+    page?:number; site?:string; locationBasis?:string; columns?:string[]; values?:string[];
+    kind?:string; checkedAt?:string; checkStatus?:boolean; reviewPage?:boolean;
+    referenceMatch?:string; standard?:string; schemeInferred?:boolean; source?:string; ocr?:boolean;
+  };
+  type Group = {
+    country:string; checkedAt?:string; total:number; localTerm?:string; error?:string;
+    nextOffset?:number|null; attribution?:string; results?:Entry[];
+  };
+  type Picked = Entry & { country:string; search:string; attribution?:string };
+  type Filters = Record<string, string|string[]|number>;
+  const form=document.querySelector<HTMLFormElement>("#scope-search")!;
+  const feedback=document.getElementById("feedback")!;
+  const results=document.getElementById("results")!;
+  const panel=document.getElementById("comparison")!;
+  const matrix=document.getElementById("matrix")!;
+  const selection=document.getElementById("selection")!;
+  const chosen=new Map<string,Picked>();
+  const limit=4;
+  let version=0;
+
+  function add<K extends keyof HTMLElementTagNameMap>(parent:Element,tag:K,text="",cls=""){
+    const el=document.createElement(tag);
+    el.textContent=text;
+    if(cls)el.className=cls;
+    parent.append(el);
+    return el;
+  }
+  function source(parent:Element,row:Picked){
+    function link(url:string|undefined,label:string){
+      if(!url || !/^https?:\/\//i.test(url))return false;
+      const a=add(parent,"a",label);
+      a.setAttribute("aria-label",label+" for "+identity(row)+" (opens a new tab)");
+      a.href=url; a.target="_blank"; a.rel="noopener noreferrer";
+      return true;
     }
-   }catch(e){if(version===id)status.textContent=String(e)}
- }
- form.addEventListener("submit",e=>{
-  e.preventDefault();version++;results.replaceChildren();
-  const args:any={};
-  for(const [k,v] of new FormData(form))if(String(v).trim())args[k]=String(v).trim();
-  if(args.query&&args.concept){status.textContent='Choose a topic or enter literal words, not both.';return}
-  const {country,...filters}=args;
-  if(!Object.keys(filters).length){status.textContent="Enter at least one search term.";return}
-  if(country)filters.countries=[country];
-  search(filters,results,version);
- });
+    const scope=link(row.link,"Official source"+(row.page?" · p. "+row.page:""));
+    if(!scope)add(parent,"span","No direct scope link supplied");
+    if(row.source!==row.link)link(row.source,"Register entry");
+  }
+  function basis(row:Picked){
+    const labels:Record<string,string>={table:"Annex row",page_keywords:"Page keywords",scope_row:"Scope row",summary:"Scope summary",listed_fields:"Listed fields"};
+    return labels[row.kind??""]??"Register excerpt";
+  }
+  function caution(row:Picked){
+    const notes=[];
+    if(row.kind==="page_keywords")notes.push("Terms can occur in different rows or exclusions.");
+    if(row.ocr)notes.push("Text read by OCR. Verify the scan.");
+    if(row.referenceMatch==="candidate")notes.push("Only the base reference was searched. Verify the part and edition.");
+    if(row.restricted || /suspension|suspended|withdrawn|withdrawal/i.test(row.status??""))
+      notes.push("Restriction recorded. Check the authority’s notice before considering this entry.");
+    if(row.status==="Listed")notes.push("Listing alone does not confirm current accreditation.");
+    if(row.reviewPage||row.checkStatus)notes.push("Review the original page and current status.");
+    return notes.join(" ");
+  }
+  const unavailable="Not shown in this entry";
+  const identity=(row:Picked)=>[row.country,row.reg,row.page?"p. "+row.page:"",
+    row.values?.[0]?.match(/^\d+\.?$/)?"row "+parseInt(row.values[0],10):""].filter(Boolean).join(" · ");
+
+  function renderSelection(){
+    const n=chosen.size;
+    selection.hidden=panel.hidden=n===0;
+    document.getElementById("count")!.textContent=n+" of 4 selected"+(n===1?" · Select one more to compare":n===limit?" · Remove an entry to change the selection":"");
+    const jump=document.getElementById("jump")!;
+    jump.textContent=n===1?"View selection":"Compare selected entries";
+    document.getElementById("compare-title")!.textContent=n===1?"Selected entry":"Compare scope entries";
+    results.querySelectorAll<HTMLButtonElement>("[data-pick]").forEach(b=>{
+      const active=chosen.has(b.dataset.pick!);
+      b.disabled=!active&&n===limit;
+      b.setAttribute("aria-pressed",String(active));
+      b.textContent=active?"Selected":"Select to compare";
+      b.setAttribute("aria-label",b.textContent+" · "+b.dataset.entry);
+    });
+    matrix.replaceChildren();
+    if(!n)return;
+    const table=add(matrix,"table");
+    table.setAttribute("aria-labelledby","compare-title");
+    table.style.minWidth=(9+n*14)+"rem";
+    const head=table.createTHead().insertRow();
+    add(head,"th","Entry").scope="col";
+    const body=table.createTBody();
+    for(const row of chosen.values())add(head,"th",identity(row)).scope="col";
+    function line(label:string,render:(cell:HTMLTableCellElement,row:Picked,key:string)=>void){
+      const tr=body.insertRow();
+      add(tr,"th",label).scope="row";
+      chosen.forEach((row,key)=>render(tr.insertCell(),row,key));
+    }
+    line("Organisation",(cell,row)=>cell.textContent=row.name);
+    line("Search",(cell,row)=>cell.textContent=row.search);
+    line("Evidence",(cell,row)=>{
+      add(cell,"strong",basis(row));
+      if(caution(row))add(cell,"div",caution(row),"warning");
+    });
+    line("Source details",(cell,row)=>{
+      if(!row.values?.length){cell.textContent=row.evidence||unavailable;return;}
+      const list=add(cell,"dl");
+      row.values.forEach((v,i)=>{
+        add(list,"dt",row.columns?.[i]||"Field "+(i+1));
+        add(list,"dd",v||unavailable);
+      });
+    });
+    line("Activity site",(cell,row)=>cell.textContent=row.site||"Site unconfirmed. See original scope.");
+    line("Scheme",(cell,row)=>cell.textContent=row.standard?row.standard+(row.schemeInferred?" (from registration code)":""):unavailable);
+    line("Registered address or city",(cell,row)=>cell.textContent=row.office||unavailable);
+    line("Status in index",(cell,row)=>cell.textContent=row.status||unavailable);
+    line("Snapshot",(cell,row)=>cell.textContent=row.checkedAt||unavailable);
+    line("Source",(cell,row)=>{
+      source(cell,row);
+      if(row.attribution)add(cell,"div",row.attribution);
+    });
+    line("Selection",(cell,row,key)=>{
+      const remove=add(cell,"button","Remove");
+      remove.setAttribute("aria-label","Remove "+identity(row));
+      remove.onclick=()=>{
+        chosen.delete(key);renderSelection();
+        (chosen.size?document.getElementById("compare-title"):form.querySelector("input"))?.focus();
+      };
+    });
+  }
+  function result(parent:Element,row:Picked){
+    const card=add(parent,"article");
+    add(card,"strong",identity(row)+" · "+row.name);
+    add(card,"p",[basis(row),row.status,row.checkedAt&&"Snapshot "+row.checkedAt].filter(Boolean).join(" · "),"meta");
+    add(card,"p",row.evidence||unavailable);
+    if(row.site)add(card,"p","Activity site · "+row.site);
+    if(row.office)add(card,"p","Registered address or city · "+row.office,"meta");
+    if(caution(row))add(card,"p",caution(row),"warning");
+    const actions=add(card,"div","","actions");
+    const button=add(actions,"button");
+    const key=JSON.stringify([row.country,row.reg,row.link,row.values?.length?row.values:row.evidence,row.checkedAt,row.search]);
+    button.dataset.pick=key;
+    button.dataset.entry=identity(row);
+    button.onclick=()=>{
+      if(chosen.has(key))chosen.delete(key);
+      else if(chosen.size<limit)chosen.set(key,row);
+      renderSelection();
+    };
+    source(actions,row);
+  }
+  async function search(filters:Filters,id:number,more?:HTMLButtonElement){
+    feedback.textContent="Searching…";
+    if(more)more.disabled=true;
+    const ctrl=new AbortController();
+    const timeout=setTimeout(()=>ctrl.abort(),20000);
+    try{
+      const response=await fetch("/mcp",{method:"POST",headers:{"Content-Type":"application/json"},signal:ctrl.signal,
+        body:JSON.stringify({jsonrpc:"2.0",id,method:"tools/call",params:{name:"search_eu_accreditations",arguments:filters}})});
+      const rpc=await response.json();
+      if(id!==version)return;
+      const groups:Group[]=rpc.result?.structuredContent?.results;
+      if(!response.ok||!Array.isArray(groups))throw Error(rpc.error?.message||"Check your filters and try again.");
+      feedback.textContent="Compare up to four entries. Check the original scope before choosing a provider.";
+      for(const group of groups){
+        const section=more?.parentElement??add(results,"section");
+        if(group.error){
+          feedback.textContent=group.country+" · "+group.error;
+          if(!more)add(section,"h3",group.country+" · "+group.error);
+          continue;
+        }
+        if(!more){
+          const label=group.total?group.total+(filters.registration?" indexed entr"+(group.total===1?"y":"ies"):" candidate"+(group.total===1?"":"s")):"No indexed match";
+          add(section,"h3",[group.country,label,group.localTerm].filter(Boolean).join(" · "));
+          if(!group.total)add(section,"p","The official register may contain additional evidence.");
+          if(group.attribution)add(section,"p",group.attribution,"meta");
+        }
+        const query=[filters.standard,group.localTerm,filters.company,filters.location,filters.registration].filter(Boolean).join(" · ");
+        more?.remove();
+        const previous=section.lastElementChild;
+        for(const row of group.results??[]){
+          result(section,{...row,checkedAt:row.checkedAt||group.checkedAt,country:group.country,search:query,attribution:group.attribution});
+        }
+        if(group.nextOffset!=null){
+          const next=add(section,"button","More from "+group.country);
+          next.onclick=()=>search({...filters,countries:[group.country],offset:group.nextOffset!},id,next);
+        }
+        if(more&&previous?.nextElementSibling instanceof HTMLElement){
+          previous.nextElementSibling.tabIndex=-1;
+          previous.nextElementSibling.focus();
+        }
+      }
+      renderSelection();
+      if(id===demoVersion && !more) {
+        const picks=results.querySelectorAll<HTMLButtonElement>("[data-pick]");
+        if(picks.length===2 && !chosen.size){
+          picks.forEach(button=>button.click());
+          document.getElementById("jump")!.click();
+        } else results.scrollIntoView();
+      }
+    }catch(error){
+      if(version===id)feedback.textContent=error instanceof Error?error.message:"Search unavailable. Try again.";
+    }finally{
+      clearTimeout(timeout);
+      if(more)more.disabled=false;
+    }
+  }
+  let demoVersion=-1;
+  form.addEventListener("reset",()=>{
+    version++;results.replaceChildren();feedback.textContent="";
+  });
+  form.addEventListener("submit",e=>{
+    e.preventDefault();version++;results.replaceChildren();
+    const args:Record<string,string>={};
+    for(const [k,v] of new FormData(form))if(String(v).trim())args[k]=String(v).trim();
+    if(args.query&&args.concept){feedback.textContent="Choose a topic or enter literal words.";return;}
+    const {country,...fields}=args;
+    if(!Object.keys(fields).length){feedback.textContent="Enter at least one search term.";return;}
+    if(fields.registration&&!country){feedback.textContent="Choose one authority for a registration.";return;}
+    search(country?{...fields,countries:[country]}:fields,version);
+  });
+  document.querySelectorAll<HTMLButtonElement>("[data-example]").forEach(b=>{
+    b.onclick=()=>{
+      form.reset();
+      for(const [field,value] of Object.entries({country:b.dataset.example,registration:b.dataset.reg,standard:"ISO 6892-"+b.dataset.part}))
+        (form.elements.namedItem(field) as HTMLInputElement).value=value!;
+      form.requestSubmit();
+    };
+  });
+  document.getElementById("clear")!.onclick=()=>{
+    chosen.clear();renderSelection();
+    (results.querySelector<HTMLButtonElement>("[data-pick]")??form.querySelector("input"))?.focus();
+  };
+  document.getElementById("jump")!.onclick=e=>{
+    e.preventDefault();
+    document.getElementById("compare-title")!.focus({preventScroll:true});
+    panel.scrollIntoView({block:"start"});
+  };
+  if(location.hash==="#l208") {
+    document.querySelector<HTMLButtonElement>('[data-reg="L208"][data-part="1"]')!.click();
+    demoVersion=version;
+  }
 </script>
