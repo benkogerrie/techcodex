@@ -1,18 +1,152 @@
 {
- "it-register": {
-  "result": "unchanged",
-  "checkedAt": "2026-12-28T10:35:59Z",
+ "at-directory": {
+  "attemptedAt": "2026-12-28T15:32:34Z",
+  "checkedAt": "2026-12-28T15:32:34Z",
+  "counts": {
+   "scopeLinks": 10
+  },
+  "note": "EA authority identity and directory links only. No national register entries or individual scopes verified.",
+  "result": "unchanged"
+ },
+ "bg-directory": {
+  "attemptedAt": "2026-12-28T15:32:36Z",
+  "checkedAt": "2026-12-28T15:32:36Z",
+  "counts": {
+   "scopeLinks": 8
+  },
+  "note": "EA authority identity and directory links only. No national register entries or individual scopes verified.",
+  "result": "unchanged"
+ },
+ "cy-directory": {
+  "attemptedAt": "2026-12-28T15:32:37Z",
+  "checkedAt": "2026-12-28T15:32:37Z",
+  "counts": {
+   "scopeLinks": 5
+  },
+  "note": "EA authority identity and directory links only. No national register entries or individual scopes verified. A malformed EA link is excluded by TechCodex.",
+  "result": "unchanged"
+ },
+ "ee-directory": {
+  "attemptedAt": "2026-12-28T15:32:38Z",
+  "checkedAt": "2026-12-28T15:32:38Z",
+  "counts": {
+   "scopeLinks": 8
+  },
+  "note": "EA authority identity and directory links only. No national register entries or individual scopes verified.",
+  "result": "unchanged"
+ },
+ "gr-directory": {
+  "attemptedAt": "2026-12-28T15:32:40Z",
+  "checkedAt": "2026-12-28T15:32:40Z",
+  "counts": {
+   "scopeLinks": 9
+  },
+  "note": "EA authority identity and directory links only. No national register entries or individual scopes verified.",
+  "result": "unchanged"
+ },
+ "ie-register": {
+  "attemptedAt": "2026-12-28T15:32:39Z",
+  "checkedAt": "2026-12-28T15:32:39Z",
+  "note": "Only the 5T and 394T references and schedules are compared. 394T is marked unavailable to the public.",
+  "result": "unchanged"
+ },
+ "lu-directory": {
+  "attemptedAt": "2026-12-28T15:32:43Z",
+  "checkedAt": "2026-12-28T15:32:43Z",
+  "counts": {
+   "scopeLinks": 6
+  },
+  "note": "EA authority identity and directory links only. No national register entries or individual scopes verified.",
+  "result": "unchanged"
+ },
+ "mt-directory": {
+  "attemptedAt": "2026-12-28T15:32:44Z",
+  "checkedAt": "2026-12-28T15:32:44Z",
+  "counts": {
+   "scopeLinks": 3
+  },
+  "note": "EA authority identity and directory links only. No national register entries or individual scopes verified.",
+  "result": "unchanged"
+ },
+ "pt-directory": {
+  "attemptedAt": "2026-12-28T15:32:46Z",
+  "checkedAt": "2026-12-28T15:32:46Z",
+  "counts": {
+   "scopeLinks": 8
+  },
+  "note": "EA authority identity and directory links only. No national register entries or individual scopes verified.",
+  "result": "unchanged"
+ },
+ "reach-candidate-list": {
+  "result": "unverified",
+  "note": "Could not compare the official source (HTTP 403). Check the ECHA Candidate List directly before relying on the snapshot.",
+  "attemptedAt": "2026-12-28T15:32:31Z",
   "lastError": {
-   "at": "2026-12-28T15:14:23Z",
-   "message": "requests.exceptions.ConnectTimeout: HTTPSConnectionPool(host='www.arpa.fvg.it', port=443): Max retries exceeded with url: /documents/5007/706793.pdf (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.arpa.fvg.it', port=443) at 0x7f50"
+   "at": "2026-12-28T15:32:58Z",
+   "message": "Could not compare the official source (HTTP 403). Check the ECHA Candidate List directly before relying on the snapshot."
+  }
+ },
+ "ro-directory": {
+  "attemptedAt": "2026-12-28T15:32:47Z",
+  "checkedAt": "2026-12-28T15:32:47Z",
+  "counts": {
+   "scopeLinks": 9
+  },
+  "note": "EA authority identity and directory links only. No national register entries or individual scopes verified.",
+  "result": "unchanged"
+ },
+ "si-directory": {
+  "attemptedAt": "2026-12-28T15:32:48Z",
+  "checkedAt": "2026-12-28T15:32:48Z",
+  "counts": {
+   "scopeLinks": 8
+  },
+  "note": "EA authority identity and directory links only. No national register entries or individual scopes verified.",
+  "result": "unchanged"
+ },
+ "workplace-inspections": {
+  "result": "unverified",
+  "checkedAt": "2026-12-28T15:23:55Z",
+  "note": "17/24 inspection sources match. Includes ten cited Dutch articles. Legal applicability requires review. Unverified: arbstattv-4, betrsichv-14, betrsichv-2, betrsichv-3, betrsichv-annex-2, betrsichv-annex-3, psa-bv-2.",
+  "attemptedAt": "2026-12-28T15:32:58Z",
+  "lastError": {
+   "at": "2026-12-28T15:32:58Z",
+   "message": "17/24 inspection sources match. Includes ten cited Dutch articles. Legal applicability requires review. Unverified: arbstattv-4, betrsichv-14, betrsichv-2, betrsichv-3, betrsichv-annex-2, betrsichv-annex-3, psa-bv-2."
+  }
+ },
+ "food-publications": {
+  "result": "unchanged",
+  "added": [],
+  "missing": [],
+  "attemptedAt": "2026-12-28T15:32:31Z",
+  "note": "CELLAR returned 229 publication links for 15 EU food acts.",
+  "checkedAt": "2026-12-28T15:32:31Z"
+ },
+ "food-editions": {
+  "result": "unchanged",
+  "note": "60/60 language editions matched the reviewed text or PDF.",
+  "editions": 60,
+  "different": [],
+  "unreadable": {},
+  "attemptedAt": "2026-12-28T15:33:33Z",
+  "checkedAt": "2026-12-28T15:33:33Z"
+ },
+ "it-register": {
+  "result": "unverified",
+  "checkedAt": "2026-12-28T10:35:59Z",
+  "attemptedAt": "2026-12-28T15:34:37Z",
+  "lastError": {
+   "at": "2026-12-28T15:34:37Z",
+   "message": "RuntimeError: www.arpa.fvg.it: ConnectTimeout after 2 attempts (https://www.arpa.fvg.it/documents/5007/706793.pdf)"
   }
  },
  "fr-register": {
-  "result": "unchanged",
+  "result": "unverified",
   "checkedAt": "2026-12-28T10:35:32Z",
+  "attemptedAt": "2026-12-28T15:34:00Z",
   "lastError": {
-   "at": "2026-12-28T15:13:05Z",
-   "message": "ValueError: Check holder page https://herault.fr/cms_viewFile.php?idtf=21153&path=catalogue-des-prestations-securite-sanitaire-2026.pdf"
+   "at": "2026-12-28T15:34:00Z",
+   "message": "ValueError: herault.fr: HTTP 403 on attempt 1 (https://herault.fr/cms_viewFile.php?idtf=21153&path=catalogue-des-prestations-securite-sanitaire-2026.pdf)"
   }
  },
  "es-register": {
@@ -51,35 +185,18 @@
   "result": "unchanged"
  },
  "lt-register": {
-  "result": "unchanged",
+  "result": "unverified",
   "checkedAt": "2026-12-28T11:41:25Z",
+  "attemptedAt": "2026-12-28T15:34:41Z",
   "lastError": {
-   "at": "2026-12-28T15:11:20Z",
-   "message": "ValueError: Review the data.gov.lt distribution target"
+   "at": "2026-12-28T15:34:41Z",
+   "message": "ValueError: data.gov.lt: HTTP 500 on attempt 2 (https://data.gov.lt/datasets/417/distribution/7371/download/)"
   }
  },
  "pl-register": {
-  "checkedAt": "2026-12-28T15:16:59Z",
-  "result": "changed",
-  "drift": {
-   "added": {
-    "count": 0,
-    "registrations": []
-   },
-   "removed": {
-    "count": 0,
-    "registrations": []
-   },
-   "changed": {
-    "count": 3,
-    "registrations": [
-     "AB 1869",
-     "AB 342",
-     "AB 792"
-    ]
-   }
-  },
-  "note": "The register changed. The reviewed snapshot awaits review. Listed registrations differ from this snapshot."
+  "checkedAt": "2026-12-28T15:34:48Z",
+  "result": "unchanged",
+  "attemptedAt": "2026-12-28T15:34:48Z"
  },
  "sk-register": {
   "checkedAt": "2026-12-28T15:11:23Z",
@@ -92,68 +209,77 @@
  },
  "machinery": {
   "result": "unchanged",
-  "checkedAt": "2026-12-28T15:11:12Z"
+  "checkedAt": "2026-12-28T15:35:04Z",
+  "attemptedAt": "2026-12-28T15:35:11Z"
  },
  "reach-oel": {
   "result": "unchanged",
-  "checkedAt": "2026-12-28T15:11:12Z"
+  "checkedAt": "2026-12-28T15:35:04Z",
+  "attemptedAt": "2026-12-28T15:35:11Z"
  },
  "nace": {
   "result": "unchanged",
-  "checkedAt": "2026-12-28T15:11:12Z"
+  "checkedAt": "2026-12-28T15:35:04Z",
+  "attemptedAt": "2026-12-28T15:35:11Z"
  },
  "ai-act": {
   "result": "unchanged",
-  "checkedAt": "2026-12-28T15:11:12Z"
+  "checkedAt": "2026-12-28T15:35:04Z",
+  "attemptedAt": "2026-12-28T15:35:11Z"
  },
  "cra": {
   "result": "unchanged",
-  "checkedAt": "2026-12-28T15:11:12Z"
+  "checkedAt": "2026-12-28T15:35:04Z",
+  "attemptedAt": "2026-12-28T15:35:11Z"
  },
  "battery": {
   "result": "unchanged",
-  "checkedAt": "2026-12-28T15:11:12Z"
+  "checkedAt": "2026-12-28T15:35:04Z",
+  "attemptedAt": "2026-12-28T15:35:11Z"
  },
  "nis2": {
   "result": "unchanged",
-  "checkedAt": "2026-12-28T15:11:12Z"
+  "checkedAt": "2026-12-28T15:35:04Z",
+  "attemptedAt": "2026-12-28T15:35:11Z"
  },
  "espr": {
   "result": "unchanged",
-  "checkedAt": "2026-12-28T15:11:12Z"
+  "checkedAt": "2026-12-28T15:35:04Z",
+  "attemptedAt": "2026-12-28T15:35:11Z"
  },
  "rohs-ppwr": {
   "result": "unchanged",
-  "checkedAt": "2026-12-28T15:11:12Z"
+  "checkedAt": "2026-12-28T15:35:04Z",
+  "attemptedAt": "2026-12-28T15:35:11Z"
  },
  "data-act": {
   "result": "unchanged",
-  "checkedAt": "2026-12-28T15:11:12Z"
- },
- "reach-candidate-list": {
-  "result": "unverified",
-  "note": "ECHA refuses automated requests. Check the Candidate List itself for substances added after the snapshot."
+  "checkedAt": "2026-12-28T15:35:04Z",
+  "attemptedAt": "2026-12-28T15:35:11Z"
  },
  "standards-machinery": {
   "result": "unchanged",
-  "checkedAt": "2026-12-28T15:11:13Z"
+  "checkedAt": "2026-12-28T15:35:04Z",
+  "attemptedAt": "2026-12-28T15:35:11Z"
  },
  "standards-ppe": {
   "result": "unchanged",
-  "checkedAt": "2026-12-28T15:11:13Z"
+  "checkedAt": "2026-12-28T15:35:05Z",
+  "attemptedAt": "2026-12-28T15:35:11Z"
  },
  "nando": {
-  "result": "changed",
-  "checkedAt": "2026-12-28T15:11:15Z",
-  "note": "Regulation 2023/1230: 3 newer notifications"
+  "result": "unchanged",
+  "checkedAt": "2026-12-28T15:35:07Z",
+  "attemptedAt": "2026-12-28T15:35:11Z"
  },
  "nl-bbl-bal": {
   "result": "unchanged",
-  "checkedAt": "2026-12-28T15:11:17Z"
+  "checkedAt": "2026-12-28T15:35:08Z",
+  "attemptedAt": "2026-12-28T15:35:11Z"
  },
  "ea-directory": {
-  "result": "changed",
-  "checkedAt": "2026-12-28T15:11:19Z",
-  "note": "EA directory lists 47 bodies, indexed 47, with a changed name or acronym"
+  "result": "unchanged",
+  "checkedAt": "2026-12-28T15:35:11Z",
+  "attemptedAt": "2026-12-28T15:35:11Z"
  }
 }
