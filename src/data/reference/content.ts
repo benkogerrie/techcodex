@@ -161,7 +161,7 @@ const latest:Event[]=deHistory.slice(0,50);
 const dakksContent=publish(dakks,{
   changes:{dataset:{...de,recent:latest,feed:"/dakks-data/changes.json"},items:[
     ...latest.map((e,i)=>({id:"event-"+i,title:e.registration+" · "+e.company,href:e.source,citation:e.observed,
-      text:e.kind.replaceAll("_"," ")+" "+(e.language??"")})),
+      text:[e.kind.replaceAll("_"," "),e.language,...(e.examplesAdded??[]).map(t=>"+ "+t),...(e.examplesRemoved??[]).map(t=>"− "+t)].filter(Boolean).join(" · ")})),
     ...alerts.map(a=>({id:a.registration,title:a.registration+" · "+a.company,href:a.source,
       citation:"Current DAkkS listing",text:labels[a.status]})),
   ]},

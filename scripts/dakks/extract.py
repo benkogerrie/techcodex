@@ -56,10 +56,18 @@ def due(key,checked,now):
     latest=now.toordinal()-(now.toordinal()-slot)%28
     return datetime.date.fromisoformat(checked).toordinal()<latest
 
+def vocabulary_delta(old,new):
+    a=set(' '.join(old['pages']).split())
+    b=set(' '.join(new['pages']).split())
+    def examples(words):
+        return sorted(w for w in words if len(w)>=5 and not w.isdigit())[:8]
+    return dict(added=len(b-a),removed=len(a-b),examplesAdded=examples(b-a),examplesRemoved=examples(a-b))
+
 def refresh(rows):
     jobs={r['reg']+'-'+lang:url for r in rows for lang,url in r['files'].items()}
     paths=[OUT/f'part-{i:03}.json.gz' for i in range(128)]
     missing=[]
+    deltas={}
     with ThreadPoolExecutor(6) as pool:
         for i,path in enumerate(paths):
             old=read(path,{})
@@ -77,6 +85,8 @@ def refresh(rows):
                     try:
                         if buf:docs[key]=extract(buf,url)
                     except Exception as e:print('Parse failure',key,type(e).__name__,flush=True)
+                    if key in docs and key in old and docs[key]['sha']!=old[key]['sha']:
+                        deltas[key]=vocabulary_delta(old[key],docs[key])
                     if key not in docs:
                         missing.append(key)
                         if key in old:raise ValueError('Lost annex '+key)
@@ -84,5 +94,7 @@ def refresh(rows):
             if i%8==0:print('Bucket',i,'of 128. Missing',len(missing),flush=True)
     print('Unavailable',len(missing),missing[:20])
     require(len(missing)<len(jobs)*.01,'Too many missing annexes')
+    return deltas
+
 if __name__=='__main__':
     refresh(read(OUT/'registry.json.gz',[]))

@@ -3,14 +3,14 @@ from extract import *
 from registry import registry
 import sys
 
-def compare(before,after,stamp):
+def compare(before,after,stamp,deltas=None):
     events=[]
     for reg in sorted(before.keys()|after.keys()):
         old=before.get(reg)
         new=after.get(reg)
         row=new or old
         def event(kind,**details):
-            events.append(dict(observed=stamp,registration=reg,company=row['name'],source=row['detail'],kind=kind,**details))
+            events.append(dict(observed=stamp,registration=reg,company=row['name'],source=row['detail'],kind=kind,registerInfo=row.get('meta'),**details))
         if not new:
             event('no_longer_listed',previous=old['status'])
             continue
@@ -27,10 +27,10 @@ def compare(before,after,stamp):
             if a!=b or old['files'].get(lang)!=new['files'].get(lang):
                 kind=('annex_removed' if lang not in new['files'] else 'annex_unavailable' if not b else
                       'annex_added' if not a else 'scope_document_changed' if a['sha']!=b['sha'] else 'link_changed')
-                event(kind,language=lang,before=a,after=b,url=new['files'].get(lang))
+                event(kind,language=lang,before=a,after=b,url=new['files'].get(lang),**(deltas or {}).get(reg+'-'+lang,{}))
     return events
 
-def snapshot(rows,previous,initial=False):
+def snapshot(rows,previous,initial=False,deltas=None):
     stamp=datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='seconds')
     byreg={r['reg']:r for r in rows}
     require(len(byreg)==len(rows)>8000 and len(rows)>=.97*len(previous),'Unexpected register size')
@@ -47,7 +47,7 @@ def snapshot(rows,previous,initial=False):
             empty+=sum(not p for p in d['pages'])
     linked=sum(len(r['files']) for r in rows)
     require(indexed>linked*.99 and linked>7000 and pages>indexed,'Annex coverage')
-    events=[] if initial else compare({r['reg']:r for r in previous},byreg,stamp)
+    events=[] if initial else compare({r['reg']:r for r in previous},byreg,stamp,deltas)
     history=[] if initial else json.loads((OUT/'changes.json').read_text())
     require(len(events)<2000,'Unexpected number of changes')
     notices=[dict(registration=r['reg'],company=r['name'],status=r['status'],source=r['detail']) for r in rows if r['status']!='A']
@@ -65,5 +65,5 @@ if __name__=='__main__':
     else:
         require(old and all('digests' in r for r in old),'Baseline required')
         rows=registry()
-        refresh(rows)
-        snapshot(rows,old)
+        deltas=refresh(rows)
+        snapshot(rows,old,deltas=deltas)
