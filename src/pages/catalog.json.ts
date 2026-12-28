@@ -37,11 +37,13 @@ export const GET: APIRoute = () => {
         "get_article",
         "get_definition",
         "lookup_classification",
+        "lookup_inspection_requirements",
         "lookup_substance",
         "search_accredited_activities",
         "find_accredited_companies",
         "get_accreditation_scope",
         "compare_accreditation_scopes",
+        "search_eu_accreditations",
       ],
       get_article: {
         modules: [

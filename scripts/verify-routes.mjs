@@ -1164,6 +1164,17 @@ function hasLink(html, { rel, type, href, hrefIncludes }) {
   });
 }
 
+const inspectionSources = {
+  "nl-lift": "https://zoek.officielebekendmakingen.nl/stb-2016-81.html",
+  "de-lift": "https://www.gesetze-im-internet.de/betrsichv_2015/anhang_2.html",
+  "nl-forklift": "https://www.arboportaal.nl/onderwerpen/veiligheid-op-het-werk/arbeidsmiddelen/keuring-van-arbeidsmiddelen",
+  "de-forklift": "https://publikationen.dguv.de/widgets/pdf/download/article/1123#page=26",
+  "nl-air-receiver": "https://zoek.officielebekendmakingen.nl/stcrt-2016-37419.html",
+  "de-air-receiver": "https://www.gesetze-im-internet.de/betrsichv_2015/anhang_2.html",
+  "nl-work-equipment": "https://www.arboportaal.nl/onderwerpen/veiligheid-op-het-werk/arbeidsmiddelen/keuring-van-arbeidsmiddelen",
+  "de-work-equipment": "https://www.gesetze-im-internet.de/betrsichv_2015/__14.html",
+};
+
 const registrySources = {
   "nl-rva-scopes": "https://www.rva.nl/alle-geaccrediteerden/",
   "de-dakks-scopes": "https://www.dakks.de/de/akkreditierte-stellen-suche.html",
@@ -1190,7 +1201,10 @@ function assertContentJsonLd(path, html, { types, requireBasedOn, requireDateMod
       fail(`${path} JSON-LD missing Dataset/TechArticle for isBasedOn`);
     } else {
       const url = basedOnUrl(primary);
-      const expected = registrySources[path.split("/")[2]];
+      const [, , moduleSlug, sectionSlug] = path.split("/");
+      const expected = moduleSlug === "workplace-inspections"
+        ? inspectionSources[sectionSlug]
+        : registrySources[moduleSlug];
       if (expected) {
         if (url !== expected) fail(`${path} JSON-LD expected ${expected}`, url);
       } else if (!url.includes("eur-lex.europa.eu") && !url.includes("CELEX")) {

@@ -117,7 +117,13 @@ function section(rule: Rule): SectionDoc {
 export const inspections: ModuleDoc = {
   id: inspectionSlug, slug: inspectionSlug, status: "live", version: "2026-12-28",
   title: "Workplace inspections in the Netherlands and Germany", shortTitle: "Workplace inspections",
-  officialCitation: null, officialSource: null, effectiveDate: null, publishedDate: "2026-12-28",
+  officialCitation: "EU framework: Directive 2009/104/EC, Article 5. See each section for the applicable national source.",
+  officialSource: {
+    name: "Directive 2009/104/EC, Article 5",
+    url: "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32009L0104",
+    celex: "32009L0104"
+  },
+  effectiveDate: null, publishedDate: "2026-12-28",
   lastVerified: "2026-12-28",
   summary: "Compare duties for passenger lifts, forklifts, compressor air receivers and general work equipment. " + caution,
   sections: rules.map(section)
