@@ -1,5 +1,6 @@
 // One entry per independently updated source. Adding a dataset without an entry
 // here fails the tests, so no snapshot can age unnoticed.
+import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 const read = p => JSON.parse(readFileSync(p, "utf8"));
 
@@ -47,7 +48,8 @@ export const SOURCES = [
 /** Static facts only. Status is computed when the file is read. */
 // First verified checks until the scheduled publisher writes the new keys.
 // Expiry is tied to the original comparison, never to the build time.
-export function collect(state = { ...read("data/freshness/initial-checks.json"), ...read("data/freshness/status.json") }) {
+export function collect(state = { ...read("data/freshness/initial-checks.json"), ...read("data/freshness/status.json") },
+                        receipts = read("data/freshness/rechecks.json")) {
   return SOURCES.map(({ feed, snapshot, published, check, celex, workflow, ...s }) => {
     const seen = state[s.id] ?? {};
     if (feed) {
@@ -55,7 +57,18 @@ export function collect(state = { ...read("data/freshness/initial-checks.json"),
       return { ...s, workflow, snapshotAt: checkedAt, checkedAt, result: "published" };
     }
     if (snapshot) {
-      const data = read(snapshot);
+      const raw = readFileSync(snapshot);
+      const data = JSON.parse(raw);
+      // A diagnostic receipt belongs only to its exact snapshot and failure.
+      // Keep the schedule, age calculation and warning for the failed job.
+      const independent = receipts[s.country];
+      if (seen.result === "unverified" && independent?.result === "unchanged" &&
+          independent.records === data.records.length &&
+          Date.parse(independent.checkedAt) > Date.parse(seen.lastError?.at) &&
+          Date.parse(independent.checkedAt) <= Date.now() &&
+          createHash("sha256").update(raw).digest("hex") === independent.snapshotSha256) {
+        s.note = `A separate check on ${independent.checkedAt} matched ${independent.records} records. The scheduled check failed.`;
+      }
       s.snapshotAt = data.checkedAt;
       s.official = data.source;
     }

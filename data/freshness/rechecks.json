@@ -1,0 +1,20 @@
+{
+  "FR": {
+    "checkedAt": "2026-12-28T15:42:40Z",
+    "records": 120,
+    "snapshotSha256": "53672e011c18c9e328eba0df33a1a051961f8675dd6c6a2e3221842adde424ff",
+    "result": "unchanged"
+  },
+  "IT": {
+    "checkedAt": "2026-12-28T15:39:29Z",
+    "records": 167,
+    "snapshotSha256": "d935a15eda9826570f6b1fb34a626d280058c606ba29ba8a0e382f7f84042caf",
+    "result": "unchanged"
+  },
+  "LT": {
+    "checkedAt": "2026-12-28T15:38:31Z",
+    "records": 293,
+    "snapshotSha256": "fc4cfacb78f4b359512020da95ae72573d71151107065367d9baba6f0f88acd7",
+    "result": "unchanged"
+  }
+}

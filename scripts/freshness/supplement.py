@@ -11,6 +11,7 @@ import re
 import subprocess
 import time
 import unicodedata
+import zlib
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timezone
@@ -21,6 +22,7 @@ from pathlib import Path
 from urllib.parse import urljoin, urlsplit
 
 import requests
+import bund
 from bs4 import BeautifulSoup
 from lxml import etree, html
 
@@ -114,7 +116,7 @@ def guarded(fn, *args):
     except Incomplete as exc:
         detail = str(exc)
     except (requests.RequestException, OSError, subprocess.SubprocessError, etree.Error, BadZipFile, ValueError,
-            TypeError, LookupError, AttributeError) as exc:
+            TypeError, LookupError, AttributeError, EOFError, zlib.error, RuntimeError) as exc:
         detail = type(exc).__name__
     return report("unverified", f"Could not compare the official source ({detail}).")
 
@@ -267,6 +269,12 @@ def structured(spec, cache):
                 cache[url] = fetch(url)
             except (Incomplete, requests.RequestException) as exc:
                 cache[url] = exc
+        # Only a network timeout permits a second presentation. Never
+        # substitute another result for a changed or unrecognised text.
+        if isinstance(cache[url], requests.Timeout):
+            print("inspection", spec["id"], "GII timeout, checking the federal RIS edition", flush=True)
+            result = bund.compare(source, cache, fetch)
+            return report(result, "German federal legal portal, dated XML edition.")
         if isinstance(cache[url], Exception):
             raise cache[url]
         digest = german_signature(cache[url], source)
@@ -309,6 +317,9 @@ def workplace(pins):
         raise Incomplete("empty inspection inventory")
     note = f'{counts.get("unchanged", 0)}/{len(results)} inspection sources match. '
     note += "Includes ten cited Dutch articles. Legal applicability requires review."
+    ris = sum(item.get("note", "").startswith("German federal legal portal") for _, item in results)
+    if ris:
+        note += f" Used the German federal RIS edition for {ris} provisions after download timeouts."
     if mismatches:
         note += " Review changes to " + ", ".join(mismatches) + "."
     if failures:

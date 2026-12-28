@@ -8,6 +8,7 @@ import json
 from pathlib import Path
 import re
 from uuid import UUID
+import xml.etree.ElementTree as ET
 import requests
 from fetch_public import fetch_public
 
@@ -31,6 +32,29 @@ CATEGORIES = {
     "emas.evaluator": "EMAS verifier",
     "validation.verification.institution": "Validation and verification",
 }
+
+def verify_catalogue(session):
+    target = BASE + "accreditation"
+    response = fetch_public(DOWNLOAD, session=session, expected=(301, 302, 303, 307, 308, 500))
+    if response.status_code != 500:
+        if response.headers.get("location") != target:
+            raise ValueError("Review the data.gov.lt distribution target")
+        return
+    if "Retry-After" in response.headers:
+        raise ValueError("data.gov.lt: HTTP 500 with Retry-After")
+    # The same publisher also lists this exact distribution in its DCAT export.
+    # Only use it to verify the route. Still fetch every live register page.
+    dataset = "https://data.gov.lt/datasets/417/"
+    rdf = "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}"
+    dcat = "{http://www.w3.org/ns/dcat#}"
+    root = ET.fromstring(fetch_public(dataset + "dcat-ap.rdf", session=session).content)
+    matches = [item for record in root.findall(dcat + "Dataset") if record.get(rdf + "about") == dataset
+               for item in record.findall(f"{dcat}distribution/{dcat}Distribution") if item.get(rdf + "about") == CATALOG]
+    if len(matches) != 1 or any([link.get(rdf + "resource") for link in matches[0].findall(dcat + key)] != [target]
+                               for key in ("accessURL", "downloadURL")):
+        raise ValueError("Review the data.gov.lt DCAT distribution target")
+    print("Catalogue redirect returned HTTP 500. Verified dataset 417, resource 7371 via DCAT.")
+
 
 def page(session, start):
     params = {"draw": start // 50 + 1, "start": start, "length": 50,
@@ -90,9 +114,7 @@ def main():
     examples = {r["reg"]:r for r in old["records"] if r["rows"]}
     records = []
     with requests.Session() as session:
-        redirect = fetch_public(DOWNLOAD, session=session, expected=(301, 302, 303, 307, 308))
-        if redirect.headers.get("location") != BASE + "accreditation":
-            raise ValueError("Review the data.gov.lt distribution target")
+        verify_catalogue(session)
         total = None
         while total is None or len(records) < total:
             count, rows = page(session, len(records))

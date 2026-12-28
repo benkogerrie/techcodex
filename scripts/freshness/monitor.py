@@ -101,6 +101,16 @@ def run_group(ids, task):
     return national.stamp(), results
 
 
+def edited_importers():
+    """On a push or pull request exercise the touched country scripts immediately."""
+    if os.environ.get("GITHUB_EVENT_NAME") not in {"push", "pull_request"}:
+        return []
+    paths = subprocess.check_output(["git", "diff", "--name-only", "HEAD^", "HEAD", "--",
+                                     "scripts/eu/official/"], text=True, timeout=15).splitlines()
+    return sorted(c for c in national.PUBLISH | national.COMPARE.keys()
+                  if f"scripts/eu/official/{c.lower()}.py" in paths)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--publish", action="store_true", help="Update the workflow checkout after comparison")
@@ -109,7 +119,7 @@ def main():
     args = parser.parse_args()
     groups = coverage()
     state = {**json.loads(STATUS.with_name("initial-checks.json").read_bytes()), **json.loads(STATUS.read_bytes())}
-    codes = national.selection(args.countries or os.environ.get("COUNTRIES", "").split(), state)
+    codes = national.selection(args.countries or os.environ.get("COUNTRIES", "").split() or edited_importers(), state)
     print("Source groups", {key: len(ids) for key, ids in groups.items()}, "food", len(FOOD), "rotation", codes, flush=True)
     jobs = [(groups["laws"], law_checks), (groups["supplement"], extra_checks),
             ({"food-editions"}, lambda: {"food-editions": check_editions()}), ({"food-publications"}, publications)]

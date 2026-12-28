@@ -58,6 +58,13 @@ class Monitor(unittest.TestCase):
         self.assertEqual(monitor.national.compare(sample("a"),sample("b",3))[2],["AB 342"])
         self.assertEqual(monitor.national.compare(sample("a"),sample("b",rows=False))[2],["AB 342"])
 
+    def test_changed_country_importers(self):
+        paths = "scripts/eu/official/lt.py\nscripts/eu/official/test_fetch_public.py\nscripts/eu/official/it.py\n"
+        with patch("monitor.subprocess.check_output", return_value=paths):
+            for event in ("push", "pull_request", "schedule", "workflow_dispatch"):
+                with patch.dict("monitor.os.environ", {"GITHUB_EVENT_NAME": event}):
+                    self.assertEqual(monitor.edited_importers(), ["IT", "LT"] if event in ("push", "pull_request") else [])
+
     def test_rotation(self):
         self.assertEqual(monitor.national.selection(["fr","FR","LT"], {}),["FR","LT"])
         for bad in ["../fr","DE","--help","NL","GB"]:

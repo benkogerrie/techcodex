@@ -207,7 +207,8 @@ TRENTINO_CREDIT = ("APPA Trento · adapted profile facts · CC BY 3.0 IT. "
 
 
 def publisher(url):
-    return fetch_public(url).content
+    # Allow more time for the ARPA Friuli Venezia Giulia handshake only.
+    return fetch_public(url, connect=20 if url.startswith("https://www.arpa.fvg.it/") else 8).content
 
 
 def pdf_pages(raw, digest):
