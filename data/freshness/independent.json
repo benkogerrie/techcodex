@@ -108,5 +108,22 @@
       ]
     },
     "checkedAt": "2026-12-28T16:22:05Z"
+  },
+  "WORK": {
+    "result": "unchanged",
+    "attemptedAt": "2026-12-28T16:33:56Z",
+    "note": "24/24 inspection sources match. Includes ten cited Dutch articles. Legal applicability requires review.",
+    "counts": {
+      "unchanged": 24
+    },
+    "transientFailuresOnly": false,
+    "checkedAt": "2026-12-28T16:33:56Z",
+    "inputs": {
+      "scripts/freshness/supplement.py": "801371ca496df648c6151982222d0728ebe1523b2a57811506075f4ef1109f5f",
+      "scripts/freshness/bund.py": "d98df1974000c08a12c33fa2f0f18c6260edb076492a2ba72c18f202a795909f",
+      "data/freshness/supplement-pins.json": "10a8489b664e4326457a252eb797d33e0a7be74a0eb898b9a70c60796d184864",
+      "src/data/inspections.ts": "b13bacddb98fba9e05511ede13adf88c1a830e817ff9518f482fdfadcd815397"
+    },
+    "startedAt": "2026-12-28T16:33:18Z"
   }
 }
