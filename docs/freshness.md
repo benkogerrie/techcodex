@@ -49,3 +49,9 @@ The NANDO check sees the ten latest notifications per act. The EA check sees nam
 ## Adding or updating a source
 
 Add it to `scripts/freshness/registry.mjs`. When a reviewed snapshot is refreshed, update its pin or `snapshotAt` in the same pull request and rerun the check. Never change a pin only to silence a report.
+
+## Independent evidence
+
+For FR, IT and LT a second scheduled check must run the same national importers against the same source edition, in isolation. Record the comparison independently. A later error, a different snapshot or importer, missing registrations and unresolved changes prevent a positive conclusion. A diagnostic receipt from an older run does not qualify.
+
+For the ECHA Candidate List, check the distribution route separately from chemical identity and the underlying legal decisions. An unchanged catalogue URL, entry count or announcement cannot validate the substance data.
