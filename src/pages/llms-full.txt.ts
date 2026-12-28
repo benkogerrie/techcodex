@@ -6,6 +6,7 @@ import { SITE } from "../data/site";
 import { textResponse } from "../lib/markdown";
 import { STANDARDS_LAWS, standardsList } from "../lib/standards";
 import { vehicleSafetyList } from "../lib/vehicles";
+import { marineList } from "../lib/marine";
 
 export const GET: APIRoute = () => {
   const lines: string[] = [
@@ -36,7 +37,7 @@ export const GET: APIRoute = () => {
     "",
   ];
 
-  for (const d of [...STANDARDS_LAWS.map(standardsList), vehicleSafetyList()]) {
+  for (const d of [...STANDARDS_LAWS.map(standardsList), vehicleSafetyList(), marineList()]) {
     lines.push(`## ${d.title}`, "", d.description, "", ...d.howToRead.map(t => `- ${t}`), "",
       `Markdown: [${d.md}](${d.md})`, `JSON: [${d.json}](${d.json})`, `HTML: [${d.html}](${d.html})`, "");
   }

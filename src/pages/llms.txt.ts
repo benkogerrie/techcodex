@@ -5,9 +5,11 @@ import { allModules, liveModules } from "../data/catalog";
 import { textResponse } from "../lib/markdown";
 import { STANDARDS_LAWS, standardsList } from "../lib/standards";
 import { vehicleSafetyList } from "../lib/vehicles";
+import { marineList } from "../lib/marine";
 
 export const GET: APIRoute = () => {
   const vehicles = vehicleSafetyList();
+  const marine = marineList();
   const lines: string[] = [
     `# ${SITE.name}`,
     "",
@@ -33,7 +35,7 @@ export const GET: APIRoute = () => {
     "## Verification",
     "",
     "- [Coverage and reviewed annex entries](https://techcodex.org/verification.json). Use get_verification_coverage before verify_accreditation_scope. get_accreditation_status and get_accreditation_changes separate register snapshots from observations.",
-    "- verify_claim evaluates Data Act switching charges with exceptions, Machinery application dates, or whether an edition of a harmonised standard is cited in the Official Journal on a date (rule harmonised-standard), or whether a safety requirement applies to new vehicles of a category on a date (rule vehicle-safety). verify_batch accepts up to 20 checks. Read the claim, missing facts, restrictions and sources together.",
+    "- verify_claim evaluates Data Act switching charges with exceptions, Machinery application dates, or whether an edition of a harmonised standard is cited in the Official Journal on a date (rule harmonised-standard), or whether a safety requirement applies to new vehicles of a category on a date (rule vehicle-safety), or until when marine equipment of an older row may be placed on board (rule marine-equipment). verify_batch accepts up to 20 checks. Read the claim, missing facts, restrictions and sources together.",
     "",
     "## Harmonised standards by date",
     "",
@@ -44,6 +46,10 @@ export const GET: APIRoute = () => {
     "## Vehicle safety dates",
     "",
     `- [${vehicles.title}](${vehicles.md}) — ${vehicles.description} [JSON](${vehicles.json}) · [HTML](${vehicles.html})`,
+    "",
+    "## Marine equipment",
+    "",
+    `- [${marine.title}](${marine.md}) — ${marine.description} [JSON](${marine.json}) · [HTML](${marine.html})`,
     "",
     "## Indexes",
     "",

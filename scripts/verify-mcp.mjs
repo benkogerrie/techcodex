@@ -192,6 +192,9 @@ async function runSuite(call, label) {
   const truck={rule:"vehicle-safety",requirement:"event data recorder",category:"N3",stage:"registration"};
   const recorder=await scopeCall("verify_batch",{claims:["2029-01-06","2029-01-07"].map(asOf=>({...truck,asOf}))});
   expect(recorder.results.map(x=>x.result).join(",")==="contradicted,verified",label+" truck event data recorder before and after the registration date");
+  const vest={rule:"marine-equipment",item:"lifejackets",row:1};
+  const vests=await scopeCall("verify_batch",{claims:["2026-10-10","2026-10-11"].map(asOf=>({...vest,asOf}))});
+  expect(vests.results.map(x=>x.result).join(",")==="verified,contradicted",label+" older lifejacket row before and after the last day");
   const outstanding=await scopeCall("verify_accreditation_scope",{country:"NL",registration:"I019",standard:"EN 10307",asOf:"2000-01-01"});
   expect(outstanding.result==="not_covered",label+" no inferred history");
   const fresh=await scopeCall("get_data_freshness",{});

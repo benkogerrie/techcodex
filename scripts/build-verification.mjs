@@ -71,7 +71,7 @@ const out = {
   instructions:'Use verify_accreditation_scope for a specific annex claim, get_accreditation_status for snapshot notices, verify_claim for rule dates and exceptions and verify_batch for grouped claims.',
   rules:ruleSchema.properties.rule.enum, machineryStandards:'https://techcodex.org/verification-data/machinery-standards.json',
   harmonisedStandards:Object.fromEntries(Object.keys(LAWS).map(k=>[k,`https://techcodex.org/standards/${k}.json`])),
-  vehicleSafety:'https://techcodex.org/vehicles/safety.json', records:coverage,
+  vehicleSafety:'https://techcodex.org/vehicles/safety.json', marineEquipment:'https://techcodex.org/marine/equipment.json', records:coverage,
   sources:'https://github.com/benkogerrie/techcodex/blob/main/docs/verification-sources.md',
   documentation:'https://github.com/benkogerrie/techcodex/blob/main/docs/verification.md',
 };
