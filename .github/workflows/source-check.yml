@@ -37,7 +37,7 @@ jobs:
       - run: pip install requests beautifulsoup4
       - run: node scripts/freshness/laws.mjs
       - env:
-          COUNTRIES: ${{ inputs.countries }}
+          COUNTRIES: LT SK DK FR ES IT CZ FI PL HU
         run: python scripts/freshness/national.py $COUNTRIES
       - run: npm ci && npm run build
       - run: |
