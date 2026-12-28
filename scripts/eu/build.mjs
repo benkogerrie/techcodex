@@ -25,7 +25,15 @@ for(const c of countries.filter(c=>c.mode==='rows')){
  const rows=JSON.parse(gunzipSync(fs.readFileSync('data/eu/'+key+'.json.gz')));
  const index=Array.from({length:512},()=>Object.create(null));
  if(rows.length!==feed.registrations||rows.reduce((n,r)=>n+r.rows.length,0)!==feed.scopes)throw Error('Coverage mismatch');
+ // Scheme labels from BELAC 2-002 §7 and the LATAK register key.
+ const schemes={be:{CAL:"17025",TEST:"17025",MED:"15189",INSP:"17020",QMS:"17021-1",EMS:"17021-1",PROD:"17065",PT:"17043"},
+   lv:{I:"17020",K:"17025",T:"17025",S1:"17065",S2:"17021-1",S3:"17024",M:"15189",VV:"17029"}};
  const list=rows.map(({rows:items,...d},id)=>{
+   const scheme=schemes[key]?.[key==="be"?d.reg.split("-").at(-1):d.reg.split("-")[0]];
+   if(scheme){
+      d.scheme=scheme;
+      items=items.map(x=>"Scheme from registration code · ISO "+(["15189","17029"].includes(scheme)?"":"IEC ")+scheme+" · "+x);
+   }
    if(items.length>=100000)throw Error(d.reg);
    items.forEach((s,i)=>{for(const t of new Set(words(s)))(index[bucket(t)][t]??=[]).push(id*100000+i)});
    save(key+'-'+id,items);
