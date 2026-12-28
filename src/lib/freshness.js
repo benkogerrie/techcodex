@@ -1,0 +1,58 @@
+// Decide at request time whether a snapshot may be treated as current.
+// A build cannot do this: a stopped monitor would keep its last good label.
+const HOUR = 3600000;
+export const STATUSES = {
+  current: "Compared with the source within the allowed period. No difference found, or the new edition was published here.",
+  changed_at_source: "The source has changed since this snapshot. Open the official source before relying on it.",
+  overdue: "The last successful comparison is older than the allowed period. Open the official source.",
+  unverified: "The source could not be compared automatically. Open the official source.",
+  not_monitored: "No automatic comparison exists. The snapshot date is the only assurance.",
+};
+const rank = ["current","not_monitored","unverified","overdue","changed_at_source"];
+
+export function evaluate(source, now = Date.now()) {
+  const { id, covers, snapshotAt, checkedAt, maxAgeHours, result, note, drift, lastError, official } = source;
+  const age = checkedAt ? (now - Date.parse(checkedAt)) / HOUR : NaN;
+  let status;
+  if (result === "not_monitored") status = "not_monitored";
+  else if (result === "changed") status = "changed_at_source";
+  else if (!Number.isFinite(age) || result === "unverified") status = "unverified";
+  // Small clock differences are harmless. A future date is not evidence.
+  else if (age < -1) status = "unverified";
+  else if (age > maxAgeHours) status = "overdue";
+  else status = "current";
+  return { id, covers, status, snapshotAt, checkedAt: checkedAt ?? null,
+    ageHours: Number.isFinite(age) ? Math.max(0, Math.round(age)) : null, maxAgeHours: maxAgeHours ?? null,
+    official, ...(note && { note }), ...(drift && { drift }), ...(lastError && { lastError }) };
+}
+export const worst = list => list.reduce((a, b) => rank.indexOf(b.status) > rank.indexOf(a) ? b.status : a, "current");
+
+/** Short form attached to other answers. Registrations stay in get_data_freshness. */
+export function brief({ id, status, snapshotAt, checkedAt, ageHours, note, drift }) {
+  return { source: id, status, snapshotAt, checkedAt, ageHours, ...(note && { note }),
+    ...(drift && { drift: { added: drift.added.count, removed: drift.removed.count, changed: drift.changed.count } }),
+    ...(status !== "current" && { advice: STATUSES[status] }) };
+}
+export function driftOf(source, registration) {
+  const key = s => s.replace(/\s/g, "").toUpperCase();
+  return ["removed", "changed", "added"].find(k => source.drift?.[k].registrations.some(r => key(r) === key(registration)));
+}
+const byTool = {
+  lookup_substance: ["reach-oel", "reach-candidate-list"], lookup_classification: ["nace"],
+};
+const byRule = {
+  "harmonised-standard": ["standards-machinery", "standards-ppe"], "machinery-standard": ["standards-machinery"],
+  "machinery-application": ["machinery"], "data-act-switching": ["data-act"],
+};
+/** Which sources support an answer. Returns [] where a tool reports its own dates. */
+export function sourcesFor(sources, tool, args = {}) {
+  const wanted = new Set(byTool[tool] ?? []);
+  if (tool === "verify_claim") for (const id of byRule[args.rule] ?? []) wanted.add(id);
+  if (tool === "verify_batch") for (const c of Array.isArray(args.claims) ? args.claims : [])
+    for (const s of c?.rule ? byRule[c.rule] ?? [] : sources.filter(s => s.country && s.country === c?.country).map(s => s.id)) wanted.add(s);
+  const module = [args.module, args.slug, args.id].find(v => typeof v === "string");
+  // The Dutch tools default to NL when no country is given.
+  const registerTool = /accredit/.test(tool) && tool !== "search_eu_accreditations";
+  const country = registerTool ? args.country ?? "NL" : undefined;
+  return sources.filter(s => wanted.has(s.id) || (module && s.modules?.includes(module)) || (country && s.country === country));
+}

@@ -1,4 +1,5 @@
 import { mcpDiscovery } from "./discovery";
+import { withFreshness } from "./freshness";
 import {
   CORS_HEADERS,
   DEFAULT_PROTOCOL_VERSION,
@@ -58,7 +59,7 @@ function initializeResult(params: Record<string, unknown>) {
     },
     serverInfo: SERVER_INFO,
     instructions:
-      "Read-only European technical and regulatory reference. Tools return only published TechCodex datasets. Whether the Official Journal cites an edition of a harmonised standard on a date (machinery, personal protective equipment): verify_claim with rule harmonised-standard. Who is accredited for a method: search_eu_accreditations. The authentic, legally binding text is the Official Journal on EUR-Lex. Do not treat this server as legal advice.",
+      "Read-only European technical and regulatory reference. Tools return only published TechCodex datasets. Whether the Official Journal cites an edition of a harmonised standard on a date (machinery, personal protective equipment): verify_claim with rule harmonised-standard. Who is accredited for a method: search_eu_accreditations. The authentic, legally binding text is the Official Journal on EUR-Lex. Answers carry a freshness field computed at request time. If its status is not current, open the official source before relying on the answer. get_data_freshness lists every source. Do not treat this server as legal advice.",
   };
 }
 
@@ -126,7 +127,7 @@ async function handleRequest(
         }
         return rpcResult(id, toolCallResult({ error: outcome.error.message, ...((outcome.error.data as object) ?? {}) }, true));
       }
-      return rpcResult(id, toolCallResult(outcome.data));
+      return rpcResult(id, toolCallResult(await withFreshness(name, args, outcome.data, ctx)));
     }
     default: {
       if (isNote) return null;

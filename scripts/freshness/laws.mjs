@@ -1,0 +1,102 @@
+// Compare pinned legal and reference sources with their publishers. Read-only:
+// a difference is recorded for review and shown to users, never merged in.
+import { execFileSync } from "node:child_process";
+import { createHash } from "node:crypto";
+import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { SOURCES } from "./registry.mjs";
+
+const FILE = "data/freshness/status.json";
+const state = JSON.parse(readFileSync(FILE, "utf8"));
+const spec = name => JSON.parse(readFileSync("specs/v0.5/" + name + ".json", "utf8"));
+const now = () => new Date().toISOString().slice(0, 19) + "Z";
+const get = async (url, options = {}) => {
+  for (let attempt = 1; ; attempt++) try {
+    const r = await fetch(url, { ...options, signal: AbortSignal.timeout(60000), headers: { "User-Agent": "TechCodex-source-check/0.2 (+https://techcodex.org)", ...options.headers } });
+    if (!r.ok) throw Error("HTTP " + r.status + " " + new URL(url).host);
+    return await r.text();
+  } catch (e) {
+    if (attempt === 3) throw e;
+    await new Promise(done => setTimeout(done, attempt * 4000));
+  }
+};
+// A failed attempt keeps the date of the last successful comparison, which then expires.
+function record(id, differences, note) {
+  state[id] = { result: differences.length ? "changed" : "unchanged", checkedAt: now(), ...(note && { note }),
+    ...(differences.length && { note: differences.join(" · ").slice(0, 600) }) };
+  console.log(id, state[id].result, state[id].note ?? "");
+}
+function failed(id, error) {
+  state[id] = { result: "unverified", ...state[id], lastError: { at: now(), message: String(error?.message ?? error).slice(0, 240) } };
+  console.log(id, "attempt failed:", state[id].lastError.message);
+}
+async function check(id, fn) {
+  try { record(id, await fn()); } catch (e) { failed(id, e); }
+}
+
+// Modules 1–10.
+const report = join(mkdtempSync(join(tmpdir(), "sources-")), "report.json");
+try { execFileSync("node", ["scripts/check-sources.mjs"], { env: { ...process.env, SOURCE_REPORT: report }, stdio: ["ignore", "ignore", "inherit"], timeout: 30 * 60000, maxBuffer: 1e8 }); } catch { /* A difference exits non-zero. The report decides. */ }
+let modules = {};
+try { modules = JSON.parse(readFileSync(report, "utf8")); } catch { console.error("No module report"); }
+for (const s of SOURCES.filter(s => s.check)) {
+  const m = modules[s.check];
+  if (!m || m.result === "error") failed(s.id, m?.failures.at(-1) ?? "No result from check-sources");
+  else record(s.id, m.failures);
+}
+const echa = modules.M2?.warnings.find(w => w.startsWith("ECHA_BLOCKED"));
+if (modules.M2?.result === "unchanged" && !echa) record("reach-candidate-list", []);
+else if (modules.M2?.result === "changed" && !echa) record("reach-candidate-list", modules.M2.failures);
+else state["reach-candidate-list"] = { ...state["reach-candidate-list"], result: "unverified", note: "ECHA refuses automated requests. Check the Candidate List itself for substances added after the snapshot." };
+
+// Harmonised standards. Every decision that lists standards rests on Regulation
+// (EU) No 1025/2012. Amendment links alone miss acts that correct an amendment.
+async function decisions(pattern, script) {
+  const query = `PREFIX cdm: <http://publications.europa.eu/ontology/cdm#> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT DISTINCT ?c ?t WHERE { ?b cdm:resource_legal_id_celex "32012R1025"^^xsd:string . ?a cdm:resource_legal_based_on_resource_legal ?b ; cdm:resource_legal_id_celex ?c ; cdm:work_date_document ?d .
+FILTER(?d >= "2026-01-01"^^xsd:date) ?e cdm:expression_belongs_to_work ?a ; cdm:expression_uses_language <http://publications.europa.eu/resource/authority/language/ENG> ; cdm:expression_title ?t }`;
+  const rows = JSON.parse(await get("https://publications.europa.eu/webapi/rdf/sparql?query=" + encodeURIComponent(query), { headers: { Accept: "application/sparql-results+json" } })).results.bindings;
+  // Losing known decisions means the query failed, not that nothing changed.
+  const known = readFileSync(script, "utf8");
+  const found = rows.filter(r => pattern.test(r.t.value));
+  if (rows.length < 15 || !found.some(r => known.includes(r.c.value))) throw Error("Incomplete list of standardisation decisions");
+  return found.filter(r => /^3\d{4}D/.test(r.c.value) && !known.includes(r.c.value)).map(r => "New act " + r.c.value + ": " + r.t.value.slice(0, 200));
+}
+await check("standards-machinery", () => decisions(/2006\/42|2023\/1230|2023\/1586|\bmachinery\b/i, "scripts/machinery/import.py"));
+await check("standards-ppe", () => decisions(/2016\/425|2023\/941\b|2026\/1279|protective equipment/i, "scripts/ppe/import.py"));
+
+await check("nando", async () => {
+  const differences = [];
+  for (const c of spec("module-11-nando").check_sources.rss_checks) {
+    const xml = await get(c.url);
+    if (!/<rss|<channel/.test(xml)) throw Error("Unexpected NANDO feed " + c.legislation_id);
+    const known = new Set(c.baseline_guids ?? []);
+    const fresh = [...xml.matchAll(/<guid[^>]*>([^<]+)<\/guid>/g)].map(m => m[1].trim()).filter(g => !known.has(g));
+    if (fresh.length) differences.push(decodeURIComponent(new URL(c.url).searchParams.get("name")).replace(".xml", "") + ": " + fresh.length + (fresh.length === 10 ? " or more" : "") + " newer notifications");
+  }
+  return differences;
+});
+await check("nl-bbl-bal", async () => {
+  const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Amsterdam" }).format(new Date());
+  const differences = [];
+  for (const id of ["BWBR0041297", "BWBR0041330"]) {
+    const xml = await get(`https://zoekservice.overheid.nl/sru/Search?x-connection=BWB&operation=searchRetrieve&version=1.2&query=dcterms.identifier==${id}%20AND%20overheidbwb.geldigheidsdatum=${today}`);
+    const version = xml.match(/<overheidbwb:toestand>[^<]*\/(\d{4}-\d{2}-\d{2}\/\d+)<\/overheidbwb:toestand>/)?.[1];
+    if (!version) throw Error("No current version of " + id);
+    if (version !== "2026-12-18/0") differences.push(id + " version in force " + version + ", indexed 2026-12-18/0");
+  }
+  return differences;
+});
+await check("ea-directory", async () => {
+  const expected = spec("module-13-ea-rva").check_sources.checks.find(c => c.id === "m13-ea-directory");
+  const page = JSON.parse(await get(expected.url))[0]?.content?.rendered ?? "";
+  const cards = page.split('<div class="ea-members-container">').slice(1);
+  if (cards.length < 30) throw Error("Unexpected EA directory page");
+  const text = (card, tag) => card.match(new RegExp("<" + tag + "[^>]*>([\\s\\S]*?)</" + tag + ">"))?.[1].replace(/<[^>]+>/g, "").replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(n)).replace(/&amp;/g, "&").trim();
+  const list = cards.map(c => text(c, "h5") + "|" + text(c, "h4")).sort().join("\n") + "\n";
+  const same = createHash("sha256").update(list).digest("hex") === expected.expect.nab_list_sha256;
+  if (cards.length === expected.expect.nab_card_count && same) return [];
+  return ["EA directory lists " + cards.length + " bodies, indexed " + expected.expect.nab_card_count + (cards.length === expected.expect.nab_card_count ? ", with a changed name or acronym" : "")];
+});
+writeFileSync(FILE, JSON.stringify(state, null, 1) + "\n");

@@ -110,7 +110,7 @@ async function runSuite(call, label) {
   const names = tools.map((t) => t.name).sort();
   expect(listed.status === 200, `${label} tools/list HTTP 200`);
   expect(
-    names.join(",") === "compare_accreditation_scopes,find_accredited_companies,get_accreditation_changes,get_accreditation_scope,get_accreditation_status,get_article,get_definition,get_module,get_section,get_verification_coverage,list_modules,lookup_classification,lookup_inspection_requirements,lookup_substance,search_accredited_activities,search_codex,search_eu_accreditations,verify_accreditation_scope,verify_batch,verify_claim",
+    names.join(",") === "compare_accreditation_scopes,find_accredited_companies,get_accreditation_changes,get_accreditation_scope,get_accreditation_status,get_article,get_data_freshness,get_definition,get_module,get_section,get_verification_coverage,list_modules,lookup_classification,lookup_inspection_requirements,lookup_substance,search_accredited_activities,search_codex,search_eu_accreditations,verify_accreditation_scope,verify_batch,verify_claim",
     `${label} tools/list names`,
     names,
   );
@@ -182,6 +182,10 @@ async function runSuite(call, label) {
   expect(shoes.results.map(x=>x.result).join(",")==="verified,contradicted",label+" safety footwear standard before and after withdrawal");
   const outstanding=await scopeCall("verify_accreditation_scope",{country:"NL",registration:"I019",standard:"EN 10307",asOf:"2000-01-01"});
   expect(outstanding.result==="not_covered",label+" no inferred history");
+  const fresh=await scopeCall("get_data_freshness",{});
+  expect(fresh.count>=30 && fresh.sources.every(s=>s.status && s.official && s.snapshotAt),label+" freshness per source",fresh.sources?.filter(s=>!s.official||!s.snapshotAt));
+  const law=await scopeCall("get_module",{module:"eu-ai-act-2024-1689"});
+  expect(law.freshness?.[0]?.source==="ai-act",label+" module freshness");
   const history=await scopeCall("get_accreditation_changes",{country:"NL"});
   expect(!!history.checkedAt && !!history.retention,label+" change observations");
   const register=await scopeCall("get_accreditation_status",{country:"DE",registration:"D-PL-14119-01-02"});
@@ -201,6 +205,7 @@ async function runSuite(call, label) {
     expect(sample.results[0].results[0]?.link.startsWith("https://"),label+" register ID source "+country);
   }
   const topic=await scopeCall("search_eu_accreditations",{concept:"water",countries:["DE","LV"],limit:1});
+  expect(topic.results.every(g=>g.freshness?.status && g.freshness.checkedAt),label+" register freshness");
   expect(topic.results.some(g=>g.localTerm==="Wasser")&&topic.results.some(g=>g.localTerm==="ūdens"&&g.total>0),label+" translated topic");
   const german = await scopeCall("get_section",{module:"de-dakks-scopes",section:"changes"});
   expect(german?.dataset?.indexed>7000,label+" German scope coverage");

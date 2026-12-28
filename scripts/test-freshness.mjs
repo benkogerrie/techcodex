@@ -1,0 +1,84 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
+import { readFileSync, readdirSync } from "node:fs";
+import { brief, driftOf, evaluate, sourcesFor, worst } from "../src/lib/freshness.js";
+import { SOURCES, collect } from "./freshness/registry.mjs";
+import { additional } from "../src/lib/national-sources.mjs";
+import { ruleSchema } from "../src/lib/verification/rules.js";
+import { plan, issueBody } from "./freshness/watch.mjs";
+
+const now = Date.parse("2026-12-28T12:00:00Z");
+const base = { id: "x", covers: "x", official: "https://example.org", snapshotAt: "2026-12-28", maxAgeHours: 48, result: "unchanged", checkedAt: "2026-12-27T12:00:00Z" };
+test("status follows the clock, not the build", () => {
+  assert.equal(evaluate(base, now).status, "current");
+  assert.equal(evaluate(base, now + 24 * 3600000).status, "current");
+  assert.equal(evaluate(base, now + 24 * 3600000 + 1000).status, "overdue");
+  assert.equal(evaluate({ ...base, result: "changed" }, now).status, "changed_at_source");
+  assert.equal(evaluate({ ...base, result: "changed" }, now + 1e10).status, "changed_at_source");
+  for (const bad of [{ checkedAt: undefined }, { checkedAt: "x" }, { result: "unverified" }, { checkedAt: "2027-01-01T00:00:00Z" }])
+    assert.equal(evaluate({ ...base, ...bad }, now).status, "unverified");
+  assert.equal(evaluate({ ...base, result: "not_monitored", checkedAt: undefined }, now).status, "not_monitored");
+  assert.equal(worst([{ status: "current" }, { status: "overdue" }, { status: "unverified" }]), "overdue");
+  assert.ok(brief(evaluate(base, now + 1e9)).advice && !brief(evaluate(base, now)).advice);
+});
+test("every dataset has a source with an official route", () => {
+  const sources = collect();
+  assert.equal(new Set(SOURCES.map(s => s.id)).size, SOURCES.length);
+  for (const code of ["NL", "DE", "SE", "HR", "BE", "LV", ...additional]) assert.equal(sources.filter(s => s.country === code).length, 1, code);
+  for (const s of sources) {
+    assert.ok(s.official?.startsWith("https://") && Number.isFinite(Date.parse(s.snapshotAt)), s.id);
+    assert.ok(s.result === "not_monitored" || (s.maxAgeHours > 0 && readdirSync(".github/workflows").includes(s.workflow)), s.id);
+  }
+  const meta = readdirSync("src/data", { recursive: true }).filter(f => /\.ts$/.test(f)).map(f => readFileSync("src/data/" + f, "utf8")).join("\n");
+  for (const s of sources) for (const m of s.modules ?? []) assert.ok(meta.includes('"' + m + '"'), m);
+  const slugs = new Set(SOURCES.flatMap(s => s.modules ?? []));
+  assert.ok(slugs.size >= 16);
+});
+test("answers cite the sources they rest on", () => {
+  const all = collect(), ids = (tool, args) => sourcesFor(all, tool, args).map(s => s.id);
+  for (const rule of ruleSchema.properties.rule.enum) assert.ok(ids("verify_claim", { rule }).length, rule);
+  assert.deepEqual(ids("get_article", { module: "eu-ai-act-2024-1689" }), ["ai-act"]);
+  assert.deepEqual(ids("get_accreditation_scope", { registration: "L208" }), ["nl-rva"]);
+  assert.deepEqual(ids("verify_accreditation_scope", { country: "DE" }), ["de-dakks"]);
+  assert.deepEqual(ids("verify_batch", { claims: [{ country: "NL" }, { rule: "data-act-switching" }] }).sort(), ["data-act", "nl-rva"]);
+  assert.deepEqual(ids("lookup_substance", {}), ["reach-oel", "reach-candidate-list"]);
+  assert.deepEqual(ids("search_codex", { query: "x" }), []);
+});
+test("changed registrations are recognised regardless of spacing", () => {
+  const drift = { added: { count: 0, registrations: [] }, removed: { count: 1, registrations: ["AB 001"] }, changed: { count: 0, registrations: [] } };
+  assert.equal(driftOf({ drift }, "ab001"), "removed");
+  assert.equal(driftOf({ drift }, "AB 0011"), undefined);
+  assert.equal(driftOf({}, "AB 001"), undefined);
+});
+test("monitor restarts late jobs once and reports real problems only", () => {
+  const s = (id, extra) => ({ ...base, id, workflow: id + ".yml", ...extra });
+  const late = s("late", { checkedAt: "2026-12-27T06:00:00Z" }), gone = s("gone", { checkedAt: "2026-12-20T00:00:00Z" });
+  const changed = s("changed", { result: "changed", note: "New act" }), limit = s("reach-candidate-list", { result: "unverified" });
+  const quiet = s("quiet", { result: "not_monitored" }), weekly = s("weekly", { maxAgeHours: 192, checkedAt: "2026-12-24T00:00:00Z" });
+  const p = plan([base, late, gone, changed, limit, quiet, weekly].map(x => ({ workflow: "base.yml", ...x })), now);
+  assert.deepEqual(p.restart.sort(), ["gone.yml", "late.yml"]);
+  assert.deepEqual(p.problems.map(x => x.id), ["gone", "changed"]);
+  assert.match(issueBody(p.problems), /New act/);
+});
+test("national comparison ignores timestamps and rejects large losses", () => {
+  const out = execFileSync("python3", ["-c", `
+import sys; sys.path.insert(0,"scripts/freshness"); sys.dont_write_bytecode=True
+import national as n
+from datetime import datetime, timezone
+row=lambda r,**k: dict(reg=r,name="A",city="",link="https://x",rows=[],**k)
+old={"records":[row(str(i),checkedAt="1") for i in range(100)]}
+same={"records":[row(str(i),checkedAt="2") for i in range(100)]}
+assert n.compare(old,same)==([],[],[])
+new={"records":[row(str(i)) for i in range(1,101)]}; new["records"][0]["name"]="B"
+d=n.compare(old,new); assert d==(["100"],["0"],["1"]),d
+assert n.acceptable(old,d)
+assert not n.acceptable(old,n.compare(old,{"records":old["records"][:90]}))
+it={"records":[row("1",siteCode="A"),row("1",siteCode="B")]}
+assert n.compare(it,{"records":it["records"][:1]})==([],["1 B"],[])
+t=datetime(2026,12,28,tzinfo=timezone.utc)
+assert n.due({},t)==["CZ","DK","ES"]
+assert "CZ" not in n.due({"cz-register":{"lastError":{"at":"2026-12-27T00:00:00Z"}}},t)
+print("ok")`], { encoding: "utf8" });
+  assert.equal(out.trim(), "ok");
+});
