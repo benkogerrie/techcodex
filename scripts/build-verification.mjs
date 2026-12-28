@@ -73,8 +73,8 @@ const out = {
   documentation:'https://github.com/benkogerrie/techcodex/blob/main/docs/verification.md',
 };
 writeFileSync('public/verification-data/machinery-standards.json',JSON.stringify({
-  title:'Type A and B references of harmonised standards under Directive 2006/42/EC',
-  scope:'Annex I, Parts One and Two of Implementing Decision (EU) 2023/1586. Type C standards, Annexes II and III and any list under Regulation (EU) 2023/1230 are not included. The until date is exclusive.',
+  title:'References of harmonised standards under Directive 2006/42/EC',
+  scope:'Annex I to Implementing Decision (EU) 2023/1586, with listing periods and official restrictions. Annexes II and III and any list under Regulation (EU) 2023/1230 are not included. The until date is exclusive.',
   source:'https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02023D1586-20260907',
   decisions:DECISIONS, reviewedAt:REVIEWED, listFrom:LIST_FROM, listRepealed:LIST_REPEALED,
   count:machineryStandards.length, references:machineryStandards}));

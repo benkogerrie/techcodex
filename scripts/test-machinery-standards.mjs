@@ -11,16 +11,35 @@ const check = (standard, asOf, expected) => {
   return x;
 };
 
-test("the set matches the row numbering of Annex I", () => {
-  const part2 = machineryStandards.filter(r => r.row !== "Part One");
-  const numbers = part2.map(r => r.row).filter(r => /^\d+$/.test(r)).map(Number);
-  assert.deepEqual(numbers, Array.from({ length: 105 }, (_, i) => i + 1));
-  assert.deepEqual(part2.map(r => r.row).filter(r => /a$/.test(r)).sort(), ["104a", "26a", "32a", "53a", "66a", "71a", "77a"]);
-  assert.equal(machineryStandards.length, 113);
+test("the data matches the numbering and size of Annex I", () => {
+  const last = machineryStandards.filter(r => r.until === LIST_REPEALED);
+  assert.equal(last.length, 912);
+  assert.equal(new Set(last.map(r => r.type + r.row)).size, 912);
+  const count = type => machineryStandards.filter(r => r.type === type).length;
+  assert.deepEqual([count("A"), count("B"), count("C")], [1, 112, 828]);
   for (const r of machineryStandards) {
     assert.ok(parseReference(r.reference)?.edition, r.reference);
+    for (const a of r.publishedWith) assert.ok(parseReference(a)?.amendment, a);
     assert.ok(r.from >= LIST_FROM && r.from < r.until && r.until <= LIST_REPEALED);
+    assert.ok(r.restrictions.every(t => t.length > 40 && !/[►◄▼]/.test(t)));
   }
+});
+
+test("type C standards report restrictions and the day they start", () => {
+  const before = check("EN 474-1:2022", "2026-03-12", "verified");
+  assert.equal(before.restricted, false);
+  assert.match(before.reason, /restriction applies from 2026-03-13/);
+  assert.equal(before.listedUntil, LIST_REPEALED);
+  const after = check("EN 474-1:2022", "2026-03-13", "verified");
+  assert.equal(after.restricted, true);
+  assert.ok(after.evidence.some(e => e.restrictions?.[0].includes("4.12.7.2")));
+  assert.equal(check("EN 50434:2014", "2026-01-12", "verified").restricted, false);
+  assert.equal(check("EN 50434:2014", "2026-01-13", "verified").restricted, true);
+  check("EN 15194:2017", "2026-05-14", "verified");
+  check("EN 15194:2017", "2026-05-15", "contradicted");
+  check("EN ISO 10218-1:2025", "2026-09-06", "contradicted");
+  check("EN ISO 10218-1:2025", "2026-09-07", "verified");
+  check("EN ISO/IEC 80079-38:2016", "2026-12-28", "verified");
 });
 
 test("the repeal ends EN ISO 13849-1:2015 before its scheduled deletion", () => {
@@ -58,7 +77,7 @@ test("unknown editions, families and national references stay unresolved", () =>
   const x = check("EN ISO 13849-1", "2026-12-28", "conditional");
   assert.deepEqual(x.listedEditions, ["EN ISO 13849-1:2015", "EN ISO 13849-1:2023"]);
   check("EN ISO 13849-1:2008", "2026-12-28", "insufficient_evidence");
-  check("EN 474-1:2022", "2026-12-28", "not_covered");
+  check("EN 99999:2020", "2026-12-28", "not_covered");
   for (const s of ["ISO 13849-1:2023", "DIN EN ISO 13849-1:2023-12", "NEN-EN-ISO 13849-1:2023", "machine safety"])
     assert.deepEqual(check(s, "2026-12-28", "insufficient_evidence").missing, ["EN reference"]);
   for (const s of ["en iso 13849-1:2023", " EN-ISO 13849-1 : 2023 ", "EN ISO 13849\u20111:2023"]) check(s, "2026-12-28", "verified");

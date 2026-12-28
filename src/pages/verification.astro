@@ -16,6 +16,7 @@ const examples = [
   { title: "Limited trial", label: "Data Act · Art. 31", question: "Does that ban apply on the same day to a temporary, non-production version provided for testing and evaluation?", args: { ...fees, limitedTest: true } },
   { title: "EN ISO 13849-1:2015", label: "Machinery · 19 January 2027", question: "Is this older edition still cited in the Official Journal on 19 January 2027?", args: { rule: "machinery-standard", standard: "EN ISO 13849-1:2015", asOf: "2027-01-19" } },
   { title: "One day later", label: "Machinery · 20 January 2027", question: "Does that citation carry over to the new Machinery Regulation on 20 January 2027?", args: { rule: "machinery-standard", standard: "EN ISO 13849-1:2015", asOf: "2027-01-20" } },
+  { title: "EN 474-1:2022", label: "Machinery · restriction", question: "Is the earth-moving machinery standard EN 474-1:2022 cited on 28 December 2026, and is it restricted?", args: { rule: "machinery-standard", standard: "EN 474-1:2022", asOf: "2026-12-28" } },
 ].map(({args, ...example}, i) => ({
   ...example, request: JSON.stringify({
     jsonrpc: "2.0", id: i + 1, method: "tools/call",

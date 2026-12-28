@@ -26,13 +26,13 @@ Before placing work, check the current registration, partial suspensions and the
 
 ## Machinery standards, reviewed on 28 December 2026
 
-The [reference set](../src/lib/verification/machinery-standards.js) covers Annex I, Parts One and Two of [Implementing Decision (EU) 2023/1586](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02023D1586-20260907). All rows were read from the English consolidated text of 7 September 2026. Changes and their dates were compared with the EUR-Lex amendment table, which lists ten changes to Part Two. That table shows no change to any reference after 7 September 2026 and before the repeal.
+The [data](../src/lib/verification/machinery-standards-data.js) covers all of Annex I to [Implementing Decision (EU) 2023/1586](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02023D1586-20260907): 924 references in 941 listing periods. [import.py](../scripts/machinery/import.py) downloads the decision, its eight consolidated versions and seven amending decisions from the Publications Office and compares consecutive versions. Run `npm run build:machinery` to reproduce it. An unexplained row stops the import.
 
 | Point | Primary evidence | Check that changes the answer |
 | --- | --- | --- |
 | End of the list | [(EU) 2026/2015, Article 2](https://eur-lex.europa.eu/eli/dec_impl/2026/2015/oj) | The whole list is repealed from 20 January 2027. This precedes the deletion of EN ISO 13849-1:2015 that [(EU) 2024/1329, Article 3](https://eur-lex.europa.eu/eli/dec_impl/2024/1329/oj) had scheduled for 15 May 2027. Secondary sources still give the May date. |
+| Restrictions | Annex I, Part Three | 14 references carry official restriction texts. The rows match the list in Article 1, except row 495, which Article 1 still names although it ended on 15 May 2026. EN 474-1:2022, EN 1501-5:2021 and EN 50434:2014 were first listed without a restriction. |
+| Combined versions | [(EU) 2026/80](https://eur-lex.europa.eu/eli/dec_impl/2026/80/oj) and [(EU) 2026/546](https://eur-lex.europa.eu/eli/dec_impl/2026/546/oj) | The consolidated versions of 16 March and 15 May 2026 contain changes that took effect on 13 January and 13 March. The dates come from the acts. The corrected wording of row 622a applies from 13 January 2026. |
 | Corrected types | (EU) 2024/1329, recitals 12 and 13, Annex II | EN 1127-2:2014 and EN ISO 11554:2017 moved to type B on 15 May 2024. Both were already published, as type A and type C. |
-| Parallel editions | (EU) 2026/2015, Annex | EN ISO 3744, 13855 and 14119 each have two listed editions from 7 September 2026. EN IEC 62061:2021 is listed with and without A1:2024. |
-| Deletions | (EU) 2024/1329 | Rows 89 and 90, EN 16590-1:2014 and EN 16590-2:2014, ended on 15 November 2025. |
 
-Restrictions in Article 1 concern Part Three only. Part Three (type C), the transitional Annexes II and III and lists before 2 August 2023 are not indexed. The list under Regulation (EU) 2023/1230 had not been reviewed in the Official Journal on this date. Do not index a preliminary list as published evidence. No second reviewer has checked this set yet.
+The 113 type A and B entries were first transcribed by hand from EUR-Lex. The import produced the same references, rows, amendments and dates. Annexes II and III and lists before 2 August 2023 are not indexed. A query of the Publications Office on 28 December 2026 returned no list with Regulation (EU) 2023/1230 as its legal basis. Do not index a preliminary list as published evidence. The legal reading has had no second reviewer.
