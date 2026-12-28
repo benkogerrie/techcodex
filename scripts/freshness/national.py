@@ -51,11 +51,16 @@ def check(code):
     path = Path(f"data/eu/official/{code.lower()}.json")
     before = path.read_text(encoding="utf-8")
     try:
+        partial = ""
         for flags in COMPARE.get(code, [[]]):
             run = subprocess.run([sys.executable, f"scripts/eu/official/{code.lower()}.py", *flags],
                                  capture_output=True, text=True, timeout=45 * 60)
             if run.returncode:
-                raise RuntimeError((run.stderr.strip().splitlines() or ["no message"])[-1])
+                message = (run.stderr.strip().splitlines() or ["no message"])[-1]
+                if not flags:
+                    raise RuntimeError(message)
+                # The additional review of linked pages can stop at one page.
+                partial = "Main source compared. The check of linked pages stopped: " + message[:200]
         old, new = json.loads(before), json.loads(path.read_text(encoding="utf-8"))
         diff = compare(old, new)
         drift = {k: {"count": len(v), "registrations": v[:200]} for k, v in zip(("added", "removed", "changed"), diff)}
@@ -67,9 +72,10 @@ def check(code):
             return {**result, "result": "published", "lastUpdate": {k: v["count"] for k, v in drift.items()}}
         path.write_text(before, encoding="utf-8")
         if any(diff):
-            note = "The register changed. " + ("The change is unusually large and" if code in PUBLISH else "The reviewed snapshot") + " awaits review. Listed registrations differ from this snapshot."
+            print(code, "added", diff[0][:20], "removed", diff[1][:20], "changed", diff[2][:20])
+            note = "The register changed. " + ("The change is unusually large and" if code in PUBLISH else "The reviewed snapshot") + " awaits review. Listed registrations differ from this snapshot." + (" " + partial if partial else "")
             return {**result, "result": "changed", "drift": drift, "note": note}
-        return {**result, "result": "unchanged"}
+        return {**result, "result": "unchanged", **({"note": partial} if partial else {})}
     except (RuntimeError, subprocess.TimeoutExpired, ValueError, KeyError) as error:
         path.write_text(before, encoding="utf-8")
         return {"lastError": {"at": stamp(), "message": str(error)[:240]}}

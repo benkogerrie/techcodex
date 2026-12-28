@@ -92,7 +92,7 @@ def main():
     with requests.Session() as session:
         redirect = session.get(DOWNLOAD, allow_redirects=False, timeout=30)
         if redirect.headers.get("location") != BASE + "accreditation":
-            raise ValueError("Review the data.gov.lt distribution target")
+            raise ValueError(f"Review the data.gov.lt distribution target: HTTP {redirect.status_code} {redirect.headers.get('location', '')[:120]}")
         total = None
         while total is None or len(records) < total:
             count, rows = page(session, len(records))

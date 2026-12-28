@@ -1,7 +1,6 @@
 // Compare pinned legal and reference sources with their publishers. Read-only:
 // a difference is recorded for review and shown to users, never merged in.
 import { execFileSync } from "node:child_process";
-import { createHash } from "node:crypto";
 import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -89,14 +88,18 @@ await check("nl-bbl-bal", async () => {
   return differences;
 });
 await check("ea-directory", async () => {
-  const expected = spec("module-13-ea-rva").check_sources.checks.find(c => c.id === "m13-ea-directory");
-  const page = JSON.parse(await get(expected.url))[0]?.content?.rendered ?? "";
+  const { check_sources, ea_directory } = spec("module-13-ea-rva");
+  const { url } = check_sources.checks.find(c => c.id === "m13-ea-directory");
+  const page = JSON.parse(await get(url))[0]?.content?.rendered ?? "";
   const cards = page.split('<div class="ea-members-container">').slice(1);
   if (cards.length < 30) throw Error("Unexpected EA directory page");
-  const text = (card, tag) => card.match(new RegExp("<" + tag + "[^>]*>([\\s\\S]*?)</" + tag + ">"))?.[1].replace(/<[^>]+>/g, "").replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(n)).replace(/&amp;/g, "&").trim();
-  const list = cards.map(c => text(c, "h5") + "|" + text(c, "h4")).sort().join("\n") + "\n";
-  const same = createHash("sha256").update(list).digest("hex") === expected.expect.nab_list_sha256;
-  if (cards.length === expected.expect.nab_card_count && same) return [];
-  return ["EA directory lists " + cards.length + " bodies, indexed " + expected.expect.nab_card_count + (cards.length === expected.expect.nab_card_count ? ", with a changed name or acronym" : "")];
+  // Compare names and acronyms, so that a report says which body changed.
+  const plain = s => s.normalize("NFKD").replace(/[^A-Za-z0-9|]/g, "").toUpperCase();
+  const named = { amp: "&", nbsp: " ", uuml: "ü", Uuml: "Ü", ndash: "–" };
+  const text = (card, tag) => (card.match(new RegExp("<" + tag + "[^>]*>([\\s\\S]*?)</" + tag + ">"))?.[1] ?? "").replace(/<[^>]+>/g, "")
+    .replace(/&#(x?)([0-9a-f]+);/gi, (_, hex, n) => String.fromCodePoint(parseInt(n, hex ? 16 : 10))).replace(/&(\w+);/g, (m, n) => named[n] ?? m).trim();
+  const live = cards.map(c => text(c, "h5") + "|" + text(c, "h4")), indexed = ea_directory.bodies.map(b => b.country + "|" + b.acronym);
+  const missing = (a, b) => a.filter(x => !b.some(y => plain(x) === plain(y)));
+  return [...missing(live, indexed).map(x => "EA lists " + x.replace("|", " · ")), ...missing(indexed, live).map(x => "EA no longer lists " + x.replace("|", " · "))];
 });
 writeFileSync(FILE, JSON.stringify(state, null, 1) + "\n");
