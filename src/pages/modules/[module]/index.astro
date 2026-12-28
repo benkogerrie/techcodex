@@ -48,6 +48,7 @@ if (!mod) throw new Error("unknown module");
             </p>
           ) : null}
           {mod.officialCitation ? <p>{mod.officialCitation}</p> : null}
+          {mod.slug === "de-dakks-scopes" && <ScopeFinder german />}
           {mod.slug === "nl-rva-scopes" && <ScopeFinder />}
           <h2>Sections</h2>
           <nav class="section-nav" aria-label="Sections">

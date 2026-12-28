@@ -1,26 +1,32 @@
 ---
 import status from "../../data/rva/summary.json";
+import de from "../../data/dakks/summary.json";
+const { german=false }=Astro.props;
+const prefix=german?"dakks":"rva";
+const slug=german?"de-dakks-scopes":"nl-rva-scopes";
+const info=german?de:status;
 ---
-<p><a href="/modules/nl-rva-scopes/changes">Daily changes and status notices</a> · <a href="/rva-data/changes.json">JSON feed</a></p>
-<p class="meta-row">Last successful check {status.checkedAt} · {status.newEvents} new events · {status.notices.length} current notices</p>
+<p><a href={`/modules/${slug}/changes`}>Daily changes and status notices</a> · <a href={`/${prefix}-data/changes.json`}>JSON feed</a></p>
+<p class="meta-row">Last successful check {info.checkedAt} · {info.newEvents} new events · {german?de.notices:status.notices.length} current notices</p>
 <section id="scope-finder" aria-labelledby="finder-title">
   <h2 id="finder-title">Find a scope</h2>
-  <p>Search in the language of the annex. Try <button type="button" class="example">Legionella</button> or enter a registration such as L106.</p>
+  <p>Search in the language of the annex. Try <button type="button" class="example">{german?"Legionellen":"Legionella"}</button> or enter a registration such as {german?"D-PL-18320-01-00":"L106"}.</p>
   <form>
     <div class="fields">
-      <label>Activity or material<input name="query" placeholder="Legionella drinkwater" maxlength="120"/></label>
+      <label>Activity or material<input name="query" placeholder={german?"Legionellen":"Legionella drinkwater"} maxlength="120"/></label>
       <label>Standard<input name="standard" placeholder="ISO 11731" maxlength="80"/></label>
       <label>Organisation<input name="company" placeholder="SGS" maxlength="120"/></label>
-      <label>Registration<input name="registration" placeholder="L106" maxlength="10"/></label>
-      <label>Location<input name="location" placeholder="Haarlem" maxlength="80"/></label>
-      <label>Annex language<select name="language"><option value="">Dutch, else English</option><option value="NL">Dutch only</option><option value="EN">English only</option></select></label>
+      <label>Registration<input name="registration" placeholder={german?"D-PL-18320-01-00":"L106"} maxlength="40"/></label>
+      <label>Location<input name="location" placeholder={german?"Berlin":"Haarlem"} maxlength="80"/></label>
+      <label>Annex language<select name="language"><option value="">{german?"German":"Dutch"}, else English</option><option value={german?"DE":"NL"}>{german?"German":"Dutch"} only</option><option value="EN">English only</option></select></label>
     </div>
+    {german && <input type="hidden" name="country" value="DE"/>}
     <button class="action" type="submit">Search scopes</button>
   </form>
   <p role="status" aria-live="polite"></p>
   <div class="results"></div>
   <button type="button" class="more action" hidden>Show more</button>
-  <p class="meta-row"><a href="/rva-data/catalog.json">Source manifest (JSON)</a> · <a href="/modules/nl-rva-scopes/method">How to interpret results</a></p>
+  <p class="meta-row"><a href={`/${prefix}-data/catalog.json`}>Source manifest (JSON)</a> · <a href={`/modules/${slug}/method`}>How to interpret results</a></p>
 </section>
 <style>
   #scope-finder {margin-block:2rem;padding-block:1rem;border-block:1px solid #8794a555}
@@ -65,11 +71,22 @@ import status from "../../data/rva/summary.json";
         return;
       }
       status.textContent=d.total ? d.total+" "+(filters.registration?"entries":"registrations")+" · Check the original annex for exclusions, dates and restrictions." : "No match in this edition. Try fewer words or another language.";
+      if(d.country==="DE"&&!d.total&&d.registration){
+        status.textContent=d.registration.name+" · "+d.registration.statusLabel+" · No matching indexed page. ";
+        const link=document.createElement("a");link.href=d.registration.detail;link.textContent="DAkkS register";status.append(link);
+      }
       for(const row of d.results) {
         const a=document.createElement("article");
         const add=(tag:string,s:string)=>{const el=document.createElement(tag);el.textContent=s;a.append(el);return el};
         const r=row.registration;
         add("strong",r.reg+" · "+r.name);
+        if(d.country==="DE"){
+          add("p",[r.category,r.statusLabel,r.meta,r.lang].filter(Boolean).join(" · "));
+          add("p",r.address);
+          if(row.ocr)add("p","OCR page. Verify the original scan.");
+          add("p","Page keywords · "+row.keywords.join(" · "));
+          if(row.referenceNumbers.length)add("p","Possible references · "+row.referenceNumbers.join(", "));
+        }else{
         add("p",r.standard+" · "+r.lang+" · "+(r.start||"Start unclear")+" – "+r.end);
         for (const event of r.events) add("strong",event.label+" · "+event.lines.join(" · "));
         if (r.through>r.end) add("p","Extension recorded until "+r.through);
@@ -77,14 +94,15 @@ import status from "../../data/rva/summary.json";
         add("p",row.kind==="table"?row.values.filter(Boolean).join(" · "):"Page keywords only. Verify the activity in the PDF.");
         if(row.site) add("p","Site: "+row.site);
         else if(r.city) add("p","Registration address only: "+r.city);
+        }
         (add("a","PDF · page "+row.page) as HTMLAnchorElement).href=row.link;
         add("span"," · ");
-        (add("a","RvA register") as HTMLAnchorElement).href=r.detail;
+        (add("a",d.country==="DE"?"DAkkS register":"RvA register") as HTMLAnchorElement).href=r.detail;
         results.append(a);
       }
       next=d.nextOffset;
       more.hidden=next===null;
-    } catch { if(!ctrl.signal.aborted) status.textContent="Search unavailable. Try again or open the RvA register."; }
+    } catch { if(!ctrl.signal.aborted) status.textContent="Search unavailable. Try again or open the official register."; }
   }
   form.addEventListener("submit",e=>{
     e.preventDefault();
@@ -93,7 +111,7 @@ import status from "../../data/rva/summary.json";
   });
   more.addEventListener("click",()=>search(next));
   root.querySelector(".example")!.addEventListener("click",()=>{
-    form.reset(); form.querySelector("input")!.value="Legionella";form.requestSubmit();
+    form.reset(); form.querySelector("input")!.value=root.querySelector(".example")!.textContent!.trim();form.requestSubmit();
   });
   }
 </script>

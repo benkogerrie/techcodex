@@ -66,9 +66,23 @@ export const scopes = referenceModule(
 );
 scopes.version = scopes.lastVerified = monitoring.date;
 
+import de from "../../../data/dakks/summary.json";
+export const dakks = referenceModule(
+  "de-dakks-scopes", "German DAkkS accreditation scopes",
+  "Search active DAkkS registrations worldwide by page keyword, organisation or registered location. Use an exact registration to check suspended or withdrawn records. Confirm scope and conditions in the original annex.",
+  {name:"Deutsche Akkreditierungsstelle (DAkkS)",url:"https://www.dakks.de/de/akkreditierte-stellen-suche.html"},
+  [
+    ["changes","Daily changes and status notices",de.notices+de.recent,`Checked ${de.checkedAt}. Latest scan recorded ${de.newEvents} new events.`],
+    ["overview","Coverage and sources",2,`${de.registrations} registrations, ${de.indexed} indexed PDF editions and ${de.pages} pages.`],
+    ["method","How to read results",3,"Page evidence, registration status and limitations."],
+  ],
+);
+dakks.version=dakks.lastVerified=de.checkedAt.slice(0,10);
+
 export const referenceModules = [
   nando,
   dutch,
   ea,
   scopes,
+  dakks,
 ];

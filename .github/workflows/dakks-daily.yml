@@ -1,0 +1,72 @@
+name: Daily DAkkS scope monitor
+on:
+  schedule:
+    - cron: '17 2 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/dakks-daily.yml', 'scripts/dakks/monitor.py', 'scripts/dakks/check_live.py']
+permissions:
+  contents: read
+concurrency:
+  group: dakks-daily
+  cancel-in-progress: ${{ github.event_name == 'push' }}
+jobs:
+  scan:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: sudo apt-get update -qq && sudo apt-get install -y tesseract-ocr tesseract-ocr-deu
+      - run: pip install pymupdf==1.26.6 lxml==6.0.2 requests
+      - run: python scripts/dakks/test_monitor.py
+      - run: python scripts/dakks/monitor.py
+      - run: npm ci && npm run build
+      - run: |
+          node scripts/serve.mjs &
+          for i in {1..30}; do curl -fsS http://127.0.0.1:4321/catalog.json >/dev/null && break; sleep 1; done
+          npm run verify
+          npm run verify:mcp
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dakks-snapshot
+          path: data/dakks/
+          retention-days: 3
+          if-no-files-found: error
+  publish:
+    needs: scan
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          name: dakks-snapshot
+          path: incoming
+      - name: Publish only validated data
+        run: |
+          set -eu
+          test -f incoming/summary.json && test -f incoming/changes.json
+          git rm -q -- 'data/dakks/part-*.gz'
+          cp incoming/{changes.json,registry.json.gz,notices.json,summary.json,part-*.gz} data/dakks/
+          git add -- data/dakks/
+          git diff --cached --quiet && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Refresh verified DAkkS scopes and changes $(date -u +%F)"
+          git pull --rebase origin main
+          git push origin HEAD:main
+          python scripts/dakks/check_live.py

@@ -695,7 +695,7 @@ async function main() {
   const batteryMod = catalog.modules?.find((m) => m.slug === batterySlug);
   if (batteryMod?.status !== "live") fail("catalog battery module is not live", batteryMod?.status);
   const liveCount = (catalog.modules || []).filter((m) => m.status === "live").length;
-  expectCount("catalog live modules", liveCount, 14);
+  expectCount("catalog live modules", liveCount, 15);
 
   const batTl = await jsonAt(`/modules/${batterySlug}/timeline.json`);
   expectCount("battery timeline.json items", batTl?.items?.length, 93);
@@ -1166,6 +1166,7 @@ function hasLink(html, { rel, type, href, hrefIncludes }) {
 
 const registrySources = {
   "nl-rva-scopes": "https://www.rva.nl/alle-geaccrediteerden/",
+  "de-dakks-scopes": "https://www.dakks.de/de/akkreditierte-stellen-suche.html",
   "eu-nando-notified-bodies": "https://webgate.ec.europa.eu/es/search-api/rest/search",
   "nl-bbl-bal-eu-crosswalk": "https://repository.officiele-overheidspublicaties.nl",
   "eu-accreditation-ea-rva": "https://european-accreditation.org/ea-members/directory-of-ea-members-and-mla-signatories/",

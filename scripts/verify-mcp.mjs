@@ -141,7 +141,7 @@ async function runSuite(call, label) {
   }));
   const moduleData = toolPayload(modules.json?.result);
   expect(!modules.json?.result?.isError, `${label} list_modules not isError`);
-  expect(moduleData?.count === 14, `${label} list_modules count`, moduleData?.count);
+  expect(moduleData?.count === 15, `${label} list_modules count`, moduleData?.count);
   expect(moduleData?.techcodex?.version === "0.5.0", `${label} list_modules techcodex.version`, moduleData?.techcodex?.version);
   for (const [slug, section, key, count] of [
     ["eu-nando-notified-bodies", "notified-bodies", "notified_bodies", 517],
@@ -160,6 +160,17 @@ async function runSuite(call, label) {
     expect(!reply.json?.result?.isError, label + " " + name);
     return toolPayload(reply.json?.result);
   };
+  const german = await scopeCall("get_section",{module:"de-dakks-scopes",section:"changes"});
+  expect(german?.dataset?.indexed>7000,label+" German scope coverage");
+  const deCompanies = await scopeCall("find_accredited_companies",{country:"DE",standard:"ISO 17025",limit:2});
+  const registrations=deCompanies.results.map(x=>x.registration.reg);
+  expect(registrations.length===2&&deCompanies.results.every(x=>x.registration.status==="A"),label+" active German companies");
+  const dePage=await scopeCall("get_accreditation_scope",{country:"DE",registration:registrations[0],limit:1});
+  expect(dePage.results[0].link.includes("#page=1")&&dePage.checkedAt===german.dataset.checkedAt,label+" DAkkS evidence");
+  const deSearch=await scopeCall("search_accredited_activities",{country:"DE",query:"ISO",standard:"17025",limit:1});
+  expect(deSearch.total>0&&deSearch.results[0].link.startsWith("https://www.dakks.de/"),label+" DAkkS method");
+  const deCompare=await scopeCall("compare_accreditation_scopes",{country:"DE",registrations,limit:1});
+  expect(deCompare.scopes.length===2&&deCompare.sharedNumbers.includes("17025"),label+" DAkkS shared references");
   const changes = await scopeCall("get_section",{module:"nl-rva-scopes",section:"changes"});
   expect(changes?.dataset?.checkedAt && changes.dataset.editions>0,label+" RvA update");
   const directory = await scopeCall("get_section",{module:"nl-rva-scopes",section:"overview"});

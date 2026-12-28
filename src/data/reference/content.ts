@@ -2,7 +2,7 @@
 import type { CatalogItem, ModuleDoc } from "../../lib/types";
 import decrees from "../../../specs/v0.5/module-12-nl-bbl-bal.json";
 import accreditation from "../../../specs/v0.5/module-13-ea-rva.json";
-import { scopes, ea, dutch, nando } from "./index";
+import { dakks, scopes, ea, dutch, nando } from "./index";
 import notifications from "../../../specs/v0.5/module-11-nando.json";
 
 type Content = { dataset: unknown; items: CatalogItem[] };
@@ -153,7 +153,30 @@ const scopeContent = publish(scopes, {
   },
 });
 
+import de from "../../../data/dakks/summary.json";
+import alerts from "../../../data/dakks/notices.json";
+import deHistory from "../../../data/dakks/changes.json";
+const labels:Record<string,string>={T:"Partial suspension",R:"Full suspension",Z:"Withdrawal"};
+const latest:Event[]=deHistory.slice(0,50);
+const dakksContent=publish(dakks,{
+  changes:{dataset:{...de,recent:latest,feed:"/dakks-data/changes.json"},items:[
+    ...latest.map((e,i)=>({id:"event-"+i,title:e.registration+" · "+e.company,href:e.source,citation:e.observed,
+      text:[e.kind.replaceAll("_"," "),e.language,...(e.examplesAdded??[]).map(t=>"+ "+t),...(e.examplesRemoved??[]).map(t=>"− "+t)].filter(Boolean).join(" · ")})),
+    ...alerts.map(a=>({id:a.registration,title:a.registration+" · "+a.company,href:a.source,
+      citation:"Current DAkkS listing",text:labels[a.status]})),
+  ]},
+  overview:{dataset:{...de,manifest:"/dakks-data/catalog.json"},items:[
+    {id:"register",title:"DAkkS register",citation:de.checkedAt,text:`${de.registrations} registrations including partial certificates and holders outside Germany. ${de.states.A} active. Counts are registrations, not companies.`},
+    {id:"annexes",title:"Annex coverage",citation:de.checkedAt,text:`${de.withAnnex} registrations with indexed documents. ${de.indexed} of ${de.linked} linked editions indexed. ${de.ocrPages} pages sent to OCR. ${de.emptyPages} pages without searchable terms. Scans, diagrams and tables may be incomplete.`},
+  ]},
+  method:{dataset:{publisher:"DAkkS",index:"TechCodex"},items:[
+    {id:"search",title:"Search",citation:"TechCodex",text:"Use German or English whole words of two or more characters. Terms on one page may occur in different rows, footnotes or exclusions. Registered address does not establish a testing site."},
+    {id:"status",title:"Status",citation:"DAkkS",text:"General searches only return active registrations. Enter the complete number to check restrictions. A new listing may be a partial certificate. Absence is not a withdrawal."},
+    {id:"monitor",title:"Daily monitoring",citation:"TechCodex",text:"Daily register and link checks, PDF checks on changed links and periodic rechecks. File changes may reflect administrative edits. Verify effective dates and the precise method in the original."},
+  ]},
+});
 export const referenceContent = [
+  dakksContent,
   scopeContent,
   nandoContent,
   dutchContent,

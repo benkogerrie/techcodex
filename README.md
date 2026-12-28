@@ -29,6 +29,7 @@ Maintained by [Robbie Höll](https://robbie.es) — AI Architect. [LinkedIn](htt
 - **European Accreditation Bodies & NL RvA Index** — 47 EA directory entries, 819 Dutch registrations and 21 NANDO name matches.
 
 - **Dutch RvA accreditation scopes** — activity and method lookup across 808 registrations, with direct page links. See [the scope build notes](scripts/rva/README.md).
+- **German DAkkS accreditation scopes** — search page keywords and check status by registration. Use country DE with the four accreditation tools. See [source and monitoring notes](scripts/dakks/README.md).
 
 ## Planned
 
