@@ -71,6 +71,17 @@ SELECT DISTINCT ?c WHERE { ?b cdm:resource_legal_id_celex "32019R2144"^^xsd:stri
   if (!known.every(c => rows.includes(c))) throw Error("Incomplete list of acts for Regulation (EU) 2019/2144");
   return rows.filter(c => !known.includes(c)).map(c => "New act " + c);
 });
+// Marine equipment: a new yearly act, or a corrigendum of the current one.
+await check("marine-equipment", async () => {
+  const query = `PREFIX cdm: <http://publications.europa.eu/ontology/cdm#> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT DISTINCT ?c ?t WHERE { { ?b cdm:resource_legal_id_celex "32014L0090"^^xsd:string . ?a cdm:resource_legal_based_on_resource_legal ?b } UNION
+{ ?b cdm:resource_legal_id_celex "32026R1434"^^xsd:string . ?a cdm:resource_legal_amends_resource_legal|cdm:resource_legal_corrects_resource_legal ?b }
+?a cdm:resource_legal_id_celex ?c . ?e cdm:expression_belongs_to_work ?a ; cdm:expression_uses_language <http://publications.europa.eu/resource/authority/language/ENG> ; cdm:expression_title ?t }`;
+  const rows = JSON.parse(await get("https://publications.europa.eu/webapi/rdf/sparql?query=" + encodeURIComponent(query), { headers: { Accept: "application/sparql-results+json" } })).results.bindings;
+  const known = readFileSync("scripts/marine/import.py", "utf8").match(/REVIEWED_ACTS = \[([^\]]+)\]/)[1].match(/3\d{4}R\d{4}/g);
+  if (!known.includes("32026R1434") || !rows.some(r => r.c.value === "32026R1434")) throw Error("Incomplete list of marine equipment acts");
+  return rows.filter(r => (/testing standards for marine equipment/i.test(r.t.value) || r.c.value.startsWith("32026R1434R")) && !known.includes(r.c.value)).map(r => "New act " + r.c.value);
+});
 await check("nando", async () => {
   const differences = [];
   const update = JSON.parse(readFileSync("data/freshness/nando-supplement.json","utf8"));

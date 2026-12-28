@@ -1,12 +1,14 @@
 // Fixed propositions evaluated against cited editions. Unknown facts stay unknown.
 import { LAWS, harmonisedStandard } from "./harmonised-standards.js";
 import { CATEGORIES, STAGES, vehicleSafety } from "./vehicle-safety.js";
+import { marineEquipment } from "./marine-equipment.js";
 const CHECKED = "2026-12-28";
 const DATA = "data-act-switching";
 const MACHINERY = "machinery-application";
 const STANDARD = "harmonised-standard";
 const MACHINERY_ALIAS = "machinery-standard"; // Same rule with law fixed to machinery.
 const VEHICLE = "vehicle-safety";
+const MARINE = "marine-equipment";
 const BAN = "2027-01-12";
 const DEFAULT_DATE = "2027-01-20";
 const flag = description => ({ type: "boolean", description });
@@ -16,7 +18,7 @@ export const ruleSchema = {
   additionalProperties: false,
   required: ["rule", "asOf"],
   properties: {
-    rule: { type: "string", enum: [DATA, MACHINERY, STANDARD, MACHINERY_ALIAS, VEHICLE] },
+    rule: { type: "string", enum: [DATA, MACHINERY, STANDARD, MACHINERY_ALIAS, VEHICLE, MARINE] },
     asOf: { type: "string", format: "date", description: "YYYY-MM-DD, evaluated against the pinned schedule." },
     switchingCharge: flag("Data Act Art. 2(36) switching charge for a mandated switching action, excluding standard service fees and early termination penalties."),
     limitedTest: flag("Art. 31(2): limited-duration non-production version provided for testing and evaluation. All criteria required."),
@@ -28,6 +30,8 @@ export const ruleSchema = {
     requirement: { type: "string", maxLength: 120, description: "vehicle-safety only. Row of Annex II to Regulation (EU) 2019/2144 by code or name, e.g. E5, event data recorder, ISA, AEB." },
     category: { type: "string", enum: Object.keys(CATEGORIES), description: "vehicle-safety only. M1 car, N1 van up to 3.5 t, N2/N3 truck, M2/M3 bus, O1–O4 trailer, STU separate technical unit, or component." },
     stage: { type: "string", enum: Object.keys(STAGES), description: "vehicle-safety only, optional. type-approval: new types. registration: every new vehicle, or placing units and components on the market." },
+    item: { type: "string", maxLength: 160, description: "marine-equipment only. Item of Implementing Regulation (EU) 2026/1434 by number or name, e.g. MED/1.4 or lifejackets. asOf is the day of first installation on board an EU ship, or of stowing where the row says so." },
+    row: { type: "integer", minimum: 1, maximum: 9, description: "marine-equipment only, optional. Row of the item as numbered in (EU) 2026/1434: the approval rules and testing standards the equipment was certified to." },
   },
 };
 
@@ -36,16 +40,18 @@ function validate(args) {
   for (const [key, value] of Object.entries(args)) {
     if (!Object.hasOwn(ruleSchema.properties, key)) throw new Error("Unexpected rule argument");
     const { type, maxLength } = ruleSchema.properties[key];
-    if (typeof value !== type || (type === "string" && (!value.trim() || value.length > (maxLength ?? 64))))
+    if ((type === "integer" ? !Number.isInteger(value) || value < 1 || value > 9 : typeof value !== type) || (type === "string" && (!value.trim() || value.length > (maxLength ?? 64))))
       throw new Error("Invalid " + key);
     if ((args.rule !== MACHINERY && key === "article") || (![STANDARD, MACHINERY_ALIAS].includes(args.rule) && key === "standard") ||
         (args.rule !== STANDARD && key === "law") ||
         (args.rule !== VEHICLE && ["requirement", "category", "stage"].includes(key)) ||
+        (args.rule !== MARINE && ["item", "row"].includes(key)) ||
         (args.rule !== DATA && type === "boolean")) throw new Error("Argument does not belong to this rule: " + key);
   }
   if (!Object.hasOwn(args, "rule")) throw new Error("Missing rule");
   if (args.law !== undefined && !Object.hasOwn(LAWS, args.law)) throw new Error("Unknown law. Use " + Object.keys(LAWS).join(" or "));
   if ([STANDARD, MACHINERY_ALIAS].includes(args.rule) && !Object.hasOwn(args, "standard")) throw new Error("Missing standard");
+  if (args.rule === MARINE && !Object.hasOwn(args, "item")) throw new Error("Missing item");
   if (args.rule === VEHICLE) {
     for (const key of ["requirement", "category"]) if (!Object.hasOwn(args, key)) throw new Error("Missing " + key);
     if (!Object.hasOwn(CATEGORIES, args.category)) throw new Error("Unknown category. Use " + Object.keys(CATEGORIES).join(", "));
@@ -150,6 +156,7 @@ export function verifyRule(args) {
   const result = rule === DATA ? switching(args) : rule === MACHINERY ? machinery(args) :
     rule === STANDARD ? harmonisedStandard(args) :
     rule === VEHICLE ? vehicleSafety(args) :
+    rule === MARINE ? marineEquipment(args) :
     rule === MACHINERY_ALIAS ? harmonisedStandard({ ...args, law: "machinery" }) : {
     claim: "No supported proposition.", result: "not_covered", evidence: [], reason: "Unknown rule.",
   };

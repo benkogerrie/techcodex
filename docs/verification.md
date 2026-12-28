@@ -73,6 +73,14 @@ A `verified` result concerns the table. Each listed act has its own scope and ex
 
 The rule covers the general safety table only. Emissions, eCall, two-wheelers, tractors, the applicable series of amendments to each UN Regulation, and the special rules for small series, individual approval, special purpose and end-of-series vehicles need a separate check. The complete table is at [/vehicles/safety](https://techcodex.org/vehicles/safety).
 
+```json
+{"jsonrpc":"2.0","id":9,"method":"tools/call","params":{"name":"verify_claim","arguments":{"rule":"marine-equipment","item":"MED/1.4","row":1,"asOf":"2026-12-28"}}}
+```
+
+This tests whether marine equipment certified to one row of the Annex to Implementing Regulation (EU) 2026/1434 may be placed on board an EU ship on a date, from 31 August 2026. `item` is a MED number or the full name. A partial name gives `conditional` with `candidates`. A row is one set of approval rules, testing standards and notes, numbered as in this act. Numbers differ from earlier acts, and rows can share the same standards (`sameTestingStandardsAs`). Without `row`, the result is `conditional` when some rows have ended, and `rows` shows them all.
+
+The last day is included. The act defines "placing on board" in three ways, quoted in `placingOnBoard`. `asOf` is the day of first installation, or of stowing where the row says so. Under definition (iii) delivery to the shipyard counts, within 30 months before installation. For 30 months after such an end date the result is `conditional` on the delivery date. It is also `conditional` where an item note still allows spare parts for existing installations, or limits a certification basis to an earlier date. `conditions` explains each case. A row without dates stays usable. Two printed dates (MED/1.20a row 3 and MED/4.23 row 2) contradict the previous act. They are reported in `discrepancy` and never decide. Items in section 9 are not subject to MED certification. The rule does not check a certificate, a declaration of conformity, a ship or the text of a standard. The complete list is at [/marine/equipment](https://techcodex.org/marine/equipment).
+
 ## Batches and reproducibility
 
 ```json

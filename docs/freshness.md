@@ -15,7 +15,7 @@ A user must be able to tell a current snapshot from an old one at the moment of 
 | NL, DE, SE, HR, BE, LV | Daily | 48 hours | Published automatically |
 | CZ, DK, FI, LT, SK | About every four days | 8 days | Small, valid changes are published. Large ones await review |
 | PL, HU, FR, ES, IT | About every four days | 8 days | Differences are listed per registration and await review |
-| Modules 1–13, harmonised standards, vehicle safety | Daily | 72 hours | Reported and awaiting review |
+| Modules 1–13, harmonised standards, vehicle safety, marine equipment | Daily | 72 hours | Reported and awaiting review |
 | ECHA Candidate List | Daily | 72 hours | Edition and identities from six public sources. The direct ECHA table is separately marked unverified |
 | IE and workplace inspections | Daily | 72 hours | Two INAB samples and 24 selected official sources for NL/DE duties |
 | AT, BG, CY, EE, GR, LU, MT, PT, RO, SI | Daily | 72 hours | Directory identities and links only. Individual entries are outside this comparison |
@@ -44,7 +44,7 @@ PCA rotates the download paths for its Polish annexes. The index leads to each o
 
 ## Limits
 
-The NANDO check sees the ten latest notifications per act. The EA check sees names and acronyms. The check for harmonised standards searches the titles of decisions based on Regulation (EU) No 1025/2012. The vehicle safety check sees acts that amend or correct Regulation (EU) 2019/2144, not changes inside the listed UN Regulations. Registers can change between two checks. No status confirms an individual accreditation.
+The NANDO check sees the ten latest notifications per act. The EA check sees names and acronyms. The check for harmonised standards searches the titles of decisions based on Regulation (EU) No 1025/2012. The vehicle safety check sees acts that amend or correct Regulation (EU) 2019/2144, not changes inside the listed UN Regulations. The marine equipment check sees new requirement acts under Directive 2014/90/EU and corrigenda of the current one, not new IMO resolutions or testing standards. Registers can change between two checks. No status confirms an individual accreditation.
 
 ## Adding or updating a source
 

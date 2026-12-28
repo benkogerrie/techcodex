@@ -48,7 +48,7 @@ const byTool = {
 };
 const byRule = {
   "harmonised-standard": ["standards-machinery", "standards-ppe"], "machinery-standard": ["standards-machinery"],
-  "vehicle-safety": ["vehicle-safety"], "machinery-application": ["machinery"], "data-act-switching": ["data-act"],
+  "vehicle-safety": ["vehicle-safety"], "marine-equipment": ["marine-equipment"], "machinery-application": ["machinery"], "data-act-switching": ["data-act"],
 };
 /** Which sources support an answer. Returns [] where a tool reports its own dates. */
 export function sourcesFor(sources, tool, args = {}) {

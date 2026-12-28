@@ -50,6 +50,7 @@ Maintained by [Robbie Höll](https://robbie.es) — AI Architect. [LinkedIn](htt
 | `/openapi.json` | OpenAPI 3.1 for the read-only JSON surface |
 | `/standards/{law}` (`.md`, `.json`) | Harmonised standards by date: `machinery`, `ppe` |
 | `/vehicles/safety` (`.md`, `.json`) | Safety requirements for new vehicles by category and date |
+| `/marine/equipment` (`.md`, `.json`) | Testing standards and transition dates for marine equipment |
 | `/sitemap.xml` | URL list |
 | `/robots.txt` | Allows search and AI crawlers |
 

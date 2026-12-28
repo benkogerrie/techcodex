@@ -1,0 +1,58 @@
+---
+import Base from "../../layouts/Base.astro";
+import { dates, grouped, marineList } from "../../lib/marine";
+const d = marineList();
+const jsonLd = [{
+  "@context": "https://schema.org", "@type": "Dataset", name: d.title, description: d.description, url: d.html,
+  dateModified: d.reviewedAt, isAccessibleForFree: true, isBasedOn: d.officialSource,
+  distribution: [
+    { "@type": "DataDownload", encodingFormat: "application/json", contentUrl: d.json },
+    { "@type": "DataDownload", encodingFormat: "text/markdown", contentUrl: d.md },
+  ],
+}];
+---
+
+<Base title={d.title} description={d.description} canonicalPath="/marine/equipment" markdownPath="/marine/equipment.md" jsonLd={jsonLd}>
+  <div class="wrap">
+    <p class="kicker"><a href="/">TechCodex</a> / Marine equipment</p>
+    <h1>{d.title}</h1>
+    <p class="lede">{d.description}</p>
+    <p>{d.law} · Reviewed {d.reviewedAt} · Coverage from {d.coverageFrom} ·
+      <a href="/marine/equipment.md">Markdown</a> · <a href="/marine/equipment.json">JSON</a> · <a href={d.officialSource}>Official source</a></p>
+    <ul>{d.howToRead.map(t => <li>{t}</li>)}</ul>
+    <p>Approval and carriage rules per row are in the Markdown and JSON versions.</p>
+    {grouped(d).map(g => (
+      <section>
+        <h2>{g.n}. {g.title}</h2>
+        {(d.sectionNotes[g.n] ?? []).map(t => <p>{t}</p>)}
+        <div class="scroll" tabindex="0" role="region" aria-label={g.title}>
+          <table>
+            <thead><tr><th>Item</th><th>Row</th><th>Dates</th><th>Testing standards</th></tr></thead>
+            <tbody>
+              {g.items.flatMap(i => i.rows.map((r, k) => (
+                <tr id={k ? undefined : i.code.replace("MED/", "med-").replaceAll("/", "-")}>
+                  <td>{i.code}<br />{r.name}{r.note && <><br /><small>{r.note}</small></>}{r.remark && <><br /><small>{r.remark}</small></>}</td>
+                  <td>{r.row}<br />{r.status}</td>
+                  <td>{dates(r)}{k === i.rows.length - 1 && i.discrepancy && <><br /><small>Doubtful date: {i.discrepancy}</small></>}{r.placingOnBoard && <><br /><small>On board: {r.placingOnBoard}.</small></>}{r.conditions.map(t => <><br /><small>Condition: {t}.</small></>)}</td>
+                  <td><small>{r.testingStandards || "—"}</small></td>
+                </tr>
+              )))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    ))}
+    <section>
+      <h2>Former item numbers</h2>
+      <ul>{d.formerItems.map(f => <li>{f.text}{f.now.length > 0 && ` Now: ${f.now.join(", ")}.`}</li>)}</ul>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .scroll { overflow-x: auto; }
+  table { min-width: 60rem; }
+  td { vertical-align: top; }
+  td:nth-child(1) { width: 16rem; }
+  td:nth-child(2) { white-space: nowrap; }
+</style>
