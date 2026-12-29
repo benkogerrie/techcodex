@@ -33,13 +33,15 @@ test("an old, failed or unknown reading never becomes an answer", () => {
 test("a suspended, withdrawn or unknown status never counts as a certified wallet", () => {
   const cert = ["a", "b"], r = [reading("a", [e("IT", [v("1", "suspended", cert)]), e("PT", [v("1", "brand-new-word", cert)]), e("DE", [v("1", "withdrawn", cert), v("2", "active", cert)])])];
   const f = [fact("a")], outcome = c => ask(c, f, now, [], r).lists[0].outcome;
-  assert.deepEqual(["IT", "PT", "DE", "FR"].map(outcome), ["listed_not_active", "listed_not_active", "listed", "no_entry_found"]);
+  assert.deepEqual(["IT", "PT", "DE", "FR"].map(outcome), ["listed_other_status", "listed_other_status", "listed", "no_entry_found"]);
   const all = overview(states(r, f, now));
   assert.equal(all.lists[0].countriesListed, 1);
-  assert.equal(all.countries.find(c => c.country === "IT").a, "listed_not_active");
+  assert.equal(all.countries.find(c => c.country === "IT").a, "listed_other_status");
   const d = view(r), text = markdown(d);
   assert.equal(d.lists[0].countriesListed, 1);
-  assert.match(text, /LISTED, BUT NOT ACTIVE: Wallet IT \(version 1 \(suspended\)/);
+  assert.match(text, /LISTED, STATUS SUSPENDED: Wallet IT \(version 1 \(suspended\)/);
+  assert.match(text, /LISTED, STATUS BRAND-NEW-WORD: Wallet PT/);
+  assert.doesNotMatch(text + JSON.stringify(d), /not active/i);
   assert.match(text, /version 1 \(withdrawn\).*version 2 \(active\)/);
 });
 test("the overview holds 27 countries, counts only current readings and names others", () => {
@@ -71,8 +73,20 @@ test("changes are compact, complete in number and say what changed", () => {
   assert.match(es.changesMeaning, /not to today/);
   const added = { at: checkedAt, list: "a", change: "added", country: "HR", name: "H <b>&", after: e("HR", [v("1", "active")]) };
   const text = markdown(view(readings, [h[0], added]));
-  assert.match(text, /Spain: W changed, from version 1 \(active\): 23 of 23 functions claimed, 0 certified to version 2 \(suspended\): 23 of 23 functions claimed, 23 certified/);
+  assert.match(text, /Spain: W changed, added version 2 \(suspended\): 23 of 23 functions claimed, 23 certified\. removed version 1 \(active\): 23 of 23 functions claimed, 0 certified/);
   assert.match(text, /Croatia: H \\<b\\>&amp; listed, version 1/);
+});
+test("every change names a real difference and reaches both countries", () => {
+  const at = (before, after, fields = ["versions"]) => ({ at: checkedAt, list: "a", change: "changed", country: "FI", name: "W", fields, before, after });
+  const a = v("1", "active", ["x"]), says = b => ask("FI", facts, now, [at({ versions: [a] }, { versions: [{ ...a, ...b }] })]).changes[0].differences;
+  assert.deepEqual(says({ note: "New" }), ["version 1: note rewritten"]);
+  assert.deepEqual(says({ certified: ["y"] }), ["version 1: certified functions added: y; certified functions removed: x"]);
+  assert.deepEqual(says({ status: "suspended", provider: "Q" }), ["version 1: status from active to suspended; provider from P to Q"]);
+  assert.deepEqual(says({ functions: 24 }), ["version 1: other details changed"]);
+  const move = { ...at({ country: "IE" }, { country: "FR" }, ["country"]), country: "FR" };
+  for (const c of ["IE", "FR"]) assert.deepEqual(ask(c, facts, now, [move]).changes.map(h => h.differences), [["country from IE to FR"]]);
+  const gone = { at: checkedAt, list: "a", change: "removed", country: "FI", name: "W", before: e("FI", [a]) };
+  assert.match(markdown(view(readings, [move, gone])), /Finland: W no longer listed, last seen as version 1[\s\S]*France: W changed, country from IE to FR/);
 });
 test("only real countries have a code", () => {
   for (const bad of ["constructor", "__proto__", "Atlantis", ""]) assert.throws(() => countryCode(bad), /Unknown country/);

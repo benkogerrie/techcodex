@@ -1,12 +1,12 @@
 ---
 import Base from "../layouts/Base.astro";
-import { changeText, detail, outside } from "../lib/country-progress.js";
+import { changeText, detail, label, outside } from "../lib/country-progress.js";
 import { progressList } from "../lib/progress";
 const d = progressList();
 const heads = ["Certified wallet", "Candidate wallet", "Wallet certifier", "CRA notified body", "CRA notifying authority"];
-const labels: Record<string, string> = { listed: "Listed", listed_not_active: "Listed, not active", no_entry_found: "No entry" };
 const day = (v: string) => v.slice(0, 10);
-const count = (l: any, i: number) => d.countries.filter(c => c.lists[i].outcomeAtReading === "listed").length + " of 27";
+const tally = (i: number, outcome: string) => d.countries.filter(c => c.lists[i].outcomeAtReading === outcome).length;
+const count = (i: number) => tally(i, "listed") + " of 27";
 const entries = (l: any) => (l.entries ?? l.lastKnown) as any[];
 const wallets = d.countries.flatMap(c => c.lists.slice(0, 2).flatMap((l, i) => entries(l).map(e => ({ name: c.name, e, i }))));
 const jsonLd = [{
@@ -17,8 +17,9 @@ const jsonLd = [{
     { "@type": "DataDownload", encodingFormat: "text/markdown", contentUrl: d.md },
   ],
 }];
-// Each claim has two texts. A failure known at build time shows the second at once.
-// The script switches to it when a reading turns out not to be current.
+// The page holds one text per claim, so readers without styles see no contradiction.
+// data-stale is what the script puts there when a reading turns out not to be current.
+// A failure known at build time gets that text at once.
 ---
 <Base title={d.title} description={d.description} canonicalPath="/progress" markdownPath="/progress.md" jsonLd={jsonLd}>
   <div class="wrap">
@@ -31,11 +32,11 @@ const jsonLd = [{
     <h2>Five official lists</h2>
     <ul class="lists">
       {d.lists.map((l, i) => <li data-list={l.id}>
-        <strong class="now" hidden={l.lastAttemptFailed}>{count(l, i)}</strong>
-        <strong class="stale" hidden={!l.lastAttemptFailed}>Not verified</strong>
+        {l.lastAttemptFailed ? <strong class="stale">Not verified</strong> : <strong data-stale="Not verified">{count(i)}</strong>}
         <a href={l.official}>{l.title}</a>
         <small>Read <time datetime={l.checkedAt}>{day(l.checkedAt)}</time></small>
-        <small class="stale" hidden={!l.lastAttemptFailed}>Then {count(l, i)}. Open the official list.</small>
+        {l.lastAttemptFailed ? <small class="stale">Then {count(i)}. Open the official list.</small> : <small data-stale={`Then ${count(i)}. Open the official list.`}></small>}
+        {tally(i, "listed_other_status") > 0 && <small>Plus {tally(i, "listed_other_status")} with another status than active.</small>}
         {outside(l) && <small>{outside(l)}</small>}
       </li>)}
     </ul>
@@ -44,13 +45,13 @@ const jsonLd = [{
     <p><strong>No entry</strong> means that the official list held nothing for that country when it was read. It does not mean that nothing exists there.</p>
     <div class="scroll" tabindex="0" role="region" aria-labelledby="countries">
       <table>
-        <thead><tr><th scope="col">Country</th>{heads.map((h, i) => <th scope="col" data-list={d.lists[i].id}>{h}<span class="stale" hidden={!d.lists[i].lastAttemptFailed}><br />not verified</span></th>)}</tr></thead>
+        <thead><tr><th scope="col">Country</th>{heads.map((h, i) => <th scope="col" data-list={d.lists[i].id}>{h} {d.lists[i].lastAttemptFailed ? <span class="stale">(not verified)</span> : <span data-stale="(not verified)"></span>}</th>)}</tr></thead>
         <tbody>
           {d.countries.map(c => <tr id={c.country.toLowerCase()}>
             <th scope="row">{c.name}</th>
             {c.lists.map((l, i) => <td data-list={l.id}>
-              <span class:list={["now", l.outcomeAtReading]} hidden={d.lists[i].lastAttemptFailed}>{labels[l.outcomeAtReading]}</span>
-              <span class="stale" hidden={!d.lists[i].lastAttemptFailed}>Not verified. Last known: {labels[l.outcomeAtReading].toLowerCase()}</span>
+              {d.lists[i].lastAttemptFailed ? <span class="stale">Not verified. Last known: {label(l.outcomeAtReading, entries(l)).toLowerCase()}</span>
+                : <span class={l.outcomeAtReading} data-stale={`Not verified. Last known: ${label(l.outcomeAtReading, entries(l)).toLowerCase()}`}>{label(l.outcomeAtReading, entries(l))}</span>}
               {entries(l).map(e => <small>{e.name}{e.type && ` (${e.type})`}</small>)}
             </td>)}
           </tr>)}
@@ -59,7 +60,7 @@ const jsonLd = [{
     </div>
 
     <h2>Wallets in detail</h2>
-    {wallets.length ? <ul>{wallets.map(({ name, e, i }) => <li data-list={d.lists[i].id}><strong>{name}</strong>, {e.name}. {heads[i]} list, {detail(e)}.<span class="stale" hidden={!d.lists[i].lastAttemptFailed}> Not verified, this is the last known state.</span></li>)}</ul> : <p>The readings above hold no wallet.</p>}
+    {wallets.length ? <ul>{wallets.map(({ name, e, i }) => <li data-list={d.lists[i].id}><strong>{name}</strong>, {e.name}. {heads[i]} list, {detail(e)}.{" "}{d.lists[i].lastAttemptFailed ? <span class="stale">Not verified, this is the last known state.</span> : <span data-stale="Not verified, this is the last known state."></span>}</li>)}</ul> : <p>The readings above hold no wallet.</p>}
     <p>Claimed functions are stated by the country itself. Only certified functions rest on an assessment. The status comes from the official list.</p>
 
     <h2>Changes</h2>
@@ -91,8 +92,10 @@ const jsonLd = [{
     });
   } catch { /* Without facts no reading counts as current. */ }
   for (const id of stale) for (const part of document.querySelectorAll<HTMLElement>(`[data-list="${id}"]`)) {
-    for (const e of part.querySelectorAll<HTMLElement>(".now")) e.hidden = true;
-    for (const e of part.querySelectorAll<HTMLElement>(".stale")) e.hidden = false;
+    for (const e of part.querySelectorAll<HTMLElement>("[data-stale]")) {
+      e.textContent = e.dataset.stale!;
+      e.className = "stale";
+    }
   }
   state.classList.toggle("warn", stale.length > 0);
   state.textContent = !stale.length ? "All five readings are current."
@@ -100,7 +103,7 @@ const jsonLd = [{
 </script>
 
 <style>
-  [hidden] { display: none !important; }
+  small:empty { display: none; }
   .lists { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 1px; background: var(--rule); border: 1px solid var(--rule); }
   .lists li { background: var(--excerpt); padding: .9rem; margin: 0; }
   .lists strong { display: block; font: 500 1.4rem var(--mono); color: var(--navy); }
@@ -112,7 +115,7 @@ const jsonLd = [{
   tbody th { text-align: left; white-space: nowrap; position: sticky; left: 0; }
   td:last-child { width: 19rem; }
   .listed { color: var(--live); font-weight: 600; }
-  .listed_not_active { color: var(--oxblood); font-weight: 600; }
+  .listed_other_status { color: var(--oxblood); font-weight: 600; }
   .no_entry_found { color: var(--muted); }
   .warn, .stale, .lists strong.stale { color: var(--oxblood); }
 </style>
