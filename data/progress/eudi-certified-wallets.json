@@ -1,7 +1,7 @@
 {
  "id": "eudi-certified-wallets",
  "title": "Certified European Digital Identity Wallets",
- "checkedAt": "2026-12-28T23:48:53Z",
+ "checkedAt": "2026-12-29T00:07:51Z",
  "official": "https://eidas.ec.europa.eu/efda/wallet",
  "source": "https://eidas.ec.europa.eu/efda/api/v2/wallet/published-lists/CERTIFIED_WALLET",
  "version": {
