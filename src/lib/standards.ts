@@ -61,6 +61,7 @@ export function standardsList(key: StandardsLaw) {
     description: `References of standards cited in the Official Journal under ${list.law}, for ${info.subject}. Each entry shows the dates on which the citation applied.`,
     howToRead: [
       "from is the first day of an entry. until is exclusive: the last day is the day before. The date links to the act that sets it.",
+      ...(key === "machinery" ? [] : ["Entries from Annexes II and III print a date of withdrawal. The act can be read as including that date itself, so do not rely on that single day."]),
       "status listed: in force on the review date. replaced: this entry was rewritten, for example with a new notice, and the edition is still listed under a later entry. ended: no longer listed. continuesFrom is the day the later entry starts.",
       `A listing from ${list.from} starts on the first day covered here. Earlier lists may already have cited it.`,
       info.end,

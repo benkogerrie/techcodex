@@ -31,6 +31,9 @@ const plain = {
     return { celex: shown[1], citation: shown[2] };
   },
   details: () => ({ note: "", unchecked: [] }),
+  // These annexes let an earlier list continue to apply "until the date of withdrawal".
+  // Whether that day itself still counts is not settled by the act.
+  transitional: r => /^Annex III?,/.test(r.shown.at(-1)[2]),
 };
 
 export const LAWS = {
@@ -66,7 +69,7 @@ export const LAWS = {
     law: "Directive 2014/34/EU", records: fill(atex), from: "2022-09-29", base: "32022D1668",
     list: "Implementing Decision (EU) 2022/1668, Annexes I and II",
     source: evidence("02022D1668-20261110", "Annexes I and II", "List since 2022-09-29, as amended up to (EU) 2026/2480."),
-    corrected: { "EN 14373:2021/A1:2025": { to: "EN 14373:2021+A1:2025", by: "32025D1810R(01)" } },
+    corrected: { "EN 14373:2021/A1:2025": { to: "EN 14373:2021+A1:2025", by: "32025D1810R(01)", from: "2025-09-12" } },
     before: "Before Implementing Decision (EU) 2022/1668. Earlier lists are not indexed.", ...plain,
   },
   pressure: {
@@ -85,6 +88,23 @@ export const continuation = (list, r) => r.until && list.records.find(o => o !==
 
 const familyIn = (list, family) => list.records.filter(r => parseReference(r.reference).family === family);
 
+// The same edition and amendments in another notation, such as EN 60079-7:2015+A1:2018
+// for EN 60079-7:2015 with its amendment A1:2018. Corrigenda do not count. This
+// only points to the printed form. It never decides the answer.
+const parts = (edition, amendments) => {
+  const [year, ...merged] = edition.split("+");
+  return [year, ...new Set([...merged, ...amendments.flatMap(a => a.split("/"))].filter(a => !a.startsWith("AC")))].sort().join(" ");
+};
+function printedAs(family, ref, active) {
+  const same = family.filter(r => parts(parseReference(r.reference).edition, amendmentsOf(r)) === parts(ref.edition, ref.amendments));
+  return same.find(active) ?? same.at(-1);
+}
+const numberOf = family => family.replace(/^EN (?:ISO\/IEC |ISO\/ASTM |ISO |IEC )?/, "");
+const otherPrefix = (lists, family) => {
+  const found = [...new Set(lists.flatMap(l => l.records.map(r => parseReference(r.reference).family)))].filter(f => numberOf(f) === numberOf(family));
+  return found.length ? " The same number is listed with another prefix: " + found.join(", ") + ". If you mean that standard, repeat the check with it." : "";
+};
+
 export function harmonisedStandard({ asOf, standard, law }) {
   const ref = parseCitation(standard);
   const unread = { result: "insufficient_evidence", missing: ["EN reference"],
@@ -96,11 +116,12 @@ export function harmonisedStandard({ asOf, standard, law }) {
     if (!ref) return { claim, scope, evidence: sources, ...unread };
     const found = Object.keys(LAWS).filter(key => familyIn(LAWS[key], ref.family).length);
     if (!found.length) return { claim, scope, evidence: sources, result: "not_covered",
-      reason: "No reference with this number in the indexed lists (" + Object.values(LAWS).map(l => l.law).join(", ") + "). Lists under other laws are not indexed." };
+      reason: "No reference with this number in the indexed lists (" + Object.values(LAWS).map(l => l.law).join(", ") + "). Lists under other laws are not indexed, nor are lists before " +
+        Object.values(LAWS).map(l => l.from + " (" + l.law + ")").join(", ") + "." + otherPrefix(Object.values(LAWS), ref.family) };
     if (found.length > 1) {
       const byLaw = found.map(key => {
         const answer = check(LAWS[key], ref, unread, scope, asOf, standard);
-        const kept = ["result", "reason", "listedUntil", "restricted", "listedEditions", "publishedWith", "missing", "evidence"].filter(k => answer[k] !== undefined);
+        const kept = ["result", "reason", "listedUntil", "restricted", "listedEditions", "listedAs", "publishedWith", "missing", "evidence"].filter(k => answer[k] !== undefined);
         return { law: key, act: LAWS[key].law, ...Object.fromEntries(kept.map(k => [k, answer[k]])) };
       });
       return { claim, scope, evidence: found.map(key => LAWS[key].source), lawsFound: found, byLaw, result: "conditional", missing: ["law"],
@@ -125,7 +146,7 @@ function check(list, ref, unread, scope, asOf, standard) {
   if (!ref) return { ...base, ...unread };
   const family = familyIn(list, ref.family);
   if (!family.length) return { ...base, result: "not_covered",
-    reason: "No reference with this number in " + list.list + "." + gaps + " Check the number and the Official Journal." };
+    reason: "No reference with this number in " + list.list + "." + gaps + " Check the number and the Official Journal." + otherPrefix([list], ref.family) };
   const active = r => asOf >= r.from && (!r.until || asOf < r.until);
   const listedEditions = [...new Set(family.filter(active).map(cite))];
   const known = { ...base, listedEditions };
@@ -140,10 +161,16 @@ function check(list, ref, unread, scope, asOf, standard) {
     : { ...known, result: "insufficient_evidence", missing: ["listing on this date"], reason: "The list cites no edition of this number on this date." + gaps };
   const rows = named.filter(r => parseReference(r.reference).edition === edition);
   const misprint = list.corrected?.[ref.family + ":" + ref.edition + ref.amendments.map(a => "/" + a).join("")];
-  if (misprint) return { ...known, result: "insufficient_evidence", missing: ["corrected reference"], evidence: [evidence(misprint.by, "Corrigendum", "Replaces this form by " + misprint.to + "."), ...known.evidence],
+  if (misprint && asOf >= misprint.from) return { ...known, result: "insufficient_evidence", missing: ["corrected reference"], evidence: [evidence(misprint.by, "Corrigendum", "Replaces this form by " + misprint.to + "."), ...known.evidence],
     reason: "The act first printed this form. A corrigendum changed it to " + misprint.to + ". Repeat the check with that reference." };
-  if (!rows.length) return { ...known, result: "insufficient_evidence", missing: ["listing of this edition"],
-    reason: "This edition or amendment is not among the indexed references." + gaps + " Compare listedEditions." };
+  if (!rows.length) {
+    const same = printedAs(family, ref, active);
+    if (same) return { ...known, listedAs: cite(same), result: "insufficient_evidence", missing: ["reference as printed in the list"],
+      reason: "The list prints this edition in another form: " + cite(same) + ", listed from " + same.from + (same.until ? " until " + same.until + " (exclusive)" : "") +
+        ". If that is what was applied, repeat the check with that form." };
+    return { ...known, result: "insufficient_evidence", missing: ["listing of this edition"],
+      reason: "This edition or amendment is not among the indexed references." + gaps + " It may have been listed before " + list.from + ". Compare listedEditions." };
+  }
 
   // An edition cited with an amendment is a different entry from the edition alone.
   // Corrigenda (AC), also to an amendment, do not change which edition is cited.
@@ -167,6 +194,10 @@ function check(list, ref, unread, scope, asOf, standard) {
   const details = list.details(shown[0], asOf);
   if (details.type) known.type = details.type;
   known.unchecked = ["requirements covered by the standard", "suitability for this product", ...details.unchecked, "full application of the standard"];
+  const lastDay = !full.length && list.transitional && rows.find(r => complete(r) && r.until === asOf && list.transitional(r));
+  if (lastDay) return { ...known, evidence: [...known.evidence, evidence("31971R1182", "Art. 4(3)", "Application that ceases at a given date ends with the last hour of that day.")],
+    listedUntil: asOf, restricted: lastDay.restrictions.length > 0, result: "conditional", missing: ["whether the date of withdrawal itself still counts"],
+    reason: "This is the printed date of withdrawal. The earlier list applies until that date, which can be read as including this day. The day before it was listed, the day after it is not." + (listedEditions.length ? " Also listed on this date: " + listedEditions.join("; ") + "." : "") };
   if (!now.length) {
     const next = rows.filter(r => asOf < r.from).map(r => r.from).sort()[0];
     const last = rows.map(r => r.until).sort().at(-1);
