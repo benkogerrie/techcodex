@@ -1,6 +1,8 @@
 // Official EU lists that show how far each country is. Parsing and comparison
 // only. No network access here, so every rule can be tested offline.
 import { X509Certificate, createHash, verify } from "node:crypto";
+import { countryCode, countryName, EU27 } from "../../src/lib/countries.js";
+export { countryCode, countryName, EU27 };
 
 export const sha256 = v => createHash("sha256").update(v).digest("hex");
 const EFDA = "https://eidas.ec.europa.eu/efda/";
@@ -31,20 +33,6 @@ export const LISTS = [
   { id: "cra-notifying-authorities", title: "Notifying authorities under the Cyber Resilience Act", kind: "page", columns: ["name", "country"],
     url: NANDO + `notifying-authorities?filter=legislationId:${CRA}` },
 ].map(l => ({ official: l.url, ...l }));
-
-const NAMES = { AT: "Austria", BE: "Belgium", BG: "Bulgaria", HR: "Croatia", CY: "Cyprus", CZ: "Czechia", DK: "Denmark", EE: "Estonia",
-  FI: "Finland", FR: "France", DE: "Germany", GR: "Greece", HU: "Hungary", IE: "Ireland", IT: "Italy", LV: "Latvia", LT: "Lithuania",
-  LU: "Luxembourg", MT: "Malta", NL: "Netherlands", PL: "Poland", PT: "Portugal", RO: "Romania", SK: "Slovakia", SI: "Slovenia",
-  ES: "Spain", SE: "Sweden", IS: "Iceland", LI: "Liechtenstein", NO: "Norway", CH: "Switzerland", TR: "Türkiye" };
-export const EU27 = Object.keys(NAMES).slice(0, 27);
-export const countryName = code => NAMES[code] ?? code;
-const codes = { ...Object.fromEntries(Object.entries(NAMES).map(([c, n]) => [n.toLowerCase(), c])), "czech republic": "CZ", "the netherlands": "NL", turkey: "TR", "türkiye": "TR" };
-export function countryCode(value) {
-  const v = String(value ?? "").trim();
-  const code = v.toUpperCase() === "EL" ? "GR" : NAMES[v.toUpperCase()] ? v.toUpperCase() : codes[v.toLowerCase()];
-  if (!code) throw Error("Unknown country: " + v.slice(0, 60));
-  return code;
-}
 
 /** Check the Commission's signature and return the content of the list. */
 export function openSigned(token, type, { signers = SIGNERS, now = Date.now() } = {}) {

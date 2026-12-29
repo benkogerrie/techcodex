@@ -2,7 +2,7 @@ import { brief, driftOf, evaluate, foodSources, sourcesFor, worst, STATUSES } fr
 import { READ_ONLY_ANNOTATIONS } from "./protocol";
 import type { McpTool, ToolContext } from "./tools";
 
-async function load(ctx: ToolContext): Promise<any[] | null> {
+export async function load(ctx: ToolContext): Promise<any[] | null> {
   try {
     const r = await ctx.env?.ASSETS?.fetch(new Request(new URL("/freshness.json", ctx.request.url)));
     return r?.ok ? ((await r.json()) as any).sources : null;
