@@ -1,5 +1,6 @@
 import { TOOL_NAMES } from "../lib/mcp/tools";
 import type { APIRoute } from "astro";
+import { CC_BY_40 } from "../data/license";
 import { SITE } from "../data/site";
 import { allModules } from "../data/catalog";
 import { jsonResponse } from "../lib/markdown";
@@ -61,6 +62,7 @@ export const GET: APIRoute = () => {
       lastVerified: m.lastVerified,
       publishedDate: m.publishedDate,
       summary: m.summary,
+      license: CC_BY_40,
       html: `${SITE.url}/modules/${m.slug}`,
       md: `${SITE.url}/modules/${m.slug}.md`,
       json: `${SITE.url}/modules/${m.slug}.json`,

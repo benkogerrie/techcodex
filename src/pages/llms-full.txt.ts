@@ -24,6 +24,7 @@ export const GET: APIRoute = () => {
     `Canonical: [${SITE.url}](${SITE.url})`,
     `TechCodex version: ${SITE.version}`,
     `Last verified: ${SITE.lastVerified}`,
+    `Licences: [${SITE.url}/license](${SITE.url}/license)`,
     "",
     "## MCP",
     "",
