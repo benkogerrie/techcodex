@@ -11,6 +11,7 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
+import { canonicalLinkHeader, variantHtmlUrl } from "../src/lib/canonical.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const DIST = join(ROOT, "dist");
@@ -29,6 +30,25 @@ function walkHtml(dir, acc = []) {
   }
   return acc;
 }
+
+function expect(cond, msg) {
+  if (!cond) fail(msg);
+}
+
+expect(
+  variantHtmlUrl("/food.md") === "https://techcodex.org/food",
+  "food.md canonical should be the HTML food page",
+);
+expect(
+  variantHtmlUrl("/modules/eu-cra-2024-2847/articles/article-3.json") ===
+    "https://techcodex.org/modules/eu-cra-2024-2847/articles/article-3",
+  "article JSON canonical should be the HTML article",
+);
+expect(variantHtmlUrl("/catalog.json") === null, "catalog.json is not an HTML variant");
+expect(variantHtmlUrl("/openapi.json") === null, "openapi.json is not an HTML variant");
+expect(variantHtmlUrl("/verification.json") === null, "verification.json is not an HTML variant");
+expect(variantHtmlUrl("/freshness.json") === null, "freshness.json is not an HTML variant");
+expect(canonicalLinkHeader("/food.md") === '<https://techcodex.org/food>; rel="canonical"', "Link header format");
 
 if (!existsSync(DIST)) {
   fail(`dist/ is missing. Run npm run build first.`);
@@ -66,12 +86,15 @@ for (const file of htmlFiles) {
 
   if (!canonical) fail(`${rel}: missing absolute canonical https://techcodex.org URL`);
   if (h1.length !== 1) fail(`${rel}: expected exactly one <h1>, found ${h1.length}`);
+  if (!/<html[^>]*\blang="en"/i.test(html)) fail(`${rel}: missing html lang="en"`);
 }
 
 const robots = readFileSync(join(DIST, "robots.txt"), "utf8");
 if (!/^\s*Sitemap:\s*https:\/\/techcodex\.org\/sitemap\.xml\s*$/im.test(robots)) {
   fail("robots.txt is missing a Sitemap: https://techcodex.org/sitemap.xml line");
 }
+
+const FUNCTION_PATHS = new Set(["/mcp"]);
 
 const sitemapPath = join(DIST, "sitemap.xml");
 if (!existsSync(sitemapPath)) fail("dist/sitemap.xml is missing");
@@ -81,6 +104,7 @@ else {
   if (!locs.length) fail("sitemap.xml has no <loc> entries");
   for (const loc of locs) {
     const path = loc.replace("https://techcodex.org", "") || "/";
+    if (FUNCTION_PATHS.has(path)) continue;
     const candidates = path.endsWith("/")
       ? [join(DIST, "index.html")]
       : [

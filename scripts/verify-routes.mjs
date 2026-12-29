@@ -11,6 +11,7 @@ import http from "node:http";
 import https from "node:https";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { variantHtmlUrl } from "../src/lib/canonical.mjs";
 
 const BASE = (process.argv[2] || "http://127.0.0.1:4321").replace(/\/$/, "");
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -49,6 +50,8 @@ const STATIC_PATHS = [
   "/progress",
   "/progress.md",
   "/progress.json",
+  "/freshness",
+  "/freshness.json",
   "/llms.txt",
   "/llms-full.txt",
   "/catalog.json",
@@ -94,6 +97,8 @@ const HEADER_PROBE_PATHS = [
   "/progress",
   "/progress.md",
   "/progress.json",
+  "/freshness",
+  "/freshness.json",
   "/llms.txt",
   "/llms-full.txt",
   "/catalog.json",
@@ -332,6 +337,20 @@ async function get(path) {
   return { path, url, status: 310, contentTypes: [], body: "" };
 }
 
+function assertCanonicalLink(path, headers) {
+  const link = headers?.link || "";
+  const expected = variantHtmlUrl(path);
+  if (!expected) {
+    if (/\brel\s*=\s*"?canonical"?/i.test(link)) {
+      fail(`${path} machine endpoint must not send Link rel=canonical`, link);
+    }
+    return;
+  }
+  if (!link.includes(expected) || !/\brel\s*=\s*"?canonical"?/i.test(link)) {
+    fail(`${path} missing Link: <${expected}>; rel="canonical"`, link);
+  }
+}
+
 function assertSingleContentType(path, contentTypes) {
   if (contentTypes.length !== 1) {
     fail(
@@ -417,6 +436,7 @@ async function main() {
       continue;
     }
     const okType = assertSingleContentType(path, r.contentTypes);
+    assertCanonicalLink(path, r.headers);
     if (path.endsWith(".json") || path === "/catalog.json" || path === "/openapi.json") {
       try {
         JSON.parse(r.body);

@@ -9,14 +9,15 @@ import lv from "../../data/eu/lv-changes.json";
 import be from "../../data/eu/be-changes.json";
 import hr from "../../data/eu/hr-changes.json";
 import ea from "../../specs/v0.5/module-13-ea-rva.json";
+import { crumbs } from "../lib/seo";
 const { countries: view, totals }=registerCoverage();
 const countries=ea.ea_directory.bodies.filter(b=>view.some(c=>c.code===b.country_iso2));
 const detail=(code:string)=>view.find(c=>c.code===code)!;
 const typeName=(mode:string)=>mode==="references"?"Selected records":mode==="register"?"Register entries":mode==="directory"?"Directory only":"Indexed";
 ---
-<Base title="EU accreditation search" description="Search indexed accreditation scopes and find national registers in all 27 EU countries." canonicalPath="/accreditations">
+<Base title="EU accreditation search" description="Search indexed accreditation scopes and find national registers in all 27 EU countries." canonicalPath="/accreditations"
+  breadcrumbs={crumbs({ name: "Accreditation search", path: "/accreditations" })}>
 <div class="wrap search-page">
-  <p class="kicker"><a href="/">TechCodex</a> / Accreditation</p>
   <h1>EU accreditation search</h1>
   <p class="lede">Search {totals.indexed.length} national indexes and selected records from {totals.selected.length} more authorities. Compare methods, limits and locations against the source documents.</p>
   <nav class="meta-row" aria-label="Accreditation resources">

@@ -5,6 +5,7 @@ import FormatLinks from "../../../components/FormatLinks.astro";
 import { allModules, findModule } from "../../../data/catalog";
 import { moduleJsonLd } from "../../../lib/jsonld";
 import { isLive } from "../../../lib/markdown";
+import { crumbs, moduleHtmlTitle } from "../../../lib/seo";
 
 export function getStaticPaths() {
   return allModules.map((m) => ({ params: { module: m.slug } }));
@@ -12,18 +13,20 @@ export function getStaticPaths() {
 
 const mod = findModule(Astro.params.module!);
 if (!mod) throw new Error("unknown module");
+const title = moduleHtmlTitle(mod);
 ---
 
 <Base
-  title={mod.title}
+  title={title}
   description={mod.summary}
   canonicalPath={`/modules/${mod.slug}`}
   markdownPath={`/modules/${mod.slug}.md`}
   robots={mod.status === "planned" ? "noindex, follow" : "index, follow, max-snippet:-1"}
   jsonLd={isLive(mod) ? moduleJsonLd(mod) : []}
+  breadcrumbs={crumbs({ name: mod.shortTitle, path: `/modules/${mod.slug}` })}
+  dateModified={mod.lastVerified}
 >
   <div class="wrap measure">
-    <p class="kicker">Module</p>
     <h1>{mod.title}</h1>
     <p class="lede">{mod.summary}</p>
     <p class="meta-row">

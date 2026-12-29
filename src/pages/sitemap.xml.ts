@@ -38,6 +38,8 @@ export const GET: APIRoute = () => {
     "/progress",
     "/progress.md",
     "/progress.json",
+    "/freshness",
+    "/freshness.json",
     "/verification.json",
     "/mcp",
     "/.well-known/mcp.json",

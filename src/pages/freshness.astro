@@ -1,14 +1,15 @@
 ---
 import Base from "../layouts/Base.astro";
+import { crumbs } from "../lib/seo";
 const description = "See when TechCodex last checked each source and where the original has changed.";
 const states = [
   ["all", "All sources"], ["changed_at_source", "Changed at source"], ["overdue", "Overdue"],
   ["unverified", "Unverified"], ["not_monitored", "Manual only"], ["current", "Current"],
 ];
 ---
-<Base title="Source checks" description={description} canonicalPath="/freshness">
+<Base title="Source checks" description={description} canonicalPath="/freshness"
+  breadcrumbs={crumbs({ name: "Source checks", path: "/freshness" })}>
   <div class="wrap checks">
-    <p class="kicker"><a href="/">TechCodex</a> / Data quality</p>
     <h1>Source checks</h1>
     <p class="lede">{description}</p>
     <p class="meta-row">
