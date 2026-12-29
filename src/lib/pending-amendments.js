@@ -20,6 +20,15 @@ export const ACTS = {
     application: "Article 15: Member States transpose by 19 January 2029 and apply the measures from that date. They apply the digital provisions listed there from 19 July 2029.",
     transition: "Article 14: Member States shall not impede the making available on the market of products placed on the market in accordance with the amended Directive before 19 July 2029." },
 };
+const listed = (celex, documentDate, published, subject, extra = {}) => ACTS[celex] = { act: `Regulation (EU) ${celex.slice(1, 5)}/${celex.slice(6)}`,
+  oj: `OJ L, ${celex.slice(1, 5)}/${celex.slice(6)}, ${published.split("-").reverse().map(Number).join(".")}`, documentDate, published, entryIntoForce: null, subject,
+  application: "TechCodex has not described this act. Read its dates and its text in the Official Journal.", ...extra };
+listed("32026R2382", "2026-10-21", "2026-11-03", "defence readiness, exemptions for defence");
+listed("32026R2501", "2026-11-12", "2026-11-13", "lead in certain fishing tackle (corrected by OJ L, 2026/90986, 17.11.2026)");
+listed("32026R2530", "2026-11-16", "2026-11-17", "lead in gunshot");
+listed("32026R2593", "2026-11-25", "2026-11-26", "creosote and creosote-related substances");
+listed("32026R2754", "2026-12-16", "2026-12-17", "carcinogens, germ cell mutagens and reproductive toxicants", { entryIntoForce: "2027-01-06",
+  application: "In force on 6 January 2027. Several points of its annex apply from 1 February 2027. TechCodex has not described its contents." });
 const LATER = "2029-07-13", NATIONAL = "2029-01-19", NATIONAL_DIGITAL = "2029-07-19";
 const c = (provision, appliesFrom, effect, point, text) => ({ provision, appliesFrom, effect, point, ...text });
 const replaced = t => ({ replacement: t }), inserted = t => ({ insertion: t });
@@ -41,17 +50,17 @@ Paragraph 10, first sentence: Manufacturers shall, further to a reasoned request
     c("Article 15(2), point (b), and (6)", LATER, "Distributors verify that the internet address or machine-readable code of the EU declaration of conformity accompanies the product. Information for authorities is digital.", "7", replaced(`Paragraph 2, point (b): the machinery or related product is accompanied by the internet address or machine-readable code at which or through which the EU declaration of conformity referred to in Article 10(8) can be accessed directly;
 Paragraph 6, first sentence: Distributors shall, further to a reasoned request from a competent national authority, provide that authority with all the information and documentation, in digital format, necessary to demonstrate the conformity of the machinery or related product with this Regulation in a language that can be easily understood by that authority.`)),
     c("Article 16(6)", LATER, authority("Distributors of partly completed machinery"), "8", replaced("First sentence: Distributors shall, further to a reasoned request from a competent national authority, provide that authority with all the information and documentation, in digital format, necessary to demonstrate the conformity of the partly completed machinery with this Regulation.")),
-    c("Article 20(8)", IN_FORCE, "The European Parliament, too, can object to a common specification, with a detailed explanation.", "9", replaced("First sentence: Where a Member State or the European Parliament considers that a common specification, or parts thereof, does not entirely satisfy the essential health and safety requirements set out in Annex III which it covers, it shall inform the Commission thereof by submitting a detailed explanation.")),
+    c("Article 20(8)", "2027-01-20", "The European Parliament, too, can object to a common specification, with a detailed explanation. The amended text is in force on 18 January 2027. Article 20 itself applies from 20 January 2027.", "9", replaced("First sentence: Where a Member State or the European Parliament considers that a common specification, or parts thereof, does not entirely satisfy the essential health and safety requirements set out in Annex III which it covers, it shall inform the Commission thereof by submitting a detailed explanation.")),
     c("Article 21(5)", LATER, "Where other Union law requires a digital product passport, the declaration and any digital instructions go into that passport.", "10", inserted(`5. Where another piece of Union legislation applicable to machinery or related products requires that the economic operator include information that the product complies with the requirements set out in that piece of legislation in a digital product passport or requires that the economic operator upload the instructions and information in a digital product passport, the information set out in Part A of Annex V to be included in the EU declaration of conformity and the instructions for use and information referred to in Article 10(7), where provided in digital format, shall be provided in that digital product passport.
 Where another piece of Union legislation applicable to machinery or related products requires that the economic operator upload the EU declaration of conformity or instructions and information in a digital product passport, the EU declaration of conformity required by this Article and the instructions for use and information referred to in Article 10(7), where provided in digital format, shall be provided in that digital product passport.`)),
     c("Article 22(5)", LATER, "The same for the declaration of incorporation and digital assembly instructions of partly completed machinery.", "11", inserted(`5. Where another piece of Union legislation applicable to partly completed machinery requires that the economic operator include the information that the product complies with the requirements set out in that piece of legislation in a digital product passport or requires that the economic operator upload the assembly instructions in a digital product passport, the information set out in Part B of Annex V to be included in the EU declaration of incorporation and the assembly instructions referred to in Article 11(7), where provided in digital format, shall be provided in that digital product passport.
 Where another piece of Union legislation applicable to partly completed machinery requires that the economic operator upload the EU declaration of conformity or the assembly instructions in a digital product passport, the EU declaration of incorporation required by this Article and the assembly instructions referred to in Article 11(7), where provided in digital format, shall be provided in that digital product passport.`)),
     c("Article 25(6)", LATER, "Manufacturers give the notified body all information on the conformity assessment in digital format.", "12", inserted("6. Where the manufacturer provides the notified body carrying out the conformity assessment procedure with the information and documentation relating to conformity assessment procedures, all such information and documentation shall be in digital format.")),
-    c("Annexes III, V, VII, IX and X", LATER, "Digital contact added to the instructions (Annex III, point 1.7.4.2), the marking of lifting chains, ropes and webbing (point 4.3.1), the declarations (Annex V) and applications to a notified body (Annexes VII, IX and X).", "13 and Annex IV"),
+    c("Annexes III, V, VII, IX and X", LATER, "The instructions hold the EU declaration of conformity, or the internet address or machine-readable code that gives direct access to it (Annex III, point 1.7.4.2). Digital contact added to those instructions, the marking of lifting chains, ropes and webbing (point 4.3.1), the declarations (Annex V) and applications to a notified body (Annexes VII, IX and X).", "13 and Annex IV"),
   ] },
   { module: "eu-battery-regulation-2023-1542", law: "Regulation (EU) 2023/1542", celex: "32026R2835", by: "Article 5", changes: [
     c("Article 47, first paragraph", IN_FORCE, "The turnover limit for battery due diligence rises from EUR 40 million to EUR 200 million. Chapter VII does not apply to operators below it, unless they are part of a group that reaches it.", "1", replaced("This Chapter does not apply to economic operators that had a net turnover of less than EUR 200 million in the financial year preceding the last financial year, and that are not part of a group, consisting of parent and subsidiary undertakings, whose net turnover on a consolidated basis equals or exceeds the limit of EUR 200 million in the financial year preceding the last financial year.")),
-    c("Article 52(3) and (3a)", IN_FORCE, "The report on the due diligence policy is due by 18 August 2028, then at least every five years and without undue delay after a significant change. It may be part of the sustainability reporting under Directive 2013/34/EU.", "2"),
+    c("Article 52(3) and (3a)", IN_FORCE, "The report on the due diligence policy is due by 18 August 2028, then at least every five years instead of every year, and without undue delay after a significant change. The due diligence obligations themselves start on 18 August 2027 (Article 48(1)). It may be part of the sustainability reporting under Directive 2013/34/EU.", "2"),
   ] },
   { module: "eu-battery-regulation-2023-1542", law: "Regulation (EU) 2023/1542", celex: "32026R2810", by: "Article 5", changes: [
     c("Article 3(1), point (23a)", LATER, "Adds a definition of ‘digital contact’.", "1"),
@@ -63,7 +72,7 @@ Where another piece of Union legislation applicable to partly completed machiner
     c("Annexes VIII, IX and XIII", LATER, "Amended in accordance with Annex V to the amending act. TechCodex has not described these changes.", "10 and Annex V"),
   ] },
   { module: "eu-espr-2024-1781", law: "Regulation (EU) 2024/1781", celex: "32026R2810", by: "Article 6", changes: [
-    c("Article 79(1), point (a)(i)", IN_FORCE, "The date 31 December 2026 becomes 31 December 2028: the listed provisions of Directive 2009/125/EC keep applying two years longer for the listed products. The old date passes 18 days before the amending act enters into force. Articles 6 to 8 of that act have no rule for the days in between.", "8", replaced("the date ‘31 December 2026’ is replaced by the date ‘31 December 2028’")),
+    c("Article 79(1), point (a)(i)", IN_FORCE, "The date 31 December 2026 becomes 31 December 2028: the listed provisions of Directive 2009/125/EC keep applying two years longer for the listed products. The amending act is in force only on 18 January 2027, after the old date has passed. TechCodex found no rule in its Articles 6 to 8 for 1 to 17 January 2027. Recital 24 names regulatory continuity as the aim. This does not mean that all older ecodesign rules lapse: Article 79(1), point (b), is not amended and separately keeps other provisions of Directive 2009/125/EC.", "8", replaced("the date ‘31 December 2026’ is replaced by the date ‘31 December 2028’")),
     c("Article 2, point (46a)", LATER, "Adds a definition of ‘digital contact’.", "1"),
     c("Articles 24(2), 27(10), 28(2), point (c), 29(8), 30(5) and 36(2)", LATER, "Information for authorities is in electronic form, within the periods stated there (30 days in Article 24(2), 15 days in the others).", "2 to 7"),
     c("Annex V, point 2", LATER, "The EU declaration of conformity states the postal address and digital contact of the manufacturer.", "9"),
@@ -77,26 +86,31 @@ Where another piece of Union legislation applicable to partly completed machiner
   ], unchanged: "Article 2 of the amending act does not change the restricted substances (Annex II) or the exemptions (Annexes III and IV)." },
   { module: "eu-reach-svhc-oel", law: "Regulation (EC) No 1907/2006 (REACH)", celex: "32026R2773", by: "Article 53", changes: [
     c("Article 75(2), Article 76, Article 77(1) and (3), points (b) and (c), Articles 78 to 90, Articles 92 to 110 and Article 118(1), (3) and (4)", "2028-01-19", "Deleted. The rules on the European Chemicals Agency move to Regulation (EU) 2026/2773. References are read with the correlation table in its Annex II.", "1 to 6"),
-  ], unchanged: "Article 53 of the amending act does not change the Candidate List of substances of very high concern, Article 33, Annex XIV or Annex XVII." },
+  ], unchanged: "Article 53 of this act does not change the Candidate List of substances of very high concern, Article 33 or the restrictions. Other published acts listed here do amend REACH, most of them Annex XVII (restrictions)." },
+  ...[["32026R2754", "Annex XVII"], ["32026R2593", "Annex XVII"], ["32026R2530", "Annex XVII"], ["32026R2501", "Annex XVII, entry 63"], ["32026R2382", "Provisions on exemptions for defence"]].map(([celex, provision]) =>
+    ({ module: "eu-reach-svhc-oel", law: "Regulation (EC) No 1907/2006 (REACH)", celex, by: "see the act", changes: [c(provision, null, `Amended as regards ${ACTS[celex].subject}. Not described by TechCodex.`, "see the act")] })),
 ];
 
-export const NOTE = "Published amendments that are not in the text shown here. Check appliesFrom for the date in your question: from that date the text shown is no longer the full law. Effects are summaries by TechCodex. The amending act in the Official Journal prevails.";
+// The articles of these modules carry the new text themselves.
+const ARTICLES = new Set(["eu-machinery-regulation-2023-1230"]);
+export const NOTE = "Published amendments that are not in the text shown here. Check appliesFrom for the date in your question. Null means: read the date in the act. From that date the text shown is no longer the full law. Effects are summaries by TechCodex. The amending act in the Official Journal prevails.";
 
 /** For a module answer. Null where TechCodex knows of no pending act: that is no proof that none exists. */
 export function pendingAmendments(slug) {
   const acts = PENDING.filter(p => p.module === slug).map(({ module, law, celex, by, changes, unchanged }) => {
     const { act, ...facts } = ACTS[celex];
     return { celex, act, law, amendingArticle: by, ...facts, official: url(celex),
-      changes: changes.map(({ provision, appliesFrom, effect }) => ({ provision, appliesFrom, effect })), ...(unchanged && { unchanged }) };
+      changes: changes.map(({ provision, appliesFrom, effect, replacement, insertion }) => ({ provision, appliesFrom, effect, ...(!ARTICLES.has(module) && (replacement ?? insertion) && { text: replacement ?? insertion }) })), ...(unchanged && { unchanged }) };
   });
   return acts.length ? { note: NOTE, acts } : null;
 }
 
 /** For one article, in the form that TechCodex already uses. */
 export function articleAmendment(slug, number) {
-  for (const p of PENDING.filter(p => p.module === slug)) {
-    const change = p.changes.find(x => x.provision.match(/^Article (\w+)/)?.[1] === String(number));
-    if (!change) continue;
+  const found = PENDING.filter(p => p.module === slug).flatMap(p => p.changes.filter(x => x.provision.match(/^Article (\w+)/)?.[1] === String(number)).map(change => ({ p, change })));
+  // The field holds one amendment. A second one must not vanish in silence.
+  if (found.length > 1) throw new Error(`Several pending amendments for ${slug} article ${number}`);
+  for (const { p, change } of found) {
     const { act, oj, entryIntoForce, transition } = ACTS[p.celex];
     return {
       amending_act_celex: p.celex, amending_act: act, amending_provision: p.by, point: change.point,
@@ -111,10 +125,18 @@ export function articleAmendment(slug, number) {
   return null;
 }
 
+/** Per monitored source: a short flag that travels with every answer built on it. */
+const SOURCES = { machinery: "eu-machinery-regulation-2023-1230", battery: "eu-battery-regulation-2023-1542", espr: "eu-espr-2024-1781", "rohs-ppwr": "eu-rohs-2011-65-ppwr-2025-40", "reach-oel": "eu-reach-svhc-oel" };
+export function pendingFlag(source) {
+  const acts = PENDING.filter(p => p.module === SOURCES[source]);
+  return acts.length ? { advice: "Published amendments are not in the text shown. Read pendingAmendments of the module, or the official act, before you rely on it.",
+    acts: acts.map(p => ({ celex: p.celex, firstAppliesFrom: p.changes.map(x => x.appliesFrom).filter(Boolean).sort()[0] ?? null })), module: SOURCES[source] } : null;
+}
+
 export function pendingMarkdown(slug) {
   const p = pendingAmendments(slug);
   if (!p) return "";
   return ["", "## Published amendments not yet in this text", "", p.note, "", ...p.acts.flatMap(a => [
     `### ${a.act}, amending ${a.law}`, "", `${a.oj}. ${a.application}${a.transition ? ` ${a.transition}` : ""} [Official text](${a.official})`, "",
-    "| Provision | Applies from | Effect |", "| --- | --- | --- |", ...a.changes.map(x => `| ${x.provision} | ${x.appliesFrom} | ${x.effect} |`), "", ...(a.unchanged ? [a.unchanged, ""] : [])])].join("\n");
+    "| Provision | Applies from | Effect |", "| --- | --- | --- |", ...a.changes.map(x => `| ${x.provision} | ${x.appliesFrom ?? "see the act"} | ${x.effect} |`), "", ...(a.unchanged ? [a.unchanged, ""] : [])])].join("\n");
 }

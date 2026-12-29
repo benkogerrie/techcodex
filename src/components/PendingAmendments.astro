@@ -13,7 +13,7 @@ const pending = pendingAmendments(Astro.props.slug);
           <p>{a.oj}. {a.application} {a.transition ?? ""} <a href={a.official}>Official text</a></p>
           <table>
             <thead><tr><th>Provision</th><th>Applies from</th><th>Effect</th></tr></thead>
-            <tbody>{a.changes.map((x) => <tr><td>{x.provision}</td><td>{x.appliesFrom}</td><td>{x.effect}</td></tr>)}</tbody>
+            <tbody>{a.changes.map((x) => <tr><td>{x.provision}</td><td>{x.appliesFrom ?? "see the act"}</td><td>{x.effect}</td></tr>)}</tbody>
           </table>
           {a.unchanged ? <p>{a.unchanged}</p> : null}
         </details>

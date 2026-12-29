@@ -27,6 +27,7 @@
  *           consolidation_languages_by_uri_02023R2854, and
  *           consolidated_celex_incorporates_by_uri — and EUR-Lex HTML URLs omitted).
  */
+import { newerActs } from "./newer-acts.mjs";
 import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync } from "node:fs";
 
@@ -52,6 +53,7 @@ const PIN_M2 = {
     base: "32006R1907",
     consolidatedPrefix: "02006R1907-",
     latestConsolidation: "02006R1907-20260622",
+    lastConsolidatedAct: "32026R1168",
     knownAmendmentsAfterConsolidation: ["32026R2382", "32026R2501", "32026R2530", "32026R2593", "32026R2754", "32026R2773"],
   },
   cad: {
@@ -987,11 +989,10 @@ async function checkModule2(report) {
   ]);
   observed.amendments = { reach: reachAmend, cad: cadAmend, cmrd: cmrdAmend };
 
-  const afterPin = new Set(PIN_M2.reach.knownAmendmentsAfterConsolidation);
-  const reachNew = reachAmend.filter((id) => !afterPin.has(id) && /^32026R(2|3)/.test(id));
+  const reachNew = newerActs(reachAmend, PIN_M2.reach.lastConsolidatedAct, PIN_M2.reach.knownAmendmentsAfterConsolidation);
   if (reachNew.length) {
     report.ok = false;
-    report.failures.push(`M2: unpinned REACH 2026 amendments after consolidation: ${reachNew.join(", ")}`);
+    report.failures.push(`M2: unpinned REACH amendments after consolidation: ${reachNew.join(", ")}`);
   }
   for (const id of PIN_M2.reach.knownAmendmentsAfterConsolidation) {
     if (!reachAmend.includes(id)) {

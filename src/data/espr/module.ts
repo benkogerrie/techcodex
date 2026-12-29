@@ -113,7 +113,7 @@ const overview: SectionDoc = {
     },
     {
       type: "note",
-      title: "No amending act",
+      title: "Amending act not in this text",
       text: META.amendment_check_note,
     },
     {
