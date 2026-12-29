@@ -1,5 +1,5 @@
-import { foodHits, topics as foodTopics } from "../food/index.js";
-import { buildRanker } from "../search-rank.js";
+import { foodHits, notFood, topics as foodTopics } from "../food/index.js";
+import { buildRanker, lawsIn } from "../search-rank.js";
 import { mainTerms, mayContainAll, missing, summarise, wordSet } from "../search-match.js";
 import { liveModules } from "../../data/catalog";
 import {
@@ -569,9 +569,12 @@ const rankerFor = () => (ranker ??= buildRanker([
   ...INDEX.map((r) => ({
     title: r.title, body: [r.id, r.citation, r.text].join("\n"), module: r.module.slug,
     cites: r.citation.toLowerCase(),
+    defines: r.kind === "definition" && Boolean(r.section?.slug.endsWith("definitions")),
     whole: r.kind === "module",
     dated: r.section?.slug === "timeline",
-    place: r.kind === "article" || r.kind === "section" ? r.slug.replace(/_/g, "-") : undefined,
+    // Two laws share one module. A section, an identifier or the citation shows which.
+    part: r.module.slug === ROHS_PPWR_SLUG && r.kind !== "module" ? /\b(rohs|ppwr)\b/i.exec([r.section?.slug === "timeline" ? "" : r.section?.slug, r.id, r.citation].join(" ").replace(/-/g, " "))?.[1].toLowerCase() : undefined,
+    place: r.kind === "article" || r.kind === "section" ? r.slug.replace(/^(rohs|ppwr)-/, "").replace(/[-_]/g, " ") : undefined,
     // Whole laws and sections are the way in, not the answer, when a provision matches as well.
     weight: r.kind === "module" ? 0.6 : r.kind === "section" ? 0.85 : r.section?.slug === "nace-correspondence" ? 0.8 : 1,
   })),
@@ -702,7 +705,7 @@ export function searchWithMatch(query: string, opts: { limit?: number; module?: 
       }) : [];
   return {
     hits: hits.map(({ missingTerms, ...h }) => (missingTerms.length ? { ...h, missingTerms } : h)) as SearchHit[],
-    match: summarise(terms, hits, lower),
+    match: summarise(terms, hits, lower, [...new Set<string>(lawsIn(query).map((l: { module: string }) => l.module))]),
   };
 }
 
@@ -742,7 +745,7 @@ function rank(query: string, opts: { limit?: number; module?: string }) {
   }
   const direct = foodHits(q, moduleFilter) as SearchHit[];
   ranked.push(...direct);
-  if (!moduleFilter || moduleFilter === "food" || moduleFilter === "eu-food-law")
+  if (moduleFilter ? moduleFilter === "food" || moduleFilter === "eu-food-law" : !notFood(q))
     foodRecords.forEach((h, i) => {
       const score = Math.round(relevance[INDEX.length + i]);
       if (score > 0 && !direct.some((d) => d.section?.id === h.section?.id)) ranked.push({ ...h, score });

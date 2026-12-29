@@ -5,6 +5,9 @@ import assert from "node:assert/strict";
 import { mkdirSync, readFileSync } from "node:fs";
 import { test } from "node:test";
 import { build } from "esbuild";
+import { lawsIn } from "../../src/lib/search-rank.js";
+import { stem } from "../../src/lib/search-match.js";
+import { EQUAL, RELATED } from "../../src/lib/search-terms.js";
 
 mkdirSync(".cache", { recursive: true });
 await build({ entryPoints: ["src/lib/mcp/search.ts"], bundle: true, format: "esm", platform: "neutral", target: "es2022", outfile: ".cache/search-test.mjs", logLevel: "silent" });
@@ -26,4 +29,42 @@ test("named places, laws and user words lead to the provision", () => {
     ["Data Act", "eu-data-act-2023-2854||module|", 1],
     ["boete NIS2", "eu-nis2-directive-2022-2555|", 1],
   ]) assert.ok(searchKeys(q, within).some(k => k.startsWith(key)), `${q}: ${searchKeys(q, within)}`);
+});
+
+const first = (q, n = 5) => searchKeys(q, n);
+test("a sentence about AI keeps its subject when it also names the AI Act", () => {
+  assert.ok(first("is it legal to use AI for social scoring under the AI Act", 3).every(k => k.includes("article-5")));
+  assert.ok(first("can my employer use AI to read emotions under the AI Act", 2).some(k => k.includes("|article-5|")));
+  assert.match(first("Can I use AI on data from my connected car under the Data Act", 1)[0], /^eu-data-act/);
+});
+
+test("a named law with an unknown word still leads to that law", () => {
+  for (const [q, law] of [["NIS2 whistleblower", "eu-nis2"], ["wie valt onder NIS2", "eu-nis2"], ["wanneer geldt de AI-verordening", "eu-ai-act"], ["PPWR", "eu-rohs"], ["AI", "eu-ai-act"], ["32024R2847", "eu-cra"]])
+    assert.ok(first(q, 1)[0]?.startsWith(law), `${q}: ${first(q, 1)}`);
+});
+
+test("ordinary words are not taken for a law", () => {
+  assert.match(first("industry code of practice GPAI", 1)[0], /56/);
+  assert.match(first("business code of conduct", 1)[0], /article-95$/);
+  assert.deepEqual(lawsIn("how can customers reach the manufacturer").map(l => l.module), []);
+  assert.deepEqual(lawsIn("REACH restrictions").map(l => l.module), ["eu-reach-svhc-oel"]);
+  assert.ok(!first("traffic jam assist").some(k => k.startsWith("eu-food")));
+});
+
+test("annexes and articles are found in the law that is named", () => {
+  assert.ok(first("Annex II RoHS").every(k => k.includes("|rohs-annex-ii|")), first("Annex II RoHS").join());
+  assert.ok(first("annex II PPWR").every(k => k.includes("|ppwr-")));
+  assert.match(first("annex 1 machinery", 1)[0], /^eu-machinery.*annex-i$/);
+  assert.deepEqual(new Set(first("articles 13 and 14 CRA", 2).map(k => k.split("|")[3])), new Set(["article-13", "article-14"]));
+});
+
+test("no word in the lists replaces another by accident", () => {
+  for (const list of [EQUAL, RELATED]) {
+    const seen = new Map();
+    for (const k of Object.keys(list)) {
+      const s = stem(k);
+      assert.ok(!seen.has(s) || list[seen.get(s)] === list[k], `${k} and ${seen.get(s)}`);
+      seen.set(s, k);
+    }
+  }
 });

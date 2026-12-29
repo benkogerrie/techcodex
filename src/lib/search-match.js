@@ -1,9 +1,11 @@
 // A result can rank first and still not cover the question. This says which words of
 // the question a result really contains.
+import { EQUAL } from "./search-terms.js";
+
 const FUNCTION = ("a an and any are as at be been by can could did do does for from had has have how i if in into is it its may me must my need no not of on or our shall should so some than that the their them then there these they this those to under up us use was we were what when where which who whom whose why will with would you your " +
   "about after all also before between both during each every per de het een en van voor in op is zijn wat welke wanneer hoe moet mag").split(" ");
 // Words of every law. They do not show the subject, but they do help the ranking.
-const STOP = new Set([...FUNCTION, ...("eu european union law rule regulation directive act article art annex section paragraph requirement apply applicable application applicability date start allow").split(" ")]);
+const STOP = new Set([...FUNCTION, ...("eu european union law rule regulation directive act article art annex section paragraph requirement apply applicable application applicability date start allow mean definition verordening richtlijn geldt").split(" ")]);
 
 export const stem = w => {
   if (/\d/.test(w)) return w.replace(",", ".");
@@ -29,25 +31,30 @@ export function mainTerms(query) {
   return out;
 }
 
+const equal = new Map(Object.entries(EQUAL).map(([k, v]) => [stem(k), v.split("|").map(p => words(p).map(stem).filter(s => s.length > 1 && !FUNCTION_STEMS.has(s)))]));
+/** Phrases with the same meaning: every word of one phrase stands for the word. */
+export const equals = s => equal.get(s) ?? [];
+
 export const wordSet = text => new Set(words(text).map(stem));
 /** Cheap test on plain lower-case text: false means that some main word is certainly absent. */
-export const mayContainAll = (terms, text) => [...terms.keys()].every(s => text.includes(s.slice(0, 4)) || /[.]/.test(s));
-export const missing = (terms, set) => [...terms].filter(([s]) => !set.has(s)).map(([, w]) => w);
+export const mayContainAll = (terms, text) => [...terms.keys()].every(s => equals(s).length || text.includes(s.slice(0, 4)) || /[.]/.test(s));
+export const missing = (terms, set) => [...terms].filter(([s]) => !set.has(s) && !equals(s).some(p => p.every(w => set.has(w)))).map(([, w]) => w);
 
 const LIMITS = "TechCodex covers a selection of EU law. No match is not a finding that no rule exists. Check the official source.";
 /** Summary for the whole answer. `hits` carry missingTerms. `lower` are complete results below the limit. */
-export function summarise(terms, hits, lower = []) {
+export function summarise(terms, hits, lower = [], laws = []) {
   const total = terms.size;
-  if (!hits.length) return { level: "none", note: `No result. The subject may be outside TechCodex. ${LIMITS}` };
   if (!total) return { level: "not_assessed", note: "The question has no distinctive word, so the results could not be compared with it. Add the law, the product or the subject. " + LIMITS };
+  if (!hits.length) return { level: "none", note: `No result. The subject may be outside TechCodex. ${LIMITS}` };
   const best = hits.reduce((a, b) => b.missingTerms.length < a.missingTerms.length ? b : a);
   const lacks = best.missingTerms, mainWords = [...terms.values()];
   if (!lacks.length) return { level: "all_words", mainWords,
     note: "At least one result contains all main words. missingTerms on a result lists the words that it lacks. This is a match on words only. The text can merely mention the subject, or name a law that TechCodex does not cover. Read it before you use it." };
   const weak = lacks.length / total >= 0.5;
-  return { level: weak ? "few_words" : "some_words", mainWords, bestResult: best.title, missingFromBestResult: lacks,
+  return { level: weak ? "few_words" : "some_words", mainWords, ...(laws.length && { namedLaws: laws }), bestResult: best.title, missingFromBestResult: lacks,
     ...(lower.length && { lowerResultsWithAllWords: lower.slice(0, 3).map(h => ({ title: h.title, snippet: h.snippet, module: h.module.slug, html: h.html })) }),
     note: `No result shown contains all main words. The best one lacks: ${lacks.join(", ")}. ` +
+      (laws.length ? "TechCodex does cover the law that you name (namedLaws), but not every part of it, and these words were not found together there. " : "") +
       (weak ? "The results may be about something else, whatever their score. A result in other words can still be right. Use one only if its text is about your subject. Otherwise say that TechCodex did not answer the question. "
         : "Read it before you use it. The subject may be outside TechCodex. ") +
       (lower.length ? "Results further down contain all words, see lowerResultsWithAllWords. " : "") + LIMITS };

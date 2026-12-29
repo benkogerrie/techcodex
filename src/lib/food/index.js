@@ -98,6 +98,10 @@ function provision(q) {
     return {1:"honey", 2:"fruit-juice", 3:"jam", 4:"preserved-milk"}[number];
 }
 
+const ELSEWHERE = / (?:traffic jam|machinery|machines|cyber resilience|ai act|nis2|nace|rohs|ppwr) /;
+/** The question names another field, so shared words do not point to food. */
+export const notFood = query => ELSEWHERE.test(normal(query));
+
 // A title is a route to evidence, never a finding of compliance.
 export function foodHits(query, filter) {
   if (filter && filter !== "food" && filter !== "eu-food-law") return [];
@@ -114,7 +118,7 @@ export function foodHits(query, filter) {
     const relevant = selected === t.id;
     if (!allFood && !direct.length && !exact && !byNumber && !relevant) continue;
     if (!exact && !byNumber && !relevant && !filter &&
-        / (?:traffic jam|machinery|machines|cyber resilience|ai act|nis2|nace|rohs|ppwr) /.test(q)) continue;
+        ELSEWHERE.test(q)) continue;
     const stockSource = transition && t.sources.find(s => s.provision === "Articles 5–7");
     const mainReading = t.id === "primary-ingredient-origin" && relevant ? t.sources.find(s => s.celex === "32011R1169") :
       t.id === "health-claims" ? t.sources.at(-1) : t.claim_fields && t.id !== "no-added-salt" ? t.sources.at(-1) :
