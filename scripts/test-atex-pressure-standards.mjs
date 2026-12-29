@@ -144,3 +144,18 @@ test("a number that is not found says what was not searched", () => {
   assert.match(check("EN 80079-36:2016", "2026-12-29", "not_covered").reason, /another prefix: EN ISO 80079-36\./);
   assert.match(check("EN ISO 80079-34:2011", "2026-12-29", "not_covered").reason, /EN ISO\/IEC 80079-34/);
 });
+
+test("hints and the withdrawal day stay careful", () => {
+  // Named without its required amendment, on the printed date.
+  const bare = check("EN 143:2000", "2024-06-09", "conditional");
+  assert.deepEqual(bare.missing, ["whether the date of withdrawal itself still counts", "amendments applied"]);
+  check("EN 143:2000", "2024-06-10", "contradicted");
+  const limited = check("EN 352-2:2020", "2026-11-16", "conditional");
+  assert.equal(limited.restricted, /restriction applied/.test(limited.reason));
+  assert.match(check("EN 397:2012+A1:2012", "2027-12-16", "conditional").reason, /Projected from acts/);
+  assert.match(check("EN ISO 14460:1999", "2026-12-29", "not_covered", "atex").reason, /can be a different standard/);
+  assert.doesNotMatch(ask("EN IEC 60079-11:2024", "2026-12-29").reason, /listed before/);
+  assert.match(ask("EN 60079-11:2007", "2026-12-29").reason, /listed before 2022-09-29/);
+  assert.match(check("EN 764-7:2002/AC:2031", "2026-12-29", "insufficient_evidence").reason, /does not confirm that it exists/);
+  assert.match(check("EN 13463-1:2009", "2026-12-29", "not_covered", "atex").reason, /Lists before 2022-09-29 are not indexed/);
+});

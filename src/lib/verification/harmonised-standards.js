@@ -102,7 +102,7 @@ function printedAs(family, ref, active) {
 const numberOf = family => family.replace(/^EN (?:ISO\/IEC |ISO\/ASTM |ISO |IEC )?/, "");
 const otherPrefix = (lists, family) => {
   const found = [...new Set(lists.flatMap(l => l.records.map(r => parseReference(r.reference).family)))].filter(f => numberOf(f) === numberOf(family));
-  return found.length ? " The same number is listed with another prefix: " + found.join(", ") + ". If you mean that standard, repeat the check with it." : "";
+  return found.length ? " The same number is listed with another prefix: " + found.join(", ") + ". That can be a different standard. Compare the titles before repeating the check with it." : "";
 };
 
 export function harmonisedStandard({ asOf, standard, law }) {
@@ -146,7 +146,7 @@ function check(list, ref, unread, scope, asOf, standard) {
   if (!ref) return { ...base, ...unread };
   const family = familyIn(list, ref.family);
   if (!family.length) return { ...base, result: "not_covered",
-    reason: "No reference with this number in " + list.list + "." + gaps + " Check the number and the Official Journal." + otherPrefix([list], ref.family) };
+    reason: "No reference with this number in " + list.list + "." + gaps + " Lists before " + list.from + " are not indexed." + " Check the number and the Official Journal." + otherPrefix([list], ref.family) };
   const active = r => asOf >= r.from && (!r.until || asOf < r.until);
   const listedEditions = [...new Set(family.filter(active).map(cite))];
   const known = { ...base, listedEditions };
@@ -165,11 +165,15 @@ function check(list, ref, unread, scope, asOf, standard) {
     reason: "The act first printed this form. A corrigendum changed it to " + misprint.to + ". Repeat the check with that reference." };
   if (!rows.length) {
     const same = printedAs(family, ref, active);
+    const corrigenda = ref.amendments.filter(a => a.startsWith("AC"));
+    const years = [edition, ...ref.amendments].join(" ").match(/\d{4}/g);
+    const older = years.every(y => y <= list.from.slice(0, 4));
     if (same) return { ...known, listedAs: cite(same), result: "insufficient_evidence", missing: ["reference as printed in the list"],
       reason: "The list prints this edition in another form: " + cite(same) + ", listed from " + same.from + (same.until ? " until " + same.until + " (exclusive)" : "") +
-        ". If that is what was applied, repeat the check with that form." };
+        "." + (corrigenda.length ? " It does not name corrigendum " + corrigenda.join(", ") + ", and this check does not confirm that it exists." : "") +
+        " If that edition was applied, repeat the check with the printed form." };
     return { ...known, result: "insufficient_evidence", missing: ["listing of this edition"],
-      reason: "This edition or amendment is not among the indexed references." + gaps + " It may have been listed before " + list.from + ". Compare listedEditions." };
+      reason: "This edition or amendment is not among the indexed references." + gaps + (older ? " It may have been listed before " + list.from + "." : "") + " Compare listedEditions." };
   }
 
   // An edition cited with an amendment is a different entry from the edition alone.
@@ -183,7 +187,7 @@ function check(list, ref, unread, scope, asOf, standard) {
   const shown = full.length ? full : now.length ? [...now, ...(past ? [past] : [])] : rows;
   known.evidence = [...head, ...shown.flatMap(r => {
     const { celex, citation } = list.place(r, asOf);
-    const found = [{ ...evidence(celex, citation, cite(r) + ". Listed from " + r.from + (r.until ? " until " + r.until + " (exclusive)." : ". No end date published.")),
+    const found = [{ ...evidence(celex, citation, cite(r) + ". Listed from " + r.from + (r.until ? " until " + r.until + (list.transitional?.(r) ? ", the printed date of withdrawal." : " (exclusive).") : ". No end date published.")),
       ...(r.restrictions.length ? { restrictions: r.restrictions } : {}) }];
     if (r.addedBy !== list.base && r.addedBy !== celex) found.push(evidence(r.addedBy, "Annex", "Added this entry on " + r.from + "."));
     if (r.typeCorrected) found.push(evidence(r.typeCorrected.by, "Annex II", "Type corrected from " + r.typeCorrected.previously + " to " + r.type + " on " + r.typeCorrected.from + ". The reference was already listed."));
@@ -194,10 +198,15 @@ function check(list, ref, unread, scope, asOf, standard) {
   const details = list.details(shown[0], asOf);
   if (details.type) known.type = details.type;
   known.unchecked = ["requirements covered by the standard", "suitability for this product", ...details.unchecked, "full application of the standard"];
-  const lastDay = !full.length && list.transitional && rows.find(r => complete(r) && r.until === asOf && list.transitional(r));
+  const ending = list.transitional && !full.length ? rows.filter(r => r.until === asOf && list.transitional(r)) : [];
+  const lastDay = ending.find(complete) ?? (now.length ? null : ending[0]);
+  const recheck = asOf > REVIEWED ? " Projected from acts reviewed on " + REVIEWED + ". Recheck later amendments." : "";
   if (lastDay) return { ...known, evidence: [...known.evidence, evidence("31971R1182", "Art. 4(3)", "Application that ceases at a given date ends with the last hour of that day.")],
-    listedUntil: asOf, restricted: lastDay.restrictions.length > 0, result: "conditional", missing: ["whether the date of withdrawal itself still counts"],
-    reason: "This is the printed date of withdrawal. The earlier list applies until that date, which can be read as including this day. The day before it was listed, the day after it is not." + (listedEditions.length ? " Also listed on this date: " + listedEditions.join("; ") + "." : "") };
+    listedUntil: asOf, restricted: lastDay.restrictions.length > 0, result: "conditional", missing: ["whether the date of withdrawal itself still counts", ...(complete(lastDay) ? [] : ["amendments applied"])],
+    ...(complete(lastDay) ? {} : { publishedWith: unnamed(lastDay) }),
+    reason: "This is the printed date of withdrawal. The earlier list applies until that date, which can be read as including this day. The day before it was listed, the day after it is not." +
+      (complete(lastDay) ? "" : " It was cited only together with an amendment: " + cite(lastDay) + ".") +
+      (lastDay.restrictions.length ? " An official restriction applied. Read restrictions in the evidence." : "") + (listedEditions.length ? " Also listed on this date: " + listedEditions.join("; ") + "." : "") + recheck };
   if (!now.length) {
     const next = rows.filter(r => asOf < r.from).map(r => r.from).sort()[0];
     const last = rows.map(r => r.until).sort().at(-1);
@@ -212,16 +221,16 @@ function check(list, ref, unread, scope, asOf, standard) {
   const later = chain.find(r => r.from > asOf && r.restrictions.length);
   const corrected = full.length && !full.some(r => r.until === listedUntil) && chain.find(r => r.from > asOf && unnamed(r).some(a => !full.some(f => amendmentsOf(f).includes(a))));
   const publishedWith = [...new Set(shown.filter(r => r !== past).flatMap(unnamed))];
-  const notes = (listedUntil ? " Last day: the day before " + listedUntil + "." : " No end date is published.") +
+  const notes = (listedUntil ? (chain.some(r => r.until === listedUntil && list.transitional?.(r)) ? " Printed date of withdrawal: " + listedUntil + ". Rely on it only up to the day before." : " Last day: the day before " + listedUntil + ".") : " No end date is published.") +
     (restricted ? " An official restriction applies. Read restrictions in the evidence before relying on it." : "") +
     (later && !restricted ? " A restriction applies from " + later.from + "." : "") +
     (corrected ? " From " + corrected.from + " the entry also names " + unnamed(corrected).filter(a => !publishedWith.includes(a)).join(", ") + "." : "") +
-    (asOf > REVIEWED ? " Projected from acts reviewed on " + REVIEWED + ". Recheck later amendments." : "") + details.note;
+    recheck + details.note;
   const result = { ...known, listedUntil, restricted, publishedWith };
   if (!full.length) return { ...result, result: "conditional", missing: ["amendments applied"],
     reason: "On this date the list cites this edition only together with an amendment. Confirm that one of the listedEditions is applied in full." +
       (past ? " Without the amendment it ended on " + past.until + "." : "") +
-      (list.aloneUntil && asOf < list.aloneUntil ? " Transitional Annexes II and III may still cite the edition alone. They are not indexed." : "") + notes };
+      (list.aloneUntil && asOf <= list.aloneUntil ? " Transitional Annexes II and III may still cite the edition alone. They are not indexed." : "") + notes };
   return { ...result, result: "verified", reason: "This edition is listed on the date" +
     (publishedWith.length ? ", with corrigendum " + publishedWith.join(", ") : "") + "." + notes };
 }
