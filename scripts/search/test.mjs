@@ -56,7 +56,8 @@ test("annexes and articles are found in the law that is named", () => {
   assert.ok(!first("Annex II RoHS").some(k => k.includes("annex-iii")));
   assert.ok(first("annex II PPWR").every(k => k.includes("|ppwr-")));
   assert.match(first("annex 1 machinery", 1)[0], /^eu-machinery.*annex-i$/);
-  assert.deepEqual(new Set(first("articles 13 and 14 CRA", 2).map(k => k.split("|")[3])), new Set(["article-13", "article-14"]));
+  const both = first("articles 13 and 14 CRA", 6);
+  assert.ok(both.every(k => /(article-|art_)1[34]$/.test(k)) && ["13", "14"].every(n => both.some(k => k.endsWith(n))), both.join());
 });
 
 test("no word in the lists replaces another by accident", () => {
