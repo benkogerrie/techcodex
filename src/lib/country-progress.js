@@ -14,7 +14,7 @@ export const SCOPE = "Covers five official EU lists only. It does not show natio
 export const CLAIMED = "Functions marked as claimed are stated by the country itself. Only certified functions rest on an assessment.";
 export const PUBLISHER = "Names and notes are text from the country or the publisher. TechCodex did not verify them.";
 export const CHANGES = "Changes run from the first reading to the last good reading of each list (checkedAt), not to today.";
-const SHOWN = 20;
+const SHOWN = 20, NAMES = 60;
 
 const byName = [...EU27].sort((a, b) => countryName(a) < countryName(b) ? -1 : 1);
 const entry = ({ key, country, ...rest }) => rest;
@@ -69,6 +69,10 @@ export function overview(all) {
       // A count is a statement about now, so it needs a current reading.
       countriesListed: current ? EU27.filter(c => found(r.entries.filter(e => e.country === c)) === "listed").length : null,
       alsoListsOutsideEU: current ? others(r) : null })),
+    // Names in the same answer. Otherwise "listed" reads as the end of the search.
+    entries: Object.fromEntries(all.filter(s => s.current).map(({ reading: r }) => [r.id, { total: r.entries.length,
+      shown: r.entries.slice(0, NAMES).map(e => ({ country: e.country, name: e.name, ...(e.versions && { statuses: [...new Set(e.versions.map(v => v.status))] }) })) }])),
+    more: "A name shows only that the entry is on that list. Statuses are the words of the list, and only active means in force. Call again with country for the status of each version, the last known entries of a list that is not verified, and the changes.",
     countries: byName.map(code => ({ country: code, name: countryName(code),
       ...Object.fromEntries(all.map(({ reading: r, current }) => [r.id, current ? found(r.entries.filter(e => e.country === code)) : "not_verified"])) })),
   };

@@ -36,6 +36,8 @@ export type ArticleCrossReferences = {
 export type ArticleKeyPoint = {
   paragraph: string | null;
   text: string;
+  /** Added at build time: text of this paragraph is left out. */
+  truncated?: boolean;
 };
 
 export type ArticleApplicationDates = {
@@ -87,6 +89,7 @@ export type ArticleIndexEntry = {
   amendment_markers_in_text: string[];
   core_obligation_or_scope: string;
   exemptions_or_carve_outs: string;
+  key_points_note?: string;
   key_points?: ArticleKeyPoint[];
   title_note?: string | null;
   corrected_by: ArticleCorrectedBy[];
