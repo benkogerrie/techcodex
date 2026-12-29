@@ -9,7 +9,7 @@ import { countryProgressTool } from "./country-progress";
 import { rvaTools } from "./rva";
 import { referenceModules } from "../../data/reference";
 import { allModules, findLiveModule, findModule, liveModules } from "../../data/catalog";
-import { lookupClassification } from "../../data/nace/lookup";
+import { cnCodesUnder, lookupClassification } from "../../data/nace/lookup";
 import { NACE_SLUG } from "../../data/nace/meta";
 import { lookupSubstance } from "../../data/reach/lookup";
 import { REACH_SLUG } from "../../data/reach/meta";
@@ -108,7 +108,7 @@ import { SITE } from "../../data/site";
 import { isLive, moduleToJson, plannedToJson, sectionToJson } from "../markdown";
 import type { ModuleDoc, PlannedModule, SectionDoc } from "../types";
 import { READ_ONLY_ANNOTATIONS } from "./protocol";
-import { searchCodex } from "./search";
+import { searchWithMatch } from "./search";
 
 export type ToolError = { code: "invalid_params" | "not_found"; message: string; data?: unknown };
 
@@ -937,13 +937,17 @@ function search(args: Record<string, unknown>): ToolOutcome {
     limit = args.limit;
   }
   const moduleFilter = asString(args.module);
-  const hits = searchCodex(query, { limit, module: moduleFilter });
+  // A filter that matches nothing is a different problem from a missing subject.
+  const knownModule = !moduleFilter || ["food", "eu-food-law"].includes(moduleFilter) ||
+    liveModules.some((m) => m.slug === moduleFilter || m.id === moduleFilter);
+  const { hits, match } = searchWithMatch(query, { limit, module: moduleFilter });
   return {
     ok: true,
     data: {
       techcodex: { version: SITE.version, disclaimer: SITE.disclaimer },
       query,
       count: hits.length,
+      match: knownModule ? match : { level: "none", note: `No module is called ${moduleFilter}. Use a slug from list_modules, or search without module.` },
       ...(!moduleFilter || moduleFilter === REACH_SLUG ? exposureCoverage(query) : {}),
       hits,
     },
@@ -1003,14 +1007,16 @@ function lookupClassificationTool(args: Record<string, unknown>): ToolOutcome {
     }
     limit = args.limit;
   }
-  const { hits, note } = lookupClassification({ code, query, scheme, limit });
+  const { hits, note, cnNote } = lookupClassification({ code, query, scheme, limit });
   if (code && hits.length === 0) {
+    const related = scheme === "auto" || scheme.startsWith("CN") ? cnCodesUnder(code) : [];
     return {
       ok: false,
       error: {
         code: "not_found",
-        message: `No classification record for ${scheme === "auto" ? "code" : scheme}: ${code}`,
-        data: { code, scheme },
+        message: `No classification record for ${scheme === "auto" ? "code" : scheme}: ${code}` +
+          (related.length ? `. CN codes have eight digits. ${related.map((e) => `${e.scheme} (${e.appliesFrom} to ${e.appliesUntil}): ${e.codes.length > 15 ? `${e.codes.length} codes` : e.codes.join(", ")}`).join(". ")}. These codes share the first digits. This is not an official successor table.` : ""),
+        data: { code, scheme, ...(related.length ? { cnCodesWithSameFirstDigits: related } : {}) },
       },
     };
   }
@@ -1024,6 +1030,7 @@ function lookupClassificationTool(args: Record<string, unknown>): ToolOutcome {
       query: query ?? null,
       count: hits.length,
       derivedNote: note,
+      ...(cnNote ? { cnNote } : {}),
       hits,
     },
   };
@@ -1194,7 +1201,7 @@ export const TOOLS: McpTool[] = [
   {
     name: "search_codex",
     description:
-      "Keyword search covers selected food labelling provisions (use lookup_food_law for details) and live modules including the Machinery Regulation (59 articles, 38 Article 3 definitions, Annex I), the EU AI Act (119 articles including 4a/60a/75a–75d, 70 Article 3 definitions, Art. 5, Annex I/III, GPAI Arts. 51–56, timeline), the EU Cyber Resilience Act (71 articles including unconsolidated EHDS 32025R0327 Art. 104 on Arts. 13/31/32, 51 Article 3 definitions, Annex I/III/IV, Arts. 13/14/24, timeline), the EU Battery Regulation (68 Article 3(1) definitions, Annex I including hexavalent chromium, Art. 8, Art. 59–60, Annex XII, Digital Battery Passport Annex XIII, timeline), the EU NIS2 Directive (41 Article 6 definitions, Annex I/II sectors, Art. 21/23/34, Implementing Regulation 32024R2690), the EU Ecodesign for Sustainable Products Regulation (58 Article 2 definitions, Digital Product Passport, 32026R1778, 32026D1736, Annex VII CN codes, Working Plan 52025DC0187), EU RoHS 2011/65/EU (28 Article 3 definitions, Annex I/II/III/IV, pin 02011L0065-20260701) and PPWR (EU) 2025/40 (71 Article 3 definitions, PFAS 25 ppb / 250 ppb / 50 ppm, 32026R2859), the EU Data Act 2023/2854 (43 Article 2 definitions, IoT data sharing, FRAND, Art. 13 blacklist/greylist, B2G exceptional need, cloud switching, 32026H2394), NACE Rev. 2.1 codes and correspondence, and REACH SVHC / EU OEL records (substance name, CAS, EC). Returns ranked hits with snippets and exact source references from the published datasets only. For CN/HS/CPA code lookup use lookup_classification. For exact CAS/EC substance lookup use lookup_substance. For RvA scope records use search_accredited_activities or find_accredited_companies. For full article verbatim text use get_article.",
+      "Keyword search covers selected food labelling provisions (use lookup_food_law for details) and live modules including the Machinery Regulation (59 articles, 38 Article 3 definitions, Annex I), the EU AI Act (119 articles including 4a/60a/75a–75d, 70 Article 3 definitions, Art. 5, Annex I/III, GPAI Arts. 51–56, timeline), the EU Cyber Resilience Act (71 articles including unconsolidated EHDS 32025R0327 Art. 104 on Arts. 13/31/32, 51 Article 3 definitions, Annex I/III/IV, Arts. 13/14/24, timeline), the EU Battery Regulation (68 Article 3(1) definitions, Annex I including hexavalent chromium, Art. 8, Art. 59–60, Annex XII, Digital Battery Passport Annex XIII, timeline), the EU NIS2 Directive (41 Article 6 definitions, Annex I/II sectors, Art. 21/23/34, Implementing Regulation 32024R2690), the EU Ecodesign for Sustainable Products Regulation (58 Article 2 definitions, Digital Product Passport, 32026R1778, 32026D1736, Annex VII CN codes, Working Plan 52025DC0187), EU RoHS 2011/65/EU (28 Article 3 definitions, Annex I/II/III/IV, pin 02011L0065-20260701) and PPWR (EU) 2025/40 (71 Article 3 definitions, PFAS 25 ppb / 250 ppb / 50 ppm, 32026R2859), the EU Data Act 2023/2854 (43 Article 2 definitions, IoT data sharing, FRAND, Art. 13 blacklist/greylist, B2G exceptional need, cloud switching, 32026H2394), NACE Rev. 2.1 codes and correspondence, and REACH SVHC / EU OEL records (substance name, CAS, EC). Returns ranked hits with snippets and exact source references from the published datasets only. match compares the words of your question with the hits. With few_words or none the subject may be missing: use a hit only if its text is about your subject. A match on words is not proof of an answer. For CN/HS/CPA code lookup use lookup_classification. For exact CAS/EC substance lookup use lookup_substance. For RvA scope records use search_accredited_activities or find_accredited_companies. For full article verbatim text use get_article.",
     inputSchema: {
       type: "object",
       additionalProperties: false,
@@ -1271,7 +1278,7 @@ export const TOOLS: McpTool[] = [
   {
     name: "lookup_classification",
     description:
-      "Look up NACE Rev. 2.1, NACE Rev. 2, CPA Ver. 2.2, CN 2026, CN 2027 or HS 2022 codes, or search headings. CN/HS → NACE Rev. 2.1 is derived (CN/HS → CPA 2.2 → structural NACE) and always flagged derived: true. 28 CPA subcategories (03.00.xx / 72.30.00) resolve to NACE divisions 03 or 72.",
+      "Look up NACE Rev. 2.1, NACE Rev. 2, CPA Ver. 2.2, CN 2026, CN 2027 or HS 2022 codes, or search headings. CN/HS → NACE Rev. 2.1 is derived (CN/HS → CPA 2.2 → structural NACE) and always flagged derived: true. A CN answer carries validity: whether the edition applies today and whether the Eurostat table for the next edition has the code. 28 CPA subcategories (03.00.xx / 72.30.00) resolve to NACE divisions 03 or 72.",
     inputSchema: {
       type: "object",
       additionalProperties: false,

@@ -1,4 +1,5 @@
-import { foodHits } from "../food/index.js";
+import { foodHits, topics as foodTopics } from "../food/index.js";
+import { mainTerms, mayContainAll, missing, summarise, wordSet } from "../search-match.js";
 import { liveModules } from "../../data/catalog";
 import {
   AI_ACT_CONSOLIDATION_ID,
@@ -107,6 +108,8 @@ export type SearchHit = {
   html: string;
   md: string;
   json: string;
+  /** Main words of the question that this result does not contain. */
+  missingTerms?: string[];
 };
 
 type IndexedRecord = {
@@ -702,12 +705,44 @@ function hit(rec: IndexedRecord, score: number, tokens: string[], queryLower: st
   };
 }
 
-export function searchCodex(query: string, opts: { limit?: number; module?: string } = {}): SearchHit[] {
+const wordSets = new WeakMap<object, Set<string>>();
+function recordText({ haystack, module: m, section }: IndexedRecord): string {
+  return [haystack, m.title, m.shortTitle, m.slug, m.officialCitation ?? "", section?.title ?? ""].join("\n").toLowerCase();
+}
+function recordWords(rec: IndexedRecord): Set<string> {
+  let set = wordSets.get(rec);
+  if (!set) wordSets.set(rec, (set = wordSet(recordText(rec))));
+  return set;
+}
+
+/** Results in the usual order, with the words of the question that each one lacks. */
+export function searchWithMatch(query: string, opts: { limit?: number; module?: string } = {}) {
+  const terms = mainTerms(query);
+  const { ranked, records, limit } = rank(query, opts);
+  const lacks = (h: SearchHit) => {
+    const rec = records.get(h);
+    return missing(terms, rec ? recordWords(rec)
+      : wordSet(JSON.stringify([h, foodTopics.find((t: { id: string }) => t.id === h.section?.id)])));
+  };
+  const hits = ranked.slice(0, limit).map((h) => ({ ...h, missingTerms: lacks(h) }));
+  const lower = hits.length && hits.every((h) => h.missingTerms.length)
+    ? ranked.slice(limit).filter((h) => {
+        const rec = records.get(h);
+        return (!rec || mayContainAll(terms, recordText(rec))) && !lacks(h).length;
+      }) : [];
+  return {
+    hits: hits.map(({ missingTerms, ...h }) => (missingTerms.length ? { ...h, missingTerms } : h)) as SearchHit[],
+    match: summarise(terms, hits, lower),
+  };
+}
+
+function rank(query: string, opts: { limit?: number; module?: string }) {
+  const records = new Map<SearchHit, IndexedRecord>();
   const q = query.trim();
-  if (!q) return [];
   const queryLower = q.toLowerCase();
   const tokens = tokenize(q);
   const limit = Math.min(Math.max(opts.limit ?? 10, 1), 50);
+  if (!q) return { ranked: [] as SearchHit[], records, limit };
   const moduleFilter = opts.module?.trim();
 
   // The date provision has a generic title. Keep ordinary classification and
@@ -731,11 +766,12 @@ export function searchCodex(query: string, opts: { limit?: number; module?: stri
       const c = ARTICLE_113.items.find(item => item.label === "(c)");
       if (c?.points?.length) result.snippet = [c.text, ...c.points.map(p => p.text)].join(" ");
     }
+    records.set(result, rec);
     ranked.push(result);
   }
   ranked.push(...foodHits(q, moduleFilter) as SearchHit[]);
   ranked.sort((a, b) => b.score - a.score || a.title.localeCompare(b.title));
-  return ranked.slice(0, limit);
+  return { ranked, records, limit };
 }
 
 export function searchIndexSize(): number {
