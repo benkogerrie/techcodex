@@ -1414,7 +1414,7 @@ async function runSuite(call, label) {
     arguments: { module: "eu-espr-2024-1781", section: "timeline" },
   }));
   const esprTlSecData = toolPayload(esprTlSec.json?.result);
-  expect(esprTlSecData?.items?.length === 46, `${label} get_section espr 46 timeline items`, esprTlSecData?.items?.length);
+  expect(esprTlSecData?.items?.length === 51, `${label} get_section espr 51 timeline items`, esprTlSecData?.items?.length);
   const esprTlBlob = JSON.stringify(esprTlSecData);
   expect(esprTlBlob.includes("2024-07-18"), `${label} get_section espr timeline 2024-07-18`);
   expect(esprTlBlob.includes("2026-07-19"), `${label} get_section espr timeline 2026-07-19`);
@@ -1531,7 +1531,7 @@ async function runSuite(call, label) {
   expect(m9ModData?.module?.rohsPpwr?.annexIISubstances === 10, `${label} get_module Annex II 10`);
   expect(m9ModData?.module?.rohsPpwr?.annexIIISubstantive === 117, `${label} get_module Annex III 117`);
   expect(m9ModData?.module?.rohsPpwr?.annexIVEntries === 54, `${label} get_module Annex IV 54`);
-  expect(m9ModData?.module?.rohsPpwr?.rohsTimelineEntries === 16, `${label} get_module RoHS timeline 16`);
+  expect(m9ModData?.module?.rohsPpwr?.rohsTimelineEntries === 22, `${label} get_module RoHS timeline 22`);
   expect(m9ModData?.module?.rohsPpwr?.ppwrTimelineEntries === 39, `${label} get_module PPWR timeline 39`);
   expect(m9ModData?.module?.rohsPpwr?.suspendingAct === "32026R2859", `${label} get_module 32026R2859`);
   expect(m9ModData?.module?.rohsPpwr?.futureConsolidation === "02011L0065-20270813", `${label} get_module future consolidation`);
@@ -1584,7 +1584,7 @@ async function runSuite(call, label) {
     name: "get_section",
     arguments: { module: m9Slug, section: "timeline" },
   }));
-  expect(toolPayload(m9Tl.json?.result)?.items?.length === 55, `${label} get_section timeline 16+39`, toolPayload(m9Tl.json?.result)?.items?.length);
+  expect(toolPayload(m9Tl.json?.result)?.items?.length === 61, `${label} get_section timeline 22+39`, toolPayload(m9Tl.json?.result)?.items?.length);
 
   const m9Pfas = await call(rpc("tools/call", {
     name: "get_section",
