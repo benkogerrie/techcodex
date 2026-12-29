@@ -69,7 +69,7 @@ const overview: SectionDoc = {
     {
       type: "note",
       title: "32026R2773 — not in pinned consolidation 02006R1907-20260622",
-      text: "Regulation (EU) 2026/2773 of 16 December 2026, OJ L, 2026/2773, 29.12.2026, entry into force 18 January 2027. Article 53 (REACH amendments) applies from 19 January 2028. Art. 53 deletes REACH Art. 75(2), 76, 77(1), 77(3)(b) and (c), 78 to 90, 92 to 110, and 118(1), (3) and (4). Candidate List / Art. 59 is not amended. Annex XIV is not amended. Annex XVII is not amended. No OEL value or OEL annex is amended. CAD 31998L0024, CMRD 32004L0037 and the IOELV directives have no amending act published on or after 2026-12-27 from this act. EN XHTML SHA-256 9d886bc578a6fda74b81cf03a7b816f8fd9edeae2699ade9f87c5fb781fd1ee1.",
+      text: "Regulation (EU) 2026/2773 of 16 December 2026, OJ L, 2026/2773, 29.12.2026, entry into force 18 January 2027. Article 53 (REACH amendments) applies from 19 January 2028. Art. 53 deletes REACH Art. 75(2), 76, 77(1), 77(3)(b) and (c), 78 to 90, 92 to 110, and 118(1), (3) and (4). This act does not amend the Candidate List / Art. 59, Annex XIV or Annex XVII. Other published acts do amend Annex XVII and are not in the pinned consolidation either: 32026R2501, 32026R2530, 32026R2593 and 32026R2754. This act amends no OEL value or OEL annex. CAD 31998L0024, CMRD 32004L0037 and the IOELV directives have no amending act published on or after 2026-12-27 from this act. EN XHTML SHA-256 9d886bc578a6fda74b81cf03a7b816f8fd9edeae2699ade9f87c5fb781fd1ee1.",
     },
     {
       type: "h2",
