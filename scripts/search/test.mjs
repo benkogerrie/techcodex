@@ -82,10 +82,12 @@ test("a named law stays in sight, also when the words belong to another field", 
 });
 
 test("an article that is not held is not reported as found", () => {
-  const { match } = searchWithMatch("article 5 RoHS");
+  const { match } = searchWithMatch("article 7 RoHS");
   assert.notEqual(match.level, "all_words");
-  assert.ok(match.missingFromBestResult.includes("article 5"));
-  assert.equal(searchWithMatch("AI Act article 50").match.level, "all_words");
+  assert.ok(match.missingFromBestResult.includes("article 7"));
+  // A section can hold several articles. Those must not be called missing.
+  for (const q of ["AI Act article 50", "NIS2 article 2", "RoHS article 5", "Data Act article 1", "ESPR annex II", "PPWR article 45"])
+    assert.equal(searchWithMatch(q).match.level, "all_words", q);
 });
 
 test("a translation or abbreviation counts as found, a related term does not", () => {

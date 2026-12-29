@@ -82,7 +82,7 @@ export function buildRanker(docs) {
     return { best, most };
   };
 
-  const citing = place => new RegExp(`^(ppwr |rohs )?${place.replace("article ", "art(icle|\\.) ")}\\b`);
+  const citing = place => new RegExp(`(?:^|; )(?:ppwr |rohs |3\\d{4}[a-z]\\d{4} )?${place.replace("article ", "art(icle|\\.) ")}\\b`);
 
   /** Articles and annexes that the question names and that the named law does not hold here. */
   scores.notHeld = query => {

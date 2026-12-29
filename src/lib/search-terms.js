@@ -37,7 +37,7 @@ export const RELATED = {
   thin: "lightweight", bag: "carrier", parcel: "packaging e-commerce", hormone: "endocrine", carcinogen: "carcinogenic", cancer: "carcinogenic", exposure: "limit occupational", diesel: "engine exhaust", fumes: "fume emission", grocery: "food", online: "distance", checkout: "purchase",
   forklift: "lift+truck", ladder: "work+equipment", interval: "periodic frequency", often: "periodic interval", accredited: "accreditation scope", lab: "laboratory testing", dutch: "netherlands nl rva", german: "germany de dakks", decree: "bbl bal",
   bakery: "bread", brewery: "beer", trucking: "freight transport road", temp: "temporary employment", plumber: "plumbing", hairdresser: "hairdressing", restaurant: "food+service",
-  toepassing: "application", bestuurder: "management+body", zorgplicht: "risk+management+measures", meldtermijn: "reporting+deadline notification", verplicht: "obligation", stof: "substance", stoffen: "substance", delen: "sharing",
+  toepassing: "application", bestuurder: "management+body", zorgplicht: "risk+management+measures", meldplicht: "notification", meldtermijn: "reporting+deadline notification", verplicht: "obligation", stof: "substance", stoffen: "substance", delen: "sharing",
   verkoper: "distributor", vanaf: "timeline", keuring: "inspection periodic", keuren: "inspection", drukvat: "pressure+vessel", machine: "machinery", bierbrouwerij: "beer", bakkerij: "bread", grenswaarde: "exposure", eisen: "essential", onderdelen: "spare+parts",
 };
 
