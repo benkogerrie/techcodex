@@ -1,6 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import { SITE } from "../data/site";
+import { crumbs } from "../lib/seo";
 
 const planegg = {
   country: "DE", registration: "D-PL-14119-01-02", site: "Planegg",
@@ -30,9 +31,9 @@ const docs = SITE.github + "/blob/main/docs/";
 ---
 
 <Base title="Verify a claim" canonicalPath="/verification"
-  description="Test an accreditation entry, frequency limit or Data Act exception using the public TechCodex MCP server. Inspect each source and the exact JSON request.">
+  description="Test an accreditation entry, frequency limit or Data Act exception using the public TechCodex MCP server. Inspect each source and the exact JSON request."
+  breadcrumbs={crumbs({ name: "Verify a claim", path: "/verification" })}>
   <div class="wrap verify">
-    <p class="kicker"><a href="/">TechCodex</a> / Verification</p>
     <h1>Verify a claim</h1>
     <p class="lede">Choose an example to run a read-only check on the public MCP server.
       Compare 40 and 60 GHz to see where the laboratory’s limit changes the answer.</p>

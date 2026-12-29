@@ -397,9 +397,9 @@
     },
     {
       "date": "2024-07-18",
-      "provision": "Art. 80",
-      "event": "Entry into force (twentieth day following publication on 28 June 2024)",
-      "kind": "entry_into_force"
+      "provision": "Art. 72(2)",
+      "event": "Start of the five-year period of delegation (\"for a period of five years from 18 July 2024\")",
+      "kind": "delegation"
     },
     {
       "date": "2024-07-18",
@@ -409,9 +409,9 @@
     },
     {
       "date": "2024-07-18",
-      "provision": "Art. 72(2)",
-      "event": "Start of the five-year period of delegation (\"for a period of five years from 18 July 2024\")",
-      "kind": "delegation"
+      "provision": "Art. 80",
+      "event": "Entry into force (twentieth day following publication on 28 June 2024)",
+      "kind": "entry_into_force"
     },
     {
       "date": "2024-08-07",
@@ -445,12 +445,6 @@
     },
     {
       "date": "2025-07-19",
-      "provision": "Art. 4(7)",
-      "event": "The first delegated act to be adopted under Art. 4 shall not enter into force before 19 July 2025",
-      "kind": "deadline"
-    },
-    {
-      "date": "2025-07-19",
       "provision": "Art. 24(3)",
       "event": "Deadline: first implementing act on details and format for disclosure of discarded unsold consumer products shall be adopted by 19 July 2025 (adopted: 32026R0002)",
       "kind": "deadline"
@@ -459,6 +453,12 @@
       "date": "2025-07-19",
       "provision": "Art. 25(5)",
       "event": "Deadline: first delegated act on derogations from the destruction prohibition shall be adopted by 19 July 2025 (adopted: 32026R0296)",
+      "kind": "deadline"
+    },
+    {
+      "date": "2025-07-19",
+      "provision": "Art. 4(7)",
+      "event": "The first delegated act to be adopted under Art. 4 shall not enter into force before 19 July 2025",
       "kind": "deadline"
     },
     {
@@ -499,6 +499,12 @@
     },
     {
       "date": "2026-07-19",
+      "provision": "32026R0296 Art. 6",
+      "event": "Delegated Regulation (EU) 2026/296 (derogations) applies from 19 July 2026",
+      "kind": "destruction_ban"
+    },
+    {
+      "date": "2026-07-19",
       "provision": "Art. 13(1)",
       "event": "Deadline: by 19 July 2026 the Commission shall set up the digital product passport registry",
       "kind": "dpp_registry"
@@ -507,12 +513,6 @@
       "date": "2026-07-19",
       "provision": "Art. 25(1)",
       "event": "From 19 July 2026, destruction of unsold consumer products listed in Annex VII prohibited; does not apply to micro and small enterprises; applies to medium-sized enterprises from 19 July 2030",
-      "kind": "destruction_ban"
-    },
-    {
-      "date": "2026-07-19",
-      "provision": "32026R0296 Art. 6",
-      "event": "Delegated Regulation (EU) 2026/296 (derogations) applies from 19 July 2026",
       "kind": "destruction_ban"
     },
     {
@@ -528,10 +528,28 @@
       "kind": "corrigendum"
     },
     {
+      "date": "2026-12-16",
+      "provision": "32026R2810",
+      "event": "Document date (signature) of Regulation (EU) 2026/2810. Not incorporated in pinned consolidation 02024R1781-20240628.",
+      "kind": "unconsolidated_amendment"
+    },
+    {
+      "date": "2026-12-29",
+      "provision": "OJ L, 2026/2810",
+      "event": "Publication of Regulation (EU) 2026/2810 in the Official Journal. Not incorporated in pinned consolidation 02024R1781-20240628.",
+      "kind": "unconsolidated_amendment"
+    },
+    {
       "date": "2026-12-31",
       "provision": "Art. 79(1)(a)(i)",
-      "event": "End of continued application of listed provisions of Directive 2009/125/EC for photovoltaic panels, space and combination heaters, water heaters, solid fuel local space heaters, air conditioners including air-to-air heat pumps and comfort fans, solid fuel boilers, air heating and cooling products, ventilation units, vacuum cleaners, cooking appliances, water pumps, industrial fans, circulators, external power supplies, computers, servers and data storage products, power transformers, professional refrigeration equipment and imaging equipment",
+      "event": "End of continued application of listed provisions of Directive 2009/125/EC for photovoltaic panels, space and combination heaters, water heaters, solid fuel local space heaters, air conditioners including air-to-air heat pumps and comfort fans, solid fuel boilers, air heating and cooling products, ventilation units, vacuum cleaners, cooking appliances, water pumps, industrial fans, circulators, external power supplies, computers, servers and data storage products, power transformers, professional refrigeration equipment and imaging equipment (pinned consolidation 02024R1781-20240628). 32026R2810 Art. 6 point (8): in Article 79(1), point (a)(i), the date '31 December 2026' is replaced by the date '31 December 2028'. 32026R2810 Art. 6 point (8) applies from 2027-01-18. Not in the pinned consolidation.",
       "kind": "transition"
+    },
+    {
+      "date": "2027-01-18",
+      "provision": "32026R2810 Art. 8; Art. 6 point (8)",
+      "event": "Entry into force of Regulation (EU) 2026/2810. Article 6 point (8) applies from this date: in Article 79(1), point (a)(i), the date '31 December 2026' is replaced by the date '31 December 2028'. Not in pinned consolidation 02024R1781-20240628.",
+      "kind": "unconsolidated_amendment"
     },
     {
       "date": "2027-03-02",
@@ -559,9 +577,21 @@
     },
     {
       "date": "2028-12-31",
+      "provision": "32026R2810 Art. 6 point (8); Art. 79(1)(a)(i)",
+      "event": "Art. 79(1)(a)(i) end date as replaced by 32026R2810: 31 December 2028. 32026R2810 Art. 6 point (8) applies from 2027-01-18. Not in pinned consolidation 02024R1781-20240628. Pinned text still reads 31 December 2026.",
+      "kind": "unconsolidated_amendment"
+    },
+    {
+      "date": "2028-12-31",
       "provision": "Art. 18(6)",
       "event": "Cement: ecodesign requirements in a delegated act not earlier than 31 December 2028 (conditional on absence of adequate requirements under the construction products Regulation)",
       "kind": "conditional"
+    },
+    {
+      "date": "2029-07-13",
+      "provision": "32026R2810 Art. 8 second paragraph (f)",
+      "event": "32026R2810 Article 6 point (1), points (2) to (7) and point (9) apply from 13 July 2029 (Art. 2(46a) digital contact; electronic-form information/documentation; Annex V point 2). Not in pinned consolidation 02024R1781-20240628.",
+      "kind": "unconsolidated_amendment"
     },
     {
       "date": "2030-01-01",

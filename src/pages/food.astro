@@ -4,6 +4,7 @@ import { claimSchema } from "../lib/food/claims.js";
 import { limits, topics } from "../lib/food/index.js";
 import { breakfast, milestones } from "../lib/food/breakfast.js";
 import { reviewed } from "../lib/food/transition.js";
+import { crumbs } from "../lib/seo";
 const description = "Trace EU food labelling rules across languages and editions. Check nutrition claims, traceability, recalls and existing stocks.";
 const claimTopics = topics.filter(t => t.claim_fields);
 const groupOf = (t:any) => t.milestones ? 3 : t.claim_fields || t.id === "health-claims" ? 0
@@ -16,9 +17,9 @@ const questions = [
 ];
 const link = (day: string) => new Date(day).toLocaleDateString("en-GB", {day:"numeric",month:"short",year:"numeric",timeZone:"UTC"});
 ---
-<Base title="EU food labelling" description={description} canonicalPath="/food" markdownPath="/food.md">
+<Base title="EU food labelling" description={description} canonicalPath="/food" markdownPath="/food.md"
+  breadcrumbs={crumbs({ name: "Food labelling", path: "/food" })}>
 <div class="wrap food">
-  <p class="kicker"><a href="/">TechCodex</a> / Food law</p>
   <h1>EU food labelling</h1>
   <p class="lede">{description}</p>
   <p class="meta-row">

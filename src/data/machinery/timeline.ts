@@ -9,15 +9,46 @@ const art54Items: CatalogItem[] = ARTICLE_54_DATES.map((d) => ({
   text: d.verbatim,
 }));
 
+const unconsolidated2810Items: CatalogItem[] = [
+  {
+    id: "32026R2810-document-date",
+    citation: "32026R2810; CELLAR work_date_document",
+    title: "16 December 2026",
+    text: "Regulation (EU) 2026/2810 adopted. Not incorporated in pinned consolidation 02023R1230-20260727. 32026R2810 2026-12-16",
+    part: "unconsolidated-amendment",
+  },
+  {
+    id: "32026R2810-oj",
+    citation: "OJ L, 2026/2810, 29.12.2026",
+    title: "29 December 2026",
+    text: "Publication of Regulation (EU) 2026/2810, OJ L, 2026/2810, 29.12.2026. Not incorporated in pinned consolidation 02023R1230-20260727. 32026R2810 2026-12-29",
+    part: "unconsolidated-amendment",
+  },
+  {
+    id: "32026R2810-eif",
+    citation: "32026R2810 Art. 8 first paragraph; Art. 4 point (9)",
+    title: "18 January 2027",
+    text: "Entry into force of Regulation (EU) 2026/2810. Article 4 point (9) (Art. 20(8) first sentence) applies from this date. Not in pinned consolidation 02023R1230-20260727. 32026R2810 2027-01-18",
+    part: "unconsolidated-amendment",
+  },
+  {
+    id: "32026R2810-deferred",
+    citation: "32026R2810 Art. 8 second paragraph (d) and (j)",
+    title: "13 July 2029",
+    text: "32026R2810 Article 4 points (1) to (8) and points (10), (11) and (12) and Annex IV apply from 13 July 2029. Not in pinned consolidation 02023R1230-20260727. 32026R2810 2029-07-13",
+    part: "unconsolidated-amendment",
+  },
+];
+
 export const timeline: SectionDoc = {
   id: "timeline",
   slug: "timeline",
   title: "Timeline and transition",
   summary:
     "Corrected dates under Article 54, the repeal of Directive 2006/42/EC, and the transitional rules in Article 52. C1 shifted several dates from the 13th/14th to the 19th/20th of the relevant month.",
-  citations: ["Article 51", "Article 52", "Article 53", "Article 54", "Corrigendum C1"],
+  citations: ["Article 51", "Article 52", "Article 53", "Article 54", "Corrigendum C1", "32026R2810"],
   source: MACHINERY_SOURCE,
-  items: art54Items,
+  items: [...art54Items, ...unconsolidated2810Items],
   blocks: [
     {
       type: "note",
@@ -108,6 +139,26 @@ export const timeline: SectionDoc = {
           "2 August 2028",
           "Delegated acts adding Annex III requirements for high-risk AI systems (Regulation (EU) 2024/1689) shall apply by this date (M2)",
           "Article 8, fourth paragraph (M2)",
+        ],
+        [
+          "16 December 2026",
+          "Regulation (EU) 2026/2810 adopted. Not incorporated in pinned consolidation 02023R1230-20260727.",
+          "32026R2810; CELLAR work_date_document",
+        ],
+        [
+          "29 December 2026",
+          "Publication of Regulation (EU) 2026/2810, OJ L, 2026/2810, 29.12.2026. Not incorporated in pinned consolidation 02023R1230-20260727.",
+          "OJ L, 2026/2810, 29.12.2026",
+        ],
+        [
+          "18 January 2027",
+          "Entry into force of Regulation (EU) 2026/2810. Article 4 point (9) (Art. 20(8) first sentence) applies from this date. Not in pinned consolidation 02023R1230-20260727.",
+          "32026R2810 Art. 8 first paragraph; Art. 4 point (9)",
+        ],
+        [
+          "13 July 2029",
+          "32026R2810 Article 4 points (1) to (8) and points (10), (11) and (12) and Annex IV apply from 13 July 2029. Not in pinned consolidation 02023R1230-20260727.",
+          "32026R2810 Art. 8 second paragraph (d) and (j)",
         ],
       ],
     },

@@ -10,6 +10,7 @@ import { extname, join, normalize } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createDistAssets } from "./assets-fetch.mjs";
 import { loadMcpHandler } from "./mcp-bundle.mjs";
+import { canonicalLinkHeader } from "../src/lib/canonical.mjs";
 
 const ROOT = fileURLToPath(new URL("../dist", import.meta.url));
 const HOST = process.env.HOST || "127.0.0.1";
@@ -133,11 +134,14 @@ const server = createServer(async (req, res) => {
     }
     const type = MIME[extname(file)] || "application/octet-stream";
     const body = await readFile(file);
-    res.writeHead(200, {
+    const headers = {
       "Content-Type": type,
       "Access-Control-Allow-Origin": "*",
       "Cache-Control": "public, max-age=60",
-    });
+    };
+    const link = canonicalLinkHeader(safePath(req.url || "/") || "/");
+    if (link) headers.Link = link;
+    res.writeHead(200, headers);
     res.end(body);
   } catch (err) {
     res.writeHead(500, { "Content-Type": "text/plain; charset=utf-8" });

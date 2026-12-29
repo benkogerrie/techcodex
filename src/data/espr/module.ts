@@ -53,7 +53,7 @@ const overview: SectionDoc = {
   slug: "overview",
   title: "Overview & legal basis",
   summary:
-    "Regulation (EU) 2024/1781 establishing a framework for the setting of ecodesign requirements for sustainable products (ESPR), as consolidated in 02024R1781-20240628. Covers the Digital Product Passport, the Working Plan 2025–2030 (COM(2025) 187 final, 52025DC0187), and the Chapter VI prohibition on destruction of unsold consumer products. Unconsolidated amending acts: none.",
+    "Regulation (EU) 2024/1781 establishing a framework for the setting of ecodesign requirements for sustainable products (ESPR), as consolidated in 02024R1781-20240628. Covers the Digital Product Passport, the Working Plan 2025–2030 (COM(2025) 187 final, 52025DC0187), and the Chapter VI prohibition on destruction of unsold consumer products. Unconsolidated amending act: 32026R2810 (not in the pin).",
   citations: [
     "Regulation (EU) 2024/1781 (CELEX 32024R1781)",
     "consolidated 02024R1781-20240628",
@@ -93,7 +93,7 @@ const overview: SectionDoc = {
         { label: "Chapters", value: String(COUNTS.chapters) },
         { label: "Annexes", value: String(COUNTS.annexes) },
         { label: "Article 2 definitions", value: String(COUNTS.article_2_definitions) },
-        { label: "Amending acts in pin", value: "none (unconsolidated amending acts: none)" },
+        { label: "Amending acts in pin", value: "none (unconsolidated: 32026R2810)" },
         { label: "Working Plan 2025–2030", value: `${WORKING_PLAN.celex} (${WORKING_PLAN.document}, ${WORKING_PLAN.date})` },
         { label: "Last verified", value: SOURCE.verification_date },
         {
@@ -113,7 +113,7 @@ const overview: SectionDoc = {
     },
     {
       type: "note",
-      title: "No amending act",
+      title: "Unconsolidated amending act — not in the pinned consolidation",
       text: META.amendment_check_note,
     },
     {
@@ -285,6 +285,7 @@ const timeline: SectionDoc = {
     "32026R0296",
     "32026R1778",
     "32026D1736",
+    "32026R2810",
   ],
   source: ESPR_SOURCE,
   items: timelineItems,
@@ -912,7 +913,7 @@ export const esprModule: ModuleDoc = {
   effectiveDate: META.entry_into_force,
   lastVerified: SOURCE.verification_date,
   publishedDate: META.publication_date,
-  summary: `Live dataset of Regulation (EU) 2024/1781 as consolidated in ${ESPR_CONSOLIDATION_ID} (unconsolidated amending acts: none). Publishes all ${COUNTS.timeline_entries} dates and ${COUNTS.relative_deadlines} relative deadlines, all ${COUNTS.article_2_definitions} Article 2 definitions, Article 5 product aspects and Annex I (${COUNTS.annex_I_product_parameters} parameters), the Digital Product Passport (Chapter III, Annex III ${COUNTS.annex_III_dpp_data_elements} elements, 32026R1778, 32026D1736), the Chapter VI destruction ban (Annex VII ${COUNTS.annex_VII_cn_entries} CN codes, 32026R0002, 32026R0296), and the Working Plan 2025–2030 (52025DC0187) with market surveillance and Article 74 penalties. Cross-links Battery Regulation, REACH and NACE/CN.`,
+  summary: `Live dataset of Regulation (EU) 2024/1781 as consolidated in ${ESPR_CONSOLIDATION_ID} (unconsolidated amending act 32026R2810 is not in this pin). Publishes all ${COUNTS.timeline_entries} dates and ${COUNTS.relative_deadlines} relative deadlines, all ${COUNTS.article_2_definitions} Article 2 definitions, Article 5 product aspects and Annex I (${COUNTS.annex_I_product_parameters} parameters), the Digital Product Passport (Chapter III, Annex III ${COUNTS.annex_III_dpp_data_elements} elements, 32026R1778, 32026D1736), the Chapter VI destruction ban (Annex VII ${COUNTS.annex_VII_cn_entries} CN codes, 32026R0002, 32026R0296), and the Working Plan 2025–2030 (52025DC0187) with market surveillance and Article 74 penalties. Cross-links Battery Regulation, REACH and NACE/CN.`,
   sections: [
     overview,
     timeline,

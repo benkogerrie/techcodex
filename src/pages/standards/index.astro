@@ -1,13 +1,14 @@
 ---
 import Base from "../../layouts/Base.astro";
 import { STANDARDS_LAWS, standardsList } from "../../lib/standards";
+import { crumbs } from "../../lib/seo";
 const lists = STANDARDS_LAWS.map(standardsList);
 const description = "Which edition of a harmonised standard is cited in the Official Journal of the European Union, from when, until when and with which restriction.";
 ---
 
-<Base title="Harmonised standards by date" description={description} canonicalPath="/standards">
+<Base title="Harmonised standards by date" description={description} canonicalPath="/standards"
+  breadcrumbs={crumbs({ name: "Harmonised standards", path: "/standards" })}>
   <div class="wrap">
-    <p class="kicker"><a href="/">TechCodex</a> / Harmonised standards</p>
     <h1>Harmonised standards by date</h1>
     <p class="lede">{description}</p>
     <ul>

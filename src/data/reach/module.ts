@@ -14,6 +14,8 @@ import {
   CMRD_EURLEX,
   CMRD_SOURCE,
   DIR_2026_2450_EURLEX,
+  REG_2026_2773,
+  REG_2026_2773_EURLEX,
   ECHA_CANDIDATE_LIST,
   IOELV_SOURCES,
   REACH_CELEX_CONSOLIDATED,
@@ -41,6 +43,7 @@ const overview: SectionDoc = {
     "Council Directive 98/24/EC (CAD) 01998L0024-20240408",
     "Directive 2004/37/EC (CMRD) 02004L0037-20240408 as amended by Directive (EU) 2026/2450 (32026L2450)",
     "IOELV: 01991L0322-20180821, 02000L0039-20210520, 32006L0015, 02009L0161-20180821, 32017L0164, 02019L1831-20191031",
+    "Regulation (EU) 2026/2773 (CELEX 32026R2773) — unconsolidated REACH amendment",
   ],
   source: REACH_SOURCE,
   blocks: [
@@ -51,6 +54,7 @@ const overview: SectionDoc = {
         { label: "CAD consolidation", value: CAD_CELEX_CONSOLIDATED, href: CAD_EURLEX },
         { label: "CMRD consolidation", value: CMRD_CELEX_CONSOLIDATED, href: CMRD_EURLEX },
         { label: "CMRD amendment (unconsolidated)", value: CMRD_AMENDMENT_2026, href: DIR_2026_2450_EURLEX },
+        { label: "ECHA Regulation (unconsolidated REACH amendment)", value: REG_2026_2773, href: REG_2026_2773_EURLEX },
         { label: "SVHC entries", value: String(svhc.length) },
         { label: "Latest SVHC inclusion", value: `${SVHC_PROVENANCE.latestInclusionDate} (${SVHC_PROVENANCE.latestDecision})` },
         { label: "EU OEL annex rows", value: String(oel.length) },
@@ -61,6 +65,11 @@ const overview: SectionDoc = {
       type: "note",
       title: "Provenance",
       text: PROVENANCE,
+    },
+    {
+      type: "note",
+      title: "32026R2773 — not in pinned consolidation 02006R1907-20260622",
+      text: "Regulation (EU) 2026/2773 of 16 December 2026, OJ L, 2026/2773, 29.12.2026, entry into force 18 January 2027. Article 53 (REACH amendments) applies from 19 January 2028. Art. 53 deletes REACH Art. 75(2), 76, 77(1), 77(3)(b) and (c), 78 to 90, 92 to 110, and 118(1), (3) and (4). Candidate List / Art. 59 is not amended. Annex XIV is not amended. Annex XVII is not amended. No OEL value or OEL annex is amended. CAD 31998L0024, CMRD 32004L0037 and the IOELV directives have no amending act published on or after 2026-12-27 from this act. EN XHTML SHA-256 9d886bc578a6fda74b81cf03a7b816f8fd9edeae2699ade9f87c5fb781fd1ee1.",
     },
     {
       type: "h2",

@@ -1,5 +1,5 @@
 {
   "version": 1,
-  "include": ["/mcp", "/*.json", "/.well-known", "/.well-known/*"],
+  "include": ["/mcp", "/*.json", "/*.md", "/.well-known", "/.well-known/*"],
   "exclude": []
 }

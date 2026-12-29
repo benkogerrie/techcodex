@@ -1,10 +1,10 @@
 import {
   articleSitePath,
-  articlesIndexPath,
   type CodexArticle,
 } from "./articles";
+import { CC_BY_40 } from "../data/license";
 import { SITE } from "../data/site";
-import type { ModuleDoc, SectionDoc, SourceRef } from "./types";
+import type { ModuleDoc, PlannedModule, SectionDoc, SourceRef } from "./types";
 
 export type JsonLd = Record<string, unknown>;
 
@@ -20,14 +20,78 @@ function person() {
   };
 }
 
+function spatialCoverage(mod: { slug: string }): JsonLd | JsonLd[] {
+  if (mod.slug.startsWith("nl-")) {
+    return { "@type": "Country", name: "Netherlands" };
+  }
+  if (mod.slug.startsWith("de-")) {
+    return { "@type": "Country", name: "Germany" };
+  }
+  if (mod.slug === "workplace-inspections") {
+    return [
+      { "@type": "Country", name: "Netherlands" },
+      { "@type": "Country", name: "Germany" },
+    ];
+  }
+  return { "@type": "Place", name: "European Union" };
+}
+
+function moduleKeywords(mod: ModuleDoc | PlannedModule): string[] {
+  const keys = new Set<string>();
+  if ("shortTitle" in mod && mod.shortTitle) keys.add(mod.shortTitle);
+  if (mod.officialSource?.celex) keys.add(mod.officialSource.celex);
+  if (mod.officialSource?.name) keys.add(mod.officialSource.name);
+  if (mod.slug) keys.add(mod.slug);
+  return [...keys];
+}
+
+function moduleDistribution(slug: string): JsonLd[] {
+  return [
+    {
+      "@type": "DataDownload",
+      encodingFormat: "application/json",
+      contentUrl: abs(`/modules/${slug}.json`),
+    },
+    {
+      "@type": "DataDownload",
+      encodingFormat: "text/markdown",
+      contentUrl: abs(`/modules/${slug}.md`),
+    },
+  ];
+}
+
 function basedOn(source: SourceRef | null | undefined): JsonLd | undefined {
   if (!source?.url) return undefined;
   const node: JsonLd = {
-    "@type": "CreativeWork",
+    "@type": source.celex ? "Legislation" : "CreativeWork",
     name: source.name,
     url: source.url,
   };
-  if (source.celex) node.identifier = `CELEX:${source.celex}`;
+  if (source.celex) {
+    node.identifier = `CELEX:${source.celex}`;
+    node.legislationIdentifier = `CELEX:${source.celex}`;
+  }
+  return node;
+}
+
+export function webPageJsonLd(opts: {
+  name: string;
+  description: string;
+  path: string;
+  dateModified?: string | null;
+}): JsonLd {
+  const node: JsonLd = {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: opts.name,
+    description: opts.description,
+    url: abs(opts.path),
+    inLanguage: SITE.language,
+    isPartOf: { "@type": "WebSite", name: SITE.name, url: SITE.url },
+  };
+  if (opts.dateModified && /^\d{4}-\d{2}-\d{2}$/.test(opts.dateModified)) {
+    node.dateModified = opts.dateModified;
+  }
   return node;
 }
 
@@ -58,6 +122,7 @@ export function catalogDatasetJsonLd(): JsonLd {
     dateModified: SITE.lastVerified,
     inLanguage: SITE.language,
     creator: person(),
+    license: CC_BY_40,
   };
 }
 
@@ -88,8 +153,14 @@ export function moduleJsonLd(mod: ModuleDoc): JsonLd[] {
     name: mod.title,
     description: mod.summary,
     url: abs(path),
+    license: CC_BY_40,
     inLanguage: SITE.language,
     creator: person(),
+    maintainer: person(),
+    isAccessibleForFree: true,
+    spatialCoverage: spatialCoverage(mod),
+    keywords: moduleKeywords(mod),
+    distribution: moduleDistribution(mod.slug),
   };
   if (mod.lastVerified) dataset.dateModified = mod.lastVerified;
   if (mod.officialCitation) dataset.citation = mod.officialCitation;
@@ -97,13 +168,7 @@ export function moduleJsonLd(mod: ModuleDoc): JsonLd[] {
   if (source) dataset.isBasedOn = source;
   if (mod.id) dataset.identifier = mod.id;
   if (mod.version) dataset.version = mod.version;
-  return [
-    dataset,
-    breadcrumbJsonLd([
-      { name: SITE.name, path: "/" },
-      { name: mod.shortTitle, path },
-    ]),
-  ];
+  return [dataset];
 }
 
 export function sectionJsonLd(mod: ModuleDoc, section: SectionDoc): JsonLd[] {
@@ -122,14 +187,7 @@ export function sectionJsonLd(mod: ModuleDoc, section: SectionDoc): JsonLd[] {
   if (section.citations.length) dataset.citation = [...section.citations];
   const source = basedOn(section.source);
   if (source) dataset.isBasedOn = source;
-  return [
-    dataset,
-    breadcrumbJsonLd([
-      { name: SITE.name, path: "/" },
-      { name: mod.shortTitle, path: `/modules/${mod.slug}` },
-      { name: section.title, path },
-    ]),
-  ];
+  return [dataset];
 }
 
 export function articleJsonLd(
@@ -152,13 +210,5 @@ export function articleJsonLd(
   if (mod.lastVerified) techArticle.dateModified = mod.lastVerified;
   const based = basedOn(source);
   if (based) techArticle.isBasedOn = based;
-  return [
-    techArticle,
-    breadcrumbJsonLd([
-      { name: SITE.name, path: "/" },
-      { name: mod.shortTitle, path: `/modules/${mod.slug}` },
-      { name: "Articles", path: articlesIndexPath(mod.slug) },
-      { name: `${article.article} — ${article.title}`, path },
-    ]),
-  ];
+  return [techArticle];
 }

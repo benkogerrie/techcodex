@@ -1,6 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import { SITE } from "../data/site";
+import { crumbs } from "../lib/seo";
 ---
 
 <Base
@@ -8,9 +9,9 @@ import { SITE } from "../data/site";
   description="About TechCodex, attribution, and the legal disclaimer."
   canonicalPath="/about"
   includeLlmsFull
+  breadcrumbs={crumbs({ name: "About", path: "/about" })}
 >
   <div class="wrap measure">
-    <p class="kicker">About</p>
     <h1>TechCodex</h1>
     <p>
       TechCodex is an open, machine-readable European technical and regulatory
@@ -52,6 +53,8 @@ import { SITE } from "../data/site";
       Union legal acts remain subject to the European Union’s reuse rules
       for EUR-Lex content. This site does not claim copyright in the
       authentic Official Journal text.
+      See <a href="/license">licences and reuse</a> for MIT, CC BY 4.0 and
+      publisher terms.
     </p>
   </div>
 </Base>

@@ -14,11 +14,13 @@
  * Module 5: Regulation (EU) 2024/2847 (CRA) / 02024R2847-20241120 / EHDS 32025R0327 Art. 104
  *           (seven bounded GET SPARQL checks from the Module 5 spec).
  * Module 6: Regulation (EU) 2023/1542 (Battery Regulation) / 02023R1542-20261111 / M1–M4
+ *           plus unconsolidated 32026R2810 and 32026R2835 (not in the pin).
  *           (URI-based CELLAR consolidation queries; CELEX-literal consolidations are intermittent).
  * Module 7: Directive (EU) 2022/2555 (NIS 2) / 02022L2555-20221227 / Implementing Regulation 32024R2690
  *           (URI-based CELLAR queries from the Module 7 spec; 0 unconsolidated amending acts).
  * Module 8: Regulation (EU) 2024/1781 (ESPR) / 02024R1781-20240628
- *           (URI-based CELLAR queries from the Module 8 spec; 0 unconsolidated amending acts).
+ *           plus unconsolidated 32026R2810 (not in the pin).
+ *           (URI-based CELLAR queries from the Module 8 spec).
  * Module 9: Directive 2011/65/EU (RoHS) / 02011L0065-20260701 and Regulation (EU) 2025/40 (PPWR)
  *           (stable CELLAR SPARQL only; 5 flaky PPWR queries and EUR-Lex HTML URLs omitted).
  * Module 10: Regulation (EU) 2023/2854 (Data Act) / original EN 32023R2854
@@ -27,6 +29,7 @@
  *           consolidation_languages_by_uri_02023R2854, and
  *           consolidated_celex_incorporates_by_uri — and EUR-Lex HTML URLs omitted).
  */
+import { newerActs } from "./newer-acts.mjs";
 import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync } from "node:fs";
 
@@ -44,7 +47,7 @@ const SHOWVOC_DL =
 const PIN_M1 = {
   celexBase: "32023R1230",
   consolidatedCelex: "02023R1230-20260727",
-  amendments: ["32024R2748", "32026R1744"],
+  amendments: ["32024R2748", "32026R1744", "32026R2810"],
 };
 
 const PIN_M2 = {
@@ -52,7 +55,8 @@ const PIN_M2 = {
     base: "32006R1907",
     consolidatedPrefix: "02006R1907-",
     latestConsolidation: "02006R1907-20260622",
-    knownAmendmentsAfterConsolidation: ["32026R2382", "32026R2501", "32026R2530", "32026R2593", "32026R2754"],
+    lastConsolidatedAct: "32026R1168",
+    knownAmendmentsAfterConsolidation: ["32026R2382", "32026R2501", "32026R2530", "32026R2593", "32026R2754", "32026R2773"],
   },
   cad: {
     base: "31998L0024",
@@ -278,7 +282,7 @@ const PIN_M6 = {
     "2023R1542/20260813",
     "2023R1542/20261111",
   ],
-  amending_acts: ["32024R1781", "32025R1561", "32026R1738", "32026R1770"],
+  amending_acts: ["32024R1781", "32025R1561", "32026R1738", "32026R1770", "32026R2810", "32026R2835"],
   corrigenda: [
     "32023R1542R(01)",
     "32023R1542R(02)",
@@ -312,12 +316,16 @@ const PIN_M6 = {
     "32025R1561": [],
     "32026R1738": ["32026R1738R(01)", "32026R1738R(02)", "32026R1738R(03)"],
     "32026R1770": [],
+    "32026R2810": [],
+    "32026R2835": [],
   },
   amending_act_corrigenda_with_english_expression: {
     "32024R1781": ["32024R1781R(01)", "32024R1781R(02)"],
     "32025R1561": [],
     "32026R1738": [],
     "32026R1770": [],
+    "32026R2810": [],
+    "32026R2835": [],
   },
   based_on_or_completes: [
     "32025R0606",
@@ -346,6 +354,8 @@ const M6_QUERIES = {
   amending_act_corrigenda_32025R1561: `PREFIX cdm: <http://publications.europa.eu/ontology/cdm#> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> SELECT DISTINCT ?celex ?lang WHERE { ?c cdm:resource_legal_corrects_resource_legal ?w . ?w cdm:resource_legal_id_celex "32025R1561"^^xsd:string . ?c cdm:resource_legal_id_celex ?celex . OPTIONAL { ?e cdm:expression_belongs_to_work ?c . ?e cdm:expression_uses_language ?l . BIND(STRAFTER(STR(?l), "/language/") AS ?lang) } } ORDER BY ?celex ?lang LIMIT 200`,
   amending_act_corrigenda_32026R1738: `PREFIX cdm: <http://publications.europa.eu/ontology/cdm#> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> SELECT DISTINCT ?celex ?lang WHERE { ?c cdm:resource_legal_corrects_resource_legal ?w . ?w cdm:resource_legal_id_celex "32026R1738"^^xsd:string . ?c cdm:resource_legal_id_celex ?celex . OPTIONAL { ?e cdm:expression_belongs_to_work ?c . ?e cdm:expression_uses_language ?l . BIND(STRAFTER(STR(?l), "/language/") AS ?lang) } } ORDER BY ?celex ?lang LIMIT 200`,
   amending_act_corrigenda_32026R1770: `PREFIX cdm: <http://publications.europa.eu/ontology/cdm#> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> SELECT DISTINCT ?celex ?lang WHERE { ?c cdm:resource_legal_corrects_resource_legal ?w . ?w cdm:resource_legal_id_celex "32026R1770"^^xsd:string . ?c cdm:resource_legal_id_celex ?celex . OPTIONAL { ?e cdm:expression_belongs_to_work ?c . ?e cdm:expression_uses_language ?l . BIND(STRAFTER(STR(?l), "/language/") AS ?lang) } } ORDER BY ?celex ?lang LIMIT 200`,
+  amending_act_corrigenda_32026R2810: `PREFIX cdm: <http://publications.europa.eu/ontology/cdm#> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> SELECT DISTINCT ?celex ?lang WHERE { ?c cdm:resource_legal_corrects_resource_legal ?w . ?w cdm:resource_legal_id_celex "32026R2810"^^xsd:string . ?c cdm:resource_legal_id_celex ?celex . OPTIONAL { ?e cdm:expression_belongs_to_work ?c . ?e cdm:expression_uses_language ?l . BIND(STRAFTER(STR(?l), "/language/") AS ?lang) } } ORDER BY ?celex ?lang LIMIT 200`,
+  amending_act_corrigenda_32026R2835: `PREFIX cdm: <http://publications.europa.eu/ontology/cdm#> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> SELECT DISTINCT ?celex ?lang WHERE { ?c cdm:resource_legal_corrects_resource_legal ?w . ?w cdm:resource_legal_id_celex "32026R2835"^^xsd:string . ?c cdm:resource_legal_id_celex ?celex . OPTIONAL { ?e cdm:expression_belongs_to_work ?c . ?e cdm:expression_uses_language ?l . BIND(STRAFTER(STR(?l), "/language/") AS ?lang) } } ORDER BY ?celex ?lang LIMIT 200`,
   based_on_or_completes: `PREFIX cdm: <http://publications.europa.eu/ontology/cdm#> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> SELECT DISTINCT ?celex WHERE { ?w cdm:resource_legal_id_celex "32023R1542"^^xsd:string . { ?a cdm:resource_legal_based_on_resource_legal ?w } UNION { ?a cdm:resource_legal_completes_resource_legal ?w } ?a cdm:resource_legal_id_celex ?celex } ORDER BY ?celex LIMIT 200`,
   consolidation_english: `PREFIX cdm: <http://publications.europa.eu/ontology/cdm#> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> SELECT DISTINCT ?celex ?lang WHERE { ?c cdm:act_consolidated_based_on_resource_legal ?w . ?w cdm:resource_legal_id_celex "32023R1542"^^xsd:string . ?c cdm:resource_legal_id_celex ?celex . ?e cdm:expression_belongs_to_work ?c . ?e cdm:expression_uses_language ?l . BIND(STRAFTER(STR(?l), "/language/") AS ?lang) FILTER(?lang = "ENG") } ORDER BY ?celex LIMIT 50`,
   consolidation_versions_by_base_uri: `PREFIX cdm: <http://publications.europa.eu/ontology/cdm#> SELECT DISTINCT ?c ?number ?version WHERE { ?c cdm:act_consolidated_based_on_resource_legal <http://publications.europa.eu/resource/cellar/d0065c31-2ce3-11ee-95a2-01aa75ed71a1> . OPTIONAL { ?c cdm:act_consolidated_number ?number } OPTIONAL { ?c cdm:work_version ?version } } ORDER BY ?number LIMIT 100`,
@@ -469,7 +479,7 @@ const PIN_M8 = {
   document_date: "2024-06-13",
   entry_into_force: "2024-07-18",
   eli: "http://data.europa.eu/eli/reg/2024/1781/oj",
-  amending_acts: [],
+  amending_acts: ["32026R2810"],
   corrigenda: [
     "32024R1781R(01)",
     "32024R1781R(02)",
@@ -741,6 +751,20 @@ async function latestConsolidation(prefix) {
   return latestByPrefix(rows.map((r) => r.celex), prefix);
 }
 
+/** Module 2 only: consolidations of a base CELEX (no STRSTARTS prefix scan). */
+async function latestConsolidationByBase(baseCelex, prefix) {
+  const rows = await sparql(
+    `
+    SELECT DISTINCT ?celex WHERE {
+      ?w cdm:resource_legal_id_celex "${baseCelex}"^^xsd:string .
+      ?c cdm:act_consolidated_based_on_resource_legal ?w .
+      ?c cdm:resource_legal_id_celex ?celex .
+    } ORDER BY DESC(?celex) LIMIT 50`,
+    { retries: SPARQL_RETRIES, timeoutMs: TIMEOUT_MS },
+  );
+  return latestByPrefix(rows.map((r) => r.celex), prefix);
+}
+
 async function relatedActs(base, predicate) {
   const rows = await sparql(`
     SELECT DISTINCT ?celex WHERE {
@@ -924,15 +948,15 @@ async function checkModule2(report) {
     reachCons, cadCons, cmrdCons,
     ioelv91, ioelv00, ioelv06, ioelv09, ioelv17, ioelv19,
   ] = await Promise.all([
-    latestConsolidation(PIN_M2.reach.consolidatedPrefix),
-    latestConsolidation(PIN_M2.cad.consolidatedPrefix),
-    latestConsolidation(PIN_M2.cmrd.consolidatedPrefix),
-    latestConsolidation("01991L0322-"),
-    latestConsolidation("02000L0039-"),
-    latestConsolidation("02006L0015-"),
-    latestConsolidation("02009L0161-"),
-    latestConsolidation("02017L0164-"),
-    latestConsolidation("02019L1831-"),
+    latestConsolidationByBase(PIN_M2.reach.base, PIN_M2.reach.consolidatedPrefix),
+    latestConsolidationByBase(PIN_M2.cad.base, PIN_M2.cad.consolidatedPrefix),
+    latestConsolidationByBase(PIN_M2.cmrd.base, PIN_M2.cmrd.consolidatedPrefix),
+    latestConsolidationByBase("31991L0322", "01991L0322-"),
+    latestConsolidationByBase("32000L0039", "02000L0039-"),
+    latestConsolidationByBase("32006L0015", "02006L0015-"),
+    latestConsolidationByBase("32009L0161", "02009L0161-"),
+    latestConsolidationByBase("32017L0164", "02017L0164-"),
+    latestConsolidationByBase("32019L1831", "02019L1831-"),
   ]);
   const consolidations = {
     reach: reachCons,
@@ -987,11 +1011,10 @@ async function checkModule2(report) {
   ]);
   observed.amendments = { reach: reachAmend, cad: cadAmend, cmrd: cmrdAmend };
 
-  const afterPin = new Set(PIN_M2.reach.knownAmendmentsAfterConsolidation);
-  const reachNew = reachAmend.filter((id) => !afterPin.has(id) && /^32026R(2|3)/.test(id));
+  const reachNew = newerActs(reachAmend, PIN_M2.reach.lastConsolidatedAct, PIN_M2.reach.knownAmendmentsAfterConsolidation);
   if (reachNew.length) {
     report.ok = false;
-    report.failures.push(`M2: unpinned REACH 2026 amendments after consolidation: ${reachNew.join(", ")}`);
+    report.failures.push(`M2: unpinned REACH amendments after consolidation: ${reachNew.join(", ")}`);
   }
   for (const id of PIN_M2.reach.knownAmendmentsAfterConsolidation) {
     if (!reachAmend.includes(id)) {
@@ -1326,6 +1349,8 @@ async function checkModule6(report) {
   let corr1561;
   let corr1738;
   let corr1770;
+  let corr2810;
+  let corr2835;
   let basedOnOrCompletes;
   let proposesToAmend;
   try {
@@ -1341,6 +1366,8 @@ async function checkModule6(report) {
       corr1561,
       corr1738,
       corr1770,
+      corr2810,
+      corr2835,
       basedOnOrCompletes,
       proposesToAmend,
     ] = await Promise.all([
@@ -1355,6 +1382,8 @@ async function checkModule6(report) {
       sparqlRaw(M6_QUERIES.amending_act_corrigenda_32025R1561, { timeoutMs: M6_TIMEOUT_MS }),
       sparqlRaw(M6_QUERIES.amending_act_corrigenda_32026R1738, { timeoutMs: M6_TIMEOUT_MS }),
       sparqlRaw(M6_QUERIES.amending_act_corrigenda_32026R1770, { timeoutMs: M6_TIMEOUT_MS }),
+      sparqlRaw(M6_QUERIES.amending_act_corrigenda_32026R2810, { timeoutMs: M6_TIMEOUT_MS }),
+      sparqlRaw(M6_QUERIES.amending_act_corrigenda_32026R2835, { timeoutMs: M6_TIMEOUT_MS }),
       sparqlRaw(M6_QUERIES.based_on_or_completes, { timeoutMs: M6_TIMEOUT_MS }),
       sparqlRaw(M6_QUERIES.proposes_to_amend, { timeoutMs: M6_TIMEOUT_MS }),
     ]);
@@ -1451,6 +1480,8 @@ async function checkModule6(report) {
     "32025R1561": corr1561,
     "32026R1738": corr1738,
     "32026R1770": corr1770,
+    "32026R2810": corr2810,
+    "32026R2835": corr2835,
   };
   for (const [act, rows] of Object.entries(amendingCorrRows)) {
     const map = groupCelexLangs(rows);
@@ -2091,9 +2122,19 @@ async function checkModule8(report) {
 
   const amendingIds = amendedBy.map((r) => r.celex).filter(Boolean);
   observed.amended_by = amendingIds;
-  if (amendingIds.length) {
+  const { extra: extraAmendM8, missing: missingAmendM8 } = extraMissing(
+    amendingIds,
+    PIN_M8.amending_acts,
+  );
+  if (extraAmendM8.length) {
     report.ok = false;
-    report.failures.push(`M8: unpinned amending acts of 32024R1781: ${amendingIds.join(", ")}`);
+    report.failures.push(`M8: unpinned amending acts of 32024R1781: ${extraAmendM8.join(", ")}`);
+  }
+  if (missingAmendM8.length) {
+    report.ok = false;
+    report.failures.push(
+      `M8: pinned amending acts missing from CELLAR: ${missingAmendM8.join(", ")}`,
+    );
   }
 
   const corrByCelex = new Map();

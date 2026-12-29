@@ -1,6 +1,7 @@
 ---
 import Base from "../../layouts/Base.astro";
 import { STANDARDS_LAWS, grouped, standardsList, type StandardsLaw } from "../../lib/standards";
+import { crumbs } from "../../lib/seo";
 export const getStaticPaths = () => STANDARDS_LAWS.map(law => ({ params: { law } }));
 const d = standardsList(Astro.params.law as StandardsLaw);
 const groups = grouped(d);
@@ -14,9 +15,13 @@ const jsonLd = [{
 }];
 ---
 
-<Base title={d.title} description={d.description} canonicalPath={`/standards/${d.key}`} markdownPath={`/standards/${d.key}.md`} jsonLd={jsonLd}>
+<Base title={d.title} description={d.description} canonicalPath={`/standards/${d.key}`} markdownPath={`/standards/${d.key}.md`} jsonLd={jsonLd}
+  breadcrumbs={crumbs(
+    { name: "Harmonised standards", path: "/standards" },
+    { name: d.title, path: `/standards/${d.key}` },
+  )}
+  dateModified={d.reviewedAt}>
   <div class="wrap standards">
-    <p class="kicker"><a href="/">TechCodex</a> / <a href="/standards">Harmonised standards</a></p>
     <h1>{d.title}</h1>
     <p class="lede">{d.description}</p>
     <p>{d.law} · Reviewed {d.reviewedAt} · Coverage from {d.coverageFrom} ·

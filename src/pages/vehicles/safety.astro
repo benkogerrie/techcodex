@@ -1,6 +1,7 @@
 ---
 import Base from "../../layouts/Base.astro";
 import { grouped, lines, remarks, vehicleSafetyList } from "../../lib/vehicles";
+import { crumbs } from "../../lib/seo";
 const d = vehicleSafetyList();
 const jsonLd = [{
   "@context": "https://schema.org", "@type": "Dataset", name: d.title, description: d.description, url: d.html,
@@ -12,9 +13,10 @@ const jsonLd = [{
 }];
 ---
 
-<Base title={d.title} description={d.description} canonicalPath="/vehicles/safety" markdownPath="/vehicles/safety.md" jsonLd={jsonLd}>
+<Base title={d.title} description={d.description} canonicalPath="/vehicles/safety" markdownPath="/vehicles/safety.md" jsonLd={jsonLd}
+  breadcrumbs={crumbs({ name: "Vehicle safety", path: "/vehicles/safety" })}
+  dateModified={d.reviewedAt}>
   <div class="wrap">
-    <p class="kicker"><a href="/">TechCodex</a> / Vehicle safety</p>
     <h1>{d.title}</h1>
     <p class="lede">{d.description}</p>
     <p>{d.law} · Reviewed {d.reviewedAt} · Coverage from {d.coverageFrom} ·

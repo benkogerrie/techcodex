@@ -166,8 +166,13 @@
       200
     ],
     "stable_across_2_runs": true,
-    "expected_rows": [],
-    "expected_row_count": 0
+    "expected_rows": [
+      [
+        "32026R2810",
+        "2026-12-16"
+      ]
+    ],
+    "expected_row_count": 1
   },
   "corrected_by_with_languages_32024R1781": {
     "sparql": "PREFIX cdm: <http://publications.europa.eu/ontology/cdm#> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> SELECT DISTINCT ?celex ?lang WHERE { ?c cdm:resource_legal_corrects_resource_legal ?w . ?w cdm:resource_legal_id_celex \"32024R1781\"^^xsd:string . ?c cdm:resource_legal_id_celex ?celex . OPTIONAL { ?e cdm:expression_belongs_to_work ?c . ?e cdm:expression_uses_language ?l . BIND(STRAFTER(STR(?l), \"/language/\") AS ?lang) } } ORDER BY ?celex ?lang LIMIT 500",

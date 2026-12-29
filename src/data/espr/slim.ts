@@ -123,14 +123,14 @@ export const esprModuleSlim: ModuleDoc = {
     "Regulation (EU) 2024/1781 of the European Parliament and of the Council of 13 June 2024 establishing a framework for the setting of ecodesign requirements for sustainable products, amending Directive (EU) 2020/1828 and Regulation (EU) 2023/1542 and repealing Directive 2009/125/EC (Text with EEA relevance)",
   officialSource: ESPR_BASE_SOURCE,
   effectiveDate: "2024-07-18",
-  lastVerified: "2026-12-27",
+  lastVerified: "2026-12-29",
   publishedDate: "2024-06-28",
-  summary: `Live dataset of Regulation (EU) 2024/1781 as consolidated in ${ESPR_CONSOLIDATION_ID} (unconsolidated amending acts: none). Publishes all ${C.timeline_entries} dates and ${C.relative_deadlines} relative deadlines, all ${C.article_2_definitions} Article 2 definitions, Article 5 product aspects and Annex I (${C.annex_I_product_parameters} parameters), the Digital Product Passport (Chapter III, Annex III ${C.annex_III_dpp_data_elements} elements, 32026R1778, 32026D1736), the Chapter VI destruction ban (Annex VII ${C.annex_VII_cn_entries} CN codes, 32026R0002, 32026R0296), and the Working Plan 2025–2030 (52025DC0187) with market surveillance and Article 74 penalties. Cross-links Battery Regulation, REACH and NACE/CN.`,
+  summary: `Live dataset of Regulation (EU) 2024/1781 as consolidated in ${ESPR_CONSOLIDATION_ID} (unconsolidated amending act 32026R2810 is not in this pin). Publishes all ${C.timeline_entries} dates and ${C.relative_deadlines} relative deadlines, all ${C.article_2_definitions} Article 2 definitions, Article 5 product aspects and Annex I (${C.annex_I_product_parameters} parameters), the Digital Product Passport (Chapter III, Annex III ${C.annex_III_dpp_data_elements} elements, 32026R1778, 32026D1736), the Chapter VI destruction ban (Annex VII ${C.annex_VII_cn_entries} CN codes, 32026R0002, 32026R0296), and the Working Plan 2025–2030 (52025DC0187) with market surveillance and Article 74 penalties. Cross-links Battery Regulation, REACH and NACE/CN.`,
   sections: [
     section(
       "overview",
       "Overview & legal basis",
-      "Regulation (EU) 2024/1781 establishing a framework for the setting of ecodesign requirements for sustainable products (ESPR), as consolidated in 02024R1781-20240628. Covers the Digital Product Passport, the Working Plan 2025–2030 (COM(2025) 187 final, 52025DC0187), and the Chapter VI prohibition on destruction of unsold consumer products. Unconsolidated amending acts: none.",
+      "Regulation (EU) 2024/1781 establishing a framework for the setting of ecodesign requirements for sustainable products (ESPR), as consolidated in 02024R1781-20240628. Covers the Digital Product Passport, the Working Plan 2025–2030 (COM(2025) 187 final, 52025DC0187), and the Chapter VI prohibition on destruction of unsold consumer products. Published but not in this text: Regulation (EU) 2026/2810, which moves the date in Article 79(1)(a)(i) from 31 December 2026 to 31 December 2028.",
       [
         "Regulation (EU) 2024/1781 (CELEX 32024R1781)",
         "consolidated 02024R1781-20240628",
