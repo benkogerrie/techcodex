@@ -6,10 +6,12 @@ import { textResponse } from "../lib/markdown";
 import { STANDARDS_LAWS, standardsList } from "../lib/standards";
 import { vehicleSafetyList } from "../lib/vehicles";
 import { marineList } from "../lib/marine";
+import { progressList } from "../lib/progress";
 
 export const GET: APIRoute = () => {
   const vehicles = vehicleSafetyList();
   const marine = marineList();
+  const progress = progressList();
   const lines: string[] = [
     `# ${SITE.name}`,
     "",
@@ -50,6 +52,10 @@ export const GET: APIRoute = () => {
     "## Marine equipment",
     "",
     `- [${marine.title}](${marine.md}) — ${marine.description} [JSON](${marine.json}) · [HTML](${marine.html})`,
+    "",
+    "## Country progress",
+    "",
+    `- [${progress.title}](${progress.md}) — ${progress.description} [JSON](${progress.json}) · [HTML](${progress.html}). Call get_country_progress for the state now, optionally with country.`,
     "",
     "## Indexes",
     "",

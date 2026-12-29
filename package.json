@@ -21,7 +21,7 @@
     "check:freshness": "python3 scripts/freshness/monitor.py",
     "check:sources": "node scripts/check-sources.mjs",
     "verify": "node scripts/verify-routes.mjs",
-    "test:verification": "node --test scripts/test-rules.mjs scripts/test-scope.mjs scripts/test-data-articles.mjs scripts/test-changes.mjs scripts/rva/test-sites.mjs scripts/test-coverage.mjs scripts/test-machinery-standards.mjs scripts/test-ppe-standards.mjs scripts/test-freshness.mjs scripts/test-agreements.mjs scripts/test-vehicle-safety.mjs scripts/test-marine-equipment.mjs scripts/progress/test.mjs",
+    "test:verification": "node --test scripts/test-rules.mjs scripts/test-scope.mjs scripts/test-data-articles.mjs scripts/test-changes.mjs scripts/rva/test-sites.mjs scripts/test-coverage.mjs scripts/test-machinery-standards.mjs scripts/test-ppe-standards.mjs scripts/test-freshness.mjs scripts/test-agreements.mjs scripts/test-vehicle-safety.mjs scripts/test-marine-equipment.mjs scripts/progress/test.mjs scripts/progress/test-lookup.mjs",
     "verify:rva": "node scripts/rva/verify.mjs",
     "verify:mcp": "node scripts/verify-mcp.mjs"
   },

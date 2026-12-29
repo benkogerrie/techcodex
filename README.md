@@ -51,6 +51,7 @@ Maintained by [Robbie Höll](https://robbie.es) — AI Architect. [LinkedIn](htt
 | `/standards/{law}` (`.md`, `.json`) | Harmonised standards by date: `machinery`, `ppe` |
 | `/vehicles/safety` (`.md`, `.json`) | Safety requirements for new vehicles by category and date |
 | `/marine/equipment` (`.md`, `.json`) | Testing standards and transition dates for marine equipment |
+| `/progress` (`.md`, `.json`) | Official EU lists on digital wallets and Cyber Resilience Act bodies, per country |
 | `/sitemap.xml` | URL list |
 | `/robots.txt` | Allows search and AI crawlers |
 
