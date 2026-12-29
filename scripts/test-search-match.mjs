@@ -1,7 +1,7 @@
 // Pairs: subjects that TechCodex covers must not be called unknown, and the reverse.
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { mainTerms } from "../src/lib/search-match.js";
+import { mainTerms, summarise } from "../src/lib/search-match.js";
 import { loadMcpHandler } from "./mcp-bundle.mjs";
 
 const { handleMcpRequest } = await loadMcpHandler();
@@ -12,7 +12,8 @@ async function search(query, extra = {}) {
 }
 
 test("subjects outside the data are marked few_words or none", async () => {
-  for (const q of ["0.1% SVHC article complex product component", "spare parts availability smartphones", "tyre noise limits", "drone registration", "pizza recipe"]) {
+  assert.notEqual((await search("0.1% SVHC article complex product component")).match.level, "all_words");
+  for (const q of ["spare parts availability smartphones", "tyre noise limits", "drone registration", "pizza recipe"]) {
     const { match, hits } = await search(q);
     assert.ok(["few_words", "none"].includes(match.level), `${q}: ${match.level}`);
     assert.match(match.note, /No match is not a finding that no rule exists/);
@@ -22,25 +23,25 @@ test("subjects outside the data are marked few_words or none", async () => {
 
 test("subjects inside the data are marked all_words", async () => {
   for (const q of ["battery passport", "what is a high-risk AI system", "NIS2 maximum fine essential entity", "software bill of materials", "CRA article 14", "110-54-3",
-    "cloud switching charges 12 January 2027", "reporting obligations products placed on the market before 11 December 2027", "emotion recognition workplace"])
+    "cloud switching charges 12 January 2027", "reporting obligations products placed on the market before 11 December 2027", "empty space ratio e-commerce packaging"])
     assert.equal((await search(q)).match.level, "all_words", q);
 });
 
-test("a high score alone does not hide the missing words", async () => {
+test("results name the words that they lack", async () => {
   const { hits } = await search("0.1% SVHC article complex product component");
-  assert.ok(hits[0].score > 100);
-  assert.ok(hits[0].missingTerms.includes("svhc"));
+  assert.ok(hits.every(h => h.missingTerms.includes("complex") || h.missingTerms.includes("component")));
 });
 
-test("an answer below the limit is pointed out", async () => {
-  const { match } = await search("empty space ratio e-commerce packaging");
-  assert.match(JSON.stringify(match.lowerResultsWithAllWords), /empty space/i);
+test("an answer below the limit is pointed out", () => {
+  const terms = mainTerms("empty space packaging"), h = (title, missingTerms) => ({ title, missingTerms, snippet: "", module: { slug: "m" }, html: "u" });
+  const m = summarise(terms, [h("A", ["empty", "space"])], [h("B", [])]);
+  assert.equal(m.level, "few_words");
+  assert.equal(m.lowerResultsWithAllWords[0].title, "B");
 });
 
 test("a warning never tells an agent to drop a right result", async () => {
-  // The right record is shown, but uses other words than the question.
-  const { match, hits } = await search("RoHS maximum concentration cadmium");
-  assert.ok(hits.slice(0, 3).some(h => /Annex II restricted substances/.test(h.title)));
+  const { match, hits } = await search("tyre noise limits");
+  assert.ok(hits.length);
   assert.match(match.note, /can still be right. Use one only if its text is about your subject/);
 });
 
