@@ -19,6 +19,9 @@ export const CMRD_EURLEX =
   "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02004L0037-20240408";
 export const DIR_2026_2450_EURLEX =
   "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026L2450";
+export const REG_2026_2773 = "32026R2773";
+export const REG_2026_2773_EURLEX =
+  "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026R2773";
 export const ECHA_CANDIDATE_LIST =
   "https://chem.echa.europa.eu/obligation-lists/candidateList";
 

@@ -1,6 +1,6 @@
 {
   "module": "Module 6 - EU Battery Regulation (Regulation (EU) 2023/1542)",
-  "verification_date": "2026-12-27",
+  "verification_date": "2026-12-29",
   "verified_by": "TechCodex Sources",
   "metadata": {
     "base_celex": "32023R1542",
@@ -312,9 +312,72 @@
         "unconsolidated": false,
         "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026R1770",
         "corrigenda": []
+      },
+      {
+        "marker": "M5",
+        "celex": "32026R2810",
+        "type": "Regulation of the European Parliament and of the Council",
+        "title": "Regulation (EU) 2026/2810 of the European Parliament and of the Council of 16 December 2026 amending Regulations (EU) 2016/424, (EU) 2016/425, (EU) 2016/426, (EU) 2023/1230, (EU) 2023/1542 and (EU) 2024/1781 as regards digitalisation and common specifications (Text with EEA relevance)",
+        "document_date": "2026-12-16",
+        "oj": "OJ L, 2026/2810, 29.12.2026",
+        "entry_into_force": "2027-01-18",
+        "amending_provision": "Article 5 in conjunction with Annex V",
+        "amended_provisions": [
+          "Art. 3(1)(23a) inserted (from 2029-07-13)",
+          "Art. 16(4) added (from 2027-01-18)",
+          "Art. 17(4), 17(5), 18(2) (from 2029-07-13)",
+          "Art. 38, 39, 40(3)(b), 41, 42(6) (from 2029-07-13)",
+          "Annexes VIII, IX, XIII (from 2029-07-13)"
+        ],
+        "effect": "Not incorporated in pinned consolidation 02023R1542-20261111. Art. 5 point (2) adds Art. 16(4) (common specification objection) from 2027-01-18. Art. 5 point (1) and points (3) to (9) and Annex V apply from 2029-07-13: Art. 3(1)(23a) \"digital contact\"; Art. 17(4)–(5) and 18(2) electronic form; Art. 38(1) instructions/safety information for stationary battery energy storage systems; postal address and digital contact; information/documentation in electronic form; Annex VIII Part B Module D1 point 5.1, Annex IX point 2, Annex XIII point 1(t). EN XHTML SHA-256 daeed2b3503fd0069859623eeb38ce1c82f11dc3351e1dbcf33a263091b99c1c.",
+        "consolidated_in": [],
+        "unconsolidated": true,
+        "applies_from": {
+          "2027-01-18": "Article 5 point (2) (new Art. 16(4))",
+          "2029-07-13": "Article 5 point (1) and points (3) to (9); Annex V"
+        },
+        "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026R2810",
+        "eli": "http://data.europa.eu/eli/reg/2026/2810/oj",
+        "sha256_en_xhtml": "daeed2b3503fd0069859623eeb38ce1c82f11dc3351e1dbcf33a263091b99c1c",
+        "corrigenda": []
+      },
+      {
+        "marker": "M6",
+        "celex": "32026R2835",
+        "type": "Regulation of the European Parliament and of the Council",
+        "title": "Regulation (EU) 2026/2835 of the European Parliament and of the Council of 16 December 2026 amending Regulations (EU) 2016/679, (EU) 2016/1036, (EU) 2016/1037, (EU) 2017/1129, (EU) 2023/1542 and (EU) 2024/573 as regards the extension of certain mitigating measures available for small and medium-sized enterprises to small mid-cap enterprises and further simplification measures (Text with EEA relevance)",
+        "document_date": "2026-12-16",
+        "oj": "OJ L, 2026/2835, 29.12.2026",
+        "entry_into_force": "2027-01-18",
+        "amending_provision": "Article 5",
+        "amended_provisions": [
+          "Art. 47 first paragraph replaced (from 2027-01-18)",
+          "Art. 52(3) replaced (from 2027-01-18)",
+          "Art. 52(3a) inserted (from 2027-01-18)"
+        ],
+        "effect": "Not incorporated in pinned consolidation 02023R1542-20261111. Applies from 2027-01-18. Art. 47 first paragraph: exemption threshold net turnover of less than EUR 200 million (pinned text: less than EUR 40 million); group test reworded to 'whose net turnover on a consolidated basis equals or exceeds the limit of EUR 200 million'. Art. 52(3): report at the latest by 18 August 2028 and at least every five years thereafter. Art. 52(3a) inserted. Review under Art. 7 of 32026R2835 by 19 January 2032. EN XHTML SHA-256 8e0c0522ab92c571e62e52dcdf31ca5cbb034d8a306c93efb63ce42b8bf1f7bc.",
+        "consolidated_in": [],
+        "unconsolidated": true,
+        "applies_from": {
+          "2027-01-18": "Article 5 (Art. 47 first paragraph; Art. 52(3); Art. 52(3a))"
+        },
+        "replacement_text_verbatim": {
+          "article_47_first_paragraph": "This Chapter does not apply to economic operators that had a net turnover of less than EUR 200 million in the financial year preceding the last financial year, and that are not part of a group, consisting of parent and subsidiary undertakings, whose net turnover on a consolidated basis equals or exceeds the limit of EUR 200 million in the financial year preceding the last financial year.",
+          "article_52_paragraph_3": "3. The economic operator referred to in Article 48(1) shall, at the latest by 18 August 2028 and at least every five years thereafter, and without undue delay after a significant change occurs, review, and where necessary, update and make publicly available, including on the internet, a report on its battery due diligence policy. That report shall contain, in a manner that is easily comprehensible for end-users and clearly identifies the batteries concerned, the data and information on steps taken by that economic operator to comply with the requirements laid down in Articles 49 and 50, including findings of significant adverse impacts in the risk categories listed in point 2 of Annex X, and how they have been addressed, as well as a summary report of the third-party verifications carried out in accordance with Article 51, including the name of the notified body, with due regard for business confidentiality and other competitive concerns. That report shall also cover, where relevant, access to information, public participation in decision-making and access to justice in environmental matters in relation to the sourcing, processing and trading of the raw materials present in batteries."
+        },
+        "inserted_text_verbatim": {
+          "article_52_paragraph_3a": "3a. Economic operators may comply with their reporting obligations set out in paragraph 3 by providing the necessary information as part of the sustainability reporting referred to in Articles 19a and 29a of Directive 2013/34/EU of the European Parliament and of the Council (*8), including through a single consolidated report."
+        },
+        "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026R2835",
+        "eli": "http://data.europa.eu/eli/reg/2026/2835/oj",
+        "sha256_en_xhtml": "8e0c0522ab92c571e62e52dcdf31ca5cbb034d8a306c93efb63ce42b8bf1f7bc",
+        "corrigenda": []
       }
     ],
-    "unconsolidated_amending_acts": [],
+    "unconsolidated_amending_acts": [
+      "32026R2810",
+      "32026R2835"
+    ],
     "corrigenda": [
       {
         "celex": "32023R1542R(01)",
@@ -690,19 +753,19 @@
     },
     {
       "date": "2024-02-18",
-      "source": "Art. 96(2)",
-      "event": "General application",
-      "scope": "It shall apply from 18 February 2024, save as set out in the second subparagraph and in other provisions of this Regulation.",
-      "origin": "32023R1542",
-      "kind": "application"
-    },
-    {
-      "date": "2024-02-18",
       "source": "Art. 7(1), fourth subparagraph",
       "event": "Commission deadline: carbon footprint methodology delegated act + declaration format implementing act (EV batteries)",
       "scope": "Adopt by 18 February 2024 for electric vehicle batteries.",
       "origin": "32023R1542",
       "kind": "commission_deadline"
+    },
+    {
+      "date": "2024-02-18",
+      "source": "Art. 96(2)",
+      "event": "General application",
+      "scope": "It shall apply from 18 February 2024, save as set out in the second subparagraph and in other provisions of this Regulation.",
+      "origin": "32023R1542",
+      "kind": "application"
     },
     {
       "date": "2024-04-17",
@@ -722,9 +785,9 @@
     },
     {
       "date": "2024-08-18",
-      "source": "Art. 96(2)(b)",
-      "event": "Application of Art. 17 and Chapter VI",
-      "scope": "Article 17 and Chapter VI shall apply from 18 August 2024, except for Article 17(2) which shall apply from 12 months after the date of the first publication of the list referred to in Article 30(2).",
+      "source": "Annex I, entry 3, point 1 (original and M3 text)",
+      "event": "Lead restriction, portable batteries",
+      "scope": "From 18 August 2024, portable batteries, whether or not present in and incorporated into appliances, shall not contain more than 0,01 % of lead by weight.",
       "origin": "32023R1542",
       "kind": "application"
     },
@@ -754,9 +817,9 @@
     },
     {
       "date": "2024-08-18",
-      "source": "Annex I, entry 3, point 1 (original and M3 text)",
-      "event": "Lead restriction, portable batteries",
-      "scope": "From 18 August 2024, portable batteries, whether or not present in and incorporated into appliances, shall not contain more than 0,01 % of lead by weight.",
+      "source": "Art. 96(2)(b)",
+      "event": "Application of Art. 17 and Chapter VI",
+      "scope": "Article 17 and Chapter VI shall apply from 18 August 2024, except for Article 17(2) which shall apply from 12 months after the date of the first publication of the list referred to in Article 30(2).",
       "origin": "32023R1542",
       "kind": "application"
     },
@@ -770,19 +833,19 @@
     },
     {
       "date": "2025-02-18",
-      "source": "Art. 7(1), second subparagraph (a)",
-      "event": "Carbon footprint declaration, EV batteries",
-      "scope": "18 February 2025 or 12 months after the date of entry into force either of the delegated act or of the implementing act respectively referred to in the fourth subparagraph, points (a) and (b), whichever is the latest.",
-      "origin": "32023R1542",
-      "kind": "conditional_application"
-    },
-    {
-      "date": "2025-02-18",
       "source": "Art. 7(1), fourth subparagraph",
       "event": "Commission deadline: carbon footprint methodology (rechargeable industrial batteries except external storage)",
       "scope": "By 18 February 2025.",
       "origin": "32023R1542",
       "kind": "commission_deadline"
+    },
+    {
+      "date": "2025-02-18",
+      "source": "Art. 7(1), second subparagraph (a)",
+      "event": "Carbon footprint declaration, EV batteries",
+      "scope": "18 February 2025 or 12 months after the date of entry into force either of the delegated act or of the implementing act respectively referred to in the fourth subparagraph, points (a) and (b), whichever is the latest.",
+      "origin": "32023R1542",
+      "kind": "conditional_application"
     },
     {
       "date": "2025-02-18",
@@ -810,19 +873,11 @@
     },
     {
       "date": "2025-08-18",
-      "source": "Art. 96(2)(c)",
-      "event": "Application of Chapter VIII (management of waste batteries)",
-      "scope": "Chapter VIII shall apply from 18 August 2025.",
+      "source": "Art. 13(10)",
+      "event": "Commission deadline: labelling implementing acts",
+      "scope": "By 18 August 2025.",
       "origin": "32023R1542",
-      "kind": "application"
-    },
-    {
-      "date": "2025-08-18",
-      "source": "Art. 95",
-      "event": "Repeal of Directive 2006/66/EC",
-      "scope": "Directive 2006/66/EC is repealed with effect from 18 August 2025 (with transitional continuations).",
-      "origin": "32023R1542",
-      "kind": "repeal"
+      "kind": "commission_deadline"
     },
     {
       "date": "2025-08-18",
@@ -831,14 +886,6 @@
       "scope": "From 18 August 2025, all batteries shall be marked with the symbol for separate collection of batteries.",
       "origin": "32023R1542",
       "kind": "application"
-    },
-    {
-      "date": "2025-08-18",
-      "source": "Art. 13(10)",
-      "event": "Commission deadline: labelling implementing acts",
-      "scope": "By 18 August 2025.",
-      "origin": "32023R1542",
-      "kind": "commission_deadline"
     },
     {
       "date": "2025-08-18",
@@ -863,6 +910,22 @@
       "scope": "By 18 August 2025 Member States shall lay down the rules on penalties.",
       "origin": "32023R1542",
       "kind": "member_state_deadline"
+    },
+    {
+      "date": "2025-08-18",
+      "source": "Art. 95",
+      "event": "Repeal of Directive 2006/66/EC",
+      "scope": "Directive 2006/66/EC is repealed with effect from 18 August 2025 (with transitional continuations).",
+      "origin": "32023R1542",
+      "kind": "repeal"
+    },
+    {
+      "date": "2025-08-18",
+      "source": "Art. 96(2)(c)",
+      "event": "Application of Chapter VIII (management of waste batteries)",
+      "scope": "Chapter VIII shall apply from 18 August 2025.",
+      "origin": "32023R1542",
+      "kind": "application"
     },
     {
       "date": "2025-08-18",
@@ -914,19 +977,19 @@
     },
     {
       "date": "2026-02-18",
-      "source": "Art. 7(1), second subparagraph (b)",
-      "event": "Carbon footprint declaration, rechargeable industrial batteries except exclusively external storage",
-      "scope": "18 February 2026 or 18 months after the date of entry into force either of the delegated act or of the implementing act respectively referred to in the fourth subparagraph, points (a) and (b), whichever is the latest.",
-      "origin": "32023R1542",
-      "kind": "conditional_application"
-    },
-    {
-      "date": "2026-02-18",
       "source": "Art. 10(5), first subparagraph",
       "event": "Commission deadline: minimum performance/durability values, industrial batteries > 2 kWh",
       "scope": "By 18 February 2026.",
       "origin": "32023R1542",
       "kind": "commission_deadline"
+    },
+    {
+      "date": "2026-02-18",
+      "source": "Art. 7(1), second subparagraph (b)",
+      "event": "Carbon footprint declaration, rechargeable industrial batteries except exclusively external storage",
+      "scope": "18 February 2026 or 18 months after the date of entry into force either of the delegated act or of the implementing act respectively referred to in the fourth subparagraph, points (a) and (b), whichever is the latest.",
+      "origin": "32023R1542",
+      "kind": "conditional_application"
     },
     {
       "date": "2026-04-10",
@@ -954,9 +1017,9 @@
     },
     {
       "date": "2026-08-18",
-      "source": "Art. 7(2), third subparagraph (a)",
-      "event": "Carbon footprint performance class, EV batteries",
-      "scope": "18 August 2026 or 18 months after the date of entry into force either of the delegated act or of the implementing act respectively referred to in the fourth subparagraph, points (a) and (b), whichever is the latest.",
+      "source": "Art. 13(1), (2), (3)",
+      "event": "General label, capacity label, non-rechargeable label",
+      "scope": "From 18 August 2026 or 18 months after the date of entry into force of the implementing act referred to in paragraph 10, whichever is the latest.",
       "origin": "32023R1542",
       "kind": "conditional_application"
     },
@@ -970,27 +1033,19 @@
     },
     {
       "date": "2026-08-18",
+      "source": "Art. 7(2), third subparagraph (a)",
+      "event": "Carbon footprint performance class, EV batteries",
+      "scope": "18 August 2026 or 18 months after the date of entry into force either of the delegated act or of the implementing act respectively referred to in the fourth subparagraph, points (a) and (b), whichever is the latest.",
+      "origin": "32023R1542",
+      "kind": "conditional_application"
+    },
+    {
+      "date": "2026-08-18",
       "source": "Art. 7(3), third subparagraph",
       "event": "Commission deadline: maximum life cycle carbon footprint threshold (EV batteries)",
       "scope": "By 18 August 2026.",
       "origin": "32023R1542",
       "kind": "commission_deadline"
-    },
-    {
-      "date": "2026-08-18",
-      "source": "Art. 8(1), third subparagraph",
-      "event": "Commission deadline: recycled content methodology delegated act",
-      "scope": "By 18 August 2026.",
-      "origin": "32023R1542",
-      "kind": "commission_deadline"
-    },
-    {
-      "date": "2026-08-18",
-      "source": "Art. 13(1), (2), (3)",
-      "event": "General label, capacity label, non-rechargeable label",
-      "scope": "From 18 August 2026 or 18 months after the date of entry into force of the implementing act referred to in paragraph 10, whichever is the latest.",
-      "origin": "32023R1542",
-      "kind": "conditional_application"
     },
     {
       "date": "2026-08-18",
@@ -1004,6 +1059,14 @@
       "date": "2026-08-18",
       "source": "Art. 77(9)",
       "event": "Commission deadline: implementing acts on persons with a legitimate interest",
+      "scope": "By 18 August 2026.",
+      "origin": "32023R1542",
+      "kind": "commission_deadline"
+    },
+    {
+      "date": "2026-08-18",
+      "source": "Art. 8(1), third subparagraph",
+      "event": "Commission deadline: recycled content methodology delegated act",
       "scope": "By 18 August 2026.",
       "origin": "32023R1542",
       "kind": "commission_deadline"
@@ -1025,12 +1088,60 @@
       "kind": "amendment"
     },
     {
+      "date": "2026-12-16",
+      "source": "CELLAR work_date_document; OJ heading of 16 December 2026",
+      "event": "Adoption / signature of Regulation (EU) 2026/2810. Not incorporated in pinned consolidation 02023R1542-20261111.",
+      "scope": "Amends Art. 3(1), 16, 17, 18, 38–42 and Annexes VIII, IX, XIII of Regulation (EU) 2023/1542.",
+      "origin": "32026R2810",
+      "kind": "unconsolidated_amendment"
+    },
+    {
+      "date": "2026-12-16",
+      "source": "CELLAR work_date_document; OJ heading of 16 December 2026",
+      "event": "Adoption / signature of Regulation (EU) 2026/2835. Not incorporated in pinned consolidation 02023R1542-20261111.",
+      "scope": "Amends Art. 47 first paragraph and Art. 52 of Regulation (EU) 2023/1542.",
+      "origin": "32026R2835",
+      "kind": "unconsolidated_amendment"
+    },
+    {
+      "date": "2026-12-29",
+      "source": "OJ L, 2026/2810, 29.12.2026",
+      "event": "Publication of Regulation (EU) 2026/2810. Not incorporated in pinned consolidation 02023R1542-20261111.",
+      "scope": "OJ L, 2026/2810, 29.12.2026.",
+      "origin": "32026R2810",
+      "kind": "unconsolidated_amendment"
+    },
+    {
+      "date": "2026-12-29",
+      "source": "OJ L, 2026/2835, 29.12.2026",
+      "event": "Publication of Regulation (EU) 2026/2835. Not incorporated in pinned consolidation 02023R1542-20261111.",
+      "scope": "OJ L, 2026/2835, 29.12.2026.",
+      "origin": "32026R2835",
+      "kind": "unconsolidated_amendment"
+    },
+    {
+      "date": "2027-01-18",
+      "source": "32026R2810 Art. 8 first paragraph; CELLAR resource_legal_date_entry-into-force 2027-01-18",
+      "event": "Entry into force of Regulation (EU) 2026/2810. Art. 5 point (2) (new Art. 16(4)) applies from this date. Not in pinned consolidation 02023R1542-20261111.",
+      "scope": "New Art. 16(4): objection procedure for common specifications.",
+      "origin": "32026R2810",
+      "kind": "unconsolidated_amendment"
+    },
+    {
+      "date": "2027-01-18",
+      "source": "32026R2835 Art. 8; CELLAR resource_legal_date_entry-into-force 2027-01-18",
+      "event": "Entry into force of Regulation (EU) 2026/2835. Art. 47 first paragraph and Art. 52(3) and (3a) as amended/inserted apply from this date. Not in pinned consolidation 02023R1542-20261111.",
+      "scope": "Art. 47 first paragraph: less than EUR 200 million. Art. 52(3): at the latest by 18 August 2028 and at least every five years thereafter. Art. 52(3a) inserted.",
+      "origin": "32026R2835",
+      "kind": "unconsolidated_amendment"
+    },
+    {
       "date": "2027-02-18",
-      "source": "Art. 96(2)(a)",
-      "event": "Application of Art. 11 (removability and replaceability)",
-      "scope": "Article 11 shall apply from 18 February 2027.",
+      "source": "Art. 10(5), second subparagraph",
+      "event": "Commission deadline: minimum performance/durability values, LMT batteries",
+      "scope": "By 18 February 2027.",
       "origin": "32023R1542",
-      "kind": "application"
+      "kind": "commission_deadline"
     },
     {
       "date": "2027-02-18",
@@ -1039,6 +1150,14 @@
       "scope": "From 18 February 2027, all batteries shall be marked with a QR code as described in Part C of Annex VI.",
       "origin": "32023R1542",
       "kind": "application"
+    },
+    {
+      "date": "2027-02-18",
+      "source": "Art. 7(1), fourth subparagraph",
+      "event": "Commission deadline: carbon footprint methodology (LMT batteries)",
+      "scope": "By 18 February 2027.",
+      "origin": "32023R1542",
+      "kind": "commission_deadline"
     },
     {
       "date": "2027-02-18",
@@ -1058,19 +1177,11 @@
     },
     {
       "date": "2027-02-18",
-      "source": "Art. 7(1), fourth subparagraph",
-      "event": "Commission deadline: carbon footprint methodology (LMT batteries)",
-      "scope": "By 18 February 2027.",
+      "source": "Art. 96(2)(a)",
+      "event": "Application of Art. 11 (removability and replaceability)",
+      "scope": "Article 11 shall apply from 18 February 2027.",
       "origin": "32023R1542",
-      "kind": "commission_deadline"
-    },
-    {
-      "date": "2027-02-18",
-      "source": "Art. 10(5), second subparagraph",
-      "event": "Commission deadline: minimum performance/durability values, LMT batteries",
-      "scope": "By 18 February 2027.",
-      "origin": "32023R1542",
-      "kind": "commission_deadline"
+      "kind": "application"
     },
     {
       "date": "2027-06-30",
@@ -1082,11 +1193,19 @@
     },
     {
       "date": "2027-08-18",
-      "source": "Art. 48(1) as amended by 32025R1561 Art. 1(a)",
-      "event": "Battery due diligence obligations apply (DEFERRED)",
-      "scope": "From 18 August 2027 (original date 18 August 2025), economic operators that place batteries on the market or put them into service shall fulfil the due diligence obligations laid down in paragraphs 2 and 3 of this Article, and in Articles 49, 50 and 52.",
-      "origin": "32025R1561",
-      "kind": "application"
+      "source": "Art. 10(2)",
+      "event": "Minimum performance/durability values, industrial batteries > 2 kWh",
+      "scope": "From either 18 August 2027 or 18 months after the date of entry into force of the delegated act referred to in the first subparagraph of paragraph 5, whichever is the latest.",
+      "origin": "32023R1542",
+      "kind": "conditional_application"
+    },
+    {
+      "date": "2027-08-18",
+      "source": "Art. 59(7); Art. 60(8)",
+      "event": "Commission empowerment deadline: collection-rate methodology / targets",
+      "scope": "By 18 August 2027.",
+      "origin": "32023R1542",
+      "kind": "commission_deadline"
     },
     {
       "date": "2027-08-18",
@@ -1106,19 +1225,19 @@
     },
     {
       "date": "2027-08-18",
-      "source": "Art. 10(2)",
-      "event": "Minimum performance/durability values, industrial batteries > 2 kWh",
-      "scope": "From either 18 August 2027 or 18 months after the date of entry into force of the delegated act referred to in the first subparagraph of paragraph 5, whichever is the latest.",
-      "origin": "32023R1542",
-      "kind": "conditional_application"
+      "source": "Art. 48(1) as amended by 32025R1561 Art. 1(a)",
+      "event": "Battery due diligence obligations apply (DEFERRED)",
+      "scope": "From 18 August 2027 (original date 18 August 2025), economic operators that place batteries on the market or put them into service shall fulfil the due diligence obligations laid down in paragraphs 2 and 3 of this Article, and in Articles 49, 50 and 52.",
+      "origin": "32025R1561",
+      "kind": "application"
     },
     {
-      "date": "2027-08-18",
-      "source": "Art. 59(7); Art. 60(8)",
-      "event": "Commission empowerment deadline: collection-rate methodology / targets",
-      "scope": "By 18 August 2027.",
+      "date": "2027-12-31",
+      "source": "Annex XII Part C, point 1",
+      "event": "Material recovery targets, first phase",
+      "scope": "No later than 31 December 2027: Co 90 %, Cu 90 %, Pb 90 %, Li 50 %, Ni 90 %.",
       "origin": "32023R1542",
-      "kind": "commission_deadline"
+      "kind": "target"
     },
     {
       "date": "2027-12-31",
@@ -1145,14 +1264,6 @@
       "kind": "commission_deadline"
     },
     {
-      "date": "2027-12-31",
-      "source": "Annex XII Part C, point 1",
-      "event": "Material recovery targets, first phase",
-      "scope": "No later than 31 December 2027: Co 90 %, Cu 90 %, Pb 90 %, Li 50 %, Ni 90 %.",
-      "origin": "32023R1542",
-      "kind": "target"
-    },
-    {
       "date": "2028-02-18",
       "source": "Art. 7(3), second subparagraph (a)",
       "event": "Maximum life cycle carbon footprint threshold, EV batteries",
@@ -1170,19 +1281,11 @@
     },
     {
       "date": "2028-08-18",
-      "source": "Art. 8(1), first subparagraph",
-      "event": "Recycled content documentation",
-      "scope": "From 18 August 2028 or 24 months after the date of entry into force of the delegated act referred to in the third subparagraph, whichever is the latest, for industrial batteries > 2 kWh except exclusively external storage, EV batteries and SLI batteries.",
+      "source": "Annex I, entry 3, point 2",
+      "event": "Lead restriction: end of derogation for portable zinc-air button cells",
+      "scope": "shall not apply to portable zinc-air button cells until 18 August 2028.",
       "origin": "32023R1542",
-      "kind": "conditional_application"
-    },
-    {
-      "date": "2028-08-18",
-      "source": "Art. 9(1)",
-      "event": "Minimum performance/durability values, portable batteries of general use",
-      "scope": "From 18 August 2028 or 24 months after the date of entry into force of the delegated act referred to in paragraph 2, whichever is the latest.",
-      "origin": "32023R1542",
-      "kind": "conditional_application"
+      "kind": "application"
     },
     {
       "date": "2028-08-18",
@@ -1210,11 +1313,27 @@
     },
     {
       "date": "2028-08-18",
-      "source": "Annex I, entry 3, point 2",
-      "event": "Lead restriction: end of derogation for portable zinc-air button cells",
-      "scope": "shall not apply to portable zinc-air button cells until 18 August 2028.",
+      "source": "Art. 8(1), first subparagraph",
+      "event": "Recycled content documentation",
+      "scope": "From 18 August 2028 or 24 months after the date of entry into force of the delegated act referred to in the third subparagraph, whichever is the latest, for industrial batteries > 2 kWh except exclusively external storage, EV batteries and SLI batteries.",
       "origin": "32023R1542",
-      "kind": "application"
+      "kind": "conditional_application"
+    },
+    {
+      "date": "2028-08-18",
+      "source": "Art. 9(1)",
+      "event": "Minimum performance/durability values, portable batteries of general use",
+      "scope": "From 18 August 2028 or 24 months after the date of entry into force of the delegated act referred to in paragraph 2, whichever is the latest.",
+      "origin": "32023R1542",
+      "kind": "conditional_application"
+    },
+    {
+      "date": "2028-08-18",
+      "source": "32026R2835 Art. 5 point (2)(a), new Art. 52(3) of Regulation (EU) 2023/1542",
+      "event": "First due diligence report under the new Art. 52(3): at the latest by 18 August 2028. Not in pinned consolidation 02023R1542-20261111. 32026R2835 applies from 2027-01-18.",
+      "scope": "Art. 52(3) as replaced by 32026R2835.",
+      "origin": "32026R2835",
+      "kind": "unconsolidated_amendment"
     },
     {
       "date": "2028-12-31",
@@ -1247,6 +1366,14 @@
       "scope": "18 February 2029 or 18 months after the date of entry into force of the delegated act referred to in the third subparagraph, whichever is the latest.",
       "origin": "32023R1542",
       "kind": "conditional_application"
+    },
+    {
+      "date": "2029-07-13",
+      "source": "32026R2810 Art. 8 second paragraph (e) and (k)",
+      "event": "32026R2810 Art. 5 point (1) and points (3) to (9) and Annex V apply from 13 July 2029. Not in pinned consolidation 02023R1542-20261111.",
+      "scope": "Art. 3(1)(23a); Art. 17(4)–(5); Art. 18(2); Art. 38–42 listed sentences; Annexes VIII, IX, XIII.",
+      "origin": "32026R2810",
+      "kind": "unconsolidated_amendment"
     },
     {
       "date": "2029-08-18",
@@ -1298,17 +1425,17 @@
     },
     {
       "date": "2030-12-31",
-      "source": "Art. 59(3)(c)",
-      "event": "Collection target, waste portable batteries",
-      "scope": "73 % by 31 December 2030.",
+      "source": "Annex XII Part B, point 2",
+      "event": "Recycling efficiency targets, second phase",
+      "scope": "No later than 31 December 2030: lead-acid 80 %, lithium-based 70 %.",
       "origin": "32023R1542",
       "kind": "target"
     },
     {
       "date": "2030-12-31",
-      "source": "Annex XII Part B, point 2",
-      "event": "Recycling efficiency targets, second phase",
-      "scope": "No later than 31 December 2030: lead-acid 80 %, lithium-based 70 %.",
+      "source": "Art. 59(3)(c)",
+      "event": "Collection target, waste portable batteries",
+      "scope": "73 % by 31 December 2030.",
       "origin": "32023R1542",
       "kind": "target"
     },
@@ -1330,14 +1457,6 @@
     },
     {
       "date": "2031-08-18",
-      "source": "Art. 8(2)",
-      "event": "Minimum recycled content, first phase",
-      "scope": "From 18 August 2031: Co 16 %, Pb 85 %, Li 6 %, Ni 6 % (industrial > 2 kWh except exclusively external storage, EV, SLI).",
-      "origin": "32023R1542",
-      "kind": "target"
-    },
-    {
-      "date": "2031-08-18",
       "source": "Art. 7(3), second subparagraph (c)",
       "event": "Maximum life cycle carbon footprint threshold, LMT batteries",
       "scope": "18 August 2031 or 18 months after the date of entry into force of the delegated act referred to in the third subparagraph, whichever is the latest.",
@@ -1345,10 +1464,10 @@
       "kind": "conditional_application"
     },
     {
-      "date": "2031-12-31",
-      "source": "Art. 60(3)(b)",
-      "event": "Collection target, waste LMT batteries",
-      "scope": "61 % by 31 December 2031.",
+      "date": "2031-08-18",
+      "source": "Art. 8(2)",
+      "event": "Minimum recycled content, first phase",
+      "scope": "From 18 August 2031: Co 16 %, Pb 85 %, Li 6 %, Ni 6 % (industrial > 2 kWh except exclusively external storage, EV, SLI).",
       "origin": "32023R1542",
       "kind": "target"
     },
@@ -1359,6 +1478,22 @@
       "scope": "No later than 31 December 2031: Co 95 %, Cu 95 %, Pb 95 %, Li 80 %, Ni 95 %.",
       "origin": "32023R1542",
       "kind": "target"
+    },
+    {
+      "date": "2031-12-31",
+      "source": "Art. 60(3)(b)",
+      "event": "Collection target, waste LMT batteries",
+      "scope": "61 % by 31 December 2031.",
+      "origin": "32023R1542",
+      "kind": "target"
+    },
+    {
+      "date": "2032-01-19",
+      "source": "32026R2835 Art. 7; CELLAR resource_legal_date_deadline 2032-01-19",
+      "event": "Review under Article 7 of Regulation (EU) 2026/2835 by 19 January 2032. Not in pinned consolidation 02023R1542-20261111.",
+      "scope": "32026R2835 Art. 7.",
+      "origin": "32026R2835",
+      "kind": "unconsolidated_amendment"
     },
     {
       "date": "2032-02-18",
@@ -1378,19 +1513,19 @@
     },
     {
       "date": "2033-08-18",
-      "source": "Art. 8(1), second subparagraph",
-      "event": "Recycled content documentation, LMT batteries",
-      "scope": "The first subparagraph shall apply from 18 August 2033 to LMT batteries.",
-      "origin": "32023R1542",
-      "kind": "application"
-    },
-    {
-      "date": "2033-08-18",
       "source": "Art. 7(3), second subparagraph (d)",
       "event": "Maximum life cycle carbon footprint threshold, industrial with external storage",
       "scope": "18 August 2033 or 18 months after the date of entry into force of the delegated act referred to in the third subparagraph, whichever is the latest.",
       "origin": "32023R1542",
       "kind": "conditional_application"
+    },
+    {
+      "date": "2033-08-18",
+      "source": "Art. 8(1), second subparagraph",
+      "event": "Recycled content documentation, LMT batteries",
+      "scope": "The first subparagraph shall apply from 18 August 2033 to LMT batteries.",
+      "origin": "32023R1542",
+      "kind": "application"
     },
     {
       "date": "2036-08-18",
@@ -2384,7 +2519,7 @@
     "annexes": 15,
     "article_3_1_definitions": 68,
     "article_3_2_cross_referenced_groups": 3,
-    "timeline_entries": 93,
+    "timeline_entries": 102,
     "relative_deadlines": 11,
     "annex_I_substance_entries": 4,
     "article_8_target_values": 8,
@@ -2395,8 +2530,8 @@
     "annex_XIII_items": 28,
     "annex_XIII_points": 4,
     "consolidations": 5,
-    "amending_acts": 4,
-    "unconsolidated_amending_acts": 0,
+    "amending_acts": 6,
+    "unconsolidated_amending_acts": 2,
     "corrigenda_to_base_act": 15,
     "corrigenda_to_base_act_with_english_expression": 3,
     "delegated_and_implementing_acts": 3,
@@ -2409,7 +2544,8 @@
     "Word-by-word diff of 02023R1542-20260813 (003.001) and 02023R1542-20261111 (004.001): only the header and Art. 11(2) differ.",
     "Art. 11(2)(d) contains \"rechargeable batteries. when,\" with a full stop followed by lower case, in both the pinned consolidation and the OJ text of 32026R1770. Reproduced as printed.",
     "All CELLAR CELEX resources listed in metadata.cellar_urls_http_200 returned HTTP 200 on 2026-12-27, including a recheck immediately before file generation; the pinned consolidation SHA-256 was unchanged. EUR-Lex website pages returned HTTP 202 (WAF challenge) earlier on 2026-12-27 and HTTP 200 with the consolidated text when rechecked at 21:43 Europe/Prague.",
-    "No repository was accessed or modified."
+    "No repository was accessed or modified.",
+    "2026-12-29: 32026R2810 and 32026R2835 published (OJ L 29.12.2026). Neither is incorporated in 02023R1542-20261111. Pin and SHA-256 aa233c7a92a44914a1de5b87327cccf07031415706af1f24cab47bf2b39dec10 unchanged."
   ],
   "check_sources": {
     "endpoint": "https://publications.europa.eu/webapi/rdf/sparql",

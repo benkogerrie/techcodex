@@ -2,7 +2,8 @@
  * Module 6 dataset — Regulation (EU) 2023/1542 (EU Battery Regulation).
  * Single source of truth imported by Astro routes and the /mcp Pages Function.
  * Legal text is copied verbatim from the verified primary-source JSON
- * (consolidation 02023R1542-20261111, amending acts M1–M4).
+ * (consolidation 02023R1542-20261111, amending acts M1–M4 in the pin;
+ * 32026R2810 and 32026R2835 unconsolidated).
  * Do not paraphrase that text here.
  */
 import { SITE } from "../site";
@@ -454,6 +455,9 @@ if (PASSPORT.annex_XIII.points.length !== COUNTS.annex_XIII_points) {
 }
 if (META.amending_acts.length !== COUNTS.amending_acts) {
   throw new Error("Battery amending act count does not match counts.amending_acts");
+}
+if (META.unconsolidated_amending_acts.length !== COUNTS.unconsolidated_amending_acts) {
+  throw new Error("Battery unconsolidated amending act count does not match counts.unconsolidated_amending_acts");
 }
 if (RELATIVE_DEADLINES.length !== COUNTS.relative_deadlines) {
   throw new Error("Battery relative deadline count does not match counts.relative_deadlines");

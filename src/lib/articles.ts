@@ -69,6 +69,7 @@ export type UnconsolidatedAmendment = {
   amending_act_entry_into_force?: string;
   amending_act_application?: string;
   source_sha256_32025R0327_EN_xhtml?: string;
+  source_sha256_en_xhtml?: string;
   article_104_verbatim?: string;
   point?: string;
   effect: string;
