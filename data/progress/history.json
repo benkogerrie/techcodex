@@ -1,1 +1,14 @@
-[]
+[
+ {
+  "at": "2026-12-29T15:55:37Z",
+  "list": "cra-notifying-authorities",
+  "change": "added",
+  "country": "LV",
+  "name": "Ministry of Economics, Internal Market Department",
+  "after": {
+   "key": "289666",
+   "name": "Ministry of Economics, Internal Market Department",
+   "country": "LV"
+  }
+ }
+]
