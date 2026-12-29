@@ -4,6 +4,8 @@
 import { parseCitation, parseReference } from "./references.js";
 import { LIST_FROM, LIST_REPEALED, machineryStandards, versionShowing } from "./machinery-standards.js";
 import { data as ppe } from "./ppe-standards-data.js";
+import { data as atex } from "./atex-standards-data.js";
+import { data as pressure } from "./pressure-standards-data.js";
 
 export const REVIEWED = "2026-12-28";
 const evidence = (celex, citation, finding) => ({
@@ -19,6 +21,17 @@ const TYPE_NOTES = {
 };
 const typeOn = (r, day) => r.typeCorrected && day < r.typeCorrected.from
   ? { type: r.typeCorrected.previously, row: r.typeCorrected.previousRow } : r;
+
+// Lists whose rows record where they are printed.
+const fill = data => data.map(r => ({ publishedWith: [], restrictions: [], until: null, ...r }));
+const plain = {
+  gaps: "", scope: "",
+  place(r, day) {
+    const shown = r.shown.findLast(([from]) => from <= day) ?? r.shown[0];
+    return { celex: shown[1], citation: shown[2] };
+  },
+  details: () => ({ note: "", unchecked: [] }),
+};
 
 export const LAWS = {
   machinery: {
@@ -43,18 +56,24 @@ export const LAWS = {
     scope: " A type A standard alone gives no full presumption.",
   },
   ppe: {
-    law: "Regulation (EU) 2016/425", records: ppe.map(r => ({ publishedWith: [], restrictions: [], until: null, ...r })),
+    law: "Regulation (EU) 2016/425", records: fill(ppe),
     from: "2023-05-11", base: "32023D0941",
     list: "Implementing Decisions (EU) 2023/941 and (EU) 2026/1279, Annexes I and II",
     source: evidence("32026D1279", "Annexes I and II", "List since 2026-06-16, as amended by (EU) 2026/1971 and corrected by (EU) 2026/2505."),
-    before: "Before Implementing Decision (EU) 2023/941. Earlier lists are not indexed.",
-    gaps: "",
-    place(r, day) {
-      const shown = r.shown.findLast(([from]) => from <= day) ?? r.shown[0];
-      return { celex: shown[1], citation: shown[2] };
-    },
-    details: () => ({ note: "", unchecked: [] }),
-    scope: "",
+    before: "Before Implementing Decision (EU) 2023/941. Earlier lists are not indexed.", ...plain,
+  },
+  atex: {
+    law: "Directive 2014/34/EU", records: fill(atex), from: "2022-09-29", base: "32022D1668",
+    list: "Implementing Decision (EU) 2022/1668, Annexes I and II",
+    source: evidence("02022D1668-20261110", "Annexes I and II", "List since 2022-09-29, as amended up to (EU) 2026/2480."),
+    corrected: { "EN 14373:2021/A1:2025": { to: "EN 14373:2021+A1:2025", by: "32025D1810R(01)" } },
+    before: "Before Implementing Decision (EU) 2022/1668. Earlier lists are not indexed.", ...plain,
+  },
+  pressure: {
+    law: "Directive 2014/68/EU", records: fill(pressure), from: "2025-02-01", base: "32025D0165",
+    list: "Implementing Decision (EU) 2025/165, Annexes I to III",
+    source: evidence("32025D0165", "Annexes I to III", "List since 2025-02-01, amended by (EU) 2026/79 and (EU) 2026/2211."),
+    before: "Before Implementing Decision (EU) 2025/165. Earlier lists are not indexed.", ...plain,
   },
 };
 
@@ -78,8 +97,15 @@ export function harmonisedStandard({ asOf, standard, law }) {
     const found = Object.keys(LAWS).filter(key => familyIn(LAWS[key], ref.family).length);
     if (!found.length) return { claim, scope, evidence: sources, result: "not_covered",
       reason: "No reference with this number in the indexed lists (" + Object.values(LAWS).map(l => l.law).join(", ") + "). Lists under other laws are not indexed." };
-    if (found.length > 1) return { claim, scope, evidence: sources, lawsFound: found, result: "conditional", missing: ["law"],
-      reason: "This number is listed under more than one law. Specify law." };
+    if (found.length > 1) {
+      const byLaw = found.map(key => {
+        const answer = check(LAWS[key], ref, unread, scope, asOf, standard);
+        const kept = ["result", "reason", "listedUntil", "restricted", "listedEditions", "publishedWith", "missing", "evidence"].filter(k => answer[k] !== undefined);
+        return { law: key, act: LAWS[key].law, ...Object.fromEntries(kept.map(k => [k, answer[k]])) };
+      });
+      return { claim, scope, evidence: found.map(key => LAWS[key].source), lawsFound: found, byLaw, result: "conditional", missing: ["law"],
+        reason: "This number is listed under more than one law. byLaw shows each answer with its sources." };
+    }
     law = found[0];
   }
   return { indexedLaw: law, ...check(LAWS[law], ref, unread, scope, asOf, standard) };
@@ -113,6 +139,9 @@ function check(list, ref, unread, scope, asOf, standard) {
     ? { ...known, result: "conditional", missing: ["edition"], reason: "The answer depends on the edition. Compare listedEditions." }
     : { ...known, result: "insufficient_evidence", missing: ["listing on this date"], reason: "The list cites no edition of this number on this date." + gaps };
   const rows = named.filter(r => parseReference(r.reference).edition === edition);
+  const misprint = list.corrected?.[ref.family + ":" + ref.edition + ref.amendments.map(a => "/" + a).join("")];
+  if (misprint) return { ...known, result: "insufficient_evidence", missing: ["corrected reference"], evidence: [evidence(misprint.by, "Corrigendum", "Replaces this form by " + misprint.to + "."), ...known.evidence],
+    reason: "The act first printed this form. A corrigendum changed it to " + misprint.to + ". Repeat the check with that reference." };
   if (!rows.length) return { ...known, result: "insufficient_evidence", missing: ["listing of this edition"],
     reason: "This edition or amendment is not among the indexed references." + gaps + " Compare listedEditions." };
 
