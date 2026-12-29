@@ -1,10 +1,10 @@
 {
-  "checkedAt": "2026-12-28T14:08:48+00:00",
+  "checkedAt": "2026-12-29T10:09:15+00:00",
   "registrations": 8718,
   "withAnnex": 8477,
   "linked": 9727,
   "indexed": 9655,
-  "pages": 57565,
+  "pages": 57515,
   "emptyPages": 0,
   "ocrPages": 241,
   "states": {
@@ -17,10 +17,10 @@
     "DE": 8305,
     "EN": 1350
   },
-  "newEvents": 7,
-  "recent": 34,
+  "newEvents": 17,
+  "recent": 50,
   "notices": 182,
   "sourceEditions": 9727,
-  "sourcePages": 57921,
+  "sourcePages": 57871,
   "withheld": 72
 }
