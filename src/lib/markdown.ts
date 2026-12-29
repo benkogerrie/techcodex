@@ -438,8 +438,10 @@ export function articleToMarkdown(mod: ModuleDoc, article: CodexArticle): string
     "## Exemptions / carve-outs",
     "",
     article.exemptions_or_carve_outs,
+    "",
+    article.exception_passages_note ?? "",
     ...(article.exception_passages?.length
-      ? ["", "### Sentences with exception wording", "", article.exception_passages_note ?? "", "",
+      ? ["", "### Sentences with exception wording", "",
           ...article.exception_passages.map((p) => `- ${passageLabel(p)}${p.text}`)]
       : []),
     "",

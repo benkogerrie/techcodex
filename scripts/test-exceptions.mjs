@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { NOT_SUMMARISED, NOTHING_FOUND, passages, units, withExceptions } from "../src/lib/exceptions.js";
+import { NOTE, NOT_SUMMARISED, NOTHING_FOUND, passages, units, withExceptions, written } from "../src/lib/exceptions.js";
 
 const law = name => JSON.parse(readFileSync(new URL(`../src/data/${name}/articles.json`, import.meta.url))).articles;
 const get = (name, n) => withExceptions(law(name).find(a => a.article_number === n));
@@ -19,7 +19,7 @@ test("both layouts give the paragraph and point of a sentence", () => {
 test("no article is ever said to have no exceptions", () => {
   let quoted = 0;
   for (const name of ["cra", "ai-act", "machinery"]) for (const raw of law(name)) {
-    const before = JSON.stringify(raw), a = withExceptions(raw), flat = raw.verbatim_text.replace(/\s+/g, " ");
+    const before = JSON.stringify(raw), a = withExceptions(raw), flat = raw.verbatim_text.replace(/\s+/g, " ").replace(/ ([,;.)])/g, "$1").replace(/\( /g, "(");
     assert.equal(JSON.stringify(raw), before);
     assert.doesNotMatch(a.exemptions_or_carve_outs, /None stated|^No exceptions/i);
     if (Object.hasOwn(raw, "exemptions")) assert.equal(a.exemptions, a.exemptions_or_carve_outs);
@@ -45,4 +45,32 @@ test("the exceptions that were denied before are quoted", () => {
 test("written summaries stay as they are", () => {
   const raw = law("cra").find(a => a.article_number === "64");
   assert.equal(withExceptions(raw).exemptions_or_carve_outs, raw.exemptions_or_carve_outs);
+});
+test("a nested point carries its parent", () => {
+  const at = (name, n, part) => get(name, n).exception_passages.filter(p => p.text.includes(part)).map(p => [p.paragraph, p.point]);
+  assert.deepEqual(at("ai-act", "7", "with the exclusion of claims for damages"), [["2", "(k)(i)"]]);
+  assert.deepEqual(at("ai-act", "7", "easily corrigible"), [["2", "(i)"]]);
+  assert.deepEqual(at("ai-act", "75", "insofar as those AI systems"), [["1", "(a)(iii)"]]);
+  assert.deepEqual(at("machinery", "2", "ordinary office machinery"), [["2", "(p)(iv)"]]);
+  assert.deepEqual(at("machinery", "3", "only if mounted on a means of transport"), [[null, "(1)(c)"]]);
+  // A sentence with italic words in it stays whole.
+  assert.ok(get("ai-act", "26").exception_passages.some(p => p.paragraph === "10" && p.text.startsWith("Without prejudice") && p.text.includes("authorisation, ex ante, or without undue delay")));
+});
+test("the words of a limit are found", () => {
+  const cases = [["ai-act", "2", "2", "only Article 6(1)"], ["ai-act", "2", "4", "applies neither"], ["ai-act", "2", "13", "may be limited"], ["ai-act", "5", "3", "commenced without an authorisation"],
+    ["ai-act", "6", "1a", "shall not qualify"], ["ai-act", "43", "2", "does not provide for"], ["ai-act", "46", "2", "without the authorisation"], ["ai-act", "99", "6", "is lower"], ["ai-act", "4a", "1", "exceptionally"],
+    ["ai-act", "62", "2", "reducing those fees"], ["ai-act", "75a", "3", "no obligation"], ["cra", "13", "8", "less than five years"], ["cra", "27", "9", "eliminates"], ["cra", "16", "2", "may be delayed"], ["cra", "17", "4", "increased liability"],
+    ["cra", "33", "5", "simplified"], ["cra", "30", "2", "lower than 5 mm"], ["machinery", "10", "7", "However"], ["machinery", "52", "2", "remain valid"], ["machinery", "25c", "4", "valid only"]];
+  for (const [name, n, paragraph, part] of cases) has(get(name, n), paragraph, part);
+  const found = s => passages(`1. ${s}`).length === 1;
+  for (const s of ["It exempts B.", "All, except B.", "This excludes B.", "Notwithstanding A, B applies.", "All bodies other than B.", "It applies only where B.", "No fines apply.", "It is deemed to comply.", "It applies insofar as B."]) assert.ok(found(s), s);
+  assert.ok(!found("Manufacturers shall draw up documentation in exceptional quality."));
+});
+test("the standing texts never deny exceptions", () => {
+  for (const s of [NOTE, NOT_SUMMARISED, NOTHING_FOUND]) assert.match(s, /Read (exception_passages and )?verbatim_text\.$/);
+  assert.match(NOTE, /may be incomplete.*An empty list means only that the search found nothing\./);
+  assert.match(NOT_SUMMARISED, /does not mean that there are none/);
+  assert.match(NOTHING_FOUND, /does not prove that there are none/);
+  assert.equal(written("None stated in the article."), "");
+  assert.equal(written("None stated in the article; paragraph 1 allows B."), "Paragraph 1 allows B.");
 });

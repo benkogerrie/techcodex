@@ -25,6 +25,7 @@ import { SOURCE_PIN } from "../data/site";
 import { MACHINERY_SLUG, MACHINERY_SOURCE } from "../data/machinery/meta";
 import machineryIndex from "../data/machinery/articles-index.json";
 import type { SourceRef } from "./types";
+import { written } from "./exceptions.js";
 
 export type ArticleCrossReferences = {
   articles_of_this_regulation: string[];
@@ -135,7 +136,7 @@ export type ArticleModuleMeta = {
 };
 
 function asIndex(raw: { articles: ArticleIndexEntry[] }): ArticleIndexEntry[] {
-  return raw.articles as ArticleIndexEntry[];
+  return raw.articles.map((a) => ({ ...a, exemptions_or_carve_outs: written(a.exemptions_or_carve_outs) }));
 }
 
 const MACHINERY_ARTICLES_INDEX = asIndex(machineryIndex);
