@@ -1135,10 +1135,10 @@ async function runSuite(call, label) {
   expect(batteryModData?.module?.status === "live", `${label} get_module battery live`);
   expect(batteryModData?.module?.battery?.definitions === 68, `${label} get_module battery 68 definitions`, batteryModData?.module?.battery);
   expect(batteryModData?.module?.battery?.art32Groups === 3, `${label} get_module battery 3 Art. 3(2) groups`);
-  expect(batteryModData?.module?.battery?.timelineEntries === 93, `${label} get_module battery 93 timeline`);
+  expect(batteryModData?.module?.battery?.timelineEntries === 102, `${label} get_module battery 102 timeline`);
   expect(batteryModData?.module?.battery?.annexISubstances === 4, `${label} get_module battery 4 Annex I substances`);
   expect(batteryModData?.module?.battery?.annexXiiiItems === 28, `${label} get_module battery 28 Annex XIII items`);
-  expect(batteryModData?.module?.battery?.amendingActs === 4, `${label} get_module battery 4 amending acts`);
+  expect(batteryModData?.module?.battery?.amendingActs === 6, `${label} get_module battery 6 amending acts`);
   expect(batteryModData?.module?.consolidationId === "02023R1542-20261111", `${label} get_module battery consolidationId`);
   const batterySections = (batteryModData?.module?.sections ?? []).map((s) => s.slug);
   expect(
@@ -1164,7 +1164,7 @@ async function runSuite(call, label) {
     arguments: { module: "eu-battery-regulation-2023-1542", section: "timeline" },
   }));
   const batTlData = toolPayload(batTl.json?.result);
-  expect(batTlData?.items?.length === 93, `${label} get_section battery timeline 93`, batTlData?.items?.length);
+  expect(batTlData?.items?.length === 102, `${label} get_section battery timeline 102`, batTlData?.items?.length);
   const batTlText = JSON.stringify(batTlData);
   expect(batTlText.includes("2027-02-18"), `${label} get_section battery timeline 2027-02-18`);
   expect(batTlText.includes("2027-08-18"), `${label} get_section battery timeline 2027-08-18`);
@@ -1383,7 +1383,7 @@ async function runSuite(call, label) {
   expect(esprModData?.module?.slug === "eu-espr-2024-1781", `${label} get_module espr slug`);
   expect(esprModData?.module?.status === "live", `${label} get_module espr live`);
   expect(esprModData?.module?.espr?.definitions === 58, `${label} get_module espr 58 definitions`, esprModData?.module?.espr);
-  expect(esprModData?.module?.espr?.timelineEntries === 36, `${label} get_module espr 36 timeline`);
+  expect(esprModData?.module?.espr?.timelineEntries === 41, `${label} get_module espr 41 timeline`);
   expect(esprModData?.module?.espr?.relativeDeadlines === 10, `${label} get_module espr 10 relative deadlines`);
   expect(esprModData?.module?.espr?.annexIParameters === 20, `${label} get_module espr Annex I 20`);
   expect(esprModData?.module?.espr?.annexIiiDataElements === 12, `${label} get_module espr Annex III 12`);
@@ -1391,7 +1391,7 @@ async function runSuite(call, label) {
   expect(esprModData?.module?.espr?.dppRegistry === "32026R1778", `${label} get_module espr 32026R1778`);
   expect(esprModData?.module?.espr?.dppStandardsDecision === "32026D1736", `${label} get_module espr 32026D1736`);
   expect(esprModData?.module?.espr?.workingPlan === "52025DC0187", `${label} get_module espr 52025DC0187`);
-  expect(esprModData?.module?.espr?.amendingActs === 0, `${label} get_module espr 0 amending acts`);
+  expect(esprModData?.module?.espr?.amendingActs === 1, `${label} get_module espr 1 amending acts`);
   expect(esprModData?.module?.consolidationId === "02024R1781-20240628", `${label} get_module espr consolidationId`);
   const esprSections = (esprModData?.module?.sections ?? []).map((s) => s.slug);
   expect(

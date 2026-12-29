@@ -77,7 +77,18 @@
       "title_note": null,
       "corrected_by": [],
       "application_dates": null,
-      "unconsolidated_amendment": null
+      "unconsolidated_amendment": {
+        "amending_act_celex": "32026R2810",
+        "amending_act": "Regulation (EU) 2026/2810",
+        "amending_provision": "Article 4 point (1)",
+        "point": "(1)",
+        "effect": "inserts Article 3 point (22a) \"digital contact\"",
+        "status": "Adopted amendment NOT incorporated in the pinned consolidation 02023R1230-20260727; the verbatim_text of this article is the pre-amendment wording. Article 3 definitions remain 38 until (22a) applies.",
+        "amending_act_entry_into_force": "2027-01-18",
+        "amending_act_application": "2029-07-13 (Article 4 point (1) is listed in Art. 8 second paragraph of 32026R2810)",
+        "source_sha256_en_xhtml": "daeed2b3503fd0069859623eeb38ce1c82f11dc3351e1dbcf33a263091b99c1c",
+        "inserted_text_verbatim": "(22a) \"digital contact\" means any online communication channel that is up to date and accessible free of charge, such as an email address, through which an economic operator can be contacted without the need to register or to download or use additional applications specific to the economic operator;"
+      }
     },
     {
       "id": "art_4",
@@ -212,7 +223,17 @@
       "title_note": null,
       "corrected_by": [],
       "application_dates": null,
-      "unconsolidated_amendment": null
+      "unconsolidated_amendment": {
+        "amending_act_celex": "32026R2810",
+        "amending_act": "Regulation (EU) 2026/2810",
+        "amending_provision": "Article 4 point (2)",
+        "point": "(2)",
+        "effect": "Art. 10(2) second subparagraph, 10(8) first subparagraph, 10(10) first sentence: EU declaration of conformity and authority documentation in digital format",
+        "status": "Adopted amendment NOT incorporated in the pinned consolidation 02023R1230-20260727; the verbatim_text of this article is the pre-amendment wording.",
+        "amending_act_entry_into_force": "2027-01-18",
+        "amending_act_application": "2029-07-13 (Article 4 point (2) is listed in Art. 8 second paragraph of 32026R2810)",
+        "source_sha256_en_xhtml": "daeed2b3503fd0069859623eeb38ce1c82f11dc3351e1dbcf33a263091b99c1c"
+      }
     },
     {
       "id": "art_11",
@@ -231,7 +252,17 @@
       "title_note": null,
       "corrected_by": [],
       "application_dates": null,
-      "unconsolidated_amendment": null
+      "unconsolidated_amendment": {
+        "amending_act_celex": "32026R2810",
+        "amending_act": "Regulation (EU) 2026/2810",
+        "amending_provision": "Article 4 point (3)",
+        "point": "(3)",
+        "effect": "Art. 11(2) second subparagraph, 11(8) first subparagraph, 11(10) first sentence: EU declaration of incorporation and authority documentation in digital format",
+        "status": "Adopted amendment NOT incorporated in the pinned consolidation 02023R1230-20260727; the verbatim_text of this article is the pre-amendment wording.",
+        "amending_act_entry_into_force": "2027-01-18",
+        "amending_act_application": "2029-07-13 (Article 4 point (3) is listed in Art. 8 second paragraph of 32026R2810)",
+        "source_sha256_en_xhtml": "daeed2b3503fd0069859623eeb38ce1c82f11dc3351e1dbcf33a263091b99c1c"
+      }
     },
     {
       "id": "art_12",
@@ -250,7 +281,17 @@
       "title_note": null,
       "corrected_by": [],
       "application_dates": null,
-      "unconsolidated_amendment": null
+      "unconsolidated_amendment": {
+        "amending_act_celex": "32026R2810",
+        "amending_act": "Regulation (EU) 2026/2810",
+        "amending_provision": "Article 4 point (4)",
+        "point": "(4)",
+        "effect": "Art. 12(2)(b): information and documentation to a competent national authority in digital format",
+        "status": "Adopted amendment NOT incorporated in the pinned consolidation 02023R1230-20260727; the verbatim_text of this article is the pre-amendment wording.",
+        "amending_act_entry_into_force": "2027-01-18",
+        "amending_act_application": "2029-07-13 (Article 4 point (4) is listed in Art. 8 second paragraph of 32026R2810)",
+        "source_sha256_en_xhtml": "daeed2b3503fd0069859623eeb38ce1c82f11dc3351e1dbcf33a263091b99c1c"
+      }
     },
     {
       "id": "art_13",
@@ -269,7 +310,17 @@
       "title_note": null,
       "corrected_by": [],
       "application_dates": null,
-      "unconsolidated_amendment": null
+      "unconsolidated_amendment": {
+        "amending_act_celex": "32026R2810",
+        "amending_act": "Regulation (EU) 2026/2810",
+        "amending_provision": "Article 4 point (5)",
+        "point": "(5)",
+        "effect": "Art. 13(9) first sentence: information and documentation in digital format",
+        "status": "Adopted amendment NOT incorporated in the pinned consolidation 02023R1230-20260727; the verbatim_text of this article is the pre-amendment wording.",
+        "amending_act_entry_into_force": "2027-01-18",
+        "amending_act_application": "2029-07-13 (Article 4 point (5) is listed in Art. 8 second paragraph of 32026R2810)",
+        "source_sha256_en_xhtml": "daeed2b3503fd0069859623eeb38ce1c82f11dc3351e1dbcf33a263091b99c1c"
+      }
     },
     {
       "id": "art_14",
@@ -288,7 +339,17 @@
       "title_note": null,
       "corrected_by": [],
       "application_dates": null,
-      "unconsolidated_amendment": null
+      "unconsolidated_amendment": {
+        "amending_act_celex": "32026R2810",
+        "amending_act": "Regulation (EU) 2026/2810",
+        "amending_provision": "Article 4 point (6)",
+        "point": "(6)",
+        "effect": "Art. 14(8) first sentence: information and documentation in digital format",
+        "status": "Adopted amendment NOT incorporated in the pinned consolidation 02023R1230-20260727; the verbatim_text of this article is the pre-amendment wording.",
+        "amending_act_entry_into_force": "2027-01-18",
+        "amending_act_application": "2029-07-13 (Article 4 point (6) is listed in Art. 8 second paragraph of 32026R2810)",
+        "source_sha256_en_xhtml": "daeed2b3503fd0069859623eeb38ce1c82f11dc3351e1dbcf33a263091b99c1c"
+      }
     },
     {
       "id": "art_15",
@@ -307,7 +368,17 @@
       "title_note": null,
       "corrected_by": [],
       "application_dates": null,
-      "unconsolidated_amendment": null
+      "unconsolidated_amendment": {
+        "amending_act_celex": "32026R2810",
+        "amending_act": "Regulation (EU) 2026/2810",
+        "amending_provision": "Article 4 point (7)",
+        "point": "(7)",
+        "effect": "Art. 15(2)(b) and 15(6) first sentence: internet address or machine-readable code for the EU declaration of conformity; information and documentation in digital format",
+        "status": "Adopted amendment NOT incorporated in the pinned consolidation 02023R1230-20260727; the verbatim_text of this article is the pre-amendment wording.",
+        "amending_act_entry_into_force": "2027-01-18",
+        "amending_act_application": "2029-07-13 (Article 4 point (7) is listed in Art. 8 second paragraph of 32026R2810)",
+        "source_sha256_en_xhtml": "daeed2b3503fd0069859623eeb38ce1c82f11dc3351e1dbcf33a263091b99c1c"
+      }
     },
     {
       "id": "art_16",
@@ -326,7 +397,17 @@
       "title_note": null,
       "corrected_by": [],
       "application_dates": null,
-      "unconsolidated_amendment": null
+      "unconsolidated_amendment": {
+        "amending_act_celex": "32026R2810",
+        "amending_act": "Regulation (EU) 2026/2810",
+        "amending_provision": "Article 4 point (8)",
+        "point": "(8)",
+        "effect": "Art. 16(6) first sentence: information and documentation in digital format",
+        "status": "Adopted amendment NOT incorporated in the pinned consolidation 02023R1230-20260727; the verbatim_text of this article is the pre-amendment wording.",
+        "amending_act_entry_into_force": "2027-01-18",
+        "amending_act_application": "2029-07-13 (Article 4 point (8) is listed in Art. 8 second paragraph of 32026R2810)",
+        "source_sha256_en_xhtml": "daeed2b3503fd0069859623eeb38ce1c82f11dc3351e1dbcf33a263091b99c1c"
+      }
     },
     {
       "id": "art_17",
@@ -404,7 +485,18 @@
       "title_note": null,
       "corrected_by": [],
       "application_dates": null,
-      "unconsolidated_amendment": null
+      "unconsolidated_amendment": {
+        "amending_act_celex": "32026R2810",
+        "amending_act": "Regulation (EU) 2026/2810",
+        "amending_provision": "Article 4 point (9)",
+        "point": "(9)",
+        "effect": "Art. 20(8) first sentence: common specification objection sentence replaced",
+        "status": "Adopted amendment NOT incorporated in the pinned consolidation 02023R1230-20260727; the verbatim_text of this article is the pre-amendment wording.",
+        "amending_act_entry_into_force": "2027-01-18",
+        "amending_act_application": "2027-01-18 (Article 4 point (9) is not listed as deferred in Art. 8 second paragraph of 32026R2810)",
+        "source_sha256_en_xhtml": "daeed2b3503fd0069859623eeb38ce1c82f11dc3351e1dbcf33a263091b99c1c",
+        "replacement_text_verbatim": "Where a Member State or the European Parliament considers that a common specification, or parts thereof, does not entirely satisfy the essential health and safety requirements set out in Annex III which it covers, it shall inform the Commission thereof by submitting a detailed explanation."
+      }
     },
     {
       "id": "art_21",
@@ -423,7 +515,17 @@
       "title_note": null,
       "corrected_by": [],
       "application_dates": null,
-      "unconsolidated_amendment": null
+      "unconsolidated_amendment": {
+        "amending_act_celex": "32026R2810",
+        "amending_act": "Regulation (EU) 2026/2810",
+        "amending_provision": "Article 4 point (10)",
+        "point": "(10)",
+        "effect": "Art. 21(5) added: EU declaration of conformity and instructions in a digital product passport where other Union law requires it",
+        "status": "Adopted amendment NOT incorporated in the pinned consolidation 02023R1230-20260727; the verbatim_text of this article is the pre-amendment wording.",
+        "amending_act_entry_into_force": "2027-01-18",
+        "amending_act_application": "2029-07-13 (Article 4 point (10) is listed in Art. 8 second paragraph of 32026R2810)",
+        "source_sha256_en_xhtml": "daeed2b3503fd0069859623eeb38ce1c82f11dc3351e1dbcf33a263091b99c1c"
+      }
     },
     {
       "id": "art_22",
@@ -442,7 +544,17 @@
       "title_note": null,
       "corrected_by": [],
       "application_dates": null,
-      "unconsolidated_amendment": null
+      "unconsolidated_amendment": {
+        "amending_act_celex": "32026R2810",
+        "amending_act": "Regulation (EU) 2026/2810",
+        "amending_provision": "Article 4 point (11)",
+        "point": "(11)",
+        "effect": "Art. 22(5) added: EU declaration of incorporation and assembly instructions in a digital product passport where other Union law requires it",
+        "status": "Adopted amendment NOT incorporated in the pinned consolidation 02023R1230-20260727; the verbatim_text of this article is the pre-amendment wording.",
+        "amending_act_entry_into_force": "2027-01-18",
+        "amending_act_application": "2029-07-13 (Article 4 point (11) is listed in Art. 8 second paragraph of 32026R2810)",
+        "source_sha256_en_xhtml": "daeed2b3503fd0069859623eeb38ce1c82f11dc3351e1dbcf33a263091b99c1c"
+      }
     },
     {
       "id": "art_23",
@@ -499,7 +611,18 @@
       "title_note": null,
       "corrected_by": [],
       "application_dates": null,
-      "unconsolidated_amendment": null
+      "unconsolidated_amendment": {
+        "amending_act_celex": "32026R2810",
+        "amending_act": "Regulation (EU) 2026/2810",
+        "amending_provision": "Article 4 point (12)",
+        "point": "(12)",
+        "effect": "Art. 25(6) added: conformity assessment documentation to the notified body in digital format",
+        "status": "Adopted amendment NOT incorporated in the pinned consolidation 02023R1230-20260727; the verbatim_text of this article is the pre-amendment wording.",
+        "amending_act_entry_into_force": "2027-01-18",
+        "amending_act_application": "2029-07-13 (Article 4 point (12) is listed in Art. 8 second paragraph of 32026R2810)",
+        "source_sha256_en_xhtml": "daeed2b3503fd0069859623eeb38ce1c82f11dc3351e1dbcf33a263091b99c1c",
+        "inserted_text_verbatim": "6. Where the manufacturer provides the notified body carrying out the conformity assessment procedure with the information and documentation relating to conformity assessment procedures, all such information and documentation shall be in digital format."
+      }
     },
     {
       "id": "art_25a",

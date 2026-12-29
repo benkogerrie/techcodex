@@ -154,6 +154,16 @@ export const overview: SectionDoc = {
       ],
     },
     {
+      type: "h2",
+      id: "unconsolidated-32026R2810",
+      text: "Unconsolidated amending act — not in the pinned consolidation",
+    },
+    {
+      type: "note",
+      title: "32026R2810 (not in 02023R1230-20260727)",
+      text: "Regulation (EU) 2026/2810 of 16 December 2026, OJ L, 2026/2810, 29.12.2026, entry into force 18 January 2027. Not incorporated in pinned consolidation 02023R1230-20260727 (SHA-256 562a021b018617b5315a4bc13b019a38ae34623c285221337b0c94e4cf37b0f1). Article 4 point (9) (Art. 20(8) first sentence) applies from 18 January 2027. Article 4 points (1) to (8) and points (10), (11) and (12) and Annex IV apply from 13 July 2029. Article 3 definitions remain 38 until point (22a) applies on 13 July 2029. EN XHTML SHA-256 daeed2b3503fd0069859623eeb38ce1c82f11dc3351e1dbcf33a263091b99c1c.",
+    },
+    {
       type: "note",
       title: "Swedish-language corrigendum",
       text: "A further corrigendum published on 15 December 2026 (OJ L, 2026/91063) corrects Article 16(3) in the Swedish language version only (distributors, not importers, must notify). It does not change the English text used here.",

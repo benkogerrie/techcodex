@@ -34,7 +34,7 @@
     "retrieved": "2026-12-27",
     "cellar_last_modified": "2026-08-20T13:44:45Z",
     "sha256_xhtml": "562a021b018617b5315a4bc13b019a38ae34623c285221337b0c94e4cf37b0f1",
-    "verified_as_of": "2026-12-27",
+    "verified_as_of": "2026-12-29",
     "legal_status_note": "Consolidated text is a documentation tool and has no legal effect; authentic texts are those in the Official Journal."
   },
   "method": "Deterministic Python (lxml) extraction from the CELLAR English XHTML of 02023R1230-20260727, re-downloaded 2026-12-27 (SHA-256 identical to the baseline copy). Word-level comparison of extracted article and Annex I text against the XHTML confirmed no text loss. Amendment attribution by diff against the original OJ English XHTML of 32023R1230 and by consolidation markers (M1/M2/C1). Index summaries are concise paraphrases grounded in the article text; verbatim text is included for every article.",
@@ -90,13 +90,19 @@
       "location": "Annex I",
       "by": "none",
       "change": "No M1/M2/C1 markers in Annex I; text identical to the original OJ text of 32023R1230."
+    },
+    {
+      "location": "Articles 3(22a), 10–16, 20(8), 21(5), 22(5), 25(6); Annexes III, V, VII, IX, X",
+      "by": "32026R2810 (not in pinned consolidation 02023R1230-20260727)",
+      "change": "Regulation (EU) 2026/2810 Art. 4. Art. 20(8) first sentence from 2027-01-18. Art. 3(22a), 10–16, 21(5), 22(5), 25(6) and Annexes III, V, VII, IX, X from 2029-07-13. EN XHTML SHA-256 daeed2b3503fd0069859623eeb38ce1c82f11dc3351e1dbcf33a263091b99c1c."
     }
   ],
   "notes": [
     "'related product' is not a separately numbered Article 3 definition; Article 2(1) lists the related products: interchangeable equipment, safety components, lifting accessories, chains, ropes and webbing, removable mechanical transmission devices.",
     "Article 3 contains no definition of AI or self-evolving behaviour. 'Self-evolving' appears in Annex I, Part A, points 5 and 6 (and in Annex II and Annex III, outside this spec's scope). AI provisions inserted by M2 are in Article 8 (third and fourth paragraphs) and Article 20(10).",
     "No sections exist within chapters in this Regulation.",
-    "Footnote reference numbers are rendered as in the consolidated text, e.g. ( 1 )."
+    "Footnote reference numbers are rendered as in the consolidated text, e.g. ( 1 ).",
+    "32026R2810 (OJ L, 2026/2810, 29.12.2026) amends 32023R1230 and is not incorporated in 02023R1230-20260727. Entry into force 2027-01-18; listed provisions apply from 2029-07-13 except Art. 4 point (9) (Art. 20(8)) from 2027-01-18. Article 3 definition count remains 38 until (22a) applies on 2029-07-13."
   ],
   "article_3_definitions": [
     {
