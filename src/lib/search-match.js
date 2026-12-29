@@ -38,16 +38,16 @@ const LIMITS = "TechCodex covers a selection of EU law. No match is not a findin
 export function summarise(terms, hits, lower = []) {
   const total = terms.size;
   if (!hits.length) return { level: "none", note: `No result. The subject may be outside TechCodex. ${LIMITS}` };
-  if (!total) return undefined;
+  if (!total) return { level: "not_assessed", note: "The question has no distinctive word, so the results could not be compared with it. Add the law, the product or the subject. " + LIMITS };
   const best = hits.reduce((a, b) => b.missingTerms.length < a.missingTerms.length ? b : a);
   const lacks = best.missingTerms, mainWords = [...terms.values()];
-  if (!lacks.length) return { level: "complete", mainWords,
-    note: "At least one result contains all main words. missingTerms on a result lists the words that it lacks. A match on words does not prove that it answers the question." };
+  if (!lacks.length) return { level: "all_words", mainWords,
+    note: "At least one result contains all main words. missingTerms on a result lists the words that it lacks. This is a match on words only. The text can merely mention the subject, or name a law that TechCodex does not cover. Read it before you use it." };
   const weak = lacks.length / total >= 0.5;
-  return { level: weak ? "weak" : "partial", mainWords, bestResult: best.title, missingFromBestResult: lacks,
+  return { level: weak ? "few_words" : "some_words", mainWords, bestResult: best.title, missingFromBestResult: lacks,
     ...(lower.length && { lowerResultsWithAllWords: lower.slice(0, 3).map(h => ({ title: h.title, snippet: h.snippet, module: h.module.slug, html: h.html })) }),
     note: `No result shown contains all main words. The best one lacks: ${lacks.join(", ")}. ` +
-      (weak ? "The results are probably about something else, whatever their score. Use one only if its text is about your subject. Otherwise say that TechCodex did not answer the question. "
+      (weak ? "The results may be about something else, whatever their score. A result in other words can still be right. Use one only if its text is about your subject. Otherwise say that TechCodex did not answer the question. "
         : "Read it before you use it. The subject may be outside TechCodex. ") +
       (lower.length ? "Results further down contain all words, see lowerResultsWithAllWords. " : "") + LIMITS };
 }

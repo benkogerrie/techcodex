@@ -23,7 +23,7 @@ test("a code that ends says so before and after the change, and names the codes 
   assert.equal(before.status, "applicable");
   assert.match(before.warning, /until 2026-12-31.*8507 60 10, 8507 60 90.*not an official successor/);
   assert.equal(after.status, "expired");
-  assert.match(after.warning, /ended on 2026-12-31. Do not use 8507 60 00.*8507 60 10, 8507 60 90/);
+  assert.match(after.warning, /ended on 2026-12-31. 8507 60 00 is not in.*Check the regulation.*8507 60 10, 8507 60 90/);
 });
 
 test("a new code is not presented as valid before 1 January", () => {
@@ -52,6 +52,8 @@ test("every code that ends has a warning with codes to choose from", () => {
 test("the applicable edition comes first, and short input is not expanded", () => {
   assert.deepEqual(cnOrder(["CN2026", "CN2027"], DEC), ["CN2026", "CN2027"]);
   assert.deepEqual(cnOrder(["CN2026", "CN2027"], JAN), ["CN2027", "CN2026"]);
+  assert.deepEqual(cnOrder(["CN2026", "CN2027"], at("2028-01-05T12:00:00Z")), ["CN2027", "CN2026"]);
+  assert.match(cnValidity(editions, "CN2026", "85076000", at("2028-01-05T12:00:00Z")).warning, /CN2027 has ended too/);
   assert.deepEqual(codesUnder(editions, "85"), []);
 });
 
