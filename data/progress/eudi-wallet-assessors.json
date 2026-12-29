@@ -1,0 +1,12 @@
+{
+ "id": "eudi-wallet-assessors",
+ "title": "Bodies designated to certify wallets",
+ "checkedAt": "2026-12-29T00:07:52Z",
+ "official": "https://eidas.ec.europa.eu/efda/wallet/certification-supervision-lists/conformity-assessment-bodies",
+ "source": "https://eidas.ec.europa.eu/efda/api/v2/wallet/sab/cab/published",
+ "version": {
+  "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+ },
+ "entries": [],
+ "meaning": "A country that is not listed has no public entry at the time of the check. This does not show that nothing exists there."
+}
