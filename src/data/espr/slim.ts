@@ -130,7 +130,7 @@ export const esprModuleSlim: ModuleDoc = {
     section(
       "overview",
       "Overview & legal basis",
-      "Regulation (EU) 2024/1781 establishing a framework for the setting of ecodesign requirements for sustainable products (ESPR), as consolidated in 02024R1781-20240628. Covers the Digital Product Passport, the Working Plan 2025–2030 (COM(2025) 187 final, 52025DC0187), and the Chapter VI prohibition on destruction of unsold consumer products. Unconsolidated amending acts: none.",
+      "Regulation (EU) 2024/1781 establishing a framework for the setting of ecodesign requirements for sustainable products (ESPR), as consolidated in 02024R1781-20240628. Covers the Digital Product Passport, the Working Plan 2025–2030 (COM(2025) 187 final, 52025DC0187), and the Chapter VI prohibition on destruction of unsold consumer products. Published but not in this text: Regulation (EU) 2026/2810, which moves the date in Article 79(1)(a)(i) from 31 December 2026 to 31 December 2028.",
       [
         "Regulation (EU) 2024/1781 (CELEX 32024R1781)",
         "consolidated 02024R1781-20240628",
