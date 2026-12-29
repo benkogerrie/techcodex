@@ -5,6 +5,7 @@ import Blocks from "../../../components/Blocks.astro";
 import SourceBox from "../../../components/SourceBox.astro";
 import { contentLiveModules as liveModules } from "../../../data/content";
 import { sectionJsonLd } from "../../../lib/jsonld";
+import { crumbs } from "../../../lib/seo";
 
 export function getStaticPaths() {
   return liveModules.flatMap((m) =>
@@ -20,15 +21,17 @@ const { mod, section } = Astro.props;
 
 <Base
   title={`${section.title} — ${mod.shortTitle}`}
-  description={section.summary}
+  description={`${section.summary} ${mod.shortTitle}.`}
   canonicalPath={`/modules/${mod.slug}/${section.slug}`}
   markdownPath={`/modules/${mod.slug}/${section.slug}.md`}
   jsonLd={sectionJsonLd(mod, section)}
+  breadcrumbs={crumbs(
+    { name: mod.shortTitle, path: `/modules/${mod.slug}` },
+    { name: section.title, path: `/modules/${mod.slug}/${section.slug}` },
+  )}
+  dateModified={mod.lastVerified}
 >
   <div class="wrap measure">
-    <p class="kicker">
-      <a href={`/modules/${mod.slug}`}>{mod.shortTitle}</a>
-    </p>
     <h1>{section.title}</h1>
     <p class="lede">{section.summary}</p>
     <p class="meta-row">

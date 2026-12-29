@@ -2,6 +2,7 @@
 import Base from "../../layouts/Base.astro";
 import report from "../../../data/eu/review/report.json";
 import { readFileSync } from "node:fs";
+import { crumbs } from "../../lib/seo";
 const fmt=(n:number)=>n.toLocaleString("en-GB");
 const current=JSON.parse(readFileSync("public/eu-data/source-links.json","utf8"));
 const names=new Intl.DisplayNames(["en"],{type:"region"});
@@ -15,9 +16,12 @@ const found=gaps.added+gaps.limited;
 const countryRows=Object.entries(report.countries) as [string,Record<string,number>][];
 const gapRows=Object.entries(differences.countries) as [string,Record<string,number>][];
 ---
-<Base title="Accreditation link review" description="What TechCodex checked in publisher records, how many links were withheld and where the evidence is incomplete." canonicalPath="/accreditations/review">
+<Base title="Accreditation link review" description="What TechCodex checked in publisher records, how many links were withheld and where the evidence is incomplete." canonicalPath="/accreditations/review"
+  breadcrumbs={crumbs(
+    { name: "Accreditation search", path: "/accreditations" },
+    { name: "Link review", path: "/accreditations/review" },
+  )}>
 <div class="wrap review">
- <p class="kicker"><a href="/">TechCodex</a> / <a href="/accreditations">Accreditations</a> / Evidence</p>
  <h1>Accreditation link review</h1>
  <p class="lede">On {report.asOf} we checked {fmt(baseline.links)} existing links. We matched {fmt(completed)} to the published records. We withheld {fmt(sum(counts,"X"))} disputed documents, set aside {fmt(sum(counts,"R"))} restricted entries and replaced {fmt(sum(counts,"Y"))} outdated links. {unknown ? fmt(unknown)+" still need verification." : ""}</p>
  <nav class="meta-row"><a href="/accreditations/links">Find a source</a><a href="#differences">Missing identifiers</a><a href="/eu-data/link-review.json">Review JSON</a></nav>

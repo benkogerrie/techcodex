@@ -12,6 +12,7 @@ import {
 } from "../../../../lib/articles";
 import { articleJsonLd } from "../../../../lib/jsonld";
 import { passageLabel } from "../../../../lib/markdown";
+import { actModuleHref, articleRefHref, crumbs } from "../../../../lib/seo";
 
 export function getStaticPaths() {
   return articleStaticPaths();
@@ -37,18 +38,19 @@ const keyPoints = article.key_points ?? [];
 ---
 
 <Base
-  title={`${article.article} — ${article.title} — ${mod.shortTitle}`}
-  description={article.core_obligation_or_scope}
+  title={`${article.article} — ${article.title} — ${mod.shortTitle}${source.celex ? ` (CELEX ${source.celex})` : ""}`}
+  description={`${article.core_obligation_or_scope || `${article.article} — ${article.title}`} (${article.article}, ${mod.shortTitle}.)`}
   canonicalPath={path}
   markdownPath={`${path}.md`}
   jsonLd={articleJsonLd(mod, article, source)}
+  breadcrumbs={crumbs(
+    { name: mod.shortTitle, path: `/modules/${mod.slug}` },
+    { name: "Articles", path: articlesIndexPath(mod.slug) },
+    { name: `${article.article} — ${article.title}`, path },
+  )}
+  dateModified={mod.lastVerified}
 >
   <div class="wrap measure">
-    <p class="kicker">
-      <a href={`/modules/${mod.slug}`}>{mod.shortTitle}</a>
-      {" · "}
-      <a href={articlesIndexPath(mod.slug)}>Articles</a>
-    </p>
     <h1>{article.article} — {article.title}</h1>
     <p class="lede">{article.chapter} — {article.chapter_title}</p>
     <p class="meta-row">
@@ -160,10 +162,24 @@ const keyPoints = article.key_points ?? [];
 
     <h2 id="cross-references">Cross-references</h2>
     <ul>
-      <li>Articles of this Regulation: {refs?.articles_of_this_regulation?.join("; ") || "none"}</li>
+      <li>Articles of this Regulation: {
+        refs?.articles_of_this_regulation?.length
+          ? refs.articles_of_this_regulation.map((ref, i) => {
+              const href = articleRefHref(mod.slug, ref);
+              return <>{i > 0 ? "; " : null}{href ? <a href={href}>{ref}</a> : ref}</>;
+            })
+          : "none"
+      }</li>
       <li>Annexes: {refs?.annexes?.join("; ") || "none"}</li>
       <li>Chapters: {refs?.chapters?.join("; ") || "none"}</li>
-      <li>External provisions / other EU acts: {refs?.external_provisions_and_eu_acts?.join("; ") || "none"}</li>
+      <li>External provisions / other EU acts: {
+        refs?.external_provisions_and_eu_acts?.length
+          ? refs.external_provisions_and_eu_acts.map((ref, i) => {
+              const href = actModuleHref(ref);
+              return <>{i > 0 ? "; " : null}{href ? <a href={href}>{ref}</a> : ref}</>;
+            })
+          : "none"
+      }</li>
     </ul>
 
     <h2 id="dates">Dates mentioned in article</h2>

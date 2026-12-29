@@ -1,6 +1,5 @@
 import {
   articleSitePath,
-  articlesIndexPath,
   type CodexArticle,
 } from "./articles";
 import { SITE } from "../data/site";
@@ -23,11 +22,35 @@ function person() {
 function basedOn(source: SourceRef | null | undefined): JsonLd | undefined {
   if (!source?.url) return undefined;
   const node: JsonLd = {
-    "@type": "CreativeWork",
+    "@type": source.celex ? "Legislation" : "CreativeWork",
     name: source.name,
     url: source.url,
   };
-  if (source.celex) node.identifier = `CELEX:${source.celex}`;
+  if (source.celex) {
+    node.identifier = `CELEX:${source.celex}`;
+    node.legislationIdentifier = `CELEX:${source.celex}`;
+  }
+  return node;
+}
+
+export function webPageJsonLd(opts: {
+  name: string;
+  description: string;
+  path: string;
+  dateModified?: string | null;
+}): JsonLd {
+  const node: JsonLd = {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: opts.name,
+    description: opts.description,
+    url: abs(opts.path),
+    inLanguage: SITE.language,
+    isPartOf: { "@type": "WebSite", name: SITE.name, url: SITE.url },
+  };
+  if (opts.dateModified && /^\d{4}-\d{2}-\d{2}$/.test(opts.dateModified)) {
+    node.dateModified = opts.dateModified;
+  }
   return node;
 }
 
@@ -97,13 +120,7 @@ export function moduleJsonLd(mod: ModuleDoc): JsonLd[] {
   if (source) dataset.isBasedOn = source;
   if (mod.id) dataset.identifier = mod.id;
   if (mod.version) dataset.version = mod.version;
-  return [
-    dataset,
-    breadcrumbJsonLd([
-      { name: SITE.name, path: "/" },
-      { name: mod.shortTitle, path },
-    ]),
-  ];
+  return [dataset];
 }
 
 export function sectionJsonLd(mod: ModuleDoc, section: SectionDoc): JsonLd[] {
@@ -122,14 +139,7 @@ export function sectionJsonLd(mod: ModuleDoc, section: SectionDoc): JsonLd[] {
   if (section.citations.length) dataset.citation = [...section.citations];
   const source = basedOn(section.source);
   if (source) dataset.isBasedOn = source;
-  return [
-    dataset,
-    breadcrumbJsonLd([
-      { name: SITE.name, path: "/" },
-      { name: mod.shortTitle, path: `/modules/${mod.slug}` },
-      { name: section.title, path },
-    ]),
-  ];
+  return [dataset];
 }
 
 export function articleJsonLd(
@@ -152,13 +162,5 @@ export function articleJsonLd(
   if (mod.lastVerified) techArticle.dateModified = mod.lastVerified;
   const based = basedOn(source);
   if (based) techArticle.isBasedOn = based;
-  return [
-    techArticle,
-    breadcrumbJsonLd([
-      { name: SITE.name, path: "/" },
-      { name: mod.shortTitle, path: `/modules/${mod.slug}` },
-      { name: "Articles", path: articlesIndexPath(mod.slug) },
-      { name: `${article.article} — ${article.title}`, path },
-    ]),
-  ];
+  return [techArticle];
 }

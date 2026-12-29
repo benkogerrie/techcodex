@@ -2,6 +2,7 @@
 import Base from "../layouts/Base.astro";
 import { changeText, detail, label, outside } from "../lib/country-progress.js";
 import { progressList } from "../lib/progress";
+import { crumbs } from "../lib/seo";
 const d = progressList();
 const heads = ["Certified wallet", "Candidate wallet", "Wallet certifier", "CRA notified body", "CRA notifying authority"];
 const day = (v: string) => v.slice(0, 10);
@@ -21,9 +22,9 @@ const jsonLd = [{
 // data-stale is what the script puts there when a reading turns out not to be current.
 // A failure known at build time gets that text at once.
 ---
-<Base title={d.title} description={d.description} canonicalPath="/progress" markdownPath="/progress.md" jsonLd={jsonLd}>
+<Base title={d.title} description={d.description} canonicalPath="/progress" markdownPath="/progress.md" jsonLd={jsonLd}
+  breadcrumbs={crumbs({ name: "Country progress", path: "/progress" })} dateModified={d.lists.map(l => l.checkedAt).sort().at(-1)?.slice(0, 10)}>
   <div class="wrap">
-    <p class="kicker"><a href="/">TechCodex</a> / Country progress</p>
     <h1>{d.title}</h1>
     <p class="lede">{d.description}</p>
     <p><a href="/progress.md">Markdown</a> · <a href="/progress.json">JSON</a> · <a href="/mcp"><code>get_country_progress</code></a></p>
