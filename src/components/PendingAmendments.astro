@@ -1,0 +1,23 @@
+---
+import { pendingAmendments } from "../lib/pending-amendments.js";
+const pending = pendingAmendments(Astro.props.slug);
+---
+{
+  pending ? (
+    <section class="note" id="pending-amendments">
+      <h2>Published amendments not yet in this text</h2>
+      <p>{pending.note}</p>
+      {pending.acts.map((a) => (
+        <details>
+          <summary>{a.act}, amending {a.law}</summary>
+          <p>{a.oj}. {a.application} {a.transition ?? ""} <a href={a.official}>Official text</a></p>
+          <table>
+            <thead><tr><th>Provision</th><th>Applies from</th><th>Effect</th></tr></thead>
+            <tbody>{a.changes.map((x) => <tr><td>{x.provision}</td><td>{x.appliesFrom}</td><td>{x.effect}</td></tr>)}</tbody>
+          </table>
+          {a.unchanged ? <p>{a.unchanged}</p> : null}
+        </details>
+      ))}
+    </section>
+  ) : null
+}

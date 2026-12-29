@@ -82,6 +82,7 @@ export const GET: APIRoute = () => {
     "",
     "Tools: " + TOOL_NAMES.map(name => "`" + name + "`").join(", ") + ".",
     "",
+    "Published amendments that are not yet in the consolidated text are listed under `pendingAmendments` for the machinery, battery, ecodesign, RoHS and REACH modules.",
     "`get_article` returns one of **249** full articles: Module 1 EU Machinery Regulation (59), Module 4 EU AI Act (119, including `4a`, `60a`, `75a`–`75d`), Module 5 EU Cyber Resilience Act (71, with unconsolidated EHDS `32025R0327` Art. 104 on Articles 13, 31 and 32).",
     "",
     "```",

@@ -1,6 +1,7 @@
 ---
 import Base from "../../../layouts/Base.astro";
 import FormatLinks from "../../../components/FormatLinks.astro";
+import PendingAmendments from "../../../components/PendingAmendments.astro";
 import Blocks from "../../../components/Blocks.astro";
 import SourceBox from "../../../components/SourceBox.astro";
 import { contentLiveModules as liveModules } from "../../../data/content";
@@ -43,6 +44,8 @@ const { mod, section } = Astro.props;
       md={`/modules/${mod.slug}/${section.slug}.md`}
       json={`/modules/${mod.slug}/${section.slug}.json`}
     />
+
+    <PendingAmendments slug={mod.slug} />
 
     <Blocks blocks={section.blocks} />
 

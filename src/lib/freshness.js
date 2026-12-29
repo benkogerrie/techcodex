@@ -1,8 +1,9 @@
 // Decide at request time whether a snapshot may be treated as current.
 // A build cannot do this: a stopped monitor would keep its last good label.
+import { pendingFlag } from "./pending-amendments.js";
 const HOUR = 3600000;
 export const STATUSES = {
-  current: "Compared with the source within the allowed period. No difference found, or the new edition was published here.",
+  current: "Compared with the source within the allowed period. No difference found, or the new edition was published here. Where pendingAmendments is present, published changes are not yet in the text shown.",
   changed_at_source: "The source has changed since this snapshot. Open the official source before relying on it.",
   overdue: "The last successful comparison is older than the allowed period. Open the official source.",
   unverified: "The source could not be compared automatically. Open the official source.",
@@ -23,15 +24,16 @@ export function evaluate(source, now = Date.now()) {
   else if (age < -1) status = "unverified";
   else if (age > maxAgeHours) status = "overdue";
   else status = "current";
-  return { id, covers, status, snapshotAt, ...(source.comparison && {comparison:source.comparison}), checkedAt: checkedAt ?? null,
+  const pending = pendingFlag(id);
+  return { id, covers, status, snapshotAt, ...(pending && { pendingAmendments: pending }), ...(source.comparison && {comparison:source.comparison}), checkedAt: checkedAt ?? null,
     ageHours: Number.isFinite(age) ? Math.max(0, Math.round(age)) : null, maxAgeHours: maxAgeHours ?? null,
     official, attemptedAt: source.attemptedAt ?? lastError?.at ?? checkedAt ?? null, ...(note && { note }), ...(drift && { drift }), ...(lastError && { lastError }) };
 }
 export const worst = list => list.reduce((a, b) => rank.indexOf(b.status) > rank.indexOf(a) ? b.status : a, "current");
 
 /** Short form attached to other answers. Registrations stay in get_data_freshness. */
-export function brief({ id, comparison, status, snapshotAt, checkedAt, ageHours, note, drift, lastError }) {
-  return { source: id, status, snapshotAt, checkedAt, ageHours, ...(note && { note }),
+export function brief({ id, comparison, status, snapshotAt, checkedAt, ageHours, note, drift, lastError, pendingAmendments }) {
+  return { source: id, status, snapshotAt, checkedAt, ageHours, ...(pendingAmendments && { pendingAmendments }), ...(note && { note }),
     ...(comparison?.directEchaTable && { directEchaTable:comparison.directEchaTable }),
     ...(lastError && { lastError }),
     ...(drift && { drift: { added: drift.added.count, removed: drift.removed.count, changed: drift.changed.count } }),
