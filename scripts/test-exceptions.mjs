@@ -74,3 +74,16 @@ test("the standing texts never deny exceptions", () => {
   assert.equal(written("None stated in the article."), "");
   assert.equal(written("None stated in the article; paragraph 1 allows B."), "Paragraph 1 allows B.");
 });
+test("a new paragraph starts without a point and without the previous sentence", () => {
+  const place = t => passages(t).map(p => [p.paragraph, p.point, p.text]);
+  assert.deepEqual(place("1. A:\n  (a) x\n2. Unless B."), [["2", null, "Unless B."]]);
+  assert.deepEqual(place("1. A\n2. unless B."), [["2", null, "unless B."]]);
+  assert.deepEqual(place("1. A.\n7. Unless B.\n2. Unless C."), [["1", null, "7. Unless B."], ["2", null, "Unless C."]]);
+  assert.deepEqual(place("1. A:\n(14)\n  x;\n(14a)\n  y unless z."), [["1", "(14a)", "y unless z."]]);
+  assert.match(NOTE, /TechCodex never concludes that an article has no exceptions\./);
+  has(get("cra", "18"), "2", "shall not form part");
+  has(get("ai-act", "9"), "3", "concern only");
+  has(get("ai-act", "18"), "3", "as part of the documentation");
+  has(get("ai-act", "50"), "4", "are limited to");
+  has(get("ai-act", "25"), "2", "no longer be considered");
+});
