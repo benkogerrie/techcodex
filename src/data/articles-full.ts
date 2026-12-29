@@ -11,6 +11,7 @@ import { CRA_SLUG } from "./cra/meta";
 import { MACHINERY_ARTICLES } from "./machinery/articles-full";
 import { MACHINERY_SLUG } from "./machinery/meta";
 import { articleRouteSlug, type CodexArticle } from "../lib/articles";
+import { withExceptions } from "../lib/exceptions.js";
 import { markExtracts } from "../lib/extracts.js";
 import type { ModuleDoc } from "../lib/types";
 
@@ -31,7 +32,7 @@ export function articleStaticPaths(): { params: { module: string; article: strin
     if (!mod) return [];
     return articles.map((article) => ({
       params: { module: slug, article: articleRouteSlug(article.article_number) },
-      props: { mod, article: markExtracts(article) as CodexArticle },
+      props: { mod, article: withExceptions(markExtracts(article)) as CodexArticle },
     }));
   });
 }
