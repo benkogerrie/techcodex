@@ -1,4 +1,5 @@
 import { foodHits, topics as foodTopics } from "../food/index.js";
+import { buildRanker } from "../search-rank.js";
 import { mainTerms, mayContainAll, missing, summarise, wordSet } from "../search-match.js";
 import { liveModules } from "../../data/catalog";
 import {
@@ -557,65 +558,34 @@ function buildIndex(): IndexedRecord[] {
 
 const INDEX = buildIndex();
 
-function countOcc(haystack: string, token: string): number {
-  if (!token) return 0;
-  let n = 0;
-  let from = 0;
-  while (from <= haystack.length - token.length) {
-    const i = haystack.indexOf(token, from);
-    if (i === -1) break;
-    n++;
-    from = i + token.length;
-  }
-  return n;
-}
+// Food topics are ranked with the rest. foodHits still decides on food terms and identifiers.
+const foodRecords = foodHits("food") as SearchHit[];
+const foodText = (id?: string) => {
+  const { sources, ...card } = foodTopics.find((t: { id: string }) => t.id === id) as any;
+  return JSON.stringify([card, sources.map((s: any) => [s.celex, s.provision])]);
+};
+let ranker: ReturnType<typeof buildRanker> | undefined;
+const rankerFor = () => (ranker ??= buildRanker([
+  ...INDEX.map((r) => ({
+    title: r.title, body: [r.id, r.citation, r.text].join("\n"), module: r.module.slug,
+    cites: r.citation.toLowerCase(),
+    whole: r.kind === "module",
+    dated: r.section?.slug === "timeline",
+    place: r.kind === "article" || r.kind === "section" ? r.slug.replace(/_/g, "-") : undefined,
+    // Whole laws and sections are the way in, not the answer, when a provision matches as well.
+    weight: r.kind === "module" ? 0.6 : r.kind === "section" ? 0.85 : r.section?.slug === "nace-correspondence" ? 0.8 : 1,
+  })),
+  ...foodRecords.map((h) => ({ title: h.title, body: foodText(h.section?.id), module: h.module.slug, dated: false, weight: 1 })),
+]));
 
-function scoreRecord(rec: IndexedRecord, tokens: string[], queryLower: string): number {
-  if (tokens.length === 0) return 0;
-  let score = 0;
+/** Identifiers and exact names go first, whatever the other words weigh. */
+function exactBonus(rec: IndexedRecord, queryLower: string): number {
   const titleL = rec.title.toLowerCase();
-  const idL = rec.id.toLowerCase();
-  const slugL = rec.slug.toLowerCase();
-  const citationL = rec.citation.toLowerCase();
-
-  if (idL === queryLower || slugL === queryLower) score += 110;
+  let score = 0;
+  if (rec.id.toLowerCase() === queryLower || (rec.kind !== "definition" && rec.slug.toLowerCase() === queryLower)) score += 110;
   if (titleL === queryLower) score += 100;
   if (queryLower.length >= 3 && titleL.includes(queryLower)) score += 55;
-  if (queryLower.length >= 3 && citationL.includes(queryLower)) score += 40;
-
-  let titleHits = 0;
-  let fieldHits = 0;
-  let bodyHits = 0;
-  for (const token of tokens) {
-    const titleParts = titleL.split(TOKEN_RE);
-    if (titleParts.includes(token)) {
-      score += 28;
-      titleHits++;
-    } else if (titleL.includes(token)) {
-      score += 14;
-      titleHits++;
-    }
-    if (idL === token || slugL === token) {
-      score += 36;
-      fieldHits++;
-    } else if (idL.includes(token) || slugL.includes(token)) {
-      score += 18;
-      fieldHits++;
-    }
-    if (citationL.includes(token)) {
-      score += 16;
-      fieldHits++;
-    }
-    const bodyCount = countOcc(rec.haystack, token);
-    if (bodyCount) {
-      score += Math.min(14, 3 + bodyCount);
-      bodyHits++;
-    }
-  }
-  if (titleHits === tokens.length) score += 24;
-  if (fieldHits === tokens.length && tokens.length > 1) score += 12;
-  if (bodyHits === tokens.length && tokens.length > 1) score += 8;
-  if (titleHits === 0 && fieldHits === 0 && bodyHits < tokens.length) return 0;
+  if (queryLower.length >= 3 && rec.citation.toLowerCase().includes(queryLower)) score += 40;
   return score;
 }
 
@@ -753,13 +723,14 @@ function rank(query: string, opts: { limit?: number; module?: string }) {
       (/\bwhen\b/.test(queryLower) && /\b(apply|applies|applicable|start|effect|mandatory)\b/.test(queryLower)));
 
   const ranked: SearchHit[] = [];
-  for (const rec of INDEX) {
+  const relevance = rankerFor()(q);
+  for (const [i, rec] of INDEX.entries()) {
     if (moduleFilter && rec.module.slug !== moduleFilter && rec.module.id !== moduleFilter) {
       continue;
     }
     const dateProvision = highRiskDates && rec.module.slug === AI_ACT_SLUG &&
       rec.kind === "article" && rec.id === "article-113";
-    const score = scoreRecord(rec, tokens, queryLower) + (dateProvision ? 200 : 0);
+    const score = Math.round(relevance[i] + exactBonus(rec, queryLower) + (dateProvision ? 200 : 0));
     if (score <= 0) continue;
     const result = hit(rec, score, tokens, queryLower);
     if (dateProvision) {
@@ -769,7 +740,13 @@ function rank(query: string, opts: { limit?: number; module?: string }) {
     records.set(result, rec);
     ranked.push(result);
   }
-  ranked.push(...foodHits(q, moduleFilter) as SearchHit[]);
+  const direct = foodHits(q, moduleFilter) as SearchHit[];
+  ranked.push(...direct);
+  if (!moduleFilter || moduleFilter === "food" || moduleFilter === "eu-food-law")
+    foodRecords.forEach((h, i) => {
+      const score = Math.round(relevance[INDEX.length + i]);
+      if (score > 0 && !direct.some((d) => d.section?.id === h.section?.id)) ranked.push({ ...h, score });
+    });
   ranked.sort((a, b) => b.score - a.score || a.title.localeCompare(b.title));
   return { ranked, records, limit };
 }

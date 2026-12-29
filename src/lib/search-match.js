@@ -1,11 +1,11 @@
 // Ranking adds up single words, so a long text can score high on a subject it does
 // not cover. This says which words of the question a result really contains.
-const STOP = new Set(("a an and any are as at be been by can could did do does for from had has have how i if in into is it its may me must my need no not of on or our shall should so some than that the their them then there these they this those to under up us use was we were what when where which who whom whose why will with would you your " +
-  "about after all also before between both during each every per " +
-  "eu european union law rule regulation directive act article art annex section paragraph requirement apply applicable application applicability date start allow " +
-  "de het een en van voor in op is zijn wat welke wanneer hoe moet mag").split(" "));
+const FUNCTION = ("a an and any are as at be been by can could did do does for from had has have how i if in into is it its may me must my need no not of on or our shall should so some than that the their them then there these they this those to under up us use was we were what when where which who whom whose why will with would you your " +
+  "about after all also before between both during each every per de het een en van voor in op is zijn wat welke wanneer hoe moet mag").split(" ");
+// Words of every law. They do not show the subject, but they do help the ranking.
+const STOP = new Set([...FUNCTION, ...("eu european union law rule regulation directive act article art annex section paragraph requirement apply applicable application applicability date start allow").split(" ")]);
 
-const stem = w => {
+export const stem = w => {
   if (/\d/.test(w)) return w.replace(",", ".");
   if (w.length > 4 && /(ies|ied)$/.test(w)) return w.slice(0, -3) + "y";
   if (w.length > 4 && /(ss|x|ch|sh)es$/.test(w)) return w.slice(0, -2);
@@ -15,7 +15,8 @@ const stem = w => {
   return w.length > 4 ? w.replace(/e$/, "") : w;
 };
 const STOP_STEMS = new Set([...STOP].map(stem));
-const words = text => text.normalize("NFKD").replace(/\p{M}/gu, "").toLowerCase().match(/\d+[.,]\d+|[\p{L}\p{N}]+/gu) ?? [];
+export const FUNCTION_STEMS = new Set(FUNCTION.map(stem));
+export const words = text => text.normalize("NFKD").replace(/\p{M}/gu, "").toLowerCase().match(/\d+[.,]\d+|[\p{L}\p{N}]+/gu) ?? [];
 
 /** Main words of a question, as typed, with the form used for comparison. */
 export function mainTerms(query) {
