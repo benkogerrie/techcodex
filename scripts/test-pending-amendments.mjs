@@ -12,13 +12,11 @@ test("every act has its publication, its dates and a law in TechCodex", () => {
     assert.match(celex, /^32026[RL]\d{4}$/);
     assert.ok(a.oj.includes(celex.slice(1, 5) + "/" + celex.slice(6)));
     // The twentieth day following publication.
-    if (a.entryIntoForce) assert.equal(new Date(Date.parse(a.published) + 20 * 86400000).toISOString().slice(0, 10), a.entryIntoForce);
-    else assert.match(a.application, /not described.*Read its dates/);
+    assert.equal(new Date(Date.parse(a.published) + 20 * 86400000).toISOString().slice(0, 10), a.entryIntoForce);
     assert.ok(PENDING.some(p => p.celex === celex));
   }
   for (const p of PENDING) for (const x of p.changes) {
     assert.ok(x.provision && x.effect && x.point);
-    if (x.appliesFrom === null) { assert.match(x.effect, /Not described by TechCodex/); continue; }
     assert.match(x.appliesFrom, /^20\d\d-\d\d-\d\d$/);
     assert.ok(x.appliesFrom >= ACTS[p.celex].entryIntoForce);
   }
@@ -47,7 +45,7 @@ test("only machinery articles that change carry the amendment", () => {
 test("a law without a known act says nothing, and the text form holds every change", () => {
   assert.equal(pendingAmendments("eu-cra-2024-2847"), null);
   assert.equal(pendingMarkdown("eu-cra-2024-2847"), "");
-  for (const { module, changes } of PENDING) for (const x of changes) assert.ok(pendingMarkdown(module).includes(`| ${x.provision} | ${x.appliesFrom ?? "see the act"} | ${x.effect} |`));
+  for (const { module, changes } of PENDING) for (const x of changes) assert.ok(pendingMarkdown(module).includes(`| ${x.provision} | ${x.appliesFrom} | ${x.effect} |`));
 });
 test("the source comparison expects exactly the acts that were read", () => {
   const check = read("scripts/check-sources.mjs"), pins = JSON.parse(read("scripts/pins/m9-sparql.json")).amended_by_32011L0065;
@@ -67,14 +65,15 @@ const EXPECTED = {
   "32026L2867 Directive 2011/65/EU (RoHS)": [T, N, T, T, N],
   "32026R2773 Regulation (EC) No 1907/2006 (REACH)": ["2028-01-19"],
 };
-const TEXTS = "cf6701e384360709f2b0c2253e497d516a6d7883383c710ba0a33b75e5c83537";
+const TEXTS = "5c374437ccb6e3e9b35d108a659c67bd29fe228d24d7c54bdf3df0974cd1a941";
 test("dates and quoted texts stay as they were read in the Official Journal", () => {
   for (const [key, dates] of Object.entries(EXPECTED)) {
     const p = PENDING.find(p => `${p.celex} ${p.law}` === key);
     assert.deepEqual(p.changes.map(x => x.appliesFrom), dates, key);
   }
-  assert.equal(PENDING.filter(p => p.changes.every(x => x.appliesFrom === null)).length, 5);
-  const text = JSON.stringify(PENDING.map(p => [p.celex, p.law, p.by, p.unchanged, p.changes.map(x => [x.provision, x.effect, x.point, x.replacement, x.insertion])]));
+  assert.deepEqual(PENDING.filter(p => p.by === "see the act").map(p => [p.celex, p.changes[0].appliesFrom]),
+    [["32026R2754", "2027-01-06"], ["32026R2593", "2027-12-16"], ["32026R2530", "2026-12-07"], ["32026R2501", "2026-12-03"], ["32026R2382", "2026-11-23"]]);
+  const text = JSON.stringify([ACTS, PENDING.map(p => [p.celex, p.law, p.by, p.unchanged, p.changes.map(x => [x.provision, x.effect, x.point, x.replacement, x.insertion])])]);
   assert.equal(createHash("sha256").update(text).digest("hex"), TEXTS);
 });
 test("the flag travels with search hits, definitions and the freshness answer, also when the status is current", () => {
@@ -88,6 +87,9 @@ test("the flag travels with search hits, definitions and the freshness answer, a
   assert.equal(pendingAmendments("eu-battery-regulation-2023-1542").acts[0].changes[0].text.includes("EUR 200 million"), true);
 });
 test("the REACH alarm covers the next year and every act after the consolidated text", () => {
-  const known = ["32026R2773"];
+  const known = ["32026R2773"], check = read("scripts/check-sources.mjs");
+  // The starting point must lie before every act that was reviewed after it.
+  const last = check.match(/lastConsolidatedAct: "(\w+)"/)[1], reviewed = check.match(/knownAmendmentsAfterConsolidation: (\[.*?\])/)[1];
+  assert.deepEqual(newerActs(JSON.parse(reviewed), last, []), JSON.parse(reviewed));
   assert.deepEqual(newerActs(["32026R1168", "32026R1500", "32026R2773", "32027R0100", "32027L0003", "32013R0126"], "32026R1168", known), ["32026R1500", "32027R0100", "32027L0003"]);
 });

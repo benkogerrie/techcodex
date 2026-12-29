@@ -21,12 +21,15 @@ export const ACTS = {
     transition: "Article 14: Member States shall not impede the making available on the market of products placed on the market in accordance with the amended Directive before 19 July 2029." },
 };
 const listed = (celex, documentDate, published, subject, extra = {}) => ACTS[celex] = { act: `Regulation (EU) ${celex.slice(1, 5)}/${celex.slice(6)}`,
-  oj: `OJ L, ${celex.slice(1, 5)}/${celex.slice(6)}, ${published.split("-").reverse().map(Number).join(".")}`, documentDate, published, entryIntoForce: null, subject,
-  application: "TechCodex has not described this act. Read its dates and its text in the Official Journal.", ...extra };
-listed("32026R2382", "2026-10-21", "2026-11-03", "defence readiness, exemptions for defence");
-listed("32026R2501", "2026-11-12", "2026-11-13", "lead in certain fishing tackle (corrected by OJ L, 2026/90986, 17.11.2026)");
-listed("32026R2530", "2026-11-16", "2026-11-17", "lead in gunshot");
-listed("32026R2593", "2026-11-25", "2026-11-26", "creosote and creosote-related substances");
+  oj: `OJ L, ${celex.slice(1, 5)}/${celex.slice(6)}, ${published.split("-").reverse().map(Number).join(".")}`, documentDate, published, subject, ...extra };
+listed("32026R2382", "2026-10-21", "2026-11-03", "defence readiness, exemptions for defence", { entryIntoForce: "2026-11-23",
+  application: "In force since 23 November 2026, for REACH without a later date. TechCodex has not described its contents." });
+listed("32026R2501", "2026-11-12", "2026-11-13", "lead in certain fishing tackle (corrected by OJ L, 2026/90986, 17.11.2026)", { entryIntoForce: "2026-12-03",
+  application: "In force since 3 December 2026. The annex holds dates per product. The corrigendum moves fishing wires and drop-in sinkers to 3 June 2027. TechCodex has not described its contents." });
+listed("32026R2530", "2026-11-16", "2026-11-17", "lead in gunshot", { entryIntoForce: "2026-12-07",
+  application: "In force since 7 December 2026. Read the annex for dates per use. TechCodex has not described its contents." });
+listed("32026R2593", "2026-11-25", "2026-11-26", "creosote and creosote-related substances", { entryIntoForce: "2026-12-16",
+  application: "In force since 16 December 2026, applies from 16 December 2027. TechCodex has not described its contents." });
 listed("32026R2754", "2026-12-16", "2026-12-17", "carcinogens, germ cell mutagens and reproductive toxicants", { entryIntoForce: "2027-01-06",
   application: "In force on 6 January 2027. Several points of its annex apply from 1 February 2027. TechCodex has not described its contents." });
 const LATER = "2029-07-13", NATIONAL = "2029-01-19", NATIONAL_DIGITAL = "2029-07-19";
@@ -72,7 +75,7 @@ Where another piece of Union legislation applicable to partly completed machiner
     c("Annexes VIII, IX and XIII", LATER, "Amended in accordance with Annex V to the amending act. TechCodex has not described these changes.", "10 and Annex V"),
   ] },
   { module: "eu-espr-2024-1781", law: "Regulation (EU) 2024/1781", celex: "32026R2810", by: "Article 6", changes: [
-    c("Article 79(1), point (a)(i)", IN_FORCE, "The date 31 December 2026 becomes 31 December 2028: the listed provisions of Directive 2009/125/EC keep applying two years longer for the listed products. The amending act is in force only on 18 January 2027, after the old date has passed. TechCodex found no rule in its Articles 6 to 8 for 1 to 17 January 2027. Recital 24 names regulatory continuity as the aim. This does not mean that all older ecodesign rules lapse: Article 79(1), point (b), is not amended and separately keeps other provisions of Directive 2009/125/EC.", "8", replaced("the date ‘31 December 2026’ is replaced by the date ‘31 December 2028’")),
+    c("Article 79(1), point (a)(i)", IN_FORCE, "The date 31 December 2026 becomes 31 December 2028: the listed provisions of Directive 2009/125/EC keep applying two years longer for the listed products. The amending act is in force only on 18 January 2027, after the old date has passed. TechCodex found no rule in its Articles 6 to 8 for 1 to 17 January 2027. Recital 24 names regulatory continuity as the aim. This does not mean that all older ecodesign rules lapse: Article 79(1), point (b), is not amended and separately keeps other provisions of Directive 2009/125/EC for products under implementing measures adopted under Article 15 of that Directive, until those measures are repealed.", "8", replaced("the date ‘31 December 2026’ is replaced by the date ‘31 December 2028’")),
     c("Article 2, point (46a)", LATER, "Adds a definition of ‘digital contact’.", "1"),
     c("Articles 24(2), 27(10), 28(2), point (c), 29(8), 30(5) and 36(2)", LATER, "Information for authorities is in electronic form, within the periods stated there (30 days in Article 24(2), 15 days in the others).", "2 to 7"),
     c("Annex V, point 2", LATER, "The EU declaration of conformity states the postal address and digital contact of the manufacturer.", "9"),
@@ -87,13 +90,13 @@ Where another piece of Union legislation applicable to partly completed machiner
   { module: "eu-reach-svhc-oel", law: "Regulation (EC) No 1907/2006 (REACH)", celex: "32026R2773", by: "Article 53", changes: [
     c("Article 75(2), Article 76, Article 77(1) and (3), points (b) and (c), Articles 78 to 90, Articles 92 to 110 and Article 118(1), (3) and (4)", "2028-01-19", "Deleted. The rules on the European Chemicals Agency move to Regulation (EU) 2026/2773. References are read with the correlation table in its Annex II.", "1 to 6"),
   ], unchanged: "Article 53 of this act does not change the Candidate List of substances of very high concern, Article 33 or the restrictions. Other published acts listed here do amend REACH, most of them Annex XVII (restrictions)." },
-  ...[["32026R2754", "Annex XVII"], ["32026R2593", "Annex XVII"], ["32026R2530", "Annex XVII"], ["32026R2501", "Annex XVII, entry 63"], ["32026R2382", "Provisions on exemptions for defence"]].map(([celex, provision]) =>
-    ({ module: "eu-reach-svhc-oel", law: "Regulation (EC) No 1907/2006 (REACH)", celex, by: "see the act", changes: [c(provision, null, `Amended as regards ${ACTS[celex].subject}. Not described by TechCodex.`, "see the act")] })),
+  ...[["32026R2754", "Annex XVII", "2027-01-06"], ["32026R2593", "Annex XVII", "2027-12-16"], ["32026R2530", "Annex XVII", "2026-12-07"], ["32026R2501", "Annex XVII, entry 63", "2026-12-03"], ["32026R2382", "Article 2(3)", "2026-11-23"]].map(([celex, provision, from]) =>
+    ({ module: "eu-reach-svhc-oel", law: "Regulation (EC) No 1907/2006 (REACH)", celex, by: "see the act", changes: [c(provision, from, `Amended as regards ${ACTS[celex].subject}. Not described by TechCodex. ${ACTS[celex].application.replace(" TechCodex has not described its contents.", "")}`, "see the act")] })),
 ];
 
 // The articles of these modules carry the new text themselves.
 const ARTICLES = new Set(["eu-machinery-regulation-2023-1230"]);
-export const NOTE = "Published amendments that are not in the text shown here. Check appliesFrom for the date in your question. Null means: read the date in the act. From that date the text shown is no longer the full law. Effects are summaries by TechCodex. The amending act in the Official Journal prevails.";
+export const NOTE = "Published amendments that are not in the text shown here. Check appliesFrom for the date in your question. From that date the text shown is no longer the full law. Effects are summaries by TechCodex. The amending act in the Official Journal prevails.";
 
 /** For a module answer. Null where TechCodex knows of no pending act: that is no proof that none exists. */
 export function pendingAmendments(slug) {
@@ -130,7 +133,7 @@ const SOURCES = { machinery: "eu-machinery-regulation-2023-1230", battery: "eu-b
 export function pendingFlag(source) {
   const acts = PENDING.filter(p => p.module === SOURCES[source]);
   return acts.length ? { advice: "Published amendments are not in the text shown. Read pendingAmendments of the module, or the official act, before you rely on it.",
-    acts: acts.map(p => ({ celex: p.celex, firstAppliesFrom: p.changes.map(x => x.appliesFrom).filter(Boolean).sort()[0] ?? null })), module: SOURCES[source] } : null;
+    acts: acts.map(p => ({ celex: p.celex, firstAppliesFrom: p.changes.map(x => x.appliesFrom).sort()[0] })), module: SOURCES[source] } : null;
 }
 
 export function pendingMarkdown(slug) {
@@ -138,5 +141,5 @@ export function pendingMarkdown(slug) {
   if (!p) return "";
   return ["", "## Published amendments not yet in this text", "", p.note, "", ...p.acts.flatMap(a => [
     `### ${a.act}, amending ${a.law}`, "", `${a.oj}. ${a.application}${a.transition ? ` ${a.transition}` : ""} [Official text](${a.official})`, "",
-    "| Provision | Applies from | Effect |", "| --- | --- | --- |", ...a.changes.map(x => `| ${x.provision} | ${x.appliesFrom ?? "see the act"} | ${x.effect} |`), "", ...(a.unchanged ? [a.unchanged, ""] : [])])].join("\n");
+    "| Provision | Applies from | Effect |", "| --- | --- | --- |", ...a.changes.map(x => `| ${x.provision} | ${x.appliesFrom} | ${x.effect} |`), "", ...(a.unchanged ? [a.unchanged, ""] : [])])].join("\n");
 }
