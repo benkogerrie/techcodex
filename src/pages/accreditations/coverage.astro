@@ -2,6 +2,7 @@
 import Base from "../../layouts/Base.astro";
 import study from "../../../data/eu/link-comparison.json";
 import { registerCoverage } from "../../lib/register-coverage.mjs";
+import { crumbs } from "../../lib/seo";
 const { comparison, countries, totals, readingGuide } = registerCoverage();
 const { indexed, listed, overlap, gaps, selected, searchable } = totals;
 const count = (n: number) => n.toLocaleString("en-GB");
@@ -12,9 +13,12 @@ const filters = [
   ["both", "In common", overlap.length],
 ];
 ---
-<Base title="EU register coverage" description="Compare EU accreditation register coverage and see the evidence available in each TechCodex index." canonicalPath="/accreditations/coverage">
+<Base title="EU register coverage" description="Compare EU accreditation register coverage and see the evidence available in each TechCodex index." canonicalPath="/accreditations/coverage"
+  breadcrumbs={crumbs(
+    { name: "Accreditation search", path: "/accreditations" },
+    { name: "Register coverage", path: "/accreditations/coverage" },
+  )}>
 <div class="wrap coverage">
-  <p class="kicker"><a href="/accreditations">Accreditation search</a> / Coverage</p>
   <h1>EU register coverage</h1>
   <p class="lede">Search records from {searchable.length} EU authorities. We have {indexed.length} national indexes and selected records for {selected.length} more countries. The comparison counts only national indexes as shared coverage.</p>
   <nav class="meta-row" aria-label="Coverage resources">

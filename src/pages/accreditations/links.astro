@@ -1,13 +1,17 @@
 ---
 import { readFileSync } from "node:fs";
 import Base from "../../layouts/Base.astro";
+import { crumbs } from "../../lib/seo";
 const index=JSON.parse(readFileSync("public/eu-data/source-links.json","utf8"));
 const fmt=(n:number)=>n.toLocaleString("en-GB");
 const countries=index.authorities.filter((x:any)=>x.links);
 ---
-<Base title="Accreditation source links" description="Find a source document or check a list of links against public accreditation registers." canonicalPath="/accreditations/links">
+<Base title="Accreditation source links" description="Find a source document or check a list of links against public accreditation registers." canonicalPath="/accreditations/links"
+  breadcrumbs={crumbs(
+    { name: "Accreditation search", path: "/accreditations" },
+    { name: "Source links", path: "/accreditations/links" },
+  )}>
 <div class="wrap finder">
-  <p class="kicker"><a href="/">TechCodex</a> / <a href="/accreditations">Accreditations</a> / Sources</p>
   <h1>Find a source link</h1>
   <p class="lede">{fmt(index.uniqueTargets)} distinct links for {fmt(index.registrations)} registration numbers across {countries.length} EU authorities. Each entry leads to a source document, scope or register profile.</p>
   <nav class="meta-row"><a href="#directories">Authority directories</a> <a href="/accreditations/coverage#link-study">Compare coverage</a> <a href="/accreditations/review">Content review</a> <a href="/eu-data/source-links.json">Source links JSON</a></nav>

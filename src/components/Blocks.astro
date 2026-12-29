@@ -3,6 +3,10 @@ import type { Block } from "../lib/types";
 
 interface Props { blocks: Block[] }
 const { blocks } = Astro.props;
+
+function isHref(cell: string) {
+  return /^https?:\/\//.test(cell) || (cell.startsWith("/") && !/\s/.test(cell));
+}
 ---
 
 {
@@ -48,7 +52,7 @@ const { blocks } = Astro.props;
           </thead>
           <tbody>
             {b.rows.map((r) => (
-              <tr>{r.map((cell) => <td>{cell}</td>)}</tr>
+              <tr>{r.map((cell) => <td>{isHref(cell) ? <a href={cell}>{cell}</a> : cell}</td>)}</tr>
             ))}
           </tbody>
         </table>

@@ -1,6 +1,7 @@
 ---
 import Base from "../../layouts/Base.astro";
 import { dates, grouped, marineList } from "../../lib/marine";
+import { crumbs } from "../../lib/seo";
 const d = marineList();
 const jsonLd = [{
   "@context": "https://schema.org", "@type": "Dataset", name: d.title, description: d.description, url: d.html,
@@ -12,9 +13,10 @@ const jsonLd = [{
 }];
 ---
 
-<Base title={d.title} description={d.description} canonicalPath="/marine/equipment" markdownPath="/marine/equipment.md" jsonLd={jsonLd}>
+<Base title={d.title} description={d.description} canonicalPath="/marine/equipment" markdownPath="/marine/equipment.md" jsonLd={jsonLd}
+  breadcrumbs={crumbs({ name: "Marine equipment", path: "/marine/equipment" })}
+  dateModified={d.reviewedAt}>
   <div class="wrap">
-    <p class="kicker"><a href="/">TechCodex</a> / Marine equipment</p>
     <h1>{d.title}</h1>
     <p class="lede">{d.description}</p>
     <p>{d.law} · Reviewed {d.reviewedAt} · Coverage from {d.coverageFrom} ·
