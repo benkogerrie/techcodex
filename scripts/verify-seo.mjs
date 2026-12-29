@@ -144,7 +144,7 @@ function jsonLdTypes(node) {
 
 function isModuleOverview(rel) {
   const parts = rel.replace(/^\//, "").split("/");
-  return parts[0] === "modules" && parts.length === 3 && parts[2] === "index.html";
+  return parts[0] === "modules" && parts.length === 2 && parts[1].endsWith(".html");
 }
 
 let datasetPages = 0;
