@@ -574,7 +574,7 @@ const rankerFor = () => (ranker ??= buildRanker([
     dated: r.section?.slug === "timeline",
     // Two laws share one module. A section, an identifier or the citation shows which.
     part: r.module.slug === ROHS_PPWR_SLUG && r.kind !== "module" ? /\b(rohs|ppwr)\b/i.exec([r.section?.slug === "timeline" ? "" : r.section?.slug, r.id, r.citation].join(" ").replace(/-/g, " "))?.[1].toLowerCase() : undefined,
-    place: r.kind === "article" || r.kind === "section" ? r.slug.replace(/^(rohs|ppwr)-/, "").replace(/[-_]/g, " ") : undefined,
+    place: r.kind === "article" || r.kind === "section" ? r.slug.replace(/^(rohs|ppwr)-/, "").replace(/[-_]/g, " ").match(/^(?:annex [ivx]+|article \d+[a-z]?)(?= |$)/)?.[0] : undefined,
     // Whole laws and sections are the way in, not the answer, when a provision matches as well.
     weight: r.kind === "module" ? 0.6 : r.kind === "section" ? 0.85 : r.section?.slug === "nace-correspondence" ? 0.8 : 1,
   })),
@@ -691,6 +691,8 @@ function recordWords(rec: IndexedRecord): Set<string> {
 /** Results in the usual order, with the words of the question that each one lacks. */
 export function searchWithMatch(query: string, opts: { limit?: number; module?: string } = {}) {
   const terms = mainTerms(query);
+  const notHeld: string[] = rankerFor().notHeld(query);
+  for (const place of notHeld) terms.set(place, place);
   const { ranked, records, limit } = rank(query, opts);
   const lacks = (h: SearchHit) => {
     const rec = records.get(h);

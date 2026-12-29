@@ -6,12 +6,12 @@ import { mkdirSync, readFileSync } from "node:fs";
 import { test } from "node:test";
 import { build } from "esbuild";
 import { lawsIn } from "../../src/lib/search-rank.js";
-import { stem } from "../../src/lib/search-match.js";
+import { mainTerms, missing, stem, wordSet } from "../../src/lib/search-match.js";
 import { EQUAL, RELATED } from "../../src/lib/search-terms.js";
 
 mkdirSync(".cache", { recursive: true });
 await build({ entryPoints: ["src/lib/mcp/search.ts"], bundle: true, format: "esm", platform: "neutral", target: "es2022", outfile: ".cache/search-test.mjs", logLevel: "silent" });
-const { searchKeys } = await import(new URL("../../.cache/search-test.mjs", import.meta.url));
+const { searchKeys, searchWithMatch } = await import(new URL("../../.cache/search-test.mjs", import.meta.url));
 const questions = JSON.parse(readFileSync(new URL("questions.json", import.meta.url)));
 
 test("the right record is usually among the first three", () => {
@@ -52,7 +52,8 @@ test("ordinary words are not taken for a law", () => {
 });
 
 test("annexes and articles are found in the law that is named", () => {
-  assert.ok(first("Annex II RoHS").every(k => k.includes("|rohs-annex-ii|")), first("Annex II RoHS").join());
+  assert.match(first("Annex II RoHS", 1)[0], /\|rohs-annex-ii\|section\|/);
+  assert.ok(!first("Annex II RoHS").some(k => k.includes("annex-iii")));
   assert.ok(first("annex II PPWR").every(k => k.includes("|ppwr-")));
   assert.match(first("annex 1 machinery", 1)[0], /^eu-machinery.*annex-i$/);
   assert.deepEqual(new Set(first("articles 13 and 14 CRA", 2).map(k => k.split("|")[3])), new Set(["article-13", "article-14"]));
@@ -67,4 +68,36 @@ test("no word in the lists replaces another by accident", () => {
       seen.set(s, k);
     }
   }
+});
+
+test("a named law stays in sight, also when the words belong to another field", () => {
+  for (const [q, law] of [["moet een webshop voldoen aan de Cyber Resilience Act", "eu-cra"], ["NIS2 allergens", "eu-nis2"], ["RoHS food", "eu-rohs"], ["penalties RoHS", "eu-rohs"], ["CRA restaurant", "eu-cra"]])
+    assert.ok(first(q, 1)[0]?.startsWith(law), `${q}: ${first(q, 1)}`);
+  assert.ok(first("hoofdelijke aansprakelijkheid bestuurders NIS2", 3).some(k => k.startsWith("eu-nis2")));
+  const { match } = searchWithMatch("NIS2 allergens");
+  assert.equal(match.level, "few_words");
+  assert.deepEqual(match.namedLaws, ["eu-nis2-directive-2022-2555"]);
+  assert.match(match.note, /does cover the law that you name/);
+});
+
+test("an article that is not held is not reported as found", () => {
+  const { match } = searchWithMatch("article 5 RoHS");
+  assert.notEqual(match.level, "all_words");
+  assert.ok(match.missingFromBestResult.includes("article 5"));
+  assert.equal(searchWithMatch("AI Act article 50").match.level, "all_words");
+});
+
+test("a translation or abbreviation counts as found, a related term does not", () => {
+  assert.equal(searchWithMatch("SBOM").match.level, "all_words");
+  assert.equal(searchWithMatch("batterijpaspoort").match.level, "all_words");
+  assert.equal(searchWithMatch("boete NIS2").match.level, "all_words");
+  assert.deepEqual(searchWithMatch("NIS2 zorgplicht").match.missingFromBestResult, ["zorgplicht"]);
+  assert.notEqual(searchWithMatch("penalties RoHS").match.level, "all_words");
+  assert.deepEqual(missing(mainTerms("ebike"), wordSet("means to transport light goods")), ["ebike"]);
+  assert.deepEqual(missing(mainTerms("ebike"), wordSet("light means of transport battery")), []);
+});
+
+test("the law that governs a subject has a light preference", () => {
+  assert.match(first("high-risk AI systems", 1)[0], /^eu-ai-act/);
+  assert.match(first("restricted substances in batteries", 1)[0], /^eu-battery/);
 });
