@@ -1,5 +1,354 @@
 [
   {
+    "observed": "2026-12-29T10:09:15+00:00",
+    "registration": "D-PL-11321-09-00",
+    "company": "TÜV SÜD Product Service GmbH",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-11321-09-00",
+    "kind": "register_date_changed",
+    "registerInfo": "Gültig seit: 17.11.2026",
+    "before": "Gültig seit: 01.04.2026",
+    "after": "Gültig seit: 17.11.2026"
+  },
+  {
+    "observed": "2026-12-29T10:09:15+00:00",
+    "registration": "D-PL-11321-09-00",
+    "company": "TÜV SÜD Product Service GmbH",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-11321-09-00",
+    "kind": "scope_document_changed",
+    "registerInfo": "Gültig seit: 17.11.2026",
+    "language": "DE",
+    "before": {
+      "sha": "643d6ef8b76b3b63c3da432da9544cc179396694419a7808592cc156b2d39f6c",
+      "pages": 2
+    },
+    "after": {
+      "sha": "ca1f8e05fda6e9050ac55fbcee1d05a237b1ff10c1eeb3844d9f05d9dbf6e917",
+      "pages": 2
+    },
+    "url": "https://www.dakks.de/files/data/as/pdf/D-PL-11321-09-00.pdf?v=1798524901",
+    "added": 18,
+    "removed": 17,
+    "examplesAdded": [
+      "eingesehen",
+      "erteilt",
+      "global",
+      "incorporated",
+      "mitliedstaates",
+      "schone",
+      "teilnehmenden",
+      "vollmitglied"
+    ],
+    "examplesRemoved": [
+      "abkommen",
+      "anerkennung",
+      "entnommen",
+      "forum",
+      "fuchs",
+      "gegenseitigen",
+      "international",
+      "laboratory"
+    ]
+  },
+  {
+    "observed": "2026-12-29T10:09:15+00:00",
+    "registration": "D-PL-11321-09-03",
+    "company": "TÜV SÜD Product Service GmbH",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-11321-09-03",
+    "kind": "register_date_changed",
+    "registerInfo": "Gültig seit: 27.10.2026",
+    "before": "Gültig seit: 11.04.2024",
+    "after": "Gültig seit: 27.10.2026"
+  },
+  {
+    "observed": "2026-12-29T10:09:15+00:00",
+    "registration": "D-PL-11321-09-03",
+    "company": "TÜV SÜD Product Service GmbH",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-11321-09-03",
+    "kind": "scope_document_changed",
+    "registerInfo": "Gültig seit: 27.10.2026",
+    "language": "DE",
+    "before": {
+      "sha": "415d0ac5deccdd6d81c61318b66aefa7593a6057362f47f7994d1401e39a1f96",
+      "pages": 9
+    },
+    "after": {
+      "sha": "44459797bae3a1efaa5666e5dbcdf3aa6db01508845363fab691180827aac337",
+      "pages": 10
+    },
+    "url": "https://www.dakks.de/files/data/as/pdf/D-PL-11321-09-03.pdf?v=1798524902",
+    "added": 49,
+    "removed": 22,
+    "examplesAdded": [
+      "arest",
+      "ausnahmen",
+      "auswertung",
+      "beinschutz",
+      "berichtigungen",
+      "einschrankung",
+      "eislaufer",
+      "elektrotechnische"
+    ],
+    "examplesRemoved": [
+      "absturzausrustung",
+      "absturzausrustungen",
+      "ausgabestand",
+      "benutzung",
+      "deutscher",
+      "einschrankungen",
+      "elektrotechniker",
+      "engineers"
+    ]
+  },
+  {
+    "observed": "2026-12-29T10:09:15+00:00",
+    "registration": "D-PL-12049-01-00",
+    "company": "CEcert GmbH",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-12049-01-00",
+    "kind": "register_date_changed",
+    "registerInfo": "Gültig seit: 08.12.2026",
+    "before": "Gültig seit: 02.11.2026",
+    "after": "Gültig seit: 08.12.2026"
+  },
+  {
+    "observed": "2026-12-29T10:09:15+00:00",
+    "registration": "D-PL-12049-01-00",
+    "company": "CEcert GmbH",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-12049-01-00",
+    "kind": "scope_document_changed",
+    "registerInfo": "Gültig seit: 08.12.2026",
+    "language": "DE",
+    "before": {
+      "sha": "8eb60ff99b59b0e30c79d311ae7202e7a3e5f13654d3c94b7bddbb0ba659a058",
+      "pages": 2
+    },
+    "after": {
+      "sha": "a1c6ac4f68779748bd0ddc6c2e72ae4e6089528b3d258e2c0953d5f6e59a50f7",
+      "pages": 2
+    },
+    "url": "https://www.dakks.de/files/data/as/pdf/D-PL-12049-01-00.pdf?v=1798467301",
+    "added": 13,
+    "removed": 16,
+    "examplesAdded": [
+      "anlage",
+      "cooperation",
+      "global",
+      "incorporated",
+      "mitglied",
+      "mitliedstaates",
+      "vollmitglied",
+      "webseiten"
+    ],
+    "examplesRemoved": [
+      "abkommen",
+      "anerkennung",
+      "anlagen",
+      "gegenseitigen",
+      "operation",
+      "unterzeichnerin",
+      "webseite"
+    ]
+  },
+  {
+    "observed": "2026-12-29T10:09:15+00:00",
+    "registration": "D-PL-12049-01-01",
+    "company": "CEcert GmbH",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-12049-01-01",
+    "kind": "register_date_changed",
+    "registerInfo": "Gültig seit: 08.12.2026",
+    "before": "Gültig seit: 27.02.2025",
+    "after": "Gültig seit: 08.12.2026"
+  },
+  {
+    "observed": "2026-12-29T10:09:15+00:00",
+    "registration": "D-PL-12049-01-01",
+    "company": "CEcert GmbH",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-12049-01-01",
+    "kind": "scope_document_changed",
+    "registerInfo": "Gültig seit: 08.12.2026",
+    "language": "DE",
+    "before": {
+      "sha": "2071bf759e990e95b34a231000ceb0df1bb3078b826b6cba9703e5d7c8ba7ce8",
+      "pages": 36
+    },
+    "after": {
+      "sha": "eb8fe7a60f91a926c53b105c43b4a591818b81ba7819a51a6a2417012e642478",
+      "pages": 37
+    },
+    "url": "https://www.dakks.de/files/data/as/pdf/D-PL-12049-01-01.pdf?v=1798467302",
+    "added": 11,
+    "removed": 4,
+    "examplesAdded": [
+      "02medical",
+      "2007cardiac",
+      "2015disposable",
+      "materials",
+      "society",
+      "technical",
+      "testing",
+      "transportbeatmungsgeraten"
+    ],
+    "examplesRemoved": [
+      "committee",
+      "european",
+      "programmierbare",
+      "vde0750"
+    ]
+  },
+  {
+    "observed": "2026-12-29T10:09:15+00:00",
+    "registration": "D-PL-12049-01-02",
+    "company": "CEcert GmbH",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-12049-01-02",
+    "kind": "no_longer_listed",
+    "registerInfo": "Gültig seit: 02.11.2026",
+    "previous": "A"
+  },
+  {
+    "observed": "2026-12-29T10:09:15+00:00",
+    "registration": "D-PL-12049-01-03",
+    "company": "CEcert GmbH",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-12049-01-03",
+    "kind": "no_longer_listed",
+    "registerInfo": "Gültig seit: 16.08.2023",
+    "previous": "A"
+  },
+  {
+    "observed": "2026-12-29T10:09:15+00:00",
+    "registration": "D-PL-14001-01-00",
+    "company": "Chemisches Labor Dr. Wirts u. Partner Sachverständigen GmbH",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-14001-01-00",
+    "kind": "register_date_changed",
+    "registerInfo": "Gültig seit: 04.08.2026",
+    "before": "Gültig seit: 05.09.2025",
+    "after": "Gültig seit: 04.08.2026"
+  },
+  {
+    "observed": "2026-12-29T10:09:15+00:00",
+    "registration": "D-PL-14001-01-00",
+    "company": "Chemisches Labor Dr. Wirts u. Partner Sachverständigen GmbH",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-14001-01-00",
+    "kind": "scope_document_changed",
+    "registerInfo": "Gültig seit: 04.08.2026",
+    "language": "DE",
+    "before": {
+      "sha": "c370dde88500a6195f4b4815d9d829e318acb43340f2811ac8242bd7a21dcd8c",
+      "pages": 2
+    },
+    "after": {
+      "sha": "a569ce21fabe9d48f40e6b340e4e3ff9c3b0df24bcccccf20d35e0aa98b84fb9",
+      "pages": 2
+    },
+    "url": "https://www.dakks.de/files/data/as/pdf/D-PL-14001-01-00.pdf?v=1798524903",
+    "added": 15,
+    "removed": 15,
+    "examplesAdded": [
+      "eingesehen",
+      "erteilt",
+      "global",
+      "incorporated",
+      "mitliedstaates",
+      "schone",
+      "teilnehmenden",
+      "vollmitglied"
+    ],
+    "examplesRemoved": [
+      "abkommen",
+      "anerkennung",
+      "entnommen",
+      "forum",
+      "gegenseitigen",
+      "international",
+      "laboratory",
+      "operation"
+    ]
+  },
+  {
+    "observed": "2026-12-29T10:09:15+00:00",
+    "registration": "D-PL-14001-01-02",
+    "company": "Chemisches Labor Dr. Wirts u. Partner Sachverständigen GmbH",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-14001-01-02",
+    "kind": "register_date_changed",
+    "registerInfo": "Gültig seit: 04.08.2026",
+    "before": "Gültig seit: 05.09.2025",
+    "after": "Gültig seit: 04.08.2026"
+  },
+  {
+    "observed": "2026-12-29T10:09:15+00:00",
+    "registration": "D-PL-14001-01-02",
+    "company": "Chemisches Labor Dr. Wirts u. Partner Sachverständigen GmbH",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-14001-01-02",
+    "kind": "scope_document_changed",
+    "registerInfo": "Gültig seit: 04.08.2026",
+    "language": "DE",
+    "before": {
+      "sha": "f39965dbecc8978aaa08cbff1b9b34c444bdcaa5f6188ce2e9301eef9f7f7179",
+      "pages": 12
+    },
+    "after": {
+      "sha": "22494300c5c8d1471e4761e18abe614da4bb994b1c57e1ffcdea7d479c3f5c66",
+      "pages": 6
+    },
+    "url": "https://www.dakks.de/files/data/as/pdf/D-PL-14001-01-02.pdf?v=1798524904",
+    "added": 54,
+    "removed": 363,
+    "examplesAdded": [
+      "analyt",
+      "atomemissionsspektrometrie",
+      "ausgabestande",
+      "chromatographie",
+      "dargestellt",
+      "deren",
+      "detektor",
+      "elektrotechnische"
+    ],
+    "examplesRemoved": [
+      "acrylamid",
+      "aflatoxin",
+      "alternative",
+      "aminen",
+      "aminosauren",
+      "anorganischen",
+      "anpassung",
+      "anreicherung"
+    ]
+  },
+  {
+    "observed": "2026-12-29T10:09:15+00:00",
+    "registration": "D-PL-14289-01-00",
+    "company": "AGROLAB Labor GmbH",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-14289-01-00",
+    "kind": "link_changed",
+    "registerInfo": "Gültig seit: 09.10.2026",
+    "language": "DE",
+    "before": {
+      "sha": "cbea8d038aa69d6bba1c740ebe868297fa495cf8ddd5776cbf172bbb9c23b1a8",
+      "pages": 2
+    },
+    "after": {
+      "sha": "cbea8d038aa69d6bba1c740ebe868297fa495cf8ddd5776cbf172bbb9c23b1a8",
+      "pages": 2
+    },
+    "url": "https://www.dakks.de/files/data/as/pdf/D-PL-14289-01-00.pdf?v=1798535701"
+  },
+  {
+    "observed": "2026-12-29T10:09:15+00:00",
+    "registration": "D-PL-23572-01-00",
+    "company": "allgäuLab MVZ GmbH",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-23572-01-00",
+    "kind": "new_listing",
+    "registerInfo": "Gültig seit: 22.12.2026",
+    "status": "A"
+  },
+  {
+    "observed": "2026-12-29T10:09:15+00:00",
+    "registration": "D-PL-23572-01-01",
+    "company": "allgäuLab MVZ GmbH",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-23572-01-01",
+    "kind": "new_listing",
+    "registerInfo": "Gültig seit: 22.12.2026",
+    "status": "A"
+  },
+  {
     "observed": "2026-12-28T14:08:48+00:00",
     "registration": "D-PL-11133-01-00",
     "company": "AKUVIB Engineering and Testing GmbH",
