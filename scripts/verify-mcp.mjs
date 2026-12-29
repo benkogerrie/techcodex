@@ -205,6 +205,7 @@ async function runSuite(call, label) {
   expect(!named || named.total===0 || named.shown.every(e=>e.country && e.name),label+" overview names its entries");
   const ban=(await scopeCall("get_article",{module:"eu-cra-2024-2847",article:"39",compact:true})).article;
   expect(ban.key_points.find(p=>p.paragraph==="4").truncated===true && ban.key_points.find(p=>p.paragraph==="2").truncated===false && /truncated/.test(ban.key_points_note) && /consultancy/.test(ban.verbatim_text),label+" shortened paragraphs are marked");
+  expect(!/^None/.test(ban.exemptions_or_carve_outs) && ban.exception_passages.some(p=>p.paragraph==="4" && p.text.includes("shall not preclude the use of assessed products")) && /never concludes/.test(ban.exception_passages_note),label+" exceptions are quoted and never denied");
   const czech=await scopeCall("get_country_progress",{country:"cz"});
   expect(czech.country==="CZ" && czech.lists.every(l=>["listed","listed_other_status","no_entry_found","not_verified"].includes(l.outcome) && l.checkedAt && l.official),label+" country progress with outcome, date and source",czech);
   const law=await scopeCall("get_module",{module:"eu-ai-act-2024-1689"});

@@ -11,6 +11,7 @@ import {
   type UnconsolidatedAmendment,
 } from "../../../../lib/articles";
 import { articleJsonLd } from "../../../../lib/jsonld";
+import { passageLabel } from "../../../../lib/markdown";
 
 export function getStaticPaths() {
   return articleStaticPaths();
@@ -145,6 +146,17 @@ const keyPoints = article.key_points ?? [];
 
     <h2 id="exemptions">Exemptions / carve-outs</h2>
     <p>{article.exemptions_or_carve_outs}</p>
+    {
+      article.exception_passages?.length ? (
+        <>
+          <h3>Sentences with exception wording</h3>
+          <p>{article.exception_passages_note}</p>
+          <ul>
+            {article.exception_passages.map((p) => <li>{passageLabel(p)}{p.text}</li>)}
+          </ul>
+        </>
+      ) : null
+    }
 
     <h2 id="cross-references">Cross-references</h2>
     <ul>

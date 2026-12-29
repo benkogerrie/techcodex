@@ -401,6 +401,9 @@ export function moduleToJson(mod: ModuleDoc) {
   };
 }
 
+export const passageLabel = (p: { paragraph: string | null; point: string | null }) =>
+  p.paragraph || p.point ? `[${[p.paragraph ? `Paragraph ${p.paragraph}` : "", p.point ? `point ${p.point}` : ""].filter(Boolean).join(", ")}] ` : "";
+
 export function articleToMarkdown(mod: ModuleDoc, article: CodexArticle): string {
   const meta = articleModuleMeta(mod.slug);
   const urls = articleUrls(mod.slug, article.article_number);
@@ -435,6 +438,10 @@ export function articleToMarkdown(mod: ModuleDoc, article: CodexArticle): string
     "## Exemptions / carve-outs",
     "",
     article.exemptions_or_carve_outs,
+    ...(article.exception_passages?.length
+      ? ["", "### Sentences with exception wording", "", article.exception_passages_note ?? "", "",
+          ...article.exception_passages.map((p) => `- ${passageLabel(p)}${p.text}`)]
+      : []),
     "",
     "## Cross-references",
     "",
