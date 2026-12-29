@@ -1,6 +1,7 @@
 import lookupJson from "./generated/lookup.json";
 import manifestJson from "./generated/manifest.json";
 import { CONCEPT_URI, NACE_LEVEL_LABEL } from "./meta";
+import { cnOrder, cnValidity, codesUnder, CN_NOTE } from "../../lib/cn-edition.js";
 
 export type NaceLevel = 1 | 2 | 3 | 4;
 export type Cardinality = "1:1" | "1:n" | "n:1" | "n:m" | "1:0" | "0:1";
@@ -357,7 +358,16 @@ export type ClassificationHit = {
     naceLinkMethod: NaceLinkMethod;
   };
   derived?: boolean;
+  /** CN codes only: where the code stands on the day of the question. */
+  validity?: ReturnType<typeof cnValidity>;
 };
+
+const CN_EDITIONS = { CN2026: cn2026, CN2027: cn2027 };
+
+/** For a code that was not found: CN codes with the same first digits, per edition. */
+export function cnCodesUnder(raw: string) {
+  return /^[\d\s.]+$/.test(raw.trim()) ? codesUnder(CN_EDITIONS, digitsOnly(raw)) : [];
+}
 
 function matchNace21(code: string): Nace21Node | undefined {
   return (
@@ -371,6 +381,7 @@ function matchNace21(code: string): Nace21Node | undefined {
 export function lookupByCode(
   raw: string,
   scheme?: ClassificationScheme | "auto",
+  now: number = Date.now(),
 ): ClassificationHit[] {
   const wanted = scheme && scheme !== "auto" ? scheme : null;
   const variants = dottedGuess(raw);
@@ -440,6 +451,7 @@ export function lookupByCode(
         heading: cpaByCode.get(map[key] ?? "")?.heading ?? null,
         goods: [goodsFromCn(sch, key, map[key])],
         derived: true,
+        validity: cnValidity(CN_EDITIONS, sch, key, now),
       });
     }
   };
@@ -467,8 +479,8 @@ export function lookupByCode(
   if (!wanted || wanted === "NACE21") tryNace21();
   if (!wanted || wanted === "NACE2") tryNace2();
   if (!wanted || wanted === "CPA22") tryCpa();
-  if (!wanted || wanted === "CN2026") tryCn("CN2026");
-  if (!wanted || wanted === "CN2027") tryCn("CN2027");
+  // The edition that applies on the day of the question comes first.
+  for (const sch of cnOrder(["CN2026", "CN2027"] as const, now)) if (!wanted || wanted === sch) tryCn(sch);
   if (!wanted || wanted === "HS2022") tryHs();
   return hits;
 }
@@ -531,14 +543,16 @@ export function lookupClassification(opts: {
   query?: string;
   scheme?: ClassificationScheme | "auto";
   limit?: number;
-}): { hits: ClassificationHit[]; note: string } {
+  now?: number;
+}): { hits: ClassificationHit[]; note: string; cnNote?: string } {
   const limit = Math.min(Math.max(opts.limit ?? 10, 1), 50);
   const scheme = opts.scheme ?? "auto";
   if (opts.code?.trim()) {
-    const hits = lookupByCode(opts.code, scheme).slice(0, limit);
+    const hits = lookupByCode(opts.code, scheme, opts.now).slice(0, limit);
     return {
       hits,
       note: "CN/HS → NACE Rev. 2.1 links are derived by TechCodex (CN/HS → CPA 2.2 → structural NACE). They are not an official Eurostat correspondence.",
+      ...(hits.some((h) => h.validity) ? { cnNote: CN_NOTE } : {}),
     };
   }
   if (opts.query?.trim()) {
