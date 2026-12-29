@@ -8,7 +8,7 @@ Before release, run the checks in the execution plan. Separate local, preview an
 
 ## Working with other agents
 
-Several AI agents (Claude, Codex, Grok and others) build here at the same time, all through the maintainer's account. The maintainer, Robbie, is not a programmer. He wants one thing above all: an AI that uses TechCodex must be able to trust that the data is current, or be told that it is not.
+Several AI agents (Claude, Codex, Grok and others) build here at the same time, all through the maintainer's account. The maintainer is not a programmer. He wants one thing above all: an AI that uses TechCodex must be able to trust that the data is current, or be told that it is not.
 
 **Before you start**
 1. Run `git fetch origin main` and branch from it. Never work from a downloaded copy or an earlier chat.
@@ -35,4 +35,4 @@ These points may be improved, not removed or weakened. `scripts/test-agreements.
 3. The scheduled jobs for the registers, the source comparison and the monitor.
 4. Existing tool names. Agents elsewhere depend on them. Adding tools and optional fields is fine.
 5. A failed check never counts as a successful one. Changed legal text and changed reviewed snapshots are never accepted without review.
-6. The site stays public, read-only and free of private data and keys.
+6. The site stays public, read-only and free of private data and keys. That includes the maintainer: never put his name, photo, personal site or social profiles in pages, data, code, commits or licences. Attribution is "TechCodex".

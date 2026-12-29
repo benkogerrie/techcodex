@@ -2,7 +2,7 @@
 /**
  * Static server for dist/ with UTF-8 Content-Type on .md/.txt/.json/.html.
  * Also serves POST/GET/OPTIONS /mcp via the bundled Pages Function handler.
- * Astro preview infers MIME without charset, which garbles “Höll” in Chromium.
+ * Astro preview infers MIME without charset, which garbles accented letters in Chromium.
  */
 import { createServer } from "node:http";
 import { readFile, stat } from "node:fs/promises";

@@ -10,10 +10,9 @@ export const SITE = {
   version: "0.5.0",
   lastVerified: "2026-12-29",
   maintainer: {
-    name: "Robbie Höll",
-    role: "AI Architect",
-    url: "https://robbie.es",
-    linkedin: "https://www.linkedin.com/in/robbie993/",
+    name: "TechCodex",
+    role: "independent project",
+    url: "https://github.com/benkogerrie/techcodex",
   },
   github: "https://github.com/benkogerrie/techcodex",
   disclaimer:
