@@ -22,12 +22,20 @@ FOOD = {"food-editions", "food-publications"}
 def coverage():
     program = 'import {SOURCES} from "./scripts/freshness/registry.mjs"; console.log(JSON.stringify(SOURCES))'
     sources = json.loads(subprocess.check_output(["node", "--input-type=module", "-e", program], timeout=20))
-    groups = {key: set() for key in ["feeds", "national", "supplement", "laws"]}
+    groups = {key: set() for key in ["feeds", "progress", "national", "supplement", "laws"]}
     for source in sources:
         name = source["id"]
         if name in FOOD:
             continue
-        if source.get("feed"):
+        if source.get("feed", "").startswith("data/progress/"):
+            group = "progress"
+            # An empty list is a valid reading here. Its own daily job dates it.
+            reading = json.loads(Path(source["feed"]).read_bytes())
+            if reading["id"] != name or not isinstance(reading["entries"], list) or not reading["checkedAt"]:
+                raise ValueError(f"Incomplete reading {name}")
+            if "cron:" not in Path(".github/workflows", source["workflow"]).read_text():
+                raise ValueError(f"No scheduled job for {name}")
+        elif source.get("feed"):
             group = "feeds"
             # Feed dates belong to the six daily importers. Never advance one here.
             summary = json.loads(Path(source["feed"]).read_bytes())

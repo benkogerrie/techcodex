@@ -14,6 +14,7 @@ class Monitor(unittest.TestCase):
     def test_inventory(self):
         groups = monitor.coverage()
         self.assertEqual(len(groups["feeds"]), 6)
+        self.assertEqual(len(groups["progress"]), 5)
         self.assertEqual(len(groups["supplement"]), 13)
         self.assertEqual(len(groups["national"]), 10)
         self.assertEqual(len(groups["laws"] - {"vehicle-safety", "marine-equipment"}), 15)

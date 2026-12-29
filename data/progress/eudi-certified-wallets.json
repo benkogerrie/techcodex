@@ -1,0 +1,16 @@
+{
+ "id": "eudi-certified-wallets",
+ "title": "Certified European Digital Identity Wallets",
+ "checkedAt": "2026-12-28T23:48:53Z",
+ "official": "https://eidas.ec.europa.eu/efda/wallet",
+ "source": "https://eidas.ec.europa.eu/efda/api/v2/wallet/published-lists/CERTIFIED_WALLET",
+ "version": {
+  "sequence": 1,
+  "issuedAt": "2026-12-07T11:08:12.000Z",
+  "nextUpdate": "2027-06-02T11:08:12.000Z",
+  "sha256": "5c84e8fca8d7587b99d85bb93b95c6eb070e2763cbf0f8ea9c8eeb84de7c8f8b",
+  "signature": "valid"
+ },
+ "entries": [],
+ "meaning": "A country that is not listed has no public entry at the time of the check. This does not show that nothing exists there."
+}

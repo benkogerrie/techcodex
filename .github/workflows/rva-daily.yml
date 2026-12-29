@@ -50,7 +50,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 1
+          fetch-depth: 0
       - uses: actions/download-artifact@v4
         with:
           name: rva-snapshot
@@ -66,5 +66,6 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git commit -m "Refresh verified RvA scopes and changes $(date -u +%F)"
+          git pull --rebase origin main
           git push origin HEAD:main
           python scripts/rva/check_live.py
