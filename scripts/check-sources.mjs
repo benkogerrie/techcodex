@@ -44,7 +44,7 @@ const SHOWVOC_DL =
 const PIN_M1 = {
   celexBase: "32023R1230",
   consolidatedCelex: "02023R1230-20260727",
-  amendments: ["32024R2748", "32026R1744"],
+  amendments: ["32024R2748", "32026R1744", "32026R2810"],
 };
 
 const PIN_M2 = {
@@ -52,7 +52,7 @@ const PIN_M2 = {
     base: "32006R1907",
     consolidatedPrefix: "02006R1907-",
     latestConsolidation: "02006R1907-20260622",
-    knownAmendmentsAfterConsolidation: ["32026R2382", "32026R2501", "32026R2530", "32026R2593", "32026R2754"],
+    knownAmendmentsAfterConsolidation: ["32026R2382", "32026R2501", "32026R2530", "32026R2593", "32026R2754", "32026R2773"],
   },
   cad: {
     base: "31998L0024",
@@ -278,7 +278,7 @@ const PIN_M6 = {
     "2023R1542/20260813",
     "2023R1542/20261111",
   ],
-  amending_acts: ["32024R1781", "32025R1561", "32026R1738", "32026R1770"],
+  amending_acts: ["32024R1781", "32025R1561", "32026R1738", "32026R1770", "32026R2810", "32026R2835"],
   corrigenda: [
     "32023R1542R(01)",
     "32023R1542R(02)",
@@ -469,7 +469,7 @@ const PIN_M8 = {
   document_date: "2024-06-13",
   entry_into_force: "2024-07-18",
   eli: "http://data.europa.eu/eli/reg/2024/1781/oj",
-  amending_acts: [],
+  amending_acts: ["32026R2810"],
   corrigenda: [
     "32024R1781R(01)",
     "32024R1781R(02)",
@@ -2091,9 +2091,14 @@ async function checkModule8(report) {
 
   const amendingIds = amendedBy.map((r) => r.celex).filter(Boolean);
   observed.amended_by = amendingIds;
-  if (amendingIds.length) {
+  const { extra: extraAmending, missing: missingAmending } = extraMissing(amendingIds, PIN_M8.amending_acts);
+  if (extraAmending.length) {
     report.ok = false;
-    report.failures.push(`M8: unpinned amending acts of 32024R1781: ${amendingIds.join(", ")}`);
+    report.failures.push(`M8: unpinned amending acts of 32024R1781: ${extraAmending.join(", ")}`);
+  }
+  if (missingAmending.length) {
+    report.ok = false;
+    report.failures.push(`M8: pinned amending acts of 32024R1781 missing from CELLAR: ${missingAmending.join(", ")}`);
   }
 
   const corrByCelex = new Map();

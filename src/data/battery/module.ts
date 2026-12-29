@@ -101,7 +101,7 @@ const overview: SectionDoc = {
         { label: "Due diligence (deferred)", value: "2027-08-18 (Article 48(1) as amended by 32025R1561)" },
         { label: "Articles", value: String(COUNTS.articles) },
         { label: "Annexes", value: String(COUNTS.annexes) },
-        { label: "Amending acts in pin", value: "M1–M4 (unconsolidated amending acts: none)" },
+        { label: "Amending acts in pin", value: "M1–M4 (not in the pin: 32026R2835 and 32026R2810)" },
         { label: "Last verified", value: SOURCE.verification_date },
         {
           label: "SHA-256 (EN XHTML 02023R1542-20261111)",
@@ -116,7 +116,7 @@ const overview: SectionDoc = {
     },
     {
       type: "p",
-      text: `This module follows the English CELLAR XHTML of consolidated text ${META.pinned_consolidation} (${META.pinned_consolidation_label}). The authentic act is CELEX ${META.base_celex}, ${META.oj_reference}, document date ${META.document_date}. Entry into force: ${META.entry_into_force} (Article 96(1)). Unconsolidated amending acts: none. Every act linked in CELLAR as amending 32023R1542 is incorporated in ${META.pinned_consolidation}.`,
+      text: `This module follows the English CELLAR XHTML of consolidated text ${META.pinned_consolidation} (${META.pinned_consolidation_label}). The authentic act is CELEX ${META.base_celex}, ${META.oj_reference}, document date ${META.document_date}. Entry into force: ${META.entry_into_force} (Article 96(1)). Published but not in this text: Regulations (EU) 2026/2835 and (EU) 2026/2810 of 16 December 2026, see the published amendments on this page.`,
     },
     {
       type: "h2",

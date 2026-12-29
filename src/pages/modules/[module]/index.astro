@@ -1,6 +1,7 @@
 ---
 import ScopeFinder from "../../../components/ScopeFinder.astro";
 import Base from "../../../layouts/Base.astro";
+import PendingAmendments from "../../../components/PendingAmendments.astro";
 import FormatLinks from "../../../components/FormatLinks.astro";
 import { allModules, findModule } from "../../../data/catalog";
 import { moduleJsonLd } from "../../../lib/jsonld";
@@ -26,6 +27,7 @@ if (!mod) throw new Error("unknown module");
     <p class="kicker">Module</p>
     <h1>{mod.title}</h1>
     <p class="lede">{mod.summary}</p>
+    <PendingAmendments slug={mod.slug} />
     <p class="meta-row">
       <span class:list={["badge", mod.status]}>{mod.status === "live" ? "Live" : "Planned"}</span>
       {mod.version ? <span>Version {mod.version}</span> : null}

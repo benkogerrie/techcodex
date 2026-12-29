@@ -206,6 +206,12 @@ async function runSuite(call, label) {
   const ban=(await scopeCall("get_article",{module:"eu-cra-2024-2847",article:"39",compact:true})).article;
   expect(ban.key_points.find(p=>p.paragraph==="4").truncated===true && ban.key_points.find(p=>p.paragraph==="2").truncated===false && /truncated/.test(ban.key_points_note) && /consultancy/.test(ban.verbatim_text),label+" shortened paragraphs are marked");
   expect(!/^None/.test(ban.exemptions_or_carve_outs) && ban.exception_passages.some(p=>p.paragraph==="4" && p.text.includes("shall not preclude the use of assessed products")) && /never concludes/.test(ban.exception_passages_note),label+" exceptions are quoted and never denied");
+  const battery=await scopeCall("get_section",{module:"eu-battery-regulation-2023-1542",section:"conformity-operators"});
+  expect(battery.pendingAmendments?.acts.some(a=>a.celex==="32026R2835" && a.changes[0].appliesFrom==="2027-01-18"),label+" battery answers carry the new turnover limit");
+  const ecodesign=await scopeCall("get_section",{module:"eu-espr-2024-1781",section:"timeline"});
+  expect(/31 December 2028/.test(ecodesign.pendingAmendments?.acts[0].changes[0].effect),label+" ecodesign dates carry the extension");
+  const notifiedBody=(await scopeCall("get_article",{module:"eu-machinery-regulation-2023-1230",article:"25"})).article;
+  expect(notifiedBody.unconsolidated_amendment?.amending_act_celex==="32026R2810",label+" machinery article carries the published amendment");
   const czech=await scopeCall("get_country_progress",{country:"cz"});
   expect(czech.country==="CZ" && czech.lists.every(l=>["listed","listed_other_status","no_entry_found","not_verified"].includes(l.outcome) && l.checkedAt && l.official),label+" country progress with outcome, date and source",czech);
   const law=await scopeCall("get_module",{module:"eu-ai-act-2024-1689"});

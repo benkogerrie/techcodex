@@ -11,9 +11,15 @@ import { CRA_SLUG } from "./cra/meta";
 import { MACHINERY_ARTICLES } from "./machinery/articles-full";
 import { MACHINERY_SLUG } from "./machinery/meta";
 import { articleRouteSlug, type CodexArticle } from "../lib/articles";
+import { articleAmendment } from "../lib/pending-amendments.js";
 import { withExceptions } from "../lib/exceptions.js";
 import { markExtracts } from "../lib/extracts.js";
 import type { ModuleDoc } from "../lib/types";
+
+const withAmendment = (slug: string, article: Record<string, any>) => ({
+  ...article,
+  unconsolidated_amendment: article.unconsolidated_amendment ?? articleAmendment(slug, article.article_number),
+});
 
 export type ArticlePageProps = {
   mod: ModuleDoc;
@@ -32,7 +38,7 @@ export function articleStaticPaths(): { params: { module: string; article: strin
     if (!mod) return [];
     return articles.map((article) => ({
       params: { module: slug, article: articleRouteSlug(article.article_number) },
-      props: { mod, article: withExceptions(markExtracts(article)) as CodexArticle },
+      props: { mod, article: withAmendment(slug, withExceptions(markExtracts(article))) as CodexArticle },
     }));
   });
 }

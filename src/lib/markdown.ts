@@ -1,3 +1,4 @@
+import { pendingAmendments, pendingMarkdown } from "./pending-amendments.js";
 import {
   ARTICLE_MODULES,
   articleModuleMeta,
@@ -122,7 +123,7 @@ export function sectionToMarkdown(mod: ModuleDoc, section: SectionDoc): string {
           ]),
         ].join("\n")
       : "";
-  return header(section.title, extra) + "\n" + renderBlocks(section.blocks) + items;
+  return header(section.title, extra) + "\n" + renderBlocks(section.blocks) + items + pendingMarkdown(mod.slug);
 }
 
 export function moduleToMarkdown(mod: ModuleDoc): string {
@@ -148,7 +149,8 @@ export function moduleToMarkdown(mod: ModuleDoc): string {
     mod.summary +
     "\n\n## Sections\n\n" +
     toc +
-    "\n"
+    "\n" +
+    pendingMarkdown(mod.slug)
   );
 }
 
@@ -189,11 +191,18 @@ export function sectionToJson(mod: ModuleDoc, section: SectionDoc) {
     blocks: section.blocks,
     ...(section.dataset === undefined ? {} : { dataset: section.dataset }),
     items: section.items ?? [],
+    ...withPending(mod.slug),
   };
 }
 
+const withPending = (slug: string) => {
+  const pending = pendingAmendments(slug);
+  return pending ? { pendingAmendments: pending } : {};
+};
+
 export function moduleToJson(mod: ModuleDoc) {
   return {
+    ...withPending(mod.slug),
     techcodex: {
       version: SITE.version,
       generated: SITE.lastVerified,

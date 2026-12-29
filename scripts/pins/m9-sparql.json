@@ -379,7 +379,7 @@
   },
   "amended_by_32011L0065": {
     "sparql": "PREFIX cdm: <http://publications.europa.eu/ontology/cdm#> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> SELECT DISTINCT ?celex ?date WHERE { ?a cdm:resource_legal_amends_resource_legal ?w . ?w cdm:resource_legal_id_celex \"32011L0065\"^^xsd:string . ?a cdm:resource_legal_id_celex ?celex . OPTIONAL { ?a cdm:work_date_document ?date } } ORDER BY ?celex LIMIT 100",
-    "expected_row_count": 89,
+    "expected_row_count": 90,
     "columns": [
       "celex",
       "date"
@@ -740,6 +740,10 @@
       [
         "32025L2456",
         "2025-11-26"
+      ],
+      [
+        "32026L2867",
+        "2026-12-16"
       ]
     ]
   },
