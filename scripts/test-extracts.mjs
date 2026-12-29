@@ -19,6 +19,8 @@ test("text without numbers and labels that cannot be found stay on the safe side
   assert.equal(make("All of it.\nMore.", [{ paragraph: null, text: "All of it. More." }]).key_points[0].truncated, false);
   assert.equal(make("All of it.\nMore.", [{ paragraph: null, text: "All of it. …" }]).key_points[0].text, "All of it. …");
   assert.equal(make("1.\nEnd.", [{ paragraph: "7", text: "End." }]).key_points[0].truncated, true);
+  // An unnumbered point next to numbered ones cannot be placed.
+  assert.equal(make("1.\nEnd.", [{ paragraph: null, text: "1. End." }, { paragraph: "1", text: "End." }]).key_points[0].truncated, true);
   const none = { verbatim_text: "x" };
   assert.equal(markExtracts(none), none);
 });

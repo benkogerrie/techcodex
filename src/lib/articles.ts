@@ -36,6 +36,8 @@ export type ArticleCrossReferences = {
 export type ArticleKeyPoint = {
   paragraph: string | null;
   text: string;
+  /** Added at build time: text of this paragraph is left out. */
+  truncated?: boolean;
 };
 
 export type ArticleApplicationDates = {

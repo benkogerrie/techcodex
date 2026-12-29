@@ -644,7 +644,7 @@ export const GET: APIRoute = () => {
             c1_corrected_dates_in_article: { type: "array", items: { type: "string" } },
             application_dates: { type: ["object", "null"] },
             key_points_note: { type: "string" },
-            key_points: { type: "array", items: { type: "object" }, description: "Opening words per paragraph. truncated: true means that text is left out." },
+            key_points: { type: "array", items: { type: "object", properties: { paragraph: { type: ["string", "null"] }, text: { type: "string" }, truncated: { type: "boolean" } } }, description: "Opening words per paragraph. truncated: true means that text is left out." },
             unconsolidated_amendment: { type: ["object", "null"] },
             core_obligation_or_scope: { type: "string" },
             exemptions_or_carve_outs: { type: "string" },

@@ -71,8 +71,8 @@ export function overview(all) {
       alsoListsOutsideEU: current ? others(r) : null })),
     // Names in the same answer. Otherwise "listed" reads as the end of the search.
     entries: Object.fromEntries(all.filter(s => s.current).map(({ reading: r }) => [r.id, { total: r.entries.length,
-      shown: r.entries.slice(0, NAMES).map(e => ({ country: e.country, name: e.name })) }])),
-    more: "Call again with country for the status of each version, the last known entries of a list that is not verified, and the changes.",
+      shown: r.entries.slice(0, NAMES).map(e => ({ country: e.country, name: e.name, ...(e.versions && { statuses: [...new Set(e.versions.map(v => v.status))] }) })) }])),
+    more: "A name shows only that the entry is on that list. Statuses are the words of the list, and only active means in force. Call again with country for the status of each version, the last known entries of a list that is not verified, and the changes.",
     countries: byName.map(code => ({ country: code, name: countryName(code),
       ...Object.fromEntries(all.map(({ reading: r, current }) => [r.id, current ? found(r.entries.filter(e => e.country === code)) : "not_verified"])) })),
   };

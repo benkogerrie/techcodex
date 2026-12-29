@@ -62,6 +62,11 @@ test("the overview names its entries, and only from current readings", () => {
   const many = [reading("a", Array.from({ length: 70 }, (_, i) => e("ES", undefined, "W" + i)))], big = overview(states(many, [fact("a")], now)).entries.a;
   assert.deepEqual([big.total, big.shown.length], [70, 60]);
 });
+test("the overview shows the statuses of a wallet next to its name", () => {
+  const r = [reading("a", [e("ES", [v("1", "active")], "Good"), e("ES", [v("1", "withdrawn"), v("2", "withdrawn")], "Gone"), e("HR", [v("1", "suspended"), v("2", "active")])])];
+  assert.deepEqual(overview(states(r, [fact("a")], now)).entries.a.shown.map(x => [x.name, x.statuses]),
+    [["Good", ["active"]], ["Gone", ["withdrawn"]], ["Wallet HR", ["suspended", "active"]]]);
+});
 test("a failure known at build time reaches every country in the static files", () => {
   const d = view([reading("a", [e("ES")], { lastError: later }), reading("b", [], { lastError: { at: "2026-12-28T00:00:00Z", message: "old" } })]), text = markdown(d);
   assert.equal(d.lists[0].countriesListed, null);
