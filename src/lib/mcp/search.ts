@@ -751,6 +751,15 @@ function rank(query: string, opts: { limit?: number; module?: string }) {
   return { ranked, records, limit };
 }
 
+/** Stable keys of the results, for the ranking test. Not used by a tool. */
+export function searchKeys(query: string, count = 10): string[] {
+  const { ranked, records } = rank(query, {});
+  return ranked.slice(0, count).map((h) => {
+    const r = records.get(h);
+    return r ? [r.module.slug, r.section?.slug ?? "", r.kind, r.id].join("|") : `eu-food-law|${h.section?.id}|section|${h.section?.id}`;
+  });
+}
+
 export function searchIndexSize(): number {
   return INDEX.length + foodHits("food").length;
 }

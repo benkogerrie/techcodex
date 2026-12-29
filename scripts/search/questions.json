@@ -1,0 +1,948 @@
+[
+ {
+  "q": "distributor checks before selling IoT gadgets",
+  "best": [
+   "eu-cra-2024-2847|articles|article|article-20"
+  ],
+  "ok": [
+   "eu-cra-2024-2847|articles|article|article-21",
+   "eu-cra-2024-2847|articles|article|article-22",
+   "eu-cra-2024-2847|definitions|definition|art-3-17"
+  ]
+ },
+ {
+  "q": "siloxanes D4 D5 D6 SVHC",
+  "best": [
+   "eu-reach-svhc-oel|svhc-candidate-list|item|name-decamethylcyclopentasiloxane-d5",
+   "eu-reach-svhc-oel|svhc-candidate-list|item|name-dodecamethylcyclohexasiloxane-d6",
+   "eu-reach-svhc-oel|svhc-candidate-list|item|name-octamethylcyclotetrasiloxane-d4"
+  ],
+  "ok": [
+   "eu-reach-svhc-oel|svhc-candidate-list|item|0b0236e18b5021b8",
+   "eu-reach-svhc-oel|svhc-candidate-list|item|0b0236e18b50236e",
+   "eu-reach-svhc-oel|svhc-candidate-list|item|0b0236e18a8c89dd"
+  ]
+ },
+ {
+  "q": "are farm tractors excluded from machinery rules",
+  "best": [
+   "eu-machinery-regulation-2023-1230|scope|item|art-2-2-i",
+   "eu-machinery-regulation-2023-1230|scope|section|scope"
+  ],
+  "ok": [
+   "eu-machinery-regulation-2023-1230|articles|article|article-2"
+  ]
+ },
+ {
+  "q": "staff AI training obligation",
+  "best": [
+   "eu-ai-act-2024-1689|articles|article|article-4"
+  ],
+  "ok": [
+   "eu-ai-act-2024-1689|definitions|definition|art-3-56"
+  ]
+ },
+ {
+  "q": "when must batteries carry a QR code",
+  "best": [
+   "eu-battery-regulation-2023-1542|timeline|item|timeline-2027-02-18-54"
+  ],
+  "ok": [
+   "eu-battery-regulation-2023-1542|definitions|definition|art-3-24"
+  ]
+ },
+ {
+  "q": "mercury in UV lamps exemption expiry",
+  "best": [
+   "eu-rohs-2011-65-ppwr-2025-40|rohs-annex-iii|item|annex-iii-1-f-I",
+   "eu-rohs-2011-65-ppwr-2025-40|rohs-annex-iii|item|annex-iii-2-b-4-II",
+   "eu-rohs-2011-65-ppwr-2025-40|rohs-annex-iii|item|annex-iii-4-f-IV",
+   "eu-rohs-2011-65-ppwr-2025-40|rohs-annex-iii|item|annex-iii-4-a-I"
+  ],
+  "ok": [
+   "eu-rohs-2011-65-ppwr-2025-40|rohs-annex-iii|section|rohs-annex-iii"
+  ]
+ },
+ {
+  "q": "national transposition deadline NIS2",
+  "best": [
+   "eu-nis2-directive-2022-2555|timeline|item|timeline-2024-10-17-09"
+  ],
+  "ok": [
+   "eu-nis2-directive-2022-2555|timeline|item|timeline-2024-10-18-14",
+   "eu-nis2-directive-2022-2555|timeline|section|timeline",
+   "eu-nis2-directive-2022-2555|overview|section|overview"
+  ]
+ },
+ {
+  "q": "fire extinguisher maintenance interval workplace",
+  "best": [
+   "workplace-inspections|de-fire-protection|section|de-fire-protection",
+   "workplace-inspections|nl-fire-protection|section|nl-fire-protection"
+  ],
+  "ok": []
+ },
+ {
+  "q": "LLM provider documentation and copyright policy duties",
+  "best": [
+   "eu-ai-act-2024-1689|articles|article|article-53",
+   "eu-ai-act-2024-1689|gpai|item|art_53",
+   "eu-ai-act-2024-1689|gpai|article|art_53"
+  ],
+  "ok": [
+   "eu-ai-act-2024-1689|gpai|section|gpai",
+   "eu-ai-act-2024-1689|articles|article|article-54",
+   "eu-ai-act-2024-1689|gpai|item|art_54",
+   "eu-ai-act-2024-1689|gpai|article|art_54",
+   "eu-ai-act-2024-1689|articles|article|article-55",
+   "eu-ai-act-2024-1689|gpai|item|art_55",
+   "eu-ai-act-2024-1689|gpai|article|art_55",
+   "eu-ai-act-2024-1689|articles|article|article-56",
+   "eu-ai-act-2024-1689|gpai|item|art_56",
+   "eu-ai-act-2024-1689|gpai|article|art_56",
+   "eu-ai-act-2024-1689|articles|article|article-101"
+  ]
+ },
+ {
+  "q": "DPP technical standards published",
+  "best": [
+   "eu-espr-2024-1781|digital-product-passport|item|en-18216",
+   "eu-espr-2024-1781|digital-product-passport|item|en-18219",
+   "eu-espr-2024-1781|digital-product-passport|item|en-18220",
+   "eu-espr-2024-1781|digital-product-passport|item|en-18221",
+   "eu-espr-2024-1781|digital-product-passport|item|en-18222",
+   "eu-espr-2024-1781|digital-product-passport|item|en-18223"
+  ],
+  "ok": [
+   "eu-espr-2024-1781|timeline|item|timeline-19",
+   "eu-espr-2024-1781|digital-product-passport|section|digital-product-passport"
+  ]
+ },
+ {
+  "q": "supply chain due diligence postponed to when",
+  "best": [
+   "eu-battery-regulation-2023-1542|timeline|item|timeline-2027-08-18-64",
+   "eu-battery-regulation-2023-1542|timeline|item|timeline-2025-07-31-19"
+  ],
+  "ok": [
+   "eu-battery-regulation-2023-1542|timeline|item|timeline-2025-08-18-27",
+   "eu-battery-regulation-2023-1542|timeline|item|timeline-2026-07-26-36",
+   "eu-battery-regulation-2023-1542|timeline|item|timeline-2028-08-18-77",
+   "eu-battery-regulation-2023-1542||module|eu-battery-regulation-2023-1542",
+   "eu-battery-regulation-2023-1542|overview|section|overview",
+   "eu-battery-regulation-2023-1542|timeline|section|timeline"
+  ]
+ },
+ {
+  "q": "open source foundation obligations CRA",
+  "best": [
+   "eu-cra-2024-2847|articles|article|article-24",
+   "eu-cra-2024-2847|article-24|section|article-24",
+   "eu-cra-2024-2847|article-24|item|article-24",
+   "eu-cra-2024-2847|article-24|article|art_24"
+  ],
+  "ok": [
+   "eu-cra-2024-2847|definitions|definition|art-3-14",
+   "eu-cra-2024-2847|articles|article|article-25",
+   "eu-cra-2024-2847|articles|article|article-64",
+   "eu-cra-2024-2847|articles|article|article-52"
+  ]
+ },
+ {
+  "q": "maximum fine essential entity",
+  "best": [
+   "eu-nis2-directive-2022-2555|enforcement-fines|item|art-34-4-essential",
+   "eu-nis2-directive-2022-2555|enforcement-fines|section|enforcement-fines"
+  ],
+  "ok": [
+   "eu-nis2-directive-2022-2555|enforcement-fines|item|art-34-5-important",
+   "eu-nis2-directive-2022-2555||module|eu-nis2-directive-2022-2555"
+  ]
+ },
+ {
+  "q": "lithium recovery target recyclers",
+  "best": [
+   "eu-battery-regulation-2023-1542|collection-recycling|item|annex-xii-c-1-lithium",
+   "eu-battery-regulation-2023-1542|collection-recycling|item|annex-xii-c-2-lithium"
+  ],
+  "ok": [
+   "eu-battery-regulation-2023-1542|collection-recycling|section|collection-recycling",
+   "eu-battery-regulation-2023-1542|collection-recycling|item|annex-xii-b-1-2",
+   "eu-battery-regulation-2023-1542|collection-recycling|item|annex-xii-b-2-6",
+   "eu-battery-regulation-2023-1542|timeline|item|timeline-2027-12-31-65",
+   "eu-battery-regulation-2023-1542|timeline|item|timeline-2031-12-31-95"
+  ]
+ },
+ {
+  "q": "is a password manager an important product",
+  "best": [
+   "eu-cra-2024-2847|annex-iii|annex|annex-iii-class-i-3",
+   "eu-cra-2024-2847|annex-iii|section|annex-iii"
+  ],
+  "ok": [
+   "eu-cra-2024-2847|articles|article|article-7",
+   "eu-cra-2024-2847|articles|article|article-32"
+  ]
+ },
+ {
+  "q": "Wat is de grenswaarde voor lood op de werkplek?",
+  "best": [
+   "eu-reach-svhc-oel|occupational-exposure-limits|item|32004L0037:Annex III:r030"
+  ],
+  "ok": [
+   "eu-reach-svhc-oel|svhc-candidate-list|item|name-lead"
+  ]
+ },
+ {
+  "q": "AI credit scoring of consumers rules",
+  "best": [
+   "eu-ai-act-2024-1689|annex-iii|definition|5",
+   "eu-ai-act-2024-1689|annex-iii|annex|annex-iii-5",
+   "eu-ai-act-2024-1689|annex-iii|annex|annex-iii-5-b"
+  ],
+  "ok": [
+   "eu-ai-act-2024-1689|articles|article|article-6",
+   "eu-ai-act-2024-1689|articles|article|article-26",
+   "eu-ai-act-2024-1689|articles|article|article-27",
+   "eu-ai-act-2024-1689|articles|article|article-86"
+  ]
+ },
+ {
+  "q": "fine for using a banned AI system",
+  "best": [
+   "eu-ai-act-2024-1689|articles|article|article-99"
+  ],
+  "ok": [
+   "eu-ai-act-2024-1689|articles|article|article-5",
+   "eu-ai-act-2024-1689|article-5|section|article-5",
+   "eu-ai-act-2024-1689|articles|article|article-100"
+  ]
+ },
+ {
+  "q": "no added sugar claim with fruit concentrate",
+  "best": [
+   "eu-food-law|no-added-sugars|section|no-added-sugars"
+  ],
+  "ok": [
+   "eu-food-law|sugar-free|section|sugar-free",
+   "eu-food-law|low-sugars|section|low-sugars",
+   "eu-food-law|fruit-juice|section|fruit-juice"
+  ]
+ },
+ {
+  "q": "PFAS in food packaging limits",
+  "best": [
+   "eu-rohs-2011-65-ppwr-2025-40|ppwr-substances|item|pfas-a",
+   "eu-rohs-2011-65-ppwr-2025-40|ppwr-substances|item|pfas-b",
+   "eu-rohs-2011-65-ppwr-2025-40|ppwr-substances|item|pfas-c",
+   "eu-rohs-2011-65-ppwr-2025-40|ppwr-substances|section|ppwr-substances"
+  ],
+  "ok": [
+   "eu-rohs-2011-65-ppwr-2025-40|timeline|item|ppwr-timeline-07",
+   "eu-rohs-2011-65-ppwr-2025-40|timeline|item|ppwr-timeline-28",
+   "eu-rohs-2011-65-ppwr-2025-40||module|eu-rohs-2011-65-ppwr-2025-40",
+   "eu-rohs-2011-65-ppwr-2025-40|overview|section|overview"
+  ]
+ },
+ {
+  "q": "ban on throwing away unsold clothes",
+  "best": [
+   "eu-espr-2024-1781|timeline|item|timeline-22",
+   "eu-espr-2024-1781|unsold-goods-destruction|section|unsold-goods-destruction"
+  ],
+  "ok": [
+   "eu-espr-2024-1781|unsold-goods-destruction|item|cn-4203",
+   "eu-espr-2024-1781|unsold-goods-destruction|item|cn-61",
+   "eu-espr-2024-1781|unsold-goods-destruction|item|cn-62",
+   "eu-espr-2024-1781|unsold-goods-destruction|item|cn-6504",
+   "eu-espr-2024-1781|unsold-goods-destruction|item|cn-6505",
+   "eu-espr-2024-1781|timeline|item|timeline-20",
+   "eu-espr-2024-1781|timeline|item|timeline-37",
+   "eu-espr-2024-1781|timeline|item|timeline-12",
+   "eu-espr-2024-1781|definitions|definition|art-2-34",
+   "eu-espr-2024-1781|definitions|definition|art-2-37",
+   "eu-espr-2024-1781||module|eu-espr-2024-1781",
+   "eu-espr-2024-1781|overview|section|overview"
+  ]
+ },
+ {
+  "q": "honey blend country of origin labelling",
+  "best": [
+   "eu-food-law|honey|section|honey"
+  ],
+  "ok": [
+   "eu-food-law|honey-correction|section|honey-correction",
+   "eu-food-law|primary-ingredient-origin|section|primary-ingredient-origin"
+  ]
+ },
+ {
+  "q": "AI screening of job applications high-risk?",
+  "best": [
+   "eu-ai-act-2024-1689|annex-iii|definition|4",
+   "eu-ai-act-2024-1689|annex-iii|annex|annex-iii-4",
+   "eu-ai-act-2024-1689|annex-iii|annex|annex-iii-4-a",
+   "eu-ai-act-2024-1689|annex-iii|section|annex-iii"
+  ],
+  "ok": [
+   "eu-ai-act-2024-1689|annex-iii|annex|annex-iii-4-b",
+   "eu-ai-act-2024-1689|articles|article|article-6",
+   "eu-ai-act-2024-1689|articles|article|article-26"
+  ]
+ },
+ {
+  "q": "compressor tank keuring",
+  "best": [
+   "workplace-inspections|nl-air-receiver|section|nl-air-receiver",
+   "workplace-inspections|de-air-receiver|section|de-air-receiver"
+  ],
+  "ok": []
+ },
+ {
+  "q": "difference between essential and important entities",
+  "best": [
+   "eu-nis2-directive-2022-2555|scope-entities|section|scope-entities",
+   "eu-nis2-directive-2022-2555|scope-entities|item|important-art-3-2"
+  ],
+  "ok": [
+   "eu-nis2-directive-2022-2555|scope-entities|item|essential-01",
+   "eu-nis2-directive-2022-2555|scope-entities|item|essential-02",
+   "eu-nis2-directive-2022-2555|scope-entities|item|essential-03",
+   "eu-nis2-directive-2022-2555|scope-entities|item|essential-04",
+   "eu-nis2-directive-2022-2555|scope-entities|item|essential-05",
+   "eu-nis2-directive-2022-2555|scope-entities|item|essential-06",
+   "eu-nis2-directive-2022-2555|scope-entities|item|essential-07",
+   "eu-nis2-directive-2022-2555|enforcement-fines|item|art-34-4-essential",
+   "eu-nis2-directive-2022-2555|enforcement-fines|item|art-34-5-important"
+  ]
+ },
+ {
+  "q": "Is this Dutch lab accredited for a specific test method?",
+  "best": [
+   "nl-rva-scopes|overview|section|nl-rva-scopes-overview",
+   "nl-rva-scopes||module|nl-rva-scopes"
+  ],
+  "ok": [
+   "nl-rva-scopes|method|section|nl-rva-scopes-method",
+   "eu-accreditation-ea-rva|rva-index|section|eu-accreditation-ea-rva-rva-index"
+  ]
+ },
+ {
+  "q": "NACE code for a bakery",
+  "best": [
+   "eu-nace-rev-2-1-hs-cn|nace-rev-2-1|item|10.71"
+  ],
+  "ok": [
+   "eu-nace-rev-2-1-hs-cn|nace-rev-2-1|item|10.7",
+   "eu-nace-rev-2-1-hs-cn|nace-rev-2-1|item|47.24",
+   "eu-nace-rev-2-1-hs-cn|nace-correspondence|item|10.71→10.71-L4",
+   "eu-nace-rev-2-1-hs-cn|nace-correspondence|item|10.86→10.71-L4"
+  ]
+ },
+ {
+  "q": "Aan welke eisen moet een afscherming of beveiligingsinrichting op een machine voldoen?",
+  "best": [
+   "eu-machinery-regulation-2023-1230|annex-iii|annex|ehss-1-4"
+  ],
+  "ok": [
+   "eu-machinery-regulation-2023-1230|annex-iii|annex|ehss-1-3"
+  ]
+ },
+ {
+  "q": "minimum recycled lithium and cobalt in EV batteries",
+  "best": [
+   "eu-battery-regulation-2023-1542|substances-recycled-content|item|article-8-first",
+   "eu-battery-regulation-2023-1542|substances-recycled-content|item|article-8-second"
+  ],
+  "ok": [
+   "eu-battery-regulation-2023-1542|substances-recycled-content|section|substances-recycled-content",
+   "eu-battery-regulation-2023-1542|timeline|item|timeline-2031-08-18-94",
+   "eu-battery-regulation-2023-1542|timeline|item|timeline-2036-08-18-102"
+  ]
+ },
+ {
+  "q": "when does the new machinery regulation replace the directive",
+  "best": [
+   "eu-machinery-regulation-2023-1230|timeline|item|art-54-20-january-2027",
+   "eu-machinery-regulation-2023-1230|timeline|section|timeline",
+   "eu-machinery-regulation-2023-1230|articles|article|article-54"
+  ],
+  "ok": [
+   "eu-machinery-regulation-2023-1230|articles|article|article-51",
+   "eu-machinery-regulation-2023-1230|articles|article|article-52",
+   "eu-machinery-regulation-2023-1230|overview|section|overview",
+   "eu-machinery-regulation-2023-1230||module|eu-machinery-2023-1230"
+  ]
+ },
+ {
+  "q": "SBI/NACE code voor het schoonmaken van gebouwen",
+  "best": [
+   "eu-nace-rev-2-1-hs-cn|nace-rev-2-1|item|81.21"
+  ],
+  "ok": [
+   "eu-nace-rev-2-1-hs-cn|nace-rev-2-1|item|81.2",
+   "eu-nace-rev-2-1-hs-cn|nace-rev-2-1|item|81",
+   "eu-nace-rev-2-1-hs-cn|nace-rev-2-1|item|81.22",
+   "eu-nace-rev-2-1-hs-cn|nace-rev-2-1|item|81.23"
+  ]
+ },
+ {
+  "q": "supplier security checks under NIS2",
+  "best": [
+   "eu-nis2-directive-2022-2555|risk-management-reporting|definition|(d)",
+   "eu-nis2-directive-2022-2555|risk-management-reporting|item|art-21-d",
+   "eu-nis2-directive-2022-2555|risk-management-reporting|section|risk-management-reporting"
+  ],
+  "ok": [
+   "eu-nis2-directive-2022-2555|risk-management-reporting|definition|(e)",
+   "eu-nis2-directive-2022-2555|risk-management-reporting|item|art-21-e"
+  ]
+ },
+ {
+  "q": "very thin plastic bags definition",
+  "best": [
+   "eu-rohs-2011-65-ppwr-2025-40|ppwr-definitions|item|ppwr-art-3-57",
+   "eu-rohs-2011-65-ppwr-2025-40|ppwr-definitions|definition|ppwr-art-3-57"
+  ],
+  "ok": [
+   "eu-rohs-2011-65-ppwr-2025-40|ppwr-definitions|item|ppwr-art-3-55",
+   "eu-rohs-2011-65-ppwr-2025-40|ppwr-definitions|definition|ppwr-art-3-55",
+   "eu-rohs-2011-65-ppwr-2025-40|ppwr-definitions|item|ppwr-art-3-56",
+   "eu-rohs-2011-65-ppwr-2025-40|ppwr-definitions|definition|ppwr-art-3-56"
+  ]
+ },
+ {
+  "q": "Hoeveel procent van de transportverpakkingen moet herbruikbaar zijn?",
+  "best": [
+   "eu-rohs-2011-65-ppwr-2025-40|ppwr-recycled-content-reuse|item|reuse-2030",
+   "eu-rohs-2011-65-ppwr-2025-40|ppwr-recycled-content-reuse|item|reuse-2040",
+   "eu-rohs-2011-65-ppwr-2025-40|timeline|item|ppwr-timeline-23",
+   "eu-rohs-2011-65-ppwr-2025-40|timeline|item|ppwr-timeline-38",
+   "eu-rohs-2011-65-ppwr-2025-40|ppwr-recycled-content-reuse|section|ppwr-recycled-content-reuse"
+  ],
+  "ok": []
+ },
+ {
+  "q": "coordinated vulnerability disclosure policy product maker",
+  "best": [
+   "eu-cra-2024-2847|annex-i|annex|annex-i-part-ii-5",
+   "eu-cra-2024-2847|annex-i|definition|(5)"
+  ],
+  "ok": [
+   "eu-cra-2024-2847|annex-i|annex|annex-i-part-ii-6",
+   "eu-cra-2024-2847|annex-i|definition|(6)",
+   "eu-cra-2024-2847|articles|article|article-13",
+   "eu-cra-2024-2847|article-13|section|article-13",
+   "eu-cra-2024-2847|article-13|item|article-13",
+   "eu-cra-2024-2847|article-13|article|art_13",
+   "eu-nis2-directive-2022-2555|risk-management-reporting|definition|(e)",
+   "eu-nis2-directive-2022-2555|risk-management-reporting|item|art-21-e"
+  ]
+ },
+ {
+  "q": "suspended German accreditation check",
+  "best": [
+   "de-dakks-scopes||module|de-dakks-scopes",
+   "de-dakks-scopes|method|section|de-dakks-scopes-method"
+  ],
+  "ok": [
+   "de-dakks-scopes|changes|section|de-dakks-scopes-changes",
+   "de-dakks-scopes|overview|section|de-dakks-scopes-overview"
+  ]
+ },
+ {
+  "q": "lead in aluminium alloy exemption",
+  "best": [
+   "eu-rohs-2011-65-ppwr-2025-40|rohs-annex-iii|item|annex-iii-6-b-",
+   "eu-rohs-2011-65-ppwr-2025-40|rohs-annex-iii|item|annex-iii-6-b-I",
+   "eu-rohs-2011-65-ppwr-2025-40|rohs-annex-iii|item|annex-iii-6-b-II",
+   "eu-rohs-2011-65-ppwr-2025-40|rohs-annex-iii|item|annex-iii-6-b-III"
+  ],
+  "ok": [
+   "eu-rohs-2011-65-ppwr-2025-40|timeline|item|rohs-timeline-14"
+  ]
+ },
+ {
+  "q": "which EU regulations do the Dutch building decrees cite",
+  "best": [
+   "nl-bbl-bal-eu-crosswalk|eu-crosswalk|section|nl-bbl-bal-eu-crosswalk-eu-crosswalk",
+   "nl-bbl-bal-eu-crosswalk||module|nl-bbl-bal-eu-crosswalk"
+  ],
+  "ok": [
+   "nl-bbl-bal-eu-crosswalk|celex-summary|section|nl-bbl-bal-eu-crosswalk-celex-summary",
+   "nl-bbl-bal-eu-crosswalk|overview|section|nl-bbl-bal-eu-crosswalk-overview"
+  ]
+ },
+ {
+  "q": "fines Cyber Resilience Act manufacturers",
+  "best": [
+   "eu-cra-2024-2847|articles|article|article-64"
+  ],
+  "ok": []
+ },
+ {
+  "q": "does NIS2 apply to our food company",
+  "best": [
+   "eu-nis2-directive-2022-2555|annex-ii-sectors|annex|annex-ii-r4-e1",
+   "eu-nis2-directive-2022-2555|annex-ii-sectors|section|annex-ii-sectors"
+  ],
+  "ok": [
+   "eu-nis2-directive-2022-2555|scope-entities|item|important-art-3-2",
+   "eu-nis2-directive-2022-2555|scope-entities|section|scope-entities"
+  ]
+ },
+ {
+  "q": "default password rules for connected devices",
+  "best": [
+   "eu-cra-2024-2847|annex-i|annex|annex-i-part-i-2-b",
+   "eu-cra-2024-2847|annex-i|definition|(b)",
+   "eu-cra-2024-2847|annex-i|annex|annex-i-part-i-2-d",
+   "eu-cra-2024-2847|annex-i|definition|(d)",
+   "eu-cra-2024-2847|annex-i|section|annex-i"
+  ],
+  "ok": []
+ },
+ {
+  "q": "training compute threshold for systemic risk models",
+  "best": [
+   "eu-ai-act-2024-1689|articles|article|article-51",
+   "eu-ai-act-2024-1689|gpai|item|art_51",
+   "eu-ai-act-2024-1689|gpai|article|art_51",
+   "eu-ai-act-2024-1689|gpai|section|gpai"
+  ],
+  "ok": [
+   "eu-ai-act-2024-1689|definitions|definition|art-3-65",
+   "eu-ai-act-2024-1689|definitions|definition|art-3-64",
+   "eu-ai-act-2024-1689|definitions|definition|art-3-67",
+   "eu-ai-act-2024-1689|articles|article|article-52",
+   "eu-ai-act-2024-1689|gpai|item|art_52",
+   "eu-ai-act-2024-1689|gpai|article|art_52",
+   "eu-ai-act-2024-1689|articles|article|article-55",
+   "eu-ai-act-2024-1689|gpai|item|art_55",
+   "eu-ai-act-2024-1689|gpai|article|art_55"
+  ]
+ },
+ {
+  "q": "homogeneous material meaning",
+  "best": [
+   "eu-rohs-2011-65-ppwr-2025-40|rohs-definitions|item|rohs-art-3-20",
+   "eu-rohs-2011-65-ppwr-2025-40|rohs-definitions|definition|rohs-art-3-20"
+  ],
+  "ok": []
+ },
+ {
+  "q": "safety components with machine learning need notified body?",
+  "best": [
+   "eu-machinery-regulation-2023-1230|annex-i|annex|annex-i-a-5",
+   "eu-machinery-regulation-2023-1230|annex-i|annex|annex-i-a-6"
+  ],
+  "ok": [
+   "eu-machinery-regulation-2023-1230|articles|article|article-6",
+   "eu-machinery-regulation-2023-1230|articles|article|article-25",
+   "eu-machinery-regulation-2023-1230|annex-i|section|annex-i"
+  ]
+ },
+ {
+  "q": "is multi-factor login mandatory",
+  "best": [
+   "eu-nis2-directive-2022-2555|risk-management-reporting|definition|(j)",
+   "eu-nis2-directive-2022-2555|risk-management-reporting|item|art-21-j",
+   "eu-nis2-directive-2022-2555|risk-management-reporting|section|risk-management-reporting"
+  ],
+  "ok": []
+ },
+ {
+  "q": "when can I write gluten free",
+  "best": [
+   "eu-food-law|gluten-claims|section|gluten-claims"
+  ],
+  "ok": []
+ },
+ {
+  "q": "model contract clauses for data sharing from the Commission",
+  "best": [
+   "eu-data-act-2023-2854|enforcement|item|32026h2394",
+   "eu-data-act-2023-2854|enforcement|item|ch-ix-10"
+  ],
+  "ok": [
+   "eu-data-act-2023-2854|timeline|item|timeline-12",
+   "eu-data-act-2023-2854|enforcement|section|enforcement"
+  ]
+ },
+ {
+  "q": "energy drink caffeine warning threshold",
+  "best": [
+   "eu-food-law|caffeine-drinks|section|caffeine-drinks"
+  ],
+  "ok": []
+ },
+ {
+  "q": "digital user manual allowed for machines?",
+  "best": [
+   "eu-machinery-regulation-2023-1230|articles|article|article-10",
+   "eu-machinery-regulation-2023-1230|economic-operators|section|economic-operators"
+  ],
+  "ok": [
+   "eu-machinery-regulation-2023-1230|articles|article|article-11",
+   "eu-machinery-regulation-2023-1230|articles|article|article-21",
+   "eu-machinery-regulation-2023-1230|annex-iii|annex|ehss-1-7",
+   "eu-machinery-regulation-2023-1230|definitions|definition|art-3-17"
+  ]
+ },
+ {
+  "q": "are SMEs exempt from the destruction prohibition",
+  "best": [
+   "eu-espr-2024-1781|timeline|item|timeline-37"
+  ],
+  "ok": [
+   "eu-espr-2024-1781|unsold-goods-destruction|section|unsold-goods-destruction",
+   "eu-espr-2024-1781|timeline|item|timeline-22"
+  ]
+ },
+ {
+  "q": "how often must a forklift be inspected",
+  "best": [
+   "workplace-inspections|nl-forklift|section|nl-forklift",
+   "workplace-inspections|de-forklift|section|de-forklift"
+  ],
+  "ok": [
+   "workplace-inspections|nl-work-equipment|section|nl-work-equipment",
+   "workplace-inspections|de-work-equipment|section|de-work-equipment"
+  ]
+ },
+ {
+  "q": "from what date does the CRA fully apply",
+  "best": [
+   "eu-cra-2024-2847|timeline|item|timeline-2027-12-11-14",
+   "eu-cra-2024-2847|articles|article|article-71"
+  ],
+  "ok": [
+   "eu-cra-2024-2847|timeline|section|timeline",
+   "eu-cra-2024-2847|articles|article|article-69",
+   "eu-cra-2024-2847|timeline|item|timeline-2027-12-11-15",
+   "eu-cra-2024-2847||module|eu-cra-2024-2847",
+   "eu-cra-2024-2847|overview|section|overview"
+  ]
+ },
+ {
+  "q": "cadmium limit in batteries",
+  "best": [
+   "eu-battery-regulation-2023-1542|substances-recycled-content|item|annex-i-2",
+   "eu-battery-regulation-2023-1542|substances-recycled-content|section|substances-recycled-content"
+  ],
+  "ok": []
+ },
+ {
+  "q": "testing laboratory and technical inspection activity code",
+  "best": [
+   "eu-nace-rev-2-1-hs-cn|nace-rev-2-1|item|71.20",
+   "eu-nace-rev-2-1-hs-cn|nace-rev-2-1|item|71.2"
+  ],
+  "ok": [
+   "eu-nace-rev-2-1-hs-cn|nace-correspondence|item|71.20→71.20-L4"
+  ]
+ },
+ {
+  "q": "when do high-risk AI rules start to apply",
+  "best": [
+   "eu-ai-act-2024-1689|timeline|item|timeline-2027-12-02-17",
+   "eu-ai-act-2024-1689|timeline|item|timeline-2028-08-02-18",
+   "eu-ai-act-2024-1689|articles|article|article-113"
+  ],
+  "ok": [
+   "eu-ai-act-2024-1689|timeline|section|timeline",
+   "eu-ai-act-2024-1689|articles|article|article-111",
+   "eu-ai-act-2024-1689|timeline|item|timeline-2026-08-02-10",
+   "eu-ai-act-2024-1689|annex-iii|section|annex-iii"
+  ]
+ },
+ {
+  "q": "hospitals covered by EU cyber directive",
+  "best": [
+   "eu-nis2-directive-2022-2555|annex-i-sectors|annex|annex-i-r31-e1"
+  ],
+  "ok": [
+   "eu-nis2-directive-2022-2555|annex-i-sectors|section|annex-i-sectors"
+  ]
+ },
+ {
+  "q": "restricted substances list RoHS",
+  "best": [
+   "eu-rohs-2011-65-ppwr-2025-40|rohs-annex-ii|section|rohs-annex-ii",
+   "eu-rohs-2011-65-ppwr-2025-40|rohs-annex-ii|item|annex-ii-1",
+   "eu-rohs-2011-65-ppwr-2025-40|rohs-annex-ii|item|annex-ii-2",
+   "eu-rohs-2011-65-ppwr-2025-40|rohs-annex-ii|item|annex-ii-3",
+   "eu-rohs-2011-65-ppwr-2025-40|rohs-annex-ii|item|annex-ii-4",
+   "eu-rohs-2011-65-ppwr-2025-40|rohs-annex-ii|item|annex-ii-5",
+   "eu-rohs-2011-65-ppwr-2025-40|rohs-annex-ii|item|annex-ii-6",
+   "eu-rohs-2011-65-ppwr-2025-40|rohs-annex-ii|item|annex-ii-7",
+   "eu-rohs-2011-65-ppwr-2025-40|rohs-annex-ii|item|annex-ii-8",
+   "eu-rohs-2011-65-ppwr-2025-40|rohs-annex-ii|item|annex-ii-9",
+   "eu-rohs-2011-65-ppwr-2025-40|rohs-annex-ii|item|annex-ii-10"
+  ],
+  "ok": []
+ },
+ {
+  "q": "PPWR packaging waste reduction targets per person",
+  "best": [
+   "eu-rohs-2011-65-ppwr-2025-40|ppwr-labelling-waste|item|waste-2030",
+   "eu-rohs-2011-65-ppwr-2025-40|ppwr-labelling-waste|item|waste-2035",
+   "eu-rohs-2011-65-ppwr-2025-40|ppwr-labelling-waste|item|waste-2040",
+   "eu-rohs-2011-65-ppwr-2025-40|timeline|item|ppwr-timeline-27",
+   "eu-rohs-2011-65-ppwr-2025-40|timeline|item|ppwr-timeline-35",
+   "eu-rohs-2011-65-ppwr-2025-40|timeline|item|ppwr-timeline-39",
+   "eu-rohs-2011-65-ppwr-2025-40|ppwr-labelling-waste|section|ppwr-labelling-waste"
+  ],
+  "ok": []
+ },
+ {
+  "q": "unfair data clauses imposed on a business",
+  "best": [
+   "eu-data-act-2023-2854|frand-unfair-terms|item|ch-iv-01",
+   "eu-data-act-2023-2854|frand-unfair-terms|item|ch-iv-02",
+   "eu-data-act-2023-2854|frand-unfair-terms|item|ch-iv-03",
+   "eu-data-act-2023-2854|frand-unfair-terms|item|ch-iv-04",
+   "eu-data-act-2023-2854|frand-unfair-terms|item|ch-iv-05",
+   "eu-data-act-2023-2854|frand-unfair-terms|item|art-13-4-a",
+   "eu-data-act-2023-2854|frand-unfair-terms|item|art-13-4-b",
+   "eu-data-act-2023-2854|frand-unfair-terms|item|art-13-4-c",
+   "eu-data-act-2023-2854|frand-unfair-terms|item|art-13-5-a",
+   "eu-data-act-2023-2854|frand-unfair-terms|item|art-13-5-b",
+   "eu-data-act-2023-2854|frand-unfair-terms|item|art-13-5-c",
+   "eu-data-act-2023-2854|frand-unfair-terms|item|art-13-5-d",
+   "eu-data-act-2023-2854|frand-unfair-terms|item|art-13-5-e",
+   "eu-data-act-2023-2854|frand-unfair-terms|item|art-13-5-f",
+   "eu-data-act-2023-2854|frand-unfair-terms|item|art-13-5-g"
+  ],
+  "ok": [
+   "eu-data-act-2023-2854|frand-unfair-terms|section|frand-unfair-terms",
+   "eu-data-act-2023-2854|frand-unfair-terms|item|ch-iv-06",
+   "eu-data-act-2023-2854|frand-unfair-terms|item|ch-iv-07",
+   "eu-data-act-2023-2854|frand-unfair-terms|item|ch-iii-02"
+  ]
+ },
+ {
+  "q": "garage car repair NACE",
+  "best": [
+   "eu-nace-rev-2-1-hs-cn|nace-rev-2-1|item|95.31",
+   "eu-nace-rev-2-1-hs-cn|nace-rev-2-1|item|95.3"
+  ],
+  "ok": [
+   "eu-nace-rev-2-1-hs-cn|nace-rev-2-1|item|95",
+   "eu-nace-rev-2-1-hs-cn|nace-correspondence|item|45.20→95.31-L4"
+  ]
+ },
+ {
+  "q": "when is a cloud outage a significant incident",
+  "best": [
+   "eu-nis2-directive-2022-2555|risk-management-reporting|item|ir-art-7"
+  ],
+  "ok": [
+   "eu-nis2-directive-2022-2555|risk-management-reporting|item|ir-art-3",
+   "eu-nis2-directive-2022-2555|risk-management-reporting|item|ir-art-4"
+  ]
+ },
+ {
+  "q": "NACE code bierbrouwerij",
+  "best": [
+   "eu-nace-rev-2-1-hs-cn|nace-rev-2-1|item|11.05"
+  ],
+  "ok": [
+   "eu-nace-rev-2-1-hs-cn|nace-correspondence|item|11.05→11.05-L4"
+  ]
+ },
+ {
+  "q": "Wat moet er verplicht in de voedingswaardetabel staan?",
+  "best": [
+   "eu-food-law|nutrition-declaration|section|nutrition-declaration"
+  ],
+  "ok": []
+ },
+ {
+  "q": "which products get ecodesign rules first",
+  "best": [
+   "eu-espr-2024-1781|working-plan-enforcement|item|working-plan-52025dc0187"
+  ],
+  "ok": [
+   "eu-espr-2024-1781|working-plan-enforcement|section|working-plan-enforcement",
+   "eu-espr-2024-1781|timeline|item|timeline-08",
+   "eu-espr-2024-1781|timeline|item|timeline-09"
+  ]
+ },
+ {
+  "q": "emotion detection of employees allowed AI Act",
+  "best": [
+   "eu-ai-act-2024-1689|article-5|definition|(f)",
+   "eu-ai-act-2024-1689|article-5|item|art-5-1-f",
+   "eu-ai-act-2024-1689|articles|article|article-5",
+   "eu-ai-act-2024-1689|article-5|section|article-5"
+  ],
+  "ok": [
+   "eu-ai-act-2024-1689|annex-iii|annex|annex-iii-1-c",
+   "eu-ai-act-2024-1689|definitions|definition|art-3-39",
+   "eu-ai-act-2024-1689|articles|article|article-50"
+  ]
+ },
+ {
+  "q": "Welke vergoeding mag een datahouder vragen aan een mkb-bedrijf?",
+  "best": [
+   "eu-data-act-2023-2854|frand-unfair-terms|item|ch-iii-06",
+   "eu-data-act-2023-2854|frand-unfair-terms|item|ch-iii-07"
+  ],
+  "ok": [
+   "eu-data-act-2023-2854|frand-unfair-terms|item|ch-iii-08"
+  ]
+ },
+ {
+  "q": "when was the old Ecodesign Directive repealed",
+  "best": [
+   "eu-espr-2024-1781|timeline|item|timeline-04"
+  ],
+  "ok": [
+   "eu-espr-2024-1781|timeline|item|timeline-27",
+   "eu-espr-2024-1781|timeline|item|timeline-39",
+   "eu-espr-2024-1781|timeline|item|relative-08"
+  ]
+ },
+ {
+  "q": "data centre and hosting activity classification",
+  "best": [
+   "eu-nace-rev-2-1-hs-cn|nace-rev-2-1|item|63.10",
+   "eu-nace-rev-2-1-hs-cn|nace-rev-2-1|item|63.1"
+  ],
+  "ok": [
+   "eu-nace-rev-2-1-hs-cn|nace-rev-2-1|item|63",
+   "eu-nace-rev-2-1-hs-cn|nace-correspondence|item|63.11→63.10-L4"
+  ]
+ },
+ {
+  "q": "selling groceries online what info before checkout",
+  "best": [
+   "eu-food-law|distance-selling|section|distance-selling"
+  ],
+  "ok": []
+ },
+ {
+  "q": "Which duties does a company have when it only uses a high-risk AI tool?",
+  "best": [
+   "eu-ai-act-2024-1689|articles|article|article-26"
+  ],
+  "ok": [
+   "eu-ai-act-2024-1689|articles|article|article-27",
+   "eu-ai-act-2024-1689|definitions|definition|art-3-4",
+   "eu-ai-act-2024-1689|articles|article|article-86"
+  ]
+ },
+ {
+  "q": "when do cloud egress fees disappear",
+  "best": [
+   "eu-data-act-2023-2854|timeline|item|timeline-14",
+   "eu-data-act-2023-2854|cloud-switching|item|ch-vi-07"
+  ],
+  "ok": [
+   "eu-data-act-2023-2854|timeline|item|timeline-04",
+   "eu-data-act-2023-2854|definitions|definition|art-2-35",
+   "eu-data-act-2023-2854|definitions|definition|art-2-36",
+   "eu-data-act-2023-2854|cloud-switching|section|cloud-switching",
+   "eu-data-act-2023-2854||module|eu-data-act-2023-2854",
+   "eu-data-act-2023-2854|timeline|section|timeline"
+  ]
+ },
+ {
+  "q": "smart door locks and baby monitors cybersecurity class",
+  "best": [
+   "eu-cra-2024-2847|annex-iii|annex|annex-iii-class-i-17",
+   "eu-cra-2024-2847|annex-iii|section|annex-iii"
+  ],
+  "ok": [
+   "eu-cra-2024-2847|articles|article|article-7",
+   "eu-cra-2024-2847|articles|article|article-32",
+   "eu-cra-2024-2847|annex-iii|annex|annex-iii-class-i-18"
+  ]
+ },
+ {
+  "q": "regulatory sandbox for startups testing AI",
+  "best": [
+   "eu-ai-act-2024-1689|articles|article|article-57",
+   "eu-ai-act-2024-1689|articles|article|article-58"
+  ],
+  "ok": [
+   "eu-ai-act-2024-1689|definitions|definition|art-3-55",
+   "eu-ai-act-2024-1689|definitions|definition|art-3-54",
+   "eu-ai-act-2024-1689|articles|article|article-59",
+   "eu-ai-act-2024-1689|articles|article|article-62"
+  ]
+ },
+ {
+  "q": "e-bike battery category",
+  "best": [
+   "eu-battery-regulation-2023-1542|scope-categories|item|category-2",
+   "eu-battery-regulation-2023-1542|definitions|definition|art-3-11",
+   "eu-battery-regulation-2023-1542|scope-categories|section|scope-categories"
+  ],
+  "ok": [
+   "eu-battery-regulation-2023-1542|definitions|section|definitions"
+  ]
+ },
+ {
+  "q": "freight trucking company sector code",
+  "best": [
+   "eu-nace-rev-2-1-hs-cn|nace-rev-2-1|item|49.41"
+  ],
+  "ok": [
+   "eu-nace-rev-2-1-hs-cn|nace-rev-2-1|item|49.4",
+   "eu-nace-rev-2-1-hs-cn|nace-correspondence|item|49.41→49.41-L4"
+  ]
+ },
+ {
+  "q": "carbon footprint statement electric car battery",
+  "best": [
+   "eu-battery-regulation-2023-1542|timeline|item|timeline-2025-02-18-16"
+  ],
+  "ok": [
+   "eu-battery-regulation-2023-1542|timeline|item|timeline-2024-02-18-05",
+   "eu-battery-regulation-2023-1542|timeline|item|timeline-2026-08-18-40",
+   "eu-battery-regulation-2023-1542|timeline|item|timeline-2028-02-18-69",
+   "eu-battery-regulation-2023-1542|battery-passport|item|annex-xiii-1-c",
+   "eu-battery-regulation-2023-1542|timeline|section|timeline"
+  ]
+ },
+ {
+  "q": "repairability requirements ESPR",
+  "best": [
+   "eu-espr-2024-1781|ecodesign-parameters|item|art-5-1-e",
+   "eu-espr-2024-1781|ecodesign-parameters|item|annex-i-b"
+  ],
+  "ok": [
+   "eu-espr-2024-1781|ecodesign-parameters|item|annex-i-e",
+   "eu-espr-2024-1781|ecodesign-parameters|section|ecodesign-parameters",
+   "eu-espr-2024-1781|definitions|definition|art-2-20",
+   "eu-espr-2024-1781|definitions|definition|art-2-48"
+  ]
+ },
+ {
+  "q": "formaldehyde 8 hour exposure limit",
+  "best": [
+   "eu-reach-svhc-oel|occupational-exposure-limits|item|32004L0037:Annex III:r026"
+  ],
+  "ok": []
+ },
+ {
+  "q": "temp staffing agency code",
+  "best": [
+   "eu-nace-rev-2-1-hs-cn|nace-rev-2-1|item|78.20",
+   "eu-nace-rev-2-1-hs-cn|nace-rev-2-1|item|78.2"
+  ],
+  "ok": [
+   "eu-nace-rev-2-1-hs-cn|nace-rev-2-1|item|78",
+   "eu-nace-rev-2-1-hs-cn|nace-correspondence|item|78.20→78.20-L4",
+   "eu-nace-rev-2-1-hs-cn|nace-correspondence|item|78.30→78.20-L4"
+  ]
+ },
+ {
+  "q": "diesel fumes workplace limit",
+  "best": [
+   "eu-reach-svhc-oel|occupational-exposure-limits|item|32004L0037:Annex III:r020"
+  ],
+  "ok": []
+ }
+]

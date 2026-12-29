@@ -4,7 +4,7 @@ import { FUNCTION_STEMS as STOP_STEMS, stem, words } from "./search-match.js";
 import { LAWS, SAME } from "./search-terms.js";
 
 const K = 1.2, B = 0.6, FIELD = { title: 3, body: 1 };
-const LAW_ELSEWHERE = 0.35, SYNONYM = 0.6, PREFIX = 0.5, DATED = 1.5, TITLE_FIT = 0.3, NAMED = 120;
+const LAW_ELSEWHERE = 0.35, SYNONYM = 0.6, PREFIX = 0.5, DATED = 1.5, TITLE_FIT = 0.3, NAMED = 120, SPREAD = 0.6;
 const same = new Map(Object.entries(SAME).map(([k, v]) => [stem(k), [...new Set(words(v).map(stem))].filter(s => !STOP_STEMS.has(s))]));
 // These name a law and a subject. They keep their weight.
 const CONTENT = new Set(["svhc", "battery", "machinery", "packaging", "system", "model", "tool"].map(stem));
@@ -38,7 +38,7 @@ export function buildRanker(docs) {
   };
 
   return function scores(query) {
-    const lower = query.toLowerCase(), total = new Float64Array(docs.length);
+    const lower = query.toLowerCase(), total = new Float64Array(docs.length), found = new Uint8Array(docs.length);
     const terms = new Map(words(query).map(w => [stem(w), w]).filter(([s]) => usable(s) && !STOP_STEMS.has(s)));
     const named = LAWS.map(([re, slug]) => [re.exec(lower)?.[0], slug]).filter(([text]) => text);
     const laws = named.map(([, slug]) => slug);
@@ -60,7 +60,7 @@ export function buildRanker(docs) {
         return weight;
       }));
       best += known * (K + 1);
-      for (const [i, s] of perDoc) total[i] += s;
+      for (const [i, s] of perDoc) { total[i] += s; found[i]++; }
     }
     const dated = /\b(when|deadline|deadlines|date|dates|timeline|wanneer|vanaf|termijn)\b/.test(lower);
     // "article 14" or "annex III" names a place in a law. Go there first.
@@ -69,7 +69,7 @@ export function buildRanker(docs) {
     return total.map((s, i) => {
       if (!s) return 0;
       const d = docs[i];
-      let v = s / best * 200 * (d.weight ?? 1);
+      let v = s / best * 200 * (d.weight ?? 1) * (1 - SPREAD + SPREAD * found[i] / terms.size);
       if (laws.length && !laws.includes(d.module)) v *= LAW_ELSEWHERE;
       if (dated && d.dated) v *= DATED;
       const title = titles[i];

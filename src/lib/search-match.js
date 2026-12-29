@@ -1,5 +1,5 @@
-// Ranking adds up single words, so a long text can score high on a subject it does
-// not cover. This says which words of the question a result really contains.
+// A result can rank first and still not cover the question. This says which words of
+// the question a result really contains.
 const FUNCTION = ("a an and any are as at be been by can could did do does for from had has have how i if in into is it its may me must my need no not of on or our shall should so some than that the their them then there these they this those to under up us use was we were what when where which who whom whose why will with would you your " +
   "about after all also before between both during each every per de het een en van voor in op is zijn wat welke wanneer hoe moet mag").split(" ");
 // Words of every law. They do not show the subject, but they do help the ranking.
