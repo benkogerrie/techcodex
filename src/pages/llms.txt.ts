@@ -71,6 +71,7 @@ export const GET: APIRoute = () => {
     `- [OpenAPI 3.1](${SITE.url}/openapi.json): read-only JSON endpoints`,
     `- [Sitemap](${SITE.url}/sitemap.xml)`,
     `- [About](${SITE.url}/about)`,
+    `- [Licences and reuse](${SITE.url}/license) · [Markdown](${SITE.url}/license.md) · [JSON](${SITE.url}/license.json)`,
     "",
     "## MCP",
     "",

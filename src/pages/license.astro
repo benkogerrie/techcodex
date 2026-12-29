@@ -1,0 +1,101 @@
+---
+import Base from "../layouts/Base.astro";
+import FormatLinks from "../components/FormatLinks.astro";
+import {
+  LICENSE_PAGE,
+  CC_BY_40,
+  CC_BY_40_NAME,
+  ATTRIBUTION,
+  MIT_LICENSE_URL,
+  EURLEX_LEGAL_NOTICE,
+  COMMISSION_DECISION_2011_833,
+  SOURCE_TERMS,
+  RVA_REGISTER,
+  RVA_WOO,
+  DAKKS_REGISTER,
+  OVERHEID_HERGEBRUIK,
+  ECHA_CANDIDATE_LIST,
+  BWB_REPOSITORY,
+} from "../data/license";
+import { crumbs } from "../lib/seo";
+
+const eurLex = SOURCE_TERMS.find((s) => s.id === "eur-lex")!;
+const otherSources = SOURCE_TERMS.filter((s) => s.id !== "eur-lex");
+---
+
+<Base
+  title={LICENSE_PAGE.title}
+  description={LICENSE_PAGE.description}
+  canonicalPath={LICENSE_PAGE.path}
+  markdownPath={`${LICENSE_PAGE.path}.md`}
+  includeLlmsFull
+  breadcrumbs={crumbs({ name: LICENSE_PAGE.title, path: LICENSE_PAGE.path })}
+>
+  <div class="wrap measure">
+    <h1>{LICENSE_PAGE.title}</h1>
+    <p>{LICENSE_PAGE.description}</p>
+    <FormatLinks
+      html={LICENSE_PAGE.path}
+      md={`${LICENSE_PAGE.path}.md`}
+      json={`${LICENSE_PAGE.path}.json`}
+    />
+
+    <h2>Site code</h2>
+    <p>
+      The site code is licensed under the MIT License. See the
+      <a href={MIT_LICENSE_URL}>LICENSE file in the repository</a>.
+      That file is titled “MIT License”.
+    </p>
+
+    <h2>TechCodex structuring, summaries and crosswalks</h2>
+    <p>
+      TechCodex’s own structuring, summaries and crosswalks are licensed under
+      <a href={CC_BY_40}>Creative Commons Attribution 4.0 International ({CC_BY_40_NAME})</a>.
+      Attribution: {ATTRIBUTION}.
+    </p>
+
+    <h2>EU legal texts</h2>
+    <p>
+      Union legal acts remain subject to the reuse rules of EUR-Lex and the
+      Publications Office of the EU. See the
+      <a href={EURLEX_LEGAL_NOTICE}>EUR-Lex legal notice</a>
+      and
+      <a href={COMMISSION_DECISION_2011_833}>Commission Decision 2011/833/EU</a>.
+    </p>
+    <p>{eurLex.note}</p>
+
+    <h2>Authentic text</h2>
+    <p>
+      The authentic, legally binding text remains the Official Journal of the
+      European Union as published on EUR-Lex. TechCodex is not an official
+      publication of the European Union.
+    </p>
+
+    <h2>National and other source publishers</h2>
+    <p>
+      For the sources below, the publisher’s own terms apply. TechCodex does not
+      license those materials.
+    </p>
+    {
+      otherSources.map((s) => (
+        <section>
+          <h3>{s.publisher}</h3>
+          <p>Used in: {s.usedIn}.</p>
+          <p>
+            Official page: <a href={s.termsUrl}>{s.termsLabel}</a>.
+          </p>
+          <p>{s.note}</p>
+        </section>
+      ))
+    }
+    <h3>Further official links</h3>
+    <ul>
+      <li><a href={RVA_REGISTER}>RvA public register</a></li>
+      <li><a href={RVA_WOO}>RvA Wet open overheid</a></li>
+      <li><a href={DAKKS_REGISTER}>DAkkS register</a></li>
+      <li><a href={OVERHEID_HERGEBRUIK}>Overheid.nl, reusing information</a></li>
+      <li><a href={BWB_REPOSITORY}>BWB-XML repository host</a></li>
+      <li><a href={ECHA_CANDIDATE_LIST}>ECHA Candidate List</a></li>
+    </ul>
+  </div>
+</Base>

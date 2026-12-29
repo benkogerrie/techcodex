@@ -2,8 +2,9 @@ import {
   articleSitePath,
   type CodexArticle,
 } from "./articles";
+import { CC_BY_40 } from "../data/license";
 import { SITE } from "../data/site";
-import type { ModuleDoc, SectionDoc, SourceRef } from "./types";
+import type { ModuleDoc, PlannedModule, SectionDoc, SourceRef } from "./types";
 
 export type JsonLd = Record<string, unknown>;
 
@@ -17,6 +18,46 @@ function person() {
     name: SITE.maintainer.name,
     url: SITE.maintainer.url,
   };
+}
+
+function spatialCoverage(mod: { slug: string }): JsonLd | JsonLd[] {
+  if (mod.slug.startsWith("nl-")) {
+    return { "@type": "Country", name: "Netherlands" };
+  }
+  if (mod.slug.startsWith("de-")) {
+    return { "@type": "Country", name: "Germany" };
+  }
+  if (mod.slug === "workplace-inspections") {
+    return [
+      { "@type": "Country", name: "Netherlands" },
+      { "@type": "Country", name: "Germany" },
+    ];
+  }
+  return { "@type": "Place", name: "European Union" };
+}
+
+function moduleKeywords(mod: ModuleDoc | PlannedModule): string[] {
+  const keys = new Set<string>();
+  if ("shortTitle" in mod && mod.shortTitle) keys.add(mod.shortTitle);
+  if (mod.officialSource?.celex) keys.add(mod.officialSource.celex);
+  if (mod.officialSource?.name) keys.add(mod.officialSource.name);
+  if (mod.slug) keys.add(mod.slug);
+  return [...keys];
+}
+
+function moduleDistribution(slug: string): JsonLd[] {
+  return [
+    {
+      "@type": "DataDownload",
+      encodingFormat: "application/json",
+      contentUrl: abs(`/modules/${slug}.json`),
+    },
+    {
+      "@type": "DataDownload",
+      encodingFormat: "text/markdown",
+      contentUrl: abs(`/modules/${slug}.md`),
+    },
+  ];
 }
 
 function basedOn(source: SourceRef | null | undefined): JsonLd | undefined {
@@ -81,6 +122,7 @@ export function catalogDatasetJsonLd(): JsonLd {
     dateModified: SITE.lastVerified,
     inLanguage: SITE.language,
     creator: person(),
+    license: CC_BY_40,
   };
 }
 
@@ -111,8 +153,14 @@ export function moduleJsonLd(mod: ModuleDoc): JsonLd[] {
     name: mod.title,
     description: mod.summary,
     url: abs(path),
+    license: CC_BY_40,
     inLanguage: SITE.language,
     creator: person(),
+    maintainer: person(),
+    isAccessibleForFree: true,
+    spatialCoverage: spatialCoverage(mod),
+    keywords: moduleKeywords(mod),
+    distribution: moduleDistribution(mod.slug),
   };
   if (mod.lastVerified) dataset.dateModified = mod.lastVerified;
   if (mod.officialCitation) dataset.citation = mod.officialCitation;

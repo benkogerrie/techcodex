@@ -490,6 +490,7 @@ export const GET: APIRoute = () => {
             html: { type: "string", format: "uri" },
             md: { type: "string", format: "uri" },
             json: { type: "string", format: "uri" },
+            license: { type: "string", format: "uri" },
           },
         },
         SectionListItem: {

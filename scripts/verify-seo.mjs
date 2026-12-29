@@ -119,6 +119,70 @@ else {
   console.log(`sitemap URLs: ${locs.length}`);
 }
 
+function jsonLdBlocks(html) {
+  const blocks = [];
+  for (const match of html.matchAll(
+    /<script\b[^>]*\btype=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi,
+  )) {
+    try {
+      blocks.push(JSON.parse(match[1]));
+    } catch (err) {
+      return { error: err.message, raw: match[1].slice(0, 180) };
+    }
+  }
+  return { blocks };
+}
+
+function jsonLdNodes(blocks) {
+  return blocks.flatMap((b) => (Array.isArray(b) ? b : [b]));
+}
+
+function jsonLdTypes(node) {
+  const t = node?.["@type"];
+  return Array.isArray(t) ? t : t ? [t] : [];
+}
+
+function isModuleOverview(rel) {
+  const parts = rel.replace(/^\//, "").split("/");
+  return parts[0] === "modules" && parts.length === 3 && parts[2] === "index.html";
+}
+
+let datasetPages = 0;
+for (const file of htmlFiles) {
+  const rel = "/" + relative(DIST, file).replace(/\\/g, "/");
+  if (rel === "/404.html" || !isModuleOverview(rel)) continue;
+  const html = readFileSync(file, "utf8");
+  const parsed = jsonLdBlocks(html);
+  if (parsed.error) {
+    fail(`${rel} Dataset JSON-LD is not parseable: ${parsed.error}: ${parsed.raw}`);
+    continue;
+  }
+  const dataset = jsonLdNodes(parsed.blocks).find((n) =>
+    jsonLdTypes(n).includes("Dataset"),
+  );
+  if (!dataset) {
+    fail(`${rel} missing JSON-LD @type Dataset`);
+    continue;
+  }
+  for (const field of ["name", "description", "url", "license"]) {
+    if (!dataset[field]) fail(`${rel} Dataset JSON-LD missing ${field}`);
+  }
+  const dist = Array.isArray(dataset.distribution)
+    ? dataset.distribution
+    : dataset.distribution
+      ? [dataset.distribution]
+      : [];
+  const downloads = dist.filter((d) => jsonLdTypes(d).includes("DataDownload"));
+  if (!downloads.length) {
+    fail(`${rel} Dataset JSON-LD distribution has no DataDownload`);
+  } else if (!downloads.some((d) => d.contentUrl && d.encodingFormat)) {
+    fail(`${rel} Dataset JSON-LD DataDownload missing contentUrl+encodingFormat`);
+  }
+  datasetPages += 1;
+}
+if (!datasetPages) fail("no module overview pages found for Dataset JSON-LD");
+else console.log(`Dataset JSON-LD: ${datasetPages} module overview pages`);
+
 if (process.exitCode) {
   console.error(`SEO checks failed (${pages} HTML pages scanned).`);
   process.exit(process.exitCode);

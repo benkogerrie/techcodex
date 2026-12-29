@@ -19,6 +19,9 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const STATIC_PATHS = [
   "/",
   "/about",
+  "/license",
+  "/license.md",
+  "/license.json",
   "/accreditations",
   "/accreditations/coverage",
   "/accreditations/coverage.json",
@@ -66,6 +69,9 @@ const MEDIA_TYPE_RE = /[A-Za-z0-9][\w!#$&^.+-]*\/[A-Za-z0-9][\w!#$&^.+-]*/g;
 const HEADER_PROBE_PATHS = [
   "/",
   "/about",
+  "/license",
+  "/license.md",
+  "/license.json",
   "/accreditations",
   "/accreditations/coverage",
   "/accreditations/coverage.json",
@@ -779,6 +785,12 @@ async function main() {
   }
 
   if (catalog.version !== "0.5.0") fail("catalog.json version is not 0.5.0", catalog.version);
+  const catalogLicense = "https://creativecommons.org/licenses/by/4.0/";
+  for (const m of catalog.modules || []) {
+    if (m.license !== catalogLicense) {
+      fail(`catalog.json module ${m.slug} missing license ${catalogLicense}`, m.license);
+    }
+  }
   if (catalog.mcp?.get_article?.articles !== 249) {
     fail("catalog.json mcp.get_article.articles is not 249", catalog.mcp?.get_article);
   }
@@ -1372,6 +1384,22 @@ async function checkSeoAndDiscoverability(catalog) {
     fail("/about missing llms.txt alternate");
   } else {
     console.log("OK llms.txt discovery", "/about");
+  }
+
+  const license = await get("/license");
+  if (license.status !== 200) fail("/license", license.status);
+  else {
+    assertContentJsonLd("/license", license.body, {
+      types: ["WebPage", "BreadcrumbList"],
+      requireBasedOn: false,
+      requireDateModified: false,
+      requireCitation: false,
+    });
+    if (!license.body.includes("https://creativecommons.org/licenses/by/4.0/")) {
+      fail("/license HTML missing CC BY 4.0 URL");
+    }
+    if (!license.body.includes("MIT License")) fail("/license HTML missing MIT License");
+    console.log("OK JSON-LD + licences", "/license");
   }
 
   const live = (catalog.modules || []).filter((m) => m.status === "live");

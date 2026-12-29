@@ -20,6 +20,9 @@ export const GET: APIRoute = () => {
   const entries: SitemapEntry[] = [
     "/",
     "/about",
+    "/license",
+    "/license.md",
+    "/license.json",
     "/accreditations",
     "/accreditations/links",
     "/accreditations/review",
