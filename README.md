@@ -48,7 +48,7 @@ Maintained by [Robbie Höll](https://robbie.es) — AI Architect. [LinkedIn](htt
 | `/catalog.json` | Catalog metadata |
 | `/food.json`, `/food.md` | Food law topics, dated amendments and language corrections |
 | `/openapi.json` | OpenAPI 3.1 for the read-only JSON surface |
-| `/standards/{law}` (`.md`, `.json`) | Harmonised standards by date: `machinery`, `ppe` |
+| `/standards/{law}` (`.md`, `.json`) | Harmonised standards by date: `machinery`, `ppe`, `atex`, `pressure` |
 | `/vehicles/safety` (`.md`, `.json`) | Safety requirements for new vehicles by category and date |
 | `/marine/equipment` (`.md`, `.json`) | Testing standards and transition dates for marine equipment |
 | `/progress` (`.md`, `.json`) | Official EU lists on digital wallets and Cyber Resilience Act bodies, per country |

@@ -47,7 +47,7 @@ const byTool = {
   lookup_substance: ["reach-oel", "reach-candidate-list"], lookup_classification: ["nace"],
 };
 const byRule = {
-  "harmonised-standard": ["standards-machinery", "standards-ppe"], "machinery-standard": ["standards-machinery"],
+  "harmonised-standard": ["standards-machinery", "standards-ppe", "standards-atex", "standards-pressure"], "machinery-standard": ["standards-machinery"],
   "vehicle-safety": ["vehicle-safety"], "marine-equipment": ["marine-equipment"], "machinery-application": ["machinery"], "data-act-switching": ["data-act"],
 };
 /** Which sources support an answer. Returns [] where a tool reports its own dates. */

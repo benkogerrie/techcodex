@@ -17,6 +17,16 @@ const INFO = {
     subject: "machinery, safety components and lifting equipment",
     end: "The whole list ends on 20 January 2027, when Regulation (EU) 2023/1230 applies. The list under that Regulation is not included.",
   },
+  atex: {
+    title: "Harmonised standards for equipment in explosive atmospheres (ATEX)",
+    subject: "electrical and non-electrical equipment, protective systems and test methods for potentially explosive atmospheres",
+    end: "Entries without an end date had none published when the acts were reviewed.",
+  },
+  pressure: {
+    title: "Harmonised standards for pressure equipment",
+    subject: "pressure vessels, boilers, piping, valves, safety devices, materials and welding",
+    end: "Entries without an end date had none published when the acts were reviewed.",
+  },
 } as const;
 export type StandardsLaw = keyof typeof INFO;
 export const STANDARDS_LAWS = Object.keys(LAWS) as StandardsLaw[];
