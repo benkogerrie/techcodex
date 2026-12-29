@@ -55,6 +55,13 @@ test("the overview holds 27 countries, counts only current readings and names ot
   assert.deepEqual(overview(states(r, [fact("a")], now)).lists[0].alsoListsOutsideEU, ["NO"]);
   assert.match(markdown(view(r)), /Also lists Norway, outside the EU/);
 });
+test("the overview names its entries, and only from current readings", () => {
+  const all = overview(states(readings, [fact("a"), fact("b", { lastError: later })], now));
+  assert.deepEqual(all.entries, { a: { total: 2, shown: [{ country: "ES", name: "Wallet ES" }, { country: "HR", name: "Wallet HR" }] } });
+  assert.match(all.more, /country/);
+  const many = [reading("a", Array.from({ length: 70 }, (_, i) => e("ES", undefined, "W" + i)))], big = overview(states(many, [fact("a")], now)).entries.a;
+  assert.deepEqual([big.total, big.shown.length], [70, 60]);
+});
 test("a failure known at build time reaches every country in the static files", () => {
   const d = view([reading("a", [e("ES")], { lastError: later }), reading("b", [], { lastError: { at: "2026-12-28T00:00:00Z", message: "old" } })]), text = markdown(d);
   assert.equal(d.lists[0].countriesListed, null);

@@ -87,6 +87,7 @@ export type ArticleIndexEntry = {
   amendment_markers_in_text: string[];
   core_obligation_or_scope: string;
   exemptions_or_carve_outs: string;
+  key_points_note?: string;
   key_points?: ArticleKeyPoint[];
   title_note?: string | null;
   corrected_by: ArticleCorrectedBy[];
