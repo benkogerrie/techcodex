@@ -201,6 +201,10 @@ async function runSuite(call, label) {
   expect(fresh.count>=30 && fresh.sources.every(s=>s.status && s.official && s.snapshotAt),label+" freshness per source",fresh.sources?.filter(s=>!s.official||!s.snapshotAt));
   const states=await scopeCall("get_country_progress",{});
   expect(states.countries.length===27 && states.lists.length===5 && states.freshness.length===5,label+" country progress for 27 countries");
+  const named=states.entries["cra-notifying-authorities"];
+  expect(!named || named.total===0 || named.shown.every(e=>e.country && e.name),label+" overview names its entries");
+  const ban=(await scopeCall("get_article",{module:"eu-cra-2024-2847",article:"39",compact:true})).article;
+  expect(ban.key_points.find(p=>p.paragraph==="4").truncated===true && ban.key_points.find(p=>p.paragraph==="2").truncated===false && /truncated/.test(ban.key_points_note) && /consultancy/.test(ban.verbatim_text),label+" shortened paragraphs are marked");
   const czech=await scopeCall("get_country_progress",{country:"cz"});
   expect(czech.country==="CZ" && czech.lists.every(l=>["listed","listed_other_status","no_entry_found","not_verified"].includes(l.outcome) && l.checkedAt && l.official),label+" country progress with outcome, date and source",czech);
   const law=await scopeCall("get_module",{module:"eu-ai-act-2024-1689"});

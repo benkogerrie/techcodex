@@ -129,7 +129,8 @@ const keyPoints = article.key_points ?? [];
     {
       keyPoints.length ? (
         <>
-          <h2 id="key-points">Key points</h2>
+          <h2 id="key-points">Opening of each paragraph</h2>
+          {keyPoints.some((p) => p.truncated) ? <p>Points that end in … leave out text, which may hold exceptions or prohibitions. Read the full text below.</p> : null}
           <ol>
             {keyPoints.map((p) => (
               <li>
