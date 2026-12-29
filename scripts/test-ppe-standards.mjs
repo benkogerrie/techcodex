@@ -28,7 +28,9 @@ test("the list matches the annexes", () => {
 
 test("safety footwear: three citations with three end dates", () => {
   check("EN ISO 20345:2011", "2024-11-10", "verified");
-  const old = check("EN ISO 20345:2011", "2024-11-11", "contradicted");
+  // The printed date of withdrawal itself can be read either way.
+  assert.match(check("EN ISO 20345:2011", "2024-11-11", "conditional").reason, /printed date of withdrawal/);
+  const old = check("EN ISO 20345:2011", "2024-11-12", "contradicted");
   assert.match(old.reason, /Removed from the list on 2024-11-11/);
   check("EN ISO 20345:2022", "2026-04-07", "verified");
   const bare = check("EN ISO 20345:2022", "2026-04-08", "conditional");
@@ -41,15 +43,18 @@ test("safety footwear: three citations with three end dates", () => {
 test("extensions and retroactive corrections decide the end date", () => {
   for (const s of ["EN 166:2001", "EN 379:2003+A1:2009", "EN 1731:2006"]) {
     check(s, "2025-11-10", "verified");
-    check(s, "2025-11-11", "contradicted");
+    check(s, "2025-11-11", "conditional");
+    check(s, "2025-11-12", "contradicted");
   }
-  check("EN 174:2001", "2024-11-11", "contradicted");
+  check("EN 174:2001", "2024-11-11", "conditional");
+  check("EN 174:2001", "2024-11-12", "contradicted");
   assert.equal(check("EN 12941:1998/A1:2003", "2026-12-28", "conditional").listedUntil, "2027-10-08");
   const deferred = check("EN 343:2019", "2026-10-01", "verified");
   assert.equal(deferred.listedUntil, "2028-03-04");
   assert.ok(deferred.evidence.some(e => e.celex === "32026D2505"));
   check("EN 397:2012+A1:2012", "2027-12-15", "verified");
-  check("EN 397:2012+A1:2012", "2027-12-16", "contradicted");
+  check("EN 397:2012+A1:2012", "2027-12-16", "conditional");
+  check("EN 397:2012+A1:2012", "2027-12-17", "contradicted");
 });
 
 test("notices are complete and reported", () => {

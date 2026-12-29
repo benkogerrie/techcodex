@@ -187,8 +187,8 @@ async function runSuite(call, label) {
   expect(checks.results.map(x=>x.result).join(",")==="verified,contradicted",label+" exception batch");
   const cited=await scopeCall("verify_batch",{claims:["2027-01-19","2027-01-20"].map(asOf=>({rule:"machinery-standard",standard:"EN ISO 13849-1:2015",asOf}))});
   expect(cited.results.map(x=>x.result).join(",")==="verified,insufficient_evidence",label+" machinery standard before and after repeal");
-  const shoes=await scopeCall("verify_batch",{claims:["2024-11-10","2024-11-11"].map(asOf=>({rule:"harmonised-standard",standard:"EN ISO 20345:2011",asOf}))});
-  expect(shoes.results.map(x=>x.result).join(",")==="verified,contradicted",label+" safety footwear standard before and after withdrawal");
+  const shoes=await scopeCall("verify_batch",{claims:["2024-11-10","2024-11-11","2024-11-12"].map(asOf=>({rule:"harmonised-standard",standard:"EN ISO 20345:2011",asOf}))});
+  expect(shoes.results.map(x=>x.result).join(",")==="verified,conditional,contradicted",label+" safety footwear standard before, on and after withdrawal");
   const truck={rule:"vehicle-safety",requirement:"event data recorder",category:"N3",stage:"registration"};
   const recorder=await scopeCall("verify_batch",{claims:["2029-01-06","2029-01-07"].map(asOf=>({...truck,asOf}))});
   expect(recorder.results.map(x=>x.result).join(",")==="contradicted,verified",label+" truck event data recorder before and after the registration date");
