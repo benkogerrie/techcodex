@@ -12,6 +12,10 @@ test("agreements stay readable for every agent", () => {
   for (const part of ["## Working with other agents", "**Before you start**", "**Releasing**", "**What must stay**", "test-agreements.mjs"]) assert.ok(text.includes(part), part);
   assert.match(read("CLAUDE.md"), /@AGENTS\.md/);
 });
+test("the maintainer stays unnamed", () => {
+  for (const file of ["AGENTS.md", "README.md", "LICENSE", "src/data/site.ts", "src/data/license.ts"])
+    assert.doesNotMatch(read(file), /robbie|h[oö]ll\b|linkedin/i, file);
+});
 test("existing tools keep their names", () => {
   const code = readdirSync("src/lib/mcp").map(f => read("src/lib/mcp/" + f)).join("\n");
   for (const name of ["get_data_freshness", "search_eu_accreditations", "verify_claim", "verify_batch", "verify_accreditation_scope",

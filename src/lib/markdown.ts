@@ -89,7 +89,7 @@ function header(title: string, extra: string[] = []): string {
     `# ${title}`,
     "",
     `Source: ${SITE.name} (${SITE.url})`,
-    `Maintained by ${SITE.maintainer.name} — ${SITE.maintainer.role}`,
+    `${SITE.maintainer.name} — ${SITE.maintainer.role}`,
     "",
     SITE.disclaimer,
     ...extra,

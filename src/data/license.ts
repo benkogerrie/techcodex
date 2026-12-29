@@ -1,9 +1,9 @@
 import { SITE } from "./site";
 
-/** TechCodex structuring, summaries and crosswalks. Decision by Robbie Höll. */
+/** TechCodex structuring, summaries and crosswalks. */
 export const CC_BY_40 = "https://creativecommons.org/licenses/by/4.0/";
 export const CC_BY_40_NAME = "CC BY 4.0";
-export const ATTRIBUTION = "TechCodex, Robbie Höll";
+export const ATTRIBUTION = "TechCodex";
 export const MIT_LICENSE_URL = `${SITE.github}/blob/main/LICENSE`;
 
 export const EURLEX_LEGAL_NOTICE =
@@ -153,7 +153,7 @@ export function licenseMarkdown(): string {
     `# ${LICENSE_PAGE.title}`,
     "",
     `Source: ${SITE.name} (${SITE.url})`,
-    `Maintained by ${SITE.maintainer.name} — ${SITE.maintainer.role}`,
+    `${SITE.maintainer.name} — ${SITE.maintainer.role}`,
     "",
     SITE.disclaimer,
     "",

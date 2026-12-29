@@ -10,8 +10,6 @@ A static catalog of Union instruments, each available as HTML, Markdown and JSON
 
 The official EUR-Lex / Official Journal publication is the legally binding source. TechCodex is an independent reference.
 
-Maintained by [Robbie Höll](https://robbie.es) — AI Architect. [LinkedIn](https://www.linkedin.com/in/robbie993/)
-
 ## Live in v0.5.0
 
 - **EU Machinery Regulation (EU) 2023/1230** — consolidated text `02023R1230-20260727` (C1, M1, M2). Fully applicable **20 January 2027**. Deep dive: all **59 articles** (1–54 plus 25a–25e), all **38 Article 3 definitions**, full Annex I Parts A and B, and all Article 54 dates.

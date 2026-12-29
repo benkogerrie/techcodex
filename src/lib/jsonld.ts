@@ -12,9 +12,9 @@ function abs(path: string): string {
   return new URL(path, SITE.url).toString();
 }
 
-function person() {
+function maintainer() {
   return {
-    "@type": "Person",
+    "@type": "Organization",
     name: SITE.maintainer.name,
     url: SITE.maintainer.url,
   };
@@ -108,7 +108,7 @@ export function websiteJsonLd(): JsonLd {
     description: SITE.description,
     inLanguage: SITE.language,
     dateModified: SITE.lastVerified,
-    publisher: person(),
+    publisher: maintainer(),
   };
 }
 
@@ -121,7 +121,7 @@ export function catalogDatasetJsonLd(): JsonLd {
     url: SITE.url,
     dateModified: SITE.lastVerified,
     inLanguage: SITE.language,
-    creator: person(),
+    creator: maintainer(),
     license: CC_BY_40,
   };
 }
@@ -155,8 +155,8 @@ export function moduleJsonLd(mod: ModuleDoc): JsonLd[] {
     url: abs(path),
     license: CC_BY_40,
     inLanguage: SITE.language,
-    creator: person(),
-    maintainer: person(),
+    creator: maintainer(),
+    maintainer: maintainer(),
     isAccessibleForFree: true,
     spatialCoverage: spatialCoverage(mod),
     keywords: moduleKeywords(mod),
@@ -180,7 +180,7 @@ export function sectionJsonLd(mod: ModuleDoc, section: SectionDoc): JsonLd[] {
     description: section.summary,
     url: abs(path),
     inLanguage: SITE.language,
-    creator: person(),
+    creator: maintainer(),
     isPartOf: abs(`/modules/${mod.slug}`),
   };
   if (mod.lastVerified) dataset.dateModified = mod.lastVerified;
@@ -204,7 +204,7 @@ export function articleJsonLd(
     description: article.core_obligation_or_scope,
     url: abs(path),
     inLanguage: SITE.language,
-    author: person(),
+    author: maintainer(),
     citation: article.article,
   };
   if (mod.lastVerified) techArticle.dateModified = mod.lastVerified;
