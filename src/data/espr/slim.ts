@@ -123,9 +123,9 @@ export const esprModuleSlim: ModuleDoc = {
     "Regulation (EU) 2024/1781 of the European Parliament and of the Council of 13 June 2024 establishing a framework for the setting of ecodesign requirements for sustainable products, amending Directive (EU) 2020/1828 and Regulation (EU) 2023/1542 and repealing Directive 2009/125/EC (Text with EEA relevance)",
   officialSource: ESPR_BASE_SOURCE,
   effectiveDate: "2024-07-18",
-  lastVerified: "2026-12-27",
+  lastVerified: "2026-12-29",
   publishedDate: "2024-06-28",
-  summary: `Live dataset of Regulation (EU) 2024/1781 as consolidated in ${ESPR_CONSOLIDATION_ID} (not in the pin: 32026R2810). Publishes all ${C.timeline_entries} dates and ${C.relative_deadlines} relative deadlines, all ${C.article_2_definitions} Article 2 definitions, Article 5 product aspects and Annex I (${C.annex_I_product_parameters} parameters), the Digital Product Passport (Chapter III, Annex III ${C.annex_III_dpp_data_elements} elements, 32026R1778, 32026D1736), the Chapter VI destruction ban (Annex VII ${C.annex_VII_cn_entries} CN codes, 32026R0002, 32026R0296), and the Working Plan 2025–2030 (52025DC0187) with market surveillance and Article 74 penalties. Cross-links Battery Regulation, REACH and NACE/CN.`,
+  summary: `Live dataset of Regulation (EU) 2024/1781 as consolidated in ${ESPR_CONSOLIDATION_ID} (unconsolidated amending act 32026R2810 is not in this pin). Publishes all ${C.timeline_entries} dates and ${C.relative_deadlines} relative deadlines, all ${C.article_2_definitions} Article 2 definitions, Article 5 product aspects and Annex I (${C.annex_I_product_parameters} parameters), the Digital Product Passport (Chapter III, Annex III ${C.annex_III_dpp_data_elements} elements, 32026R1778, 32026D1736), the Chapter VI destruction ban (Annex VII ${C.annex_VII_cn_entries} CN codes, 32026R0002, 32026R0296), and the Working Plan 2025–2030 (52025DC0187) with market surveillance and Article 74 penalties. Cross-links Battery Regulation, REACH and NACE/CN.`,
   sections: [
     section(
       "overview",

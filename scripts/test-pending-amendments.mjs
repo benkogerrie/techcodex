@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { brief, evaluate } from "../src/lib/freshness.js";
 import { newerActs } from "./newer-acts.mjs";
-import { ACTS, PENDING, NOTE, articleAmendment, pendingAmendments, pendingFlag, pendingMarkdown } from "../src/lib/pending-amendments.js";
+import { ACTS, PENDING, NOTE, articleAmendment, pendingAmendments, pendingFlag, pendingMarkdown, withText } from "../src/lib/pending-amendments.js";
 
 const read = p => readFileSync(new URL("../" + p, import.meta.url), "utf8");
 test("every act has its publication, its dates and a law in TechCodex", () => {
@@ -93,3 +93,18 @@ test("the REACH alarm covers the next year and every act after the consolidated 
   assert.deepEqual(newerActs(JSON.parse(reviewed), last, []), JSON.parse(reviewed));
   assert.deepEqual(newerActs(["32026R1168", "32026R1500", "32026R2773", "32027R0100", "32027L0003", "32013R0126"], "32026R1168", known), ["32026R1500", "32027R0100", "32027L0003"]);
 });
+test("an amendment recorded with the article keeps its facts and gains the new wording", () => {
+  const slug = "eu-machinery-regulation-2023-1230";
+  for (const a of JSON.parse(read("src/data/machinery/articles.json")).articles) {
+    const own = a.unconsolidated_amendment, both = withText(slug, a.article_number, own), text = articleAmendment(slug, a.article_number);
+    assert.equal(!!both, !!text, a.article_number);
+    if (!text) continue;
+    if (own) for (const key of ["status", "amending_act_entry_into_force", "amending_act_application", "amending_provision"]) assert.equal(both[key], own[key]);
+    assert.ok(both.replacement_text_verbatim ?? both.inserted_text_verbatim, a.article_number);
+    // Two agents read the dates apart from each other.
+    if (own) assert.ok(own.amending_act_application.startsWith(a.article_number === "20" ? "2027-01-18" : text.status.match(/\d{4}-\d\d-\d\d(?=\.$)/)[0]), a.article_number);
+  }
+  assert.throws(() => withText(slug, "10", { amending_act_celex: "32027R0001" }), /Two amending acts/);
+  assert.equal(withText("eu-cra-2024-2847", "13", own13).amending_act_celex, "32025R0327");
+});
+const own13 = JSON.parse(read("src/data/cra/articles.json")).articles.find(a => a.article_number === "13").unconsolidated_amendment;

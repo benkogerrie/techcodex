@@ -186,9 +186,9 @@ export const rohsPpwrModuleSlim: ModuleDoc = {
     "Directive 2011/65/EU of the European Parliament and of the Council of 8 June 2011 on the restriction of the use of certain hazardous substances in electrical and electronic equipment (recast); Regulation (EU) 2025/40 of the European Parliament and of the Council of 19 December 2024 on packaging and packaging waste, amending Regulation (EU) 2019/1020 and Directive (EU) 2019/904, and repealing Directive 94/62/EC",
   officialSource: ROHS_BASE_SOURCE,
   effectiveDate: "2011-07-21",
-  lastVerified: "2026-12-27",
+  lastVerified: "2026-12-29",
   publishedDate: "2011-07-01",
-  summary: `Live dataset of Directive 2011/65/EU as consolidated in ${ROHS_CONSOLIDATION_ID} (M1–M88) and Regulation (EU) 2025/40 (original English OJ text 32025R0040). Publishes all ${C.rohs_article_3_definitions} RoHS Article 3 definitions, ${C.rohs_annex_I_categories} Annex I EEE categories, ${C.rohs_annex_II_substances} Annex II restricted substances, ${C.rohs_annex_III_substantive_entries} Annex III substantive exemptions, ${C.rohs_annex_IV_numbered_entries} Annex IV entries, ${C.ppwr_article_3_numbered_definitions} PPWR Article 3 definitions, ${C.ppwr_timeline_entries} PPWR timeline dates, PFAS limits 25 ppb / 250 ppb / 50 ppm, heavy metals 100 mg/kg, recyclability grades A/B/C, recycled plastic content and reuse targets, and 2026 acts 32026D0429, 32026D1948 and 32026R2859. Future RoHS consolidation 02011L0065-20270813 (M89 32025L2456) is recorded as not the current pin.`,
+  summary: `Live dataset of Directive 2011/65/EU as consolidated in ${ROHS_CONSOLIDATION_ID} (M1–M88) and Regulation (EU) 2025/40 (original English OJ text 32025R0040). Publishes all ${C.rohs_article_3_definitions} RoHS Article 3 definitions, ${C.rohs_annex_I_categories} Annex I EEE categories, ${C.rohs_annex_II_substances} Annex II restricted substances, ${C.rohs_annex_III_substantive_entries} Annex III substantive exemptions, ${C.rohs_annex_IV_numbered_entries} Annex IV entries, ${C.ppwr_article_3_numbered_definitions} PPWR Article 3 definitions, ${C.ppwr_timeline_entries} PPWR timeline dates, PFAS limits 25 ppb / 250 ppb / 50 ppm, heavy metals 100 mg/kg, recyclability grades A/B/C, recycled plastic content and reuse targets, and 2026 acts 32026D0429, 32026D1948 and 32026R2859. Future RoHS consolidation 02011L0065-20270813 (M89 32025L2456) is recorded as not the current pin. 32026L2867 (M90) is not in the pin and is not in 02011L0065-20270813.`,
   sections: [
     section(
       "overview",
@@ -198,7 +198,7 @@ export const rohsPpwrModuleSlim: ModuleDoc = {
       {
         blocks: [
           keywordBlock(
-            "RoHS 2011/65/EU 32011L0065 02011L0065-20260701 02011L0065-20270813 M89 32025L2456 PPWR 2025/40 32025R0040 32026D0429 32026D1948 32026R2859 REACH 1907/2006 ESPR 2024/1781 Battery Regulation 2023/1542 PFAS 25 ppb 250 ppb 50 ppm 100 mg/kg",
+            "RoHS 2011/65/EU 32011L0065 02011L0065-20260701 02011L0065-20270813 M89 32025L2456 M90 32026L2867 PPWR 2025/40 32025R0040 32026D0429 32026D1948 32026R2859 REACH 1907/2006 ESPR 2024/1781 Battery Regulation 2023/1542 PFAS 25 ppb 250 ppb 50 ppm 100 mg/kg",
           ),
         ],
       },

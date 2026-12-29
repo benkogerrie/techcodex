@@ -1,7 +1,7 @@
 {
   "metadata": {
     "module": "TechCodex Module 9 — EU RoHS Directive 2011/65/EU and EU Packaging and Packaging Waste Regulation (EU) 2025/40",
-    "verification_date": "2026-12-27",
+    "verification_date": "2026-12-29",
     "verified_by": "TechCodex Sources",
     "source_system": "EUR-Lex CELLAR (REST manifestations + SPARQL endpoint https://publications.europa.eu/webapi/rdf/sparql, GET)"
   },
@@ -36,8 +36,8 @@
       "consolidated_celex_versions_count": 25,
       "consolidation_works_linked_count": 61,
       "english_consolidated_celex_versions_count": 24,
-      "amending_acts_count": 89,
-      "amending_acts_incorporated_in_pin": "M1-M88 (88 acts); M89 = 32025L2456 is not incorporated in the pin",
+      "amending_acts_count": 90,
+      "amending_acts_incorporated_in_pin": "M1-M88 (88 acts); M89 = 32025L2456 and M90 = 32026L2867 are not incorporated in the pin",
       "latest_consolidated_amendment": {
         "celex": [
           "32025L1802",
@@ -124,6 +124,28 @@
           "corrigenda": "32025L2456R(01), Greek only, published 2026-09-28",
           "incorporated_in": "02011L0065-20270813",
           "sha256_en_xhtml": "ab01a407ed3fbdac0eb7e7f699a0ac294cf2fffe95484010c2dd196064f7250c"
+        },
+        {
+          "celex": "32026L2867",
+          "marker": "M90",
+          "title": "Directive (EU) 2026/2867 of the European Parliament and of the Council of 16 December 2026 amending Directives 2000/14/EC, 2011/65/EU, 2013/53/EU, 2014/29/EU, 2014/30/EU, 2014/31/EU, 2014/32/EU, 2014/33/EU, 2014/34/EU, 2014/35/EU, 2014/53/EU, 2014/68/EU and 2014/90/EU as regards digitalisation and common specifications (Text with EEA relevance)",
+          "oj": "OJ L, 2026/2867, 29.12.2026",
+          "delegated": false,
+          "document_date": "2026-12-16",
+          "entry_into_force": "2027-01-18",
+          "applies_from": "2029-01-19 (listed provisions from 2029-07-19)",
+          "transposition_deadline": "2029-01-19",
+          "entry_into_force_text": "twentieth day following publication",
+          "cellar_entry_into_force_values": [
+            "2027-01-18"
+          ],
+          "effect": "Not incorporated in pinned consolidation 02011L0065-20260701 and not incorporated in future consolidation 02011L0065-20270813. Transposition by 19 January 2029 (Art. 15(1)); measures apply from 19 January 2029; from 19 July 2029 for Art. 2 point (1)(a), point (2)(a), (c) and (d), and points (3) to (6), and Annex II point (1) and point (2)(a). Inserts Art. 3(10a) \"digital contact\" (from 2029-07-19) and Art. 3(14a) \"common specification\" (from 2029-01-19); new Art. 16a (from 2029-01-19; paragraph 3 applies 19 January 2029 to 19 January 2033); Art. 7, 8, 9, 10 electronic form / postal address and digital contact (from 2029-07-19); new Art. 13(4) (from 2029-07-19); Annex V (a) and Annex VI points 2 and 6. Annex III and Annex IV are not amended. EN XHTML SHA-256 c00960a61a0ced92e29453712378d07d0a0d89ce49e115b2734785d5c3bd2607.",
+          "annex_III_IV": "Not amended. Article 2 of 32026L2867 and Annex II to 32026L2867 do not mention RoHS Annex III or Annex IV. Only RoHS Annexes V and VI are amended.",
+          "corrigenda": "none in CELLAR",
+          "incorporated_in": "not incorporated in 02011L0065-20260701 or 02011L0065-20270813",
+          "sha256_en_xhtml": "c00960a61a0ced92e29453712378d07d0a0d89ce49e115b2734785d5c3bd2607",
+          "eli": "http://data.europa.eu/eli/dir/2026/2867/oj",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026L2867"
         }
       ],
       "no_2026_delegated_amending_directive": true,
@@ -259,14 +281,44 @@
         "source": "Annex III"
       },
       {
+        "date": "2026-12-16",
+        "event": "Date of adoption of Directive (EU) 2026/2867. Not incorporated in pinned consolidation 02011L0065-20260701.",
+        "source": "32026L2867; CELLAR work_date_document"
+      },
+      {
+        "date": "2026-12-29",
+        "event": "Publication of Directive (EU) 2026/2867, OJ L, 2026/2867, 29.12.2026. Not incorporated in pinned consolidation 02011L0065-20260701.",
+        "source": "OJ L, 2026/2867, 29.12.2026"
+      },
+      {
         "date": "2026-12-31",
         "event": "Annex III entry 9(a)-III expiry date (still future on verification date)",
         "source": "Annex III"
       },
       {
+        "date": "2027-01-18",
+        "event": "Entry into force of Directive (EU) 2026/2867 (Art. 16; CELLAR). Not incorporated in pinned consolidation 02011L0065-20260701.",
+        "source": "32026L2867 Art. 16"
+      },
+      {
         "date": "2027-08-13",
         "event": "Directive (EU) 2025/2456 applies (reattribution of scientific and technical tasks to ECHA; Art. 5 procedure and new Annex Va). Not yet applicable on 2026-12-27.",
         "source": "32025L2456 Art. 2"
+      },
+      {
+        "date": "2029-01-19",
+        "event": "Transposition deadline (Art. 15(1): by 19 January 2029). Measures apply from 19 January 2029, except the provisions listed for 19 July 2029. Art. 3(14a) common specification; new Art. 16a (paragraph 3 applies 19 January 2029 to 19 January 2033). Annex III and Annex IV are not amended. Not in pinned consolidation 02011L0065-20260701.",
+        "source": "32026L2867 Art. 15(1); Art. 2"
+      },
+      {
+        "date": "2029-07-19",
+        "event": "From 19 July 2029: Art. 2 point (1)(a) (Art. 3(10a) digital contact), point (2)(a), (c) and (d), and points (3) to (6), and Annex II point (1) and point (2)(a). Not in pinned consolidation 02011L0065-20260701.",
+        "source": "32026L2867 Art. 15(1) second subparagraph"
+      },
+      {
+        "date": "2033-01-19",
+        "event": "Art. 16a paragraph 3 of Directive 2011/65/EU as inserted by 32026L2867 ceases to apply on 19 January 2033. Not in pinned consolidation 02011L0065-20260701.",
+        "source": "32026L2867 Art. 2(7); Art. 16a(3)"
       }
     ],
     "scope_article_2": {
@@ -4733,9 +4785,9 @@
         ],
         "stable_across_3_runs": true,
         "row_counts": [
-          89,
-          89,
-          89
+          90,
+          90,
+          90
         ],
         "columns": [
           "celex",
@@ -5097,6 +5149,10 @@
           [
             "32025L2456",
             "2025-11-26"
+          ],
+          [
+            "32026L2867",
+            "2026-12-16"
           ]
         ],
         "use_as_pin_check": true
@@ -6400,7 +6456,7 @@
     },
     "rohs_delegated_amending_directives_2024_2026": 5,
     "rohs_unconsolidated_delegated_amending_directives_2024_2026": 0,
-    "rohs_timeline_entries": 16,
+    "rohs_timeline_entries": 22,
     "ppwr_articles": 71,
     "ppwr_chapters": 13,
     "ppwr_chapter_VIII_sections": 7,
@@ -6420,6 +6476,7 @@
     "PPWR has no amending act. Eight corrigenda exist, none in English.",
     "Regulation (EU) 2026/2859 suspends PPWR Article 45(3) in defined cases until 1 January 2032; it is not an amendment.",
     "Annex III/IV active/expired classification is date-based as of 2026-12-27 and subject to the Article 5(5) renewal caveat.",
-    "No git repository was modified."
+    "No git repository was modified.",
+    "2026-12-29: 32026L2867 published (OJ L 29.12.2026). Not incorporated in 02011L0065-20260701 or 02011L0065-20270813. Annex III/IV unchanged. Pin SHA-256 unchanged."
   ]
 }

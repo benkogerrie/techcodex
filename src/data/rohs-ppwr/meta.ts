@@ -40,7 +40,7 @@ export const ROHS_PPWR_COUNTS = {
   rohs_annex_IV_numbered_entries: 54,
   rohs_delegated_amending_directives_2024_2026: 5,
   rohs_unconsolidated_delegated_amending_directives_2024_2026: 0,
-  rohs_timeline_entries: 16,
+  rohs_timeline_entries: 22,
   ppwr_articles: 71,
   ppwr_chapters: 13,
   ppwr_chapter_VIII_sections: 7,

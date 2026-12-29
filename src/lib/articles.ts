@@ -26,7 +26,7 @@ import { MACHINERY_SLUG, MACHINERY_SOURCE } from "../data/machinery/meta";
 import machineryIndex from "../data/machinery/articles-index.json";
 import type { SourceRef } from "./types";
 import { written } from "./exceptions.js";
-import { articleAmendment } from "./pending-amendments.js";
+import { withText } from "./pending-amendments.js";
 
 export type ArticleCrossReferences = {
   articles_of_this_regulation: string[];
@@ -70,6 +70,7 @@ export type UnconsolidatedAmendment = {
   amending_act_entry_into_force?: string;
   amending_act_application?: string;
   source_sha256_32025R0327_EN_xhtml?: string;
+  source_sha256_en_xhtml?: string;
   article_104_verbatim?: string;
   point?: string;
   effect: string;
@@ -137,7 +138,7 @@ export type ArticleModuleMeta = {
 };
 
 function asIndex(slug: string, raw: { articles: ArticleIndexEntry[] }): ArticleIndexEntry[] {
-  return raw.articles.map((a) => ({ ...a, unconsolidated_amendment: a.unconsolidated_amendment ?? articleAmendment(slug, a.article_number), exemptions_or_carve_outs: written(a.exemptions_or_carve_outs) }));
+  return raw.articles.map((a) => ({ ...a, unconsolidated_amendment: withText(slug, a.article_number, a.unconsolidated_amendment) as UnconsolidatedAmendment | null, exemptions_or_carve_outs: written(a.exemptions_or_carve_outs) }));
 }
 
 const MACHINERY_ARTICLES_INDEX = asIndex(MACHINERY_SLUG, machineryIndex);

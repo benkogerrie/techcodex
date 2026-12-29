@@ -136,6 +136,16 @@ export function pendingFlag(source) {
     acts: acts.map(p => ({ celex: p.celex, firstAppliesFrom: p.changes.map(x => x.appliesFrom).sort()[0] })), module: SOURCES[source] } : null;
 }
 
+/** Keep the amendment recorded with the article and add the new wording to it. */
+export function withText(slug, number, recorded) {
+  const read = articleAmendment(slug, number);
+  if (!recorded || !read) return recorded ?? read;
+  // Two different acts on one article do not fit in this field and must not merge.
+  if (recorded.amending_act_celex !== read.amending_act_celex) throw new Error(`Two amending acts for ${slug} article ${number}`);
+  const { replacement_text_verbatim, inserted_text_verbatim, effect } = read;
+  return { ...recorded, effect: `${recorded.effect}. ${effect}`, ...(replacement_text_verbatim && { replacement_text_verbatim }), ...(inserted_text_verbatim && { inserted_text_verbatim }) };
+}
+
 export function pendingMarkdown(slug) {
   const p = pendingAmendments(slug);
   if (!p) return "";

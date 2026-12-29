@@ -58,7 +58,7 @@ const overview: SectionDoc = {
   slug: "overview",
   title: "Overview & legal basis",
   summary:
-    "Regulation (EU) 2023/1542 concerning batteries and waste batteries, as consolidated in 02023R1542-20261111 (M1–M4). Includes the due diligence deferral to 18 August 2027 (32025R1561), the revised Annex I with hexavalent chromium (32026R1738), and the Art. 11(2) derogations (32026R1770).",
+    "Regulation (EU) 2023/1542 concerning batteries and waste batteries, as consolidated in 02023R1542-20261111 (M1–M4). Includes the due diligence deferral to 18 August 2027 (32025R1561), the revised Annex I with hexavalent chromium (32026R1738), and the Art. 11(2) derogations (32026R1770). Unconsolidated amending acts 32026R2810 and 32026R2835 are not in this pin.",
   citations: [
     "Regulation (EU) 2023/1542 (CELEX 32023R1542)",
     "consolidated 02023R1542-20261111",
@@ -66,6 +66,8 @@ const overview: SectionDoc = {
     "Regulation (EU) 2025/1561 (CELEX 32025R1561) — M2",
     "Regulation (EU) 2026/1738 (CELEX 32026R1738) — M3",
     "Commission Delegated Regulation (EU) 2026/1770 (CELEX 32026R1770) — M4",
+    "Regulation (EU) 2026/2810 (CELEX 32026R2810) — unconsolidated",
+    "Regulation (EU) 2026/2835 (CELEX 32026R2835) — unconsolidated",
     "Article 96",
     "Article 48",
   ],
@@ -101,7 +103,7 @@ const overview: SectionDoc = {
         { label: "Due diligence (deferred)", value: "2027-08-18 (Article 48(1) as amended by 32025R1561)" },
         { label: "Articles", value: String(COUNTS.articles) },
         { label: "Annexes", value: String(COUNTS.annexes) },
-        { label: "Amending acts in pin", value: "M1–M4 (not in the pin: 32026R2835 and 32026R2810)" },
+        { label: "Amending acts in pin", value: "M1–M4 (unconsolidated: 32026R2810, 32026R2835)" },
         { label: "Last verified", value: SOURCE.verification_date },
         {
           label: "SHA-256 (EN XHTML 02023R1542-20261111)",
@@ -116,16 +118,16 @@ const overview: SectionDoc = {
     },
     {
       type: "p",
-      text: `This module follows the English CELLAR XHTML of consolidated text ${META.pinned_consolidation} (${META.pinned_consolidation_label}). The authentic act is CELEX ${META.base_celex}, ${META.oj_reference}, document date ${META.document_date}. Entry into force: ${META.entry_into_force} (Article 96(1)). Published but not in this text: Regulations (EU) 2026/2835 and (EU) 2026/2810 of 16 December 2026, see the published amendments on this page.`,
+      text: `This module follows the English CELLAR XHTML of consolidated text ${META.pinned_consolidation} (${META.pinned_consolidation_label}). The authentic act is CELEX ${META.base_celex}, ${META.oj_reference}, document date ${META.document_date}. Entry into force: ${META.entry_into_force} (Article 96(1)). Unconsolidated amending acts: 32026R2810 and 32026R2835 (OJ L 29.12.2026). They are not incorporated in ${META.pinned_consolidation}.`,
     },
     {
       type: "h2",
       id: "amending-acts",
-      text: "Amending acts M1–M4 (all consolidated)",
+      text: "Amending acts (M1–M4 in the pin; M5–M6 not yet consolidated)",
     },
     {
       type: "table",
-      caption: `${COUNTS.amending_acts} amending acts, all incorporated in ${META.pinned_consolidation}.`,
+      caption: `${COUNTS.amending_acts} amending acts of 32023R1542. M1–M4 are incorporated in ${META.pinned_consolidation}. 32026R2810 and 32026R2835 are not.`,
       columns: ["Marker", "CELEX", "Entry into force", "Effect"],
       rows: META.amending_acts.map((a) => [a.marker, a.celex, a.entry_into_force, a.effect]),
     },
@@ -133,6 +135,16 @@ const overview: SectionDoc = {
       type: "note",
       title: "Due diligence deferral (M2)",
       text: `${m2.effect} ${DUE_DILIGENCE.deferral}`,
+    },
+    {
+      type: "note",
+      title: "32026R2835 — not in pinned consolidation 02023R1542-20261111",
+      text: "Regulation (EU) 2026/2835, OJ L, 2026/2835, 29.12.2026, entry into force 18 January 2027. Article 5 applies from 18 January 2027. Art. 47 first paragraph: pinned text has net turnover of less than EUR 40 million; 32026R2835 replaces that paragraph with net turnover of less than EUR 200 million (group test: whose net turnover on a consolidated basis equals or exceeds the limit of EUR 200 million). Art. 52(3): pinned text opens “on an annual basis”; 32026R2835 replaces paragraph 3 with “at the latest by 18 August 2028 and at least every five years thereafter”. Art. 52(3a) is inserted. Review under Art. 7 of 32026R2835 by 19 January 2032. EN XHTML SHA-256 8e0c0522ab92c571e62e52dcdf31ca5cbb034d8a306c93efb63ce42b8bf1f7bc.",
+    },
+    {
+      type: "note",
+      title: "32026R2810 — not in pinned consolidation 02023R1542-20261111",
+      text: "Regulation (EU) 2026/2810, OJ L, 2026/2810, 29.12.2026, entry into force 18 January 2027. Art. 5 point (2) (new Art. 16(4)) applies from 18 January 2027. Art. 5 point (1) and points (3) to (9) and Annex V apply from 13 July 2029. Art. 3(1) definition count remains 68 until (23a) applies on 13 July 2029. EN XHTML SHA-256 daeed2b3503fd0069859623eeb38ce1c82f11dc3351e1dbcf33a263091b99c1c.",
     },
     {
       type: "h2",
@@ -228,7 +240,7 @@ const timeline: SectionDoc = {
   id: "timeline",
   slug: "timeline",
   title: "Application timeline",
-  summary: `All ${COUNTS.timeline_entries} verified dates from consolidated text ${BATTERY_CONSOLIDATION_ID}, including the due diligence deferral to 18 August 2027 (32025R1561) and Digital Battery Passport application from 18 February 2027 (Art. 77(1)).`,
+  summary: `All ${COUNTS.timeline_entries} verified dates from consolidated text ${BATTERY_CONSOLIDATION_ID}, including the due diligence deferral to 18 August 2027 (32025R1561) and Digital Battery Passport application from 18 February 2027 (Art. 77(1)), plus unconsolidated 32026R2810 and 32026R2835 dates that are not in the pin.`,
   citations: [
     "Article 96",
     "Article 48",
@@ -240,6 +252,8 @@ const timeline: SectionDoc = {
     "Regulation (EU) 2025/1561",
     "Regulation (EU) 2026/1738",
     "Commission Delegated Regulation (EU) 2026/1770",
+    "Regulation (EU) 2026/2810",
+    "Regulation (EU) 2026/2835",
   ],
   source: BATTERY_SOURCE,
   items: timelineItems,
@@ -971,13 +985,13 @@ export const batteryModule: ModuleDoc = {
   title: "EU Battery Regulation (Regulation (EU) 2023/1542)",
   shortTitle: "Battery Regulation 2023/1542",
   status: "live",
-  version: `2026-11-11 (consolidated ${BATTERY_CONSOLIDATION_ID}, M1–M4)`,
+  version: `2026-11-11 (consolidated ${BATTERY_CONSOLIDATION_ID}, M1–M4; unconsolidated 32026R2810, 32026R2835)`,
   officialCitation: META.title,
   officialSource: BATTERY_BASE_SOURCE,
   effectiveDate: "2024-02-18",
   lastVerified: SOURCE.verification_date,
   publishedDate: META.publication_date,
-  summary: `Live dataset of Regulation (EU) 2023/1542 as consolidated in ${BATTERY_CONSOLIDATION_ID} (M1–M4, including due diligence deferral 32025R1561 to 18 August 2027, revised Annex I 32026R1738 with hexavalent chromium, and 32026R1770 on Article 11(2)). Publishes all ${COUNTS.timeline_entries} application dates, all ${COUNTS.article_3_1_definitions} Article 3(1) definitions and ${COUNTS.article_3_2_cross_referenced_groups} Article 3(2) groups, Annex I (${COUNTS.annex_I_substance_entries} substances), Article 8, Articles 59–60 and Annex XII, the Digital Battery Passport (Annex XIII, ${COUNTS.annex_XIII_items} items), and Articles 17–20 / Chapter VI.`,
+  summary: `Live dataset of Regulation (EU) 2023/1542 as consolidated in ${BATTERY_CONSOLIDATION_ID} (M1–M4, including due diligence deferral 32025R1561 to 18 August 2027, revised Annex I 32026R1738 with hexavalent chromium, and 32026R1770 on Article 11(2)). Unconsolidated amending acts 32026R2810 and 32026R2835 (OJ 29 December 2026) are not in this pin. Publishes all ${COUNTS.timeline_entries} application dates, all ${COUNTS.article_3_1_definitions} Article 3(1) definitions and ${COUNTS.article_3_2_cross_referenced_groups} Article 3(2) groups, Annex I (${COUNTS.annex_I_substance_entries} substances), Article 8, Articles 59–60 and Annex XII, the Digital Battery Passport (Annex XIII, ${COUNTS.annex_XIII_items} items), and Articles 17–20 / Chapter VI.`,
   sections: [
     overview,
     timeline,

@@ -239,18 +239,18 @@ const keyPoints = article.key_points ?? [];
           <table>
             <tbody>
               <tr><th>Amending act</th><td>{ua.amending_act} ({ua.amending_act_celex})</td></tr>
-              <tr><th>Provision</th><td>{ua.amending_provision} point {ua.point}</td></tr>
+              <tr><th>Provision</th><td>{ua.amending_provision}{ua.point ? ` point ${ua.point}` : ""}</td></tr>
               <tr><th>Effect</th><td>{ua.effect}</td></tr>
               {ua.amending_act_entry_into_force ? (
-                <tr><th>Entry into force of the amending act</th><td>{ua.amending_act_entry_into_force}</td></tr>
+                <tr><th>Amending act entry into force</th><td>{ua.amending_act_entry_into_force}</td></tr>
               ) : null}
               {ua.amending_act_application ? (
-                <tr><th>Application / interpretation</th><td>{ua.amending_act_application}</td></tr>
+                <tr><th>Application</th><td>{ua.amending_act_application}</td></tr>
               ) : null}
-              {ua.source_sha256_32025R0327_EN_xhtml ? (
+              {(ua.source_sha256_en_xhtml || ua.source_sha256_32025R0327_EN_xhtml) ? (
                 <tr>
-                  <th>SHA-256 (EN XHTML 32025R0327)</th>
-                  <td class="mono">{ua.source_sha256_32025R0327_EN_xhtml}</td>
+                  <th>SHA-256 (EN XHTML)</th>
+                  <td class="mono">{ua.source_sha256_en_xhtml || ua.source_sha256_32025R0327_EN_xhtml}</td>
                 </tr>
               ) : null}
             </tbody>
@@ -258,7 +258,7 @@ const keyPoints = article.key_points ?? [];
           {
             ua.replacement_text_verbatim ? (
               <>
-                <h3 id="ehds-replacement">Replacement text (not in pinned consolidation)</h3>
+                <h3 id="unconsolidated-replacement">Replacement text (not in pinned consolidation)</h3>
                 <blockquote class="excerpt">
                   <div set:text={ua.replacement_text_verbatim} />
                   <footer>{ua.amending_act_celex} {ua.amending_provision}({ua.point}) · replacement</footer>
@@ -269,7 +269,7 @@ const keyPoints = article.key_points ?? [];
           {
             ua.inserted_text_verbatim ? (
               <>
-                <h3 id="ehds-insertion">Inserted text (not in pinned consolidation)</h3>
+                <h3 id="unconsolidated-insertion">Inserted text (not in pinned consolidation)</h3>
                 <blockquote class="excerpt">
                   <div set:text={ua.inserted_text_verbatim} />
                   <footer>{ua.amending_act_celex} {ua.amending_provision}({ua.point}) · insertion</footer>

@@ -564,6 +564,16 @@ async function main() {
   for (const d of ["20 January 2027", "20 January 2024", "20 October 2026", "19 July 2023", "20 July 2024"]) {
     if (!dateText.includes(d)) fail(`timeline.json missing Article 54 date ${d}`);
   }
+  if (!dateText.includes("32026R2810")) fail("machinery timeline.json missing unconsolidated 32026R2810");
+  const machOver = await jsonAt(`/modules/${machinerySlug}/overview.json`);
+  if (!JSON.stringify(machOver).includes("32026R2810")) fail("machinery overview.json missing unconsolidated 32026R2810");
+  if (!dateText.includes("2027-01-18") && !dateText.includes("18 January 2027")) {
+    fail("machinery timeline.json missing 32026R2810 entry into force 2027-01-18");
+  }
+  const machArt20 = await jsonAt(`/modules/${machinerySlug}/articles/article-20.json`);
+  if (machArt20?.article?.unconsolidated_amendment?.amending_act_celex !== "32026R2810") {
+    fail("machinery article-20.json missing unconsolidated_amendment 32026R2810");
+  }
 
   const naceSlug = "eu-nace-rev-2-1-hs-cn";
   const naceHier = await jsonAt(`/modules/${naceSlug}/nace-rev-2-1.json`);
@@ -600,6 +610,10 @@ async function main() {
   }
   const reachMod = catalog.modules?.find((m) => m.slug === reachSlug);
   if (reachMod?.status !== "live") fail("catalog reach module is not live", reachMod?.status);
+  const reachOver = await jsonAt(`/modules/${reachSlug}/overview.json`);
+  const reachOverText = JSON.stringify(reachOver);
+  if (!reachOverText.includes("32026R2773")) fail("reach overview missing unconsolidated 32026R2773");
+  if (!reachOverText.includes("02006R1907-20260622")) fail("reach overview missing pinned consolidation");
 
   const aiActSlug = "eu-ai-act-2024-1689";
   const aiActMod = catalog.modules?.find((m) => m.slug === aiActSlug);
@@ -760,14 +774,16 @@ async function main() {
   expectCount("catalog live modules", liveCount, 17);
 
   const batTl = await jsonAt(`/modules/${batterySlug}/timeline.json`);
-  expectCount("battery timeline.json items", batTl?.items?.length, 93);
+  expectCount("battery timeline.json items", batTl?.items?.length, 102);
   const batTlText = JSON.stringify(batTl);
-  for (const d of ["2027-02-18", "2027-08-18", "2026-08-13", "2026-11-11", "2025-1561"]) {
+  for (const d of ["2027-02-18", "2027-08-18", "2026-08-13", "2026-11-11", "2025-1561", "2028-08-18", "2029-07-13"]) {
     if (!batTlText.includes(d) && d !== "2025-1561") fail(`battery timeline.json missing ${d}`);
   }
   if (!batTlText.includes("32025R1561") && !batTlText.includes("18 August 2027")) {
     fail("battery timeline.json missing due diligence deferral 32025R1561 / 18 August 2027");
   }
+  if (!batTlText.includes("32026R2810")) fail("battery timeline.json missing unconsolidated 32026R2810");
+  if (!batTlText.includes("32026R2835")) fail("battery timeline.json missing unconsolidated 32026R2835");
 
   const batDefs = await jsonAt(`/modules/${batterySlug}/definitions.json`);
   const batArt31 = (batDefs?.items ?? []).filter((it) => it.part === "art-3-1");
@@ -821,7 +837,7 @@ async function main() {
   if (!batOverText.includes("eu-reach-svhc-oel")) fail("battery overview missing REACH cross-reference");
   if (!batOverText.includes("eu-machinery-regulation-2023-1230")) fail("battery overview missing Machinery cross-reference");
   if (!batOverText.includes("eu-cra-2024-2847")) fail("battery overview missing CRA cross-reference");
-  for (const celex of ["32024R1781", "32025R1561", "32026R1738", "32026R1770"]) {
+  for (const celex of ["32024R1781", "32025R1561", "32026R1738", "32026R1770", "32026R2810", "32026R2835"]) {
     if (!batOverText.includes(celex)) fail(`battery overview missing amending act ${celex}`);
   }
 
@@ -921,10 +937,14 @@ async function main() {
   if (esprMod?.id !== "eu-espr-2024-1781") fail("catalog espr id", esprMod?.id);
 
   const esprTl = await jsonAt(`/modules/${esprSlug}/timeline.json`);
-  expectCount("espr timeline.json items", esprTl?.items?.length, 46);
+  expectCount("espr timeline.json items", esprTl?.items?.length, 51);
   const esprTlText = JSON.stringify(esprTl);
-  for (const d of ["2024-06-13", "2024-07-18", "2026-07-19", "2025-04-16"]) {
+  for (const d of ["2024-06-13", "2024-07-18", "2026-07-19", "2025-04-16", "2028-12-31", "2027-01-18"]) {
     if (!esprTlText.includes(d)) fail(`espr timeline.json missing ${d}`);
+  }
+  if (!esprTlText.includes("32026R2810")) fail("espr timeline.json missing unconsolidated 32026R2810");
+  if (!esprTlText.includes("31 December 2028") && !esprTlText.includes("2028-12-31")) {
+    fail("espr timeline.json missing Art. 79(1)(a)(i) end date 31 December 2028");
   }
 
   const esprDefs = await jsonAt(`/modules/${esprSlug}/definitions.json`);
@@ -969,6 +989,7 @@ async function main() {
   if (!esprOverText.includes("eu-reach-svhc-oel")) fail("espr overview missing REACH cross-reference");
   if (!esprOverText.includes("eu-nace-rev-2-1-hs-cn")) fail("espr overview missing NACE/CN cross-reference");
   if (!esprOverText.includes("52025DC0187")) fail("espr overview missing Working Plan 52025DC0187");
+  if (!esprOverText.includes("32026R2810")) fail("espr overview missing unconsolidated 32026R2810");
 
   const esprHtmlDefs = await get(`/modules/${esprSlug}/definitions`);
   if (esprHtmlDefs.status !== 200) fail("espr definitions HTML", esprHtmlDefs.status);
@@ -985,11 +1006,12 @@ async function main() {
   if (m9Mod?.id !== "eu-rohs-2011-65-ppwr-2025-40") fail("catalog module 9 id", m9Mod?.id);
 
   const m9Tl = await jsonAt(`/modules/${m9Slug}/timeline.json`);
-  expectCount("module 9 timeline.json items", m9Tl?.items?.length, 55);
+  expectCount("module 9 timeline.json items", m9Tl?.items?.length, 61);
   const m9TlText = JSON.stringify(m9Tl);
-  for (const d of ["2011-07-21", "2026-08-12", "2027-08-13"]) {
+  for (const d of ["2011-07-21", "2026-08-12", "2027-08-13", "2029-01-19", "2029-07-19"]) {
     if (!m9TlText.includes(d)) fail(`module 9 timeline.json missing ${d}`);
   }
+  if (!m9TlText.includes("32026L2867")) fail("module 9 timeline.json missing unconsolidated 32026L2867");
 
   const m9RohsDefs = await jsonAt(`/modules/${m9Slug}/rohs-definitions.json`);
   expectCount("module 9 rohs-definitions.json items", m9RohsDefs?.items?.length, 28);
@@ -1054,6 +1076,7 @@ async function main() {
   if (!m9OverText.includes("02011L0065-20260701")) fail("module 9 overview missing pinned consolidation");
   if (!m9OverText.includes("02011L0065-20270813")) fail("module 9 overview missing future consolidation");
   if (!m9OverText.includes("32025L2456")) fail("module 9 overview missing M89 32025L2456");
+  if (!m9OverText.includes("32026L2867")) fail("module 9 overview missing M90 32026L2867");
   if (!m9OverText.includes("eu-reach-svhc-oel")) fail("module 9 overview missing REACH cross-reference");
   if (!m9OverText.includes("eu-espr-2024-1781")) fail("module 9 overview missing ESPR cross-reference");
   if (!m9OverText.includes("eu-battery-regulation-2023-1542")) fail("module 9 overview missing Battery cross-reference");

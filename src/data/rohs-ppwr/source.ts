@@ -231,8 +231,8 @@ if (ANNEX_III.entries.length !== 122) {
 if (ANNEX_IV.entries.length !== 54) {
   throw new Error("RoHS Annex IV numbered entry count is not 54");
 }
-if (ROHS_TIMELINE.length !== 16) {
-  throw new Error("RoHS timeline count is not 16");
+if (ROHS_TIMELINE.length !== 22) {
+  throw new Error("RoHS timeline count is not 22");
 }
 if (PPWR_TIMELINE.length !== 39) {
   throw new Error("PPWR timeline count is not 39");

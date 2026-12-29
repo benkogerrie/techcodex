@@ -11,14 +11,14 @@ import { CRA_SLUG } from "./cra/meta";
 import { MACHINERY_ARTICLES } from "./machinery/articles-full";
 import { MACHINERY_SLUG } from "./machinery/meta";
 import { articleRouteSlug, type CodexArticle } from "../lib/articles";
-import { articleAmendment } from "../lib/pending-amendments.js";
+import { withText } from "../lib/pending-amendments.js";
 import { withExceptions } from "../lib/exceptions.js";
 import { markExtracts } from "../lib/extracts.js";
 import type { ModuleDoc } from "../lib/types";
 
 const withAmendment = (slug: string, article: Record<string, any>) => ({
   ...article,
-  unconsolidated_amendment: article.unconsolidated_amendment ?? articleAmendment(slug, article.article_number),
+  unconsolidated_amendment: withText(slug, article.article_number, article.unconsolidated_amendment),
 });
 
 export type ArticlePageProps = {

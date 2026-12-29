@@ -48,7 +48,9 @@ function ppwrDefsPath(): string {
   return `/modules/${ROHS_PPWR_SLUG}/ppwr-definitions`;
 }
 
-const m89 = META_ROHS.unconsolidated_amending_acts_relative_to_pin[0];
+const unconsolidatedRohs = META_ROHS.unconsolidated_amending_acts_relative_to_pin;
+const m89 = unconsolidatedRohs[0];
+const m90 = unconsolidatedRohs.find((a) => a.celex === "32026L2867");
 const future = META_ROHS.future_consolidation;
 const delegated = META_ROHS.delegated_amending_directives_2024_2026;
 const suspending = META_PPWR.suspending_act;
@@ -63,12 +65,13 @@ const overview: SectionDoc = {
   slug: "overview",
   title: "Overview & legal basis",
   summary:
-    "Directive 2011/65/EU (RoHS) as consolidated in 02011L0065-20260701 (M1–M88) and Regulation (EU) 2025/40 (PPWR, original English OJ text 32025R0040). Future RoHS consolidation 02011L0065-20270813 (M89 32025L2456) is published but is not the current pin.",
+    "Directive 2011/65/EU (RoHS) as consolidated in 02011L0065-20260701 (M1–M88) and Regulation (EU) 2025/40 (PPWR, original English OJ text 32025R0040). Future RoHS consolidation 02011L0065-20270813 (M89 32025L2456) is published but is not the current pin. 32026L2867 (M90) is not in the pin and is not in 02011L0065-20270813.",
   citations: [
     "Directive 2011/65/EU (CELEX 32011L0065)",
     "consolidated 02011L0065-20260701",
     "Regulation (EU) 2025/40 (CELEX 32025R0040)",
     "Directive (EU) 2025/2456 (CELEX 32025L2456)",
+    "Directive (EU) 2026/2867 (CELEX 32026L2867)",
   ],
   source: ROHS_SOURCE,
   blocks: [
@@ -109,7 +112,14 @@ const overview: SectionDoc = {
     {
       type: "note",
       title: `${ROHS_FUTURE_CONSOLIDATION_ID} (label ${future.label})`,
-      text: `${future.status} SHA-256 ${future.sha256_en_xhtml}. Incorporates ${future.incorporates.join(" and ")}. Consolidation date ${future.consolidation_date}. M89 = ${m89.celex} applies from ${m89.applies_from}: ${m89.effect} See ${ROHS_EURLEX_FUTURE}.`,
+      text: `${future.status} SHA-256 ${future.sha256_en_xhtml}. Incorporates ${future.incorporates.join(" and ")}. Consolidation date ${future.consolidation_date}. M89 = ${m89.celex} applies from ${m89.applies_from}: ${m89.effect} See ${ROHS_EURLEX_FUTURE}. 32026L2867 is not incorporated in ${ROHS_FUTURE_CONSOLIDATION_ID}.`,
+    },
+    {
+      type: "note",
+      title: "32026L2867 (M90) — not in pinned consolidation 02011L0065-20260701",
+      text: m90
+        ? `${m90.title}. ${m90.oj}. Applies from ${m90.applies_from}. ${m90.effect}`
+        : "Directive (EU) 2026/2867, OJ L, 2026/2867, 29.12.2026. Transposition by 19 January 2029; measures from 19 January 2029; listed provisions from 19 July 2029. Annex III and Annex IV are not amended. Not in 02011L0065-20260701 or 02011L0065-20270813.",
     },
     { type: "h2", id: "delegated-2024-2025", text: "Delegated amending directives 2024–2025 (all in the pin)" },
     {
@@ -174,7 +184,7 @@ const timeline: SectionDoc = {
   slug: "timeline",
   title: "Timeline",
   summary: `All ${C.rohs_timeline_entries} RoHS dates from ${ROHS_CONSOLIDATION_ID} and all ${C.ppwr_timeline_entries} PPWR dates from 32025R0040.`,
-  citations: ["Article 27", "Article 4", "Article 71", "Article 5(5)", "32025L2456"],
+  citations: ["Article 27", "Article 4", "Article 71", "Article 5(5)", "32025L2456", "32026L2867"],
   source: ROHS_SOURCE,
   items: timelineItems,
   itemsLayout: "table",
