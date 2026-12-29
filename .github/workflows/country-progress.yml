@@ -10,7 +10,7 @@ on:
         description: Reviewed loss to store once, as list-id:content from the error. Normally empty.
         default: ''
   pull_request:
-    paths: ['scripts/progress/**', '.github/workflows/country-progress.yml']
+    paths: ['scripts/progress/**', 'src/lib/countries.js', '.github/workflows/country-progress.yml']
 permissions:
   contents: read
 concurrency: country-progress-${{ github.ref }}

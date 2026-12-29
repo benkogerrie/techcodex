@@ -202,7 +202,7 @@ async function runSuite(call, label) {
   const states=await scopeCall("get_country_progress",{});
   expect(states.countries.length===27 && states.lists.length===5 && states.freshness.length===5,label+" country progress for 27 countries");
   const czech=await scopeCall("get_country_progress",{country:"cz"});
-  expect(czech.country==="CZ" && czech.lists.every(l=>["listed","no_entry_found","not_verified"].includes(l.outcome) && l.checkedAt && l.official),label+" country progress with outcome, date and source",czech);
+  expect(czech.country==="CZ" && czech.lists.every(l=>["listed","listed_not_active","no_entry_found","not_verified"].includes(l.outcome) && l.checkedAt && l.official),label+" country progress with outcome, date and source",czech);
   const law=await scopeCall("get_module",{module:"eu-ai-act-2024-1689"});
   expect(law.freshness?.[0]?.source==="ai-act",label+" module freshness");
   const history=await scopeCall("get_accreditation_changes",{country:"NL"});

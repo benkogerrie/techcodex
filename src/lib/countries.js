@@ -9,7 +9,7 @@ export const countryName = code => NAMES[code] ?? code;
 const codes = { ...Object.fromEntries(Object.entries(NAMES).map(([c, n]) => [n.toLowerCase(), c])), "czech republic": "CZ", "the netherlands": "NL", turkey: "TR", "türkiye": "TR" };
 export function countryCode(value) {
   const v = String(value ?? "").trim();
-  const code = v.toUpperCase() === "EL" ? "GR" : NAMES[v.toUpperCase()] ? v.toUpperCase() : codes[v.toLowerCase()];
+  const code = v.toUpperCase() === "EL" ? "GR" : Object.hasOwn(NAMES, v.toUpperCase()) ? v.toUpperCase() : Object.hasOwn(codes, v.toLowerCase()) ? codes[v.toLowerCase()] : undefined;
   if (!code) throw Error("Unknown country: " + v.slice(0, 60));
   return code;
 }
