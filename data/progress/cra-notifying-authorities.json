@@ -1,11 +1,11 @@
 {
  "id": "cra-notifying-authorities",
  "title": "Notifying authorities under the Cyber Resilience Act",
- "checkedAt": "2026-12-29T00:08:17Z",
+ "checkedAt": "2026-12-29T15:55:37Z",
  "official": "https://webgate.ec.europa.eu/single-market-compliance-space/notified-bodies/notifying-authorities?filter=legislationId:167953",
  "source": "https://webgate.ec.europa.eu/single-market-compliance-space/notified-bodies/notifying-authorities?filter=legislationId:167953",
  "version": {
-  "sha256": "cd04e9ee873c725a59adba40b2f247822d9fcdccc7fbf844a22e52ae6a59cbaf"
+  "sha256": "dbe95913ffa86965b6731197ec6c838e4735f15f09a3b5a2adc09bdff3069bb8"
  },
  "entries": [
   {
@@ -52,6 +52,11 @@
    "key": "281480",
    "name": "Ministry of National Defence of the Republic of Lithuania",
    "country": "LT"
+  },
+  {
+   "key": "289666",
+   "name": "Ministry of Economics, Internal Market Department",
+   "country": "LV"
   },
   {
    "key": "287817",
