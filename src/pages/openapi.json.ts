@@ -2,6 +2,7 @@ import type { APIRoute } from "astro";
 import { SITE } from "../data/site";
 import { jsonResponse } from "../lib/markdown";
 import { JSON_NOT_FOUND } from "../lib/mcp/not-found";
+import { STANDARDS_LAWS } from "../lib/standards";
 
 const notFoundResponse = {
   description: 'JSON not-found payload `{"error":"Not found","status":404}`',
@@ -12,6 +13,18 @@ const notFoundResponse = {
     },
   },
 };
+
+const listPath = (operationId: string, summary: string, description: string, rows: string, parameters?: object[]) => ({
+  get: {
+    tags: ["catalog"], operationId, summary, description, ...(parameters ? { parameters } : {}),
+    responses: {
+      "200": { description: summary, content: { "application/json": { schema: {
+        type: "object", required: [rows], properties: { [rows]: { type: "array", items: { type: "object" } } },
+      } } } },
+      "404": notFoundResponse,
+    },
+  },
+});
 
 export const GET: APIRoute = () => {
   return jsonResponse({
@@ -52,6 +65,17 @@ export const GET: APIRoute = () => {
           },
         },
       },
+      "/standards/{law}.json": listPath("getHarmonisedStandards", "Harmonised standards by date",
+        "References of harmonised standards cited in the Official Journal under one EU law, with listing dates, restrictions and sources. An edition that does not appear is not proof of absence.", "entries",
+        [{ name: "law", in: "path", required: true, schema: { type: "string", enum: STANDARDS_LAWS } }]),
+      "/vehicles/safety.json": listPath("getVehicleSafety", "Vehicle safety requirements by date",
+        "Safety requirements for new vehicles under Regulation (EU) 2019/2144, Annex II, by category, with dates for new types and for all new vehicles.", "entries"),
+      "/marine/equipment.json": listPath("getMarineEquipment", "Marine equipment testing standards and transition dates",
+        "Testing standards per item and row under Implementing Regulation (EU) 2026/1434, with the last date for placing on board where one is printed.", "entries"),
+      "/progress.json": listPath("getCountryProgress", "Official EU lists per country",
+        "Which EU countries appear on the official lists for digital identity wallets and Cyber Resilience Act bodies, with the source and date of each reading. An absent entry is not proof that nothing exists.", "countries"),
+      "/freshness.json": listPath("getFreshness", "Source checks",
+        "Last comparison with the official publisher per source. Compare checkedAt with the current time and maxAgeHours before relying on a dataset.", "sources"),
       "/accreditations/coverage.json": {
         get: {
           tags: ["catalog"],

@@ -4,6 +4,14 @@ import { CC_BY_40 } from "../data/license";
 import { SITE } from "../data/site";
 import { allModules } from "../data/catalog";
 import { jsonResponse } from "../lib/markdown";
+import { STANDARDS_LAWS, standardsList } from "../lib/standards";
+import { vehicleSafetyList } from "../lib/vehicles";
+import { marineList } from "../lib/marine";
+import { progressList } from "../lib/progress";
+
+// Lists that are published outside the modules.
+const lists = [...STANDARDS_LAWS.map(standardsList), vehicleSafetyList(), marineList(), progressList()]
+  .map(({ title, description, html, md, json }) => ({ title, description, html, md, json }));
 
 export const GET: APIRoute = () => {
   return jsonResponse({
@@ -17,6 +25,7 @@ export const GET: APIRoute = () => {
     maintainer: SITE.maintainer,
     endpoints: {
       foodLabelling: SITE.url + "/food.json",
+      freshness: `${SITE.url}/freshness.json`,
       accreditationCoverage: `${SITE.url}/accreditations/coverage.json`,
       mcp: `${SITE.url}/mcp`,
       mcpWellKnown: `${SITE.url}/.well-known/mcp.json`,
@@ -50,6 +59,7 @@ export const GET: APIRoute = () => {
         breakdown: { machinery: 59, aiAct: 119, cra: 71 },
       },
     },
+    lists,
     modules: allModules.map((m) => ({
       id: m.id,
       slug: m.slug,
