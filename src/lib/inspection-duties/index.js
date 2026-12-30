@@ -73,7 +73,7 @@ export function findAsset(value) {
   const hits = Object.entries(ASSETS).filter(([key, a]) => [v, single].some(x => a.words.split(" ").includes(x) || key === x) || key.replace(/-/g, " ") === v);
   if (["tank", "ship", "schip"].includes(v)) return { candidates: v === "tank" ? ["adr-pressure", "pressure-equipment"] : ["passenger-ship", "inland-vessel"] };
   if (v === "gas" || v === "pump" || v === "air" || v === "station" || v === "vessel") return { candidates: { gas: ["gas-installation", "adr-pressure", "refrigeration"], pump: ["refrigeration", "petrol-vapour"], air: ["heating-ac", "pressure-equipment"], station: ["petrol-vapour"], vessel: ["pressure-equipment", "inland-vessel", "passenger-ship"] }[v] };
-  if (/^gas (pipe|pipes|pipeline|pipelines|pipework|boiler|boilers)$/.test(v)) return { candidates: v.includes("boiler") ? ["gas-installation", "heating-ac"] : ["gas-installation"] };
+  if (/^gas (pipe|pipes|pipeline|pipelines|pipework|boiler|boilers)$/.test(v)) return v.includes("boiler") ? { candidates: ["gas-installation", "heating-ac"] } : "gas-installation";
   if (/^(garage|rolling|roller|sliding|industrial) (door|gate|shutter)s?$/.test(v)) return "powered-door";
   if (hits.length) return hits.length === 1 ? hits[0][0] : { candidates: hits.map(([key]) => key) };
   const loose = Object.entries(ASSETS).filter(([, a]) => words.length && words.every(w => a.words.split(" ").includes(w) || a.title.toLowerCase().split(/[^\p{L}\p{N}]+/u).some(t => t === w || t === w + "s")));
