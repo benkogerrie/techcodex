@@ -1,5 +1,851 @@
 [
   {
+    "observed": "2026-12-30T09:57:20+00:00",
+    "registration": "D-K-11075-08-00",
+    "company": "Bundesanstalt für Materialforschung und -prüfung (BAM) Fachbereich 8.1; Sensorik, mess- und prüftechnische Verfahren",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-K-11075-08-00",
+    "kind": "register_date_changed",
+    "registerInfo": "Gültig seit: 18.12.2026",
+    "before": "Gültig seit: 10.05.2022",
+    "after": "Gültig seit: 18.12.2026"
+  },
+  {
+    "observed": "2026-12-30T09:57:20+00:00",
+    "registration": "D-K-11075-08-00",
+    "company": "Bundesanstalt für Materialforschung und -prüfung (BAM) Fachbereich 8.1; Sensorik, mess- und prüftechnische Verfahren",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-K-11075-08-00",
+    "kind": "scope_document_changed",
+    "registerInfo": "Gültig seit: 18.12.2026",
+    "language": "DE",
+    "before": {
+      "sha": "bbf42c0c4873ea41373700cb15a7bcfdc2a6de5b4628495f957de9df36c099c8",
+      "pages": 7
+    },
+    "after": {
+      "sha": "99aeae6f881c72639af99fc2af13af3ab76fdaf3ce4810204f972d4a205f8cff",
+      "pages": 2
+    },
+    "url": "https://www.dakks.de/files/data/as/pdf/D-K-11075-08-00.pdf?v=1798611301",
+    "added": 125,
+    "removed": 267,
+    "examplesAdded": [
+      "absatz",
+      "accreditation",
+      "akkreditierungsausschusse",
+      "akkreditierungsbehorde",
+      "akkreditierungsstellen",
+      "akkreditierungsverfahrens",
+      "akkstelleg",
+      "akkstellegbv"
+    ],
+    "examplesRemoved": [
+      "abkurzungen",
+      "akkreditierungsbereich",
+      "aller",
+      "american",
+      "anderes",
+      "angebbaren",
+      "angegeben",
+      "angeschlossenem"
+    ]
+  },
+  {
+    "observed": "2026-12-30T09:57:20+00:00",
+    "registration": "D-K-11075-08-01",
+    "company": "Bundesanstalt für Materialforschung und -prüfung (BAM) Fachbereich 8.1; Sensorik, mess- und prüftechnische Verfahren",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-K-11075-08-01",
+    "kind": "new_listing",
+    "registerInfo": "Gültig seit: 18.12.2026",
+    "status": "A"
+  },
+  {
+    "observed": "2026-12-30T09:57:20+00:00",
+    "registration": "D-K-11075-08-02",
+    "company": "Bundesanstalt für Materialforschung und -prüfung (BAM) Fachbereich 8.1; Sensorik, mess- und prüftechnische Verfahren",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-K-11075-08-02",
+    "kind": "new_listing",
+    "registerInfo": "Gültig seit: 18.12.2026",
+    "status": "A"
+  },
+  {
+    "observed": "2026-12-30T09:57:20+00:00",
+    "registration": "D-PL-11284-01-00",
+    "company": "HQM induserv GmbH",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-11284-01-00",
+    "kind": "link_changed",
+    "registerInfo": "Gültig seit: 08.07.2026",
+    "language": "DE",
+    "before": {
+      "sha": "6aa6b4634ea1489a2b968f5399e7b76fc39fdb31fce10ed06f470a9b472b5c3d",
+      "pages": 2
+    },
+    "after": {
+      "sha": "6aa6b4634ea1489a2b968f5399e7b76fc39fdb31fce10ed06f470a9b472b5c3d",
+      "pages": 2
+    },
+    "url": "https://www.dakks.de/files/data/as/pdf/D-PL-11284-01-00.pdf?v=1798542901"
+  },
+  {
+    "observed": "2026-12-30T09:57:20+00:00",
+    "registration": "D-PL-11284-01-01",
+    "company": "HQM induserv GmbH",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-11284-01-01",
+    "kind": "link_changed",
+    "registerInfo": "Gültig seit: 08.07.2026",
+    "language": "DE",
+    "before": {
+      "sha": "6994ad5946fb1edba6e0916b2c2bc6ca4efd7f1cf283a5ffbf250f3e1f625414",
+      "pages": 6
+    },
+    "after": {
+      "sha": "6994ad5946fb1edba6e0916b2c2bc6ca4efd7f1cf283a5ffbf250f3e1f625414",
+      "pages": 6
+    },
+    "url": "https://www.dakks.de/files/data/as/pdf/D-PL-11284-01-01.pdf?v=1798542902"
+  },
+  {
+    "observed": "2026-12-30T09:57:20+00:00",
+    "registration": "D-PL-11284-01-02",
+    "company": "HQM induserv GmbH",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-11284-01-02",
+    "kind": "link_changed",
+    "registerInfo": "Gültig seit: 08.08.2023",
+    "language": "DE",
+    "before": {
+      "sha": "d5d718a7a4755e5183974ea1f69b639212271379960ee6bcb382f92c3ae67148",
+      "pages": 3
+    },
+    "after": {
+      "sha": "d5d718a7a4755e5183974ea1f69b639212271379960ee6bcb382f92c3ae67148",
+      "pages": 3
+    },
+    "url": "https://www.dakks.de/files/data/as/pdf/D-PL-11284-01-02.pdf?v=1798542902"
+  },
+  {
+    "observed": "2026-12-30T09:57:20+00:00",
+    "registration": "D-PL-11284-01-03",
+    "company": "HQM induserv GmbH",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-11284-01-03",
+    "kind": "link_changed",
+    "registerInfo": "Gültig seit: 08.08.2023",
+    "language": "DE",
+    "before": {
+      "sha": "8f509532600d76e3c3497377f1dce0ac6f99bc74db4c6704d5bfb8f4432ed729",
+      "pages": 3
+    },
+    "after": {
+      "sha": "8f509532600d76e3c3497377f1dce0ac6f99bc74db4c6704d5bfb8f4432ed729",
+      "pages": 3
+    },
+    "url": "https://www.dakks.de/files/data/as/pdf/D-PL-11284-01-03.pdf?v=1798542903"
+  },
+  {
+    "observed": "2026-12-30T09:57:20+00:00",
+    "registration": "D-PL-11284-01-04",
+    "company": "HQM induserv GmbH",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-11284-01-04",
+    "kind": "link_changed",
+    "registerInfo": "Gültig seit: 08.07.2026",
+    "language": "DE",
+    "before": {
+      "sha": "03205771b67b1ffc0b7bde26b0b1bf73f72e0a9916bffd4fa2ed61f910d8095d",
+      "pages": 2
+    },
+    "after": {
+      "sha": "03205771b67b1ffc0b7bde26b0b1bf73f72e0a9916bffd4fa2ed61f910d8095d",
+      "pages": 2
+    },
+    "url": "https://www.dakks.de/files/data/as/pdf/D-PL-11284-01-04.pdf?v=1798542904"
+  },
+  {
+    "observed": "2026-12-30T09:57:20+00:00",
+    "registration": "D-PL-11284-01-05",
+    "company": "HQM induserv GmbH",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-11284-01-05",
+    "kind": "link_changed",
+    "registerInfo": "Gültig seit: 08.07.2026",
+    "language": "DE",
+    "before": {
+      "sha": "be3ff707e1dc7b431e5e3cefd98aa64cc42e9198e4c97b0bbc6ecb8056e3b499",
+      "pages": 4
+    },
+    "after": {
+      "sha": "be3ff707e1dc7b431e5e3cefd98aa64cc42e9198e4c97b0bbc6ecb8056e3b499",
+      "pages": 4
+    },
+    "url": "https://www.dakks.de/files/data/as/pdf/D-PL-11284-01-05.pdf?v=1798542905"
+  },
+  {
+    "observed": "2026-12-30T09:57:20+00:00",
+    "registration": "D-PL-14289-01-00",
+    "company": "AGROLAB Labor GmbH",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-14289-01-00",
+    "kind": "link_changed",
+    "registerInfo": "Gültig seit: 09.10.2026",
+    "language": "DE",
+    "before": {
+      "sha": "cbea8d038aa69d6bba1c740ebe868297fa495cf8ddd5776cbf172bbb9c23b1a8",
+      "pages": 2
+    },
+    "after": {
+      "sha": "cbea8d038aa69d6bba1c740ebe868297fa495cf8ddd5776cbf172bbb9c23b1a8",
+      "pages": 2
+    },
+    "url": "https://www.dakks.de/files/data/as/pdf/D-PL-14289-01-00.pdf?v=1798542905"
+  },
+  {
+    "observed": "2026-12-30T09:57:20+00:00",
+    "registration": "D-PL-14289-01-00",
+    "company": "AGROLAB Labor GmbH",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-14289-01-00",
+    "kind": "annex_added",
+    "registerInfo": "Gültig seit: 09.10.2026",
+    "language": "EN",
+    "before": null,
+    "after": {
+      "sha": "c72a8fd5a722bcadce2cc7fcb74a72df526129caa710c94ab5e0478b42605939",
+      "pages": 2
+    },
+    "url": "https://www.dakks.de/files/data/as/pdf/D-PL-14289-01-00e.pdf?v=1798542905"
+  },
+  {
+    "observed": "2026-12-30T09:57:20+00:00",
+    "registration": "D-PL-14289-01-01",
+    "company": "AGROLAB Labor GmbH",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-14289-01-01",
+    "kind": "link_changed",
+    "registerInfo": "Gültig seit: 28.07.2026",
+    "language": "DE",
+    "before": {
+      "sha": "32100b2e6034c436aa870c7e196b81226a9bbdbf07a7332aa275203f7aecfc76",
+      "pages": 22
+    },
+    "after": {
+      "sha": "32100b2e6034c436aa870c7e196b81226a9bbdbf07a7332aa275203f7aecfc76",
+      "pages": 22
+    },
+    "url": "https://www.dakks.de/files/data/as/pdf/D-PL-14289-01-01.pdf?v=1798542907"
+  },
+  {
+    "observed": "2026-12-30T09:57:20+00:00",
+    "registration": "D-PL-14289-01-01",
+    "company": "AGROLAB Labor GmbH",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-14289-01-01",
+    "kind": "annex_added",
+    "registerInfo": "Gültig seit: 28.07.2026",
+    "language": "EN",
+    "before": null,
+    "after": {
+      "sha": "06165703a4dfaf6387c37051b5bc60a2d9b72557dc0ffa710e74d504f2a93c0c",
+      "pages": 21
+    },
+    "url": "https://www.dakks.de/files/data/as/pdf/D-PL-14289-01-01e.pdf?v=1798542907"
+  },
+  {
+    "observed": "2026-12-30T09:57:20+00:00",
+    "registration": "D-PL-14289-01-02",
+    "company": "AGROLAB Labor GmbH",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-14289-01-02",
+    "kind": "link_changed",
+    "registerInfo": "Gültig seit: 09.10.2026",
+    "language": "DE",
+    "before": {
+      "sha": "07c18ad24c9953ee43464523fda562d1f0b6ec883d912599f2183bedb8855b2d",
+      "pages": 66
+    },
+    "after": {
+      "sha": "07c18ad24c9953ee43464523fda562d1f0b6ec883d912599f2183bedb8855b2d",
+      "pages": 66
+    },
+    "url": "https://www.dakks.de/files/data/as/pdf/D-PL-14289-01-02.pdf?v=1798542909"
+  },
+  {
+    "observed": "2026-12-30T09:57:20+00:00",
+    "registration": "D-PL-14289-01-02",
+    "company": "AGROLAB Labor GmbH",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-14289-01-02",
+    "kind": "annex_added",
+    "registerInfo": "Gültig seit: 09.10.2026",
+    "language": "EN",
+    "before": null,
+    "after": {
+      "sha": "26be440af7d51db13f4d04c40a6ecd404adf7c802e2d974843a596eafbf03843",
+      "pages": 63
+    },
+    "url": "https://www.dakks.de/files/data/as/pdf/D-PL-14289-01-02e.pdf?v=1798542909"
+  },
+  {
+    "observed": "2026-12-30T09:57:20+00:00",
+    "registration": "D-PL-14289-01-03",
+    "company": "AGROLAB Labor GmbH",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-14289-01-03",
+    "kind": "link_changed",
+    "registerInfo": "Gültig seit: 10.04.2024",
+    "language": "DE",
+    "before": {
+      "sha": "68ee235107f55fdfb68d0a77902a09e325227be18ba202eba6684452ae7fecc4",
+      "pages": 3
+    },
+    "after": {
+      "sha": "68ee235107f55fdfb68d0a77902a09e325227be18ba202eba6684452ae7fecc4",
+      "pages": 3
+    },
+    "url": "https://www.dakks.de/files/data/as/pdf/D-PL-14289-01-03.pdf?v=1798542911"
+  },
+  {
+    "observed": "2026-12-30T09:57:20+00:00",
+    "registration": "D-PL-14289-01-03",
+    "company": "AGROLAB Labor GmbH",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-14289-01-03",
+    "kind": "annex_added",
+    "registerInfo": "Gültig seit: 10.04.2024",
+    "language": "EN",
+    "before": null,
+    "after": {
+      "sha": "e3a74c9331d1984e1ed17f7ae2777f35551c60e3620e67fb256f2d34933f97d3",
+      "pages": 3
+    },
+    "url": "https://www.dakks.de/files/data/as/pdf/D-PL-14289-01-03e.pdf?v=1798542911"
+  },
+  {
+    "observed": "2026-12-30T09:57:20+00:00",
+    "registration": "D-PL-14289-01-04",
+    "company": "AGROLAB Labor GmbH",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-14289-01-04",
+    "kind": "link_changed",
+    "registerInfo": "Gültig seit: 10.04.2024",
+    "language": "DE",
+    "before": {
+      "sha": "df8966a4f7cc707c6788a47d2856eab74d24551711d0568e30a3623bff8f2b06",
+      "pages": 3
+    },
+    "after": {
+      "sha": "df8966a4f7cc707c6788a47d2856eab74d24551711d0568e30a3623bff8f2b06",
+      "pages": 3
+    },
+    "url": "https://www.dakks.de/files/data/as/pdf/D-PL-14289-01-04.pdf?v=1798542912"
+  },
+  {
+    "observed": "2026-12-30T09:57:20+00:00",
+    "registration": "D-PL-14289-01-04",
+    "company": "AGROLAB Labor GmbH",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-14289-01-04",
+    "kind": "annex_added",
+    "registerInfo": "Gültig seit: 10.04.2024",
+    "language": "EN",
+    "before": null,
+    "after": {
+      "sha": "757144ee9581d79b823dff9d33be28f0b5346b290c724ac942a84700a82c5ea8",
+      "pages": 3
+    },
+    "url": "https://www.dakks.de/files/data/as/pdf/D-PL-14289-01-04e.pdf?v=1798542912"
+  },
+  {
+    "observed": "2026-12-30T09:57:20+00:00",
+    "registration": "D-PL-17144-01-00",
+    "company": "Invitalab-LMVA GmbH",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-17144-01-00",
+    "kind": "register_date_changed",
+    "registerInfo": "Gültig seit: 30.11.2026",
+    "before": "Gültig seit: 16.01.2026",
+    "after": "Gültig seit: 30.11.2026"
+  },
+  {
+    "observed": "2026-12-30T09:57:20+00:00",
+    "registration": "D-PL-17144-01-00",
+    "company": "Invitalab-LMVA GmbH",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-17144-01-00",
+    "kind": "scope_document_changed",
+    "registerInfo": "Gültig seit: 30.11.2026",
+    "language": "DE",
+    "before": {
+      "sha": "4e6263210c97aa26460779cbdf2b9879bcd6090cec8133322ba490cfcba507f8",
+      "pages": 2
+    },
+    "after": {
+      "sha": "aca354a04d5d1f7fd71e99d22cb5a0e7ea03427a58fd20e3adadc60a9c5a9ba8",
+      "pages": 2
+    },
+    "url": "https://www.dakks.de/files/data/as/pdf/D-PL-17144-01-00.pdf?v=1798611304",
+    "added": 1,
+    "removed": 0,
+    "examplesAdded": [],
+    "examplesRemoved": []
+  },
+  {
+    "observed": "2026-12-30T09:57:20+00:00",
+    "registration": "D-PL-17144-01-01",
+    "company": "Invitalab-LMVA GmbH",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-17144-01-01",
+    "kind": "register_date_changed",
+    "registerInfo": "Gültig seit: 30.11.2026",
+    "before": "Gültig seit: 16.01.2026",
+    "after": "Gültig seit: 30.11.2026"
+  },
+  {
+    "observed": "2026-12-30T09:57:20+00:00",
+    "registration": "D-PL-17144-01-01",
+    "company": "Invitalab-LMVA GmbH",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-17144-01-01",
+    "kind": "scope_document_changed",
+    "registerInfo": "Gültig seit: 30.11.2026",
+    "language": "DE",
+    "before": {
+      "sha": "3bcb7df7e328b908d1feaf3a6529d36134b4eb5dfa3980c01abedd5a8399de6a",
+      "pages": 4
+    },
+    "after": {
+      "sha": "6dc3cdba4627f38f7bb4b27ae99ea5d5dac5741cd7f1b915f0e1962caaa4a28f",
+      "pages": 4
+    },
+    "url": "https://www.dakks.de/files/data/as/pdf/D-PL-17144-01-01.pdf?v=1798611304",
+    "added": 2,
+    "removed": 1,
+    "examplesAdded": [],
+    "examplesRemoved": []
+  },
+  {
+    "observed": "2026-12-30T09:57:20+00:00",
+    "registration": "D-PL-17144-01-02",
+    "company": "Invitalab-LMVA GmbH",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-17144-01-02",
+    "kind": "scope_document_changed",
+    "registerInfo": "Gültig seit: 16.01.2026",
+    "language": "DE",
+    "before": {
+      "sha": "a1163aad56aa91b9d061b01fc19319620e1be1e4e78a389dc67d0b5349126d8a",
+      "pages": 3
+    },
+    "after": {
+      "sha": "d447e408c11ba47ed60a57db1f512861a60e4047e6a647cdef82173cf785328c",
+      "pages": 2
+    },
+    "url": "https://www.dakks.de/files/data/as/pdf/D-PL-17144-01-02.pdf?v=1798611305",
+    "added": 34,
+    "removed": 99,
+    "examplesAdded": [
+      "analyt",
+      "ausgabestande",
+      "dargestellt",
+      "deren",
+      "detektor",
+      "einschrankung",
+      "european",
+      "flexibilisierung"
+    ],
+    "examplesRemoved": [
+      "aerob",
+      "anderen",
+      "anwendung",
+      "anzahl",
+      "aureus",
+      "ausgabe",
+      "ausgabestanden",
+      "baird"
+    ]
+  },
+  {
+    "observed": "2026-12-30T09:57:20+00:00",
+    "registration": "D-PL-20402-01-00",
+    "company": "IBN Bauphysik GmbH & Co.KG",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-20402-01-00",
+    "kind": "link_changed",
+    "registerInfo": "Gültig seit: 11.05.2026",
+    "language": "DE",
+    "before": {
+      "sha": "5393639b36bce8adf2687e34b1614c6ae963ae549ba1ae58144078d4ab4a0295",
+      "pages": 3
+    },
+    "after": {
+      "sha": "5393639b36bce8adf2687e34b1614c6ae963ae549ba1ae58144078d4ab4a0295",
+      "pages": 3
+    },
+    "url": "https://www.dakks.de/files/data/as/pdf/D-PL-20402-01-00.pdf?v=1798560901"
+  },
+  {
+    "observed": "2026-12-30T09:57:20+00:00",
+    "registration": "D-PL-22076-01-00",
+    "company": "Aquajag GmbH",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-22076-01-00",
+    "kind": "register_date_changed",
+    "registerInfo": "Gültig seit: 21.12.2026",
+    "before": "Gültig seit: 15.04.2024",
+    "after": "Gültig seit: 21.12.2026"
+  },
+  {
+    "observed": "2026-12-30T09:57:20+00:00",
+    "registration": "D-PL-22076-01-00",
+    "company": "Aquajag GmbH",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-22076-01-00",
+    "kind": "scope_document_changed",
+    "registerInfo": "Gültig seit: 21.12.2026",
+    "language": "DE",
+    "before": {
+      "sha": "5525e6963c203b929c8c1c3a3c98fe7ecbc850994d4175d398e1df22997a3960",
+      "pages": 6
+    },
+    "after": {
+      "sha": "664edaf9261f22c5356ff2e32c3d01e7a1ba84c217ed87ce57afa6ecb18fcdd8",
+      "pages": 2
+    },
+    "url": "https://www.dakks.de/files/data/as/pdf/D-PL-22076-01-00.pdf?v=1798611306",
+    "added": 99,
+    "removed": 281,
+    "examplesAdded": [
+      "abkommen",
+      "accreditation",
+      "akkreditierungsausschusse",
+      "akkreditierungsbehorde",
+      "akkreditierungsstellen",
+      "akkreditierungsverfahrens",
+      "akkstelleg",
+      "akkstellegbv"
+    ],
+    "examplesRemoved": [
+      "43absatz",
+      "abgabe",
+      "abkurzungen",
+      "abwasser",
+      "aeruginosa",
+      "akkreditierungsbereich",
+      "aktualisierung",
+      "aller"
+    ]
+  },
+  {
+    "observed": "2026-12-30T09:57:20+00:00",
+    "registration": "D-PL-22076-01-01",
+    "company": "Aquajag GmbH",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-22076-01-01",
+    "kind": "new_listing",
+    "registerInfo": "Gültig seit: 21.12.2026",
+    "status": "A"
+  },
+  {
+    "observed": "2026-12-30T09:57:20+00:00",
+    "registration": "D-PL-23572-01-00",
+    "company": "allgäuLab MVZ GmbH",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-23572-01-00",
+    "kind": "link_changed",
+    "registerInfo": "Gültig seit: 22.12.2026",
+    "language": "DE",
+    "before": {
+      "sha": "54d1c356e6e501bd2581e775fbbcf0031c7d2015792d7d2dd81b74384bbbf1ec",
+      "pages": 2
+    },
+    "after": {
+      "sha": "54d1c356e6e501bd2581e775fbbcf0031c7d2015792d7d2dd81b74384bbbf1ec",
+      "pages": 2
+    },
+    "url": "https://www.dakks.de/files/data/as/pdf/D-PL-23572-01-00.pdf?v=1798611307"
+  },
+  {
+    "observed": "2026-12-30T09:57:20+00:00",
+    "registration": "D-PL-23572-01-01",
+    "company": "allgäuLab MVZ GmbH",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-23572-01-01",
+    "kind": "link_changed",
+    "registerInfo": "Gültig seit: 22.12.2026",
+    "language": "DE",
+    "before": {
+      "sha": "46cbac8c9f247dd7e0095f0831689386f6b859f406bb3d47de8f6c1cfc2ad636",
+      "pages": 4
+    },
+    "after": {
+      "sha": "46cbac8c9f247dd7e0095f0831689386f6b859f406bb3d47de8f6c1cfc2ad636",
+      "pages": 4
+    },
+    "url": "https://www.dakks.de/files/data/as/pdf/D-PL-23572-01-01.pdf?v=1798611308"
+  },
+  {
+    "observed": "2026-12-30T09:57:20+00:00",
+    "registration": "D-ZE-11125-01-00",
+    "company": "DIN CERTCO Gesellschaft für Konformitätsbewertung mbH",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-ZE-11125-01-00",
+    "kind": "link_changed",
+    "registerInfo": "Gültig seit: 08.06.2026",
+    "language": "DE",
+    "before": {
+      "sha": "076a5c8701508b9870b36f5ee26a3fa46846b49c25965c32d7071d272a428806",
+      "pages": 2
+    },
+    "after": {
+      "sha": "076a5c8701508b9870b36f5ee26a3fa46846b49c25965c32d7071d272a428806",
+      "pages": 2
+    },
+    "url": "https://www.dakks.de/files/data/as/pdf/D-ZE-11125-01-00.pdf?v=1798553702"
+  },
+  {
+    "observed": "2026-12-30T09:57:20+00:00",
+    "registration": "D-ZE-11125-01-00",
+    "company": "DIN CERTCO Gesellschaft für Konformitätsbewertung mbH",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-ZE-11125-01-00",
+    "kind": "link_changed",
+    "registerInfo": "Gültig seit: 08.06.2026",
+    "language": "EN",
+    "before": {
+      "sha": "4d2c8e0801751ce07a1dc7d573df35c16b94fe0bfd8f116a0411edb77640b37e",
+      "pages": 2
+    },
+    "after": {
+      "sha": "4d2c8e0801751ce07a1dc7d573df35c16b94fe0bfd8f116a0411edb77640b37e",
+      "pages": 2
+    },
+    "url": "https://www.dakks.de/files/data/as/pdf/D-ZE-11125-01-00e.pdf?v=1798553702"
+  },
+  {
+    "observed": "2026-12-30T09:57:20+00:00",
+    "registration": "D-ZE-11125-01-01",
+    "company": "DIN CERTCO Gesellschaft für Konformitätsbewertung mbH",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-ZE-11125-01-01",
+    "kind": "link_changed",
+    "registerInfo": "Gültig seit: 08.06.2026",
+    "language": "DE",
+    "before": {
+      "sha": "e8642ed1a00fbd7d73bf538f7ef66f6c5ae5469769a4ff9947e04017481ab941",
+      "pages": 2
+    },
+    "after": {
+      "sha": "e8642ed1a00fbd7d73bf538f7ef66f6c5ae5469769a4ff9947e04017481ab941",
+      "pages": 2
+    },
+    "url": "https://www.dakks.de/files/data/as/pdf/D-ZE-11125-01-01.pdf?v=1798553703"
+  },
+  {
+    "observed": "2026-12-30T09:57:20+00:00",
+    "registration": "D-ZE-11125-01-01",
+    "company": "DIN CERTCO Gesellschaft für Konformitätsbewertung mbH",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-ZE-11125-01-01",
+    "kind": "link_changed",
+    "registerInfo": "Gültig seit: 08.06.2026",
+    "language": "EN",
+    "before": {
+      "sha": "8de43bf0ffc765f9d5ff8d556c8cf89b929dd9425c1fb111baa1014ca8a965fa",
+      "pages": 2
+    },
+    "after": {
+      "sha": "8de43bf0ffc765f9d5ff8d556c8cf89b929dd9425c1fb111baa1014ca8a965fa",
+      "pages": 2
+    },
+    "url": "https://www.dakks.de/files/data/as/pdf/D-ZE-11125-01-01e.pdf?v=1798553703"
+  },
+  {
+    "observed": "2026-12-30T09:57:20+00:00",
+    "registration": "D-ZE-11125-01-02",
+    "company": "DIN CERTCO Gesellschaft für Konformitätsbewertung mbH",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-ZE-11125-01-02",
+    "kind": "link_changed",
+    "registerInfo": "Gültig seit: 08.06.2026",
+    "language": "DE",
+    "before": {
+      "sha": "c467b69248ce93c97c8366c47c7d0df64efc379067592fc749a5489627be28f2",
+      "pages": 3
+    },
+    "after": {
+      "sha": "c467b69248ce93c97c8366c47c7d0df64efc379067592fc749a5489627be28f2",
+      "pages": 3
+    },
+    "url": "https://www.dakks.de/files/data/as/pdf/D-ZE-11125-01-02.pdf?v=1798553704"
+  },
+  {
+    "observed": "2026-12-30T09:57:20+00:00",
+    "registration": "D-ZE-11125-01-02",
+    "company": "DIN CERTCO Gesellschaft für Konformitätsbewertung mbH",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-ZE-11125-01-02",
+    "kind": "link_changed",
+    "registerInfo": "Gültig seit: 08.06.2026",
+    "language": "EN",
+    "before": {
+      "sha": "ce6744e9eea15a77748914ea400ef6801eb11aeb5170612d2602fa2f3b7d4a98",
+      "pages": 3
+    },
+    "after": {
+      "sha": "ce6744e9eea15a77748914ea400ef6801eb11aeb5170612d2602fa2f3b7d4a98",
+      "pages": 3
+    },
+    "url": "https://www.dakks.de/files/data/as/pdf/D-ZE-11125-01-02e.pdf?v=1798553704"
+  },
+  {
+    "observed": "2026-12-30T09:57:20+00:00",
+    "registration": "D-ZE-11125-01-03",
+    "company": "DIN CERTCO Gesellschaft für Konformitätsbewertung mbH",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-ZE-11125-01-03",
+    "kind": "link_changed",
+    "registerInfo": "Gültig seit: 08.06.2026",
+    "language": "DE",
+    "before": {
+      "sha": "a476778d2bbfffb139252f54188e61e9c8819df68f336394cd33d1cef7b92b5f",
+      "pages": 2
+    },
+    "after": {
+      "sha": "a476778d2bbfffb139252f54188e61e9c8819df68f336394cd33d1cef7b92b5f",
+      "pages": 2
+    },
+    "url": "https://www.dakks.de/files/data/as/pdf/D-ZE-11125-01-03.pdf?v=1798553706"
+  },
+  {
+    "observed": "2026-12-30T09:57:20+00:00",
+    "registration": "D-ZE-11125-01-03",
+    "company": "DIN CERTCO Gesellschaft für Konformitätsbewertung mbH",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-ZE-11125-01-03",
+    "kind": "link_changed",
+    "registerInfo": "Gültig seit: 08.06.2026",
+    "language": "EN",
+    "before": {
+      "sha": "c0f614d3d2fc8e8049651bffe9f70374e1087d9ed8a6c71ece8f286bd56992d4",
+      "pages": 2
+    },
+    "after": {
+      "sha": "c0f614d3d2fc8e8049651bffe9f70374e1087d9ed8a6c71ece8f286bd56992d4",
+      "pages": 2
+    },
+    "url": "https://www.dakks.de/files/data/as/pdf/D-ZE-11125-01-03e.pdf?v=1798553706"
+  },
+  {
+    "observed": "2026-12-30T09:57:20+00:00",
+    "registration": "D-ZE-11125-01-04",
+    "company": "DIN CERTCO Gesellschaft für Konformitätsbewertung mbH",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-ZE-11125-01-04",
+    "kind": "link_changed",
+    "registerInfo": "Gültig seit: 08.06.2026",
+    "language": "DE",
+    "before": {
+      "sha": "362f4066986812b50c8049348c4fc514a3c4bec33787f4df74443602dbd3a8d4",
+      "pages": 4
+    },
+    "after": {
+      "sha": "362f4066986812b50c8049348c4fc514a3c4bec33787f4df74443602dbd3a8d4",
+      "pages": 4
+    },
+    "url": "https://www.dakks.de/files/data/as/pdf/D-ZE-11125-01-04.pdf?v=1798553707"
+  },
+  {
+    "observed": "2026-12-30T09:57:20+00:00",
+    "registration": "D-ZE-11125-01-04",
+    "company": "DIN CERTCO Gesellschaft für Konformitätsbewertung mbH",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-ZE-11125-01-04",
+    "kind": "link_changed",
+    "registerInfo": "Gültig seit: 08.06.2026",
+    "language": "EN",
+    "before": {
+      "sha": "ba38463c14f331e2d8c455b30fe06446f0e66a22d980a1fa0db4c5babb10eae8",
+      "pages": 4
+    },
+    "after": {
+      "sha": "ba38463c14f331e2d8c455b30fe06446f0e66a22d980a1fa0db4c5babb10eae8",
+      "pages": 4
+    },
+    "url": "https://www.dakks.de/files/data/as/pdf/D-ZE-11125-01-04e.pdf?v=1798553707"
+  },
+  {
+    "observed": "2026-12-30T09:57:20+00:00",
+    "registration": "D-ZE-11125-01-05",
+    "company": "DIN CERTCO Gesellschaft für Konformitätsbewertung mbH",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-ZE-11125-01-05",
+    "kind": "link_changed",
+    "registerInfo": "Gültig seit: 08.06.2026",
+    "language": "DE",
+    "before": {
+      "sha": "de67d3424f6bb219b831e01676c147402b72a10847e8f94f4d40c229ea33dbd6",
+      "pages": 2
+    },
+    "after": {
+      "sha": "de67d3424f6bb219b831e01676c147402b72a10847e8f94f4d40c229ea33dbd6",
+      "pages": 2
+    },
+    "url": "https://www.dakks.de/files/data/as/pdf/D-ZE-11125-01-05.pdf?v=1798553709"
+  },
+  {
+    "observed": "2026-12-30T09:57:20+00:00",
+    "registration": "D-ZE-11125-01-05",
+    "company": "DIN CERTCO Gesellschaft für Konformitätsbewertung mbH",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-ZE-11125-01-05",
+    "kind": "link_changed",
+    "registerInfo": "Gültig seit: 08.06.2026",
+    "language": "EN",
+    "before": {
+      "sha": "27bd6374afa3af8ca932f1d480bd86a00c9b4926d05a0bad5999855c2bb7b255",
+      "pages": 2
+    },
+    "after": {
+      "sha": "27bd6374afa3af8ca932f1d480bd86a00c9b4926d05a0bad5999855c2bb7b255",
+      "pages": 2
+    },
+    "url": "https://www.dakks.de/files/data/as/pdf/D-ZE-11125-01-05e.pdf?v=1798553709"
+  },
+  {
+    "observed": "2026-12-30T09:57:20+00:00",
+    "registration": "D-ZE-11125-01-06",
+    "company": "DIN CERTCO Gesellschaft für Konformitätsbewertung mbH",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-ZE-11125-01-06",
+    "kind": "link_changed",
+    "registerInfo": "Gültig seit: 08.06.2026",
+    "language": "DE",
+    "before": {
+      "sha": "00a56b811f031d64d9fe34cee437c0dd374dc4d9635893982471c7bbdd2cbea7",
+      "pages": 4
+    },
+    "after": {
+      "sha": "00a56b811f031d64d9fe34cee437c0dd374dc4d9635893982471c7bbdd2cbea7",
+      "pages": 4
+    },
+    "url": "https://www.dakks.de/files/data/as/pdf/D-ZE-11125-01-06.pdf?v=1798553710"
+  },
+  {
+    "observed": "2026-12-30T09:57:20+00:00",
+    "registration": "D-ZE-11125-01-06",
+    "company": "DIN CERTCO Gesellschaft für Konformitätsbewertung mbH",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-ZE-11125-01-06",
+    "kind": "link_changed",
+    "registerInfo": "Gültig seit: 08.06.2026",
+    "language": "EN",
+    "before": {
+      "sha": "3bf0ce6467a3a9a7d2ad285e5fdbc618086b22781f873068be6cccbac505bc2a",
+      "pages": 5
+    },
+    "after": {
+      "sha": "3bf0ce6467a3a9a7d2ad285e5fdbc618086b22781f873068be6cccbac505bc2a",
+      "pages": 5
+    },
+    "url": "https://www.dakks.de/files/data/as/pdf/D-ZE-11125-01-06e.pdf?v=1798553710"
+  },
+  {
+    "observed": "2026-12-30T09:57:20+00:00",
+    "registration": "D-ZE-11125-01-07",
+    "company": "DIN CERTCO Gesellschaft für Konformitätsbewertung mbH",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-ZE-11125-01-07",
+    "kind": "link_changed",
+    "registerInfo": "Gültig seit: 08.06.2026",
+    "language": "DE",
+    "before": {
+      "sha": "08c31245101a860b1c1877caa913213c1f7727389d2df0b82ee2d701a449116b",
+      "pages": 2
+    },
+    "after": {
+      "sha": "08c31245101a860b1c1877caa913213c1f7727389d2df0b82ee2d701a449116b",
+      "pages": 2
+    },
+    "url": "https://www.dakks.de/files/data/as/pdf/D-ZE-11125-01-07.pdf?v=1798553711"
+  },
+  {
+    "observed": "2026-12-30T09:57:20+00:00",
+    "registration": "D-ZE-11125-01-07",
+    "company": "DIN CERTCO Gesellschaft für Konformitätsbewertung mbH",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-ZE-11125-01-07",
+    "kind": "link_changed",
+    "registerInfo": "Gültig seit: 08.06.2026",
+    "language": "EN",
+    "before": {
+      "sha": "4acd376c43e24987ef805d75132ac3b3fcce7b5d00a47d64a06eb679947b60de",
+      "pages": 2
+    },
+    "after": {
+      "sha": "4acd376c43e24987ef805d75132ac3b3fcce7b5d00a47d64a06eb679947b60de",
+      "pages": 2
+    },
+    "url": "https://www.dakks.de/files/data/as/pdf/D-ZE-11125-01-07e.pdf?v=1798553711"
+  },
+  {
     "observed": "2026-12-29T10:09:15+00:00",
     "registration": "D-PL-11321-09-00",
     "company": "TÜV SÜD Product Service GmbH",
