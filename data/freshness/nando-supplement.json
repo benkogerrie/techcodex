@@ -1,37 +1,37 @@
 {
-  "checkedAt": "2026-12-28T15:20:48Z",
+  "checkedAt": "2026-12-30T10:08:07Z",
   "legislation_id": 162400,
   "legislation_celex": "32023R1230",
   "evidence": {
     "rss": {
       "id": "nando-rss-162400",
       "url": "https://api.tech.ec.europa.eu/nando-prod/files?repo=nando&name=Regulation%202023%2F1230.xml&group=RSS",
-      "retrieved_at": "2026-12-28T15:15:42Z",
+      "retrieved_at": "2026-12-30T10:08:03Z",
       "baseline_guids": [
+        "https://webgate.ec.europa.eu/single-market-compliance-space/#/notified-bodies/notifications/1029647",
+        "https://webgate.ec.europa.eu/single-market-compliance-space/#/notified-bodies/notifications/1029648",
+        "https://webgate.ec.europa.eu/single-market-compliance-space/#/notified-bodies/notifications/1029606",
         "https://webgate.ec.europa.eu/single-market-compliance-space/#/notified-bodies/notifications/1029550",
         "https://webgate.ec.europa.eu/single-market-compliance-space/#/notified-bodies/notifications/1029549",
         "https://webgate.ec.europa.eu/single-market-compliance-space/#/notified-bodies/notifications/1029553",
         "https://webgate.ec.europa.eu/single-market-compliance-space/#/notified-bodies/notifications/1028570",
         "https://webgate.ec.europa.eu/single-market-compliance-space/#/notified-bodies/notifications/1029323",
-        "https://webgate.ec.europa.eu/single-market-compliance-space/#/notified-bodies/notifications/1029331",
-        "https://webgate.ec.europa.eu/single-market-compliance-space/#/notified-bodies/notifications/1029329",
-        "https://webgate.ec.europa.eu/single-market-compliance-space/#/notified-bodies/notifications/1029328",
         "https://webgate.ec.europa.eu/single-market-compliance-space/#/notified-bodies/notifications/1029325",
         "https://webgate.ec.europa.eu/single-market-compliance-space/#/notified-bodies/notifications/1029327"
       ],
-      "baseline_sha256": "09545acf4d1383f424453590b5301961169505dd72fd46ea6a8e9578a90fce1f",
+      "baseline_sha256": "5f9a3939fee15b96f920c16c3d6f84ea32210a30a168c9ed7f20439052a595a8",
       "baseline_items": 10,
-      "baseline_newest_pubDate": "Mon, 28 Dec 2026 00:00:00 GMT"
+      "baseline_newest_pubDate": "Wed, 30 Dec 2026 00:00:00 GMT"
     },
     "pdf_list": {
       "url": "https://api.tech.ec.europa.eu/nando-prod/files?repo=nando&name=Regulation%202023%2F1230.pdf&group=PDF_LIST&download=true",
-      "retrieved_at": "2026-12-28T15:15:54Z",
-      "sha256": "0ab8b842aea70c208c1b41cb6b9d6ef4accc8e9badfbf9be56b251454871016e",
-      "creation_date": "2026-12-28",
-      "entry_count": 63
+      "retrieved_at": "2026-12-30T10:08:04Z",
+      "sha256": "4ee5ac37313620cda0d899ed0e91c4b5a8c29d98fd12a00daa073bbfc888401f",
+      "creation_date": "2026-12-30",
+      "entry_count": 66
     },
-    "method": "Matched all 60 previously listed NB numbers and three additions in the official machinery PDF. Checked the three new RSS identifiers against their SMCS detail pages and individual notification PDFs.",
-    "limitations": "Published means listed on 28 December 2026. Verify current status and scope with the official source. Fields exclusive to the search API are null. PDF entry numbers in this supplement refer to the 28 December list. The original snapshot retains its own numbering."
+    "method": "Matched all 63 previously listed NB numbers and three additions in the official machinery PDF of 30 December 2026. Checked the three new RSS identifiers against their SMCS detail pages and individual notification PDFs.",
+    "limitations": "Published means listed on 30 December 2026. Verify current status and scope with the official source. Fields exclusive to the search API are null. PDF entry numbers refer to the list of 28 December 2026 for NB 0400, NB 1231 and NB 1869 and to the list of 30 December 2026 for NB 0477, NB 0948 and NB 1016. The original snapshot retains its own numbering."
   },
   "notified_bodies": [
     {
@@ -296,6 +296,890 @@
         "national_accreditation_body": "RVA (RvA)",
         "accreditation_covers_notification": true,
         "warning": "RSS labels this notification Expired. The 28 December 2026 list includes NB 1869. Both the SMCS detail page and the individual PDF give an end date of 14 October 2027. Verify status before relying on this notification."
+      }
+    },
+    {
+      "nb_number": "NB 0948",
+      "nb_number_numeric": 948,
+      "display_type_and_number": "NB 0948",
+      "official_name": "TUV ITALIA SRL",
+      "country_iso2": "IT",
+      "country_name": "Italy",
+      "country_numeric_iso3166": 380,
+      "body_type": "NB",
+      "status": "published",
+      "notification_status_id": null,
+      "notification_if_latest_version": null,
+      "notification_version": 1,
+      "notification_id": 1029647,
+      "cs_id": "b6057ecc0cce432fb780d5c0678d5be3e7bededc",
+      "organization_refe_cd": null,
+      "organization_version": 18,
+      "legislation_id": 162400,
+      "legislation_celex": "32023R1230",
+      "techcodex_module_id": "module-1",
+      "notification_date": null,
+      "valid_from": null,
+      "valid_to": "2030-02-27T00:00:00Z",
+      "notification_end_date": "2030-02-27T00:00:00Z",
+      "notification_last_approval_date": "2026-12-30T00:00:00Z",
+      "notification_update_date": null,
+      "notification_accreditation_flag": null,
+      "notification_accreditation_expiry_date": null,
+      "notification_monitoring_review_date": null,
+      "body_end_date": null,
+      "address": {
+        "street_and_number": "Viale Fulvio Testi, 280/6",
+        "zip_and_city": "20124 - Milano (MI)",
+        "phone": "+39 02 241301",
+        "fax": "+39 02 24130399",
+        "email": "info@tuv.it",
+        "website": "www.tuv.it"
+      },
+      "scope": {
+        "source": "SMCS public notification details, compared with the individual PDF and the official machinery list.",
+        "items": [
+          {
+            "item_id": null,
+            "product_id": null,
+            "product": [
+              "A.03. Vehicle servicing lifts"
+            ],
+            "procedures": [
+              "EU-type examination (Module B)",
+              "Conformity based on unit verification (Module G)"
+            ],
+            "annexes": [
+              "Annex I, Article 25(2) (a)",
+              "Annex I, Article 25(2) (c)"
+            ],
+            "association_ids": null
+          },
+          {
+            "item_id": null,
+            "product_id": null,
+            "product": [
+              "B.09. Presses, including press-brakes, for the cold working of metals, with manual loading and/or unloading, whose movable working parts may have a travel exceeding 6 mm and a speed exceeding 30 mm/s"
+            ],
+            "procedures": [
+              "EU-type examination (Module B)",
+              "Conformity based on unit verification (Module G)"
+            ],
+            "annexes": [
+              "Annex I, Article 25(3) (b)",
+              "Annex I, Article 25(3) (d)"
+            ],
+            "association_ids": null
+          },
+          {
+            "item_id": null,
+            "product_id": null,
+            "product": [
+              "B.10. Injection or compression plastics-moulding machinery with manual loading or unloading"
+            ],
+            "procedures": [
+              "EU-type examination (Module B)",
+              "Conformity based on unit verification (Module G)"
+            ],
+            "annexes": [
+              "Annex I, Article 25(3) (b)",
+              "Annex I, Article 25(3) (d)"
+            ],
+            "association_ids": null
+          },
+          {
+            "item_id": null,
+            "product_id": null,
+            "product": [
+              "B.14. Devices for the lifting of persons or of persons and goods involving a hazard of falling from a vertical height of more than 3 m"
+            ],
+            "procedures": [
+              "EU-type examination (Module B)",
+              "Conformity based on unit verification (Module G)"
+            ],
+            "annexes": [
+              "Annex I, Article 25(3) (b)",
+              "Annex I, Article 25(3) (d)"
+            ],
+            "association_ids": null
+          },
+          {
+            "item_id": null,
+            "product_id": null,
+            "product": [
+              "B.15. Protective devices designed to detect the presence of persons"
+            ],
+            "procedures": [
+              "EU-type examination (Module B)",
+              "Conformity based on unit verification (Module G)"
+            ],
+            "annexes": [
+              "Annex I, Article 25(3) (b)",
+              "Annex I, Article 25(3) (d)"
+            ],
+            "association_ids": null
+          },
+          {
+            "item_id": null,
+            "product_id": null,
+            "product": [
+              "B.17. Logic units to ensure safety functions"
+            ],
+            "procedures": [
+              "EU-type examination (Module B)",
+              "Conformity based on unit verification (Module G)"
+            ],
+            "annexes": [
+              "Annex I, Article 25(3) (b)",
+              "Annex I, Article 25(3) (d)"
+            ],
+            "association_ids": null
+          }
+        ],
+        "products_keywords_notification_record": null,
+        "procedures_keywords_notification_record": null,
+        "annexes_keywords_notification_record": null,
+        "keyword_vs_items_consistent": null
+      },
+      "smcs_url": "https://webgate.ec.europa.eu/single-market-compliance-space/#/notified-bodies/notifications/1029647",
+      "scope_pdf_url": "https://api.tech.ec.europa.eu/nando-prod/files?repo=nando&id=b6057ecc0cce432fb780d5c0678d5be3e7bededc&group=NOTIFICATION&download=true",
+      "scope_pdf_url_note": "Individual notification linked by the public SMCS detail page.",
+      "pdf_list_entry": 51,
+      "evidence": {
+        "rss_guid": "https://webgate.ec.europa.eu/single-market-compliance-space/#/notified-bodies/notifications/1029647",
+        "rss_pubDate": "Wed, 30 Dec 2026 00:00:00 GMT",
+        "rss_label": "Expired",
+        "pdf_sha256": "f8a216f51e21aff5e5caf2d36f9b050a9184b4803b7f13f2ead386d23c37873c",
+        "pdf_retrieved_at": "2026-12-30T10:08:05Z",
+        "pdf_list_page": 68,
+        "accreditation_standard": "EN ISO/IEC 17065",
+        "national_accreditation_body": "ACCREDIA",
+        "accreditation_covers_notification": true,
+        "warning": "RSS labels this notification Expired. The 30 December 2026 list includes NB 0948. Both the SMCS detail page and the individual PDF give an end date of 27 February 2030. Verify status before relying on this notification."
+      }
+    },
+    {
+      "nb_number": "NB 0477",
+      "nb_number_numeric": 477,
+      "display_type_and_number": "NB 0477",
+      "official_name": "Eurofins Product Testing Italy S.r.l.",
+      "country_iso2": "IT",
+      "country_name": "Italy",
+      "country_numeric_iso3166": 380,
+      "body_type": "NB",
+      "status": "published",
+      "notification_status_id": null,
+      "notification_if_latest_version": null,
+      "notification_version": 1,
+      "notification_id": 1029648,
+      "cs_id": "a8d30e44cbe274e7bd9ee5e1842283dc54848837",
+      "organization_refe_cd": null,
+      "organization_version": 5,
+      "legislation_id": 162400,
+      "legislation_celex": "32023R1230",
+      "techcodex_module_id": "module-1",
+      "notification_date": null,
+      "valid_from": null,
+      "valid_to": null,
+      "notification_end_date": null,
+      "notification_last_approval_date": "2026-12-30T00:00:00Z",
+      "notification_update_date": null,
+      "notification_accreditation_flag": null,
+      "notification_accreditation_expiry_date": null,
+      "notification_monitoring_review_date": null,
+      "body_end_date": null,
+      "address": {
+        "street_and_number": "Via Courgnè, 21",
+        "zip_and_city": "10156 - TORINO (TO)",
+        "phone": "+39 011 2222225",
+        "fax": "+39 011 2222226",
+        "email": "Epti@cpt.eurofinseu.com",
+        "website": "https://www.eurofins.it/epti"
+      },
+      "scope": {
+        "source": "SMCS public notification details, compared with the individual PDF and the official machinery list.",
+        "items": [
+          {
+            "item_id": null,
+            "product_id": null,
+            "product": [
+              "A.03. Vehicle servicing lifts"
+            ],
+            "procedures": [
+              "EU-type examination (Module B)",
+              "Conformity based on full quality assurance (module H)",
+              "Conformity based on unit verification (Module G)"
+            ],
+            "annexes": [
+              "Annex I, Article 25(2) (a)",
+              "Annex I, Article 25(2) (b)",
+              "Annex I, Article 25(2) (c)"
+            ],
+            "association_ids": null
+          },
+          {
+            "item_id": null,
+            "product_id": null,
+            "product": [
+              "B.01.01 Circular saws (single- or multi-blade) for working with wood and material with similar physical characteristics or for working with meat and material with similar physical characteristics, of type sawing machinery with fixed blade(s) during cutting, having a fixed bed or support with manual feed of the workpiece or with a demountable power feed"
+            ],
+            "procedures": [
+              "EU-type examination (Module B)",
+              "Conformity based on full quality assurance (module H)",
+              "Conformity based on unit verification (Module G)"
+            ],
+            "annexes": [
+              "Annex I, Article 25(3) (b)",
+              "Annex I, Article 25(3) (c)",
+              "Annex I, Article 25(3) (d)"
+            ],
+            "association_ids": null
+          },
+          {
+            "item_id": null,
+            "product_id": null,
+            "product": [
+              "B.01.02. Circular saws (single- or multi-blade) for working with wood and material with similar physical characteristics or for working with meat and material with similar physical characteristics, of type sawing machinery with fixed blade(s) during cutting, having a manually operated reciprocating saw-bench or carriage"
+            ],
+            "procedures": [
+              "EU-type examination (Module B)",
+              "Conformity based on full quality assurance (module H)",
+              "Conformity based on unit verification (Module G)"
+            ],
+            "annexes": [
+              "Annex I, Article 25(3) (b)",
+              "Annex I, Article 25(3) (c)",
+              "Annex I, Article 25(3) (d)"
+            ],
+            "association_ids": null
+          },
+          {
+            "item_id": null,
+            "product_id": null,
+            "product": [
+              "B.01.03. Circular saws (single- or multi-blade) for working with wood and material with similar physical characteristics or for working with meat and material with similar physical characteristics, of type sawing machinery with fixed blade(s) during cutting, having a built-in mechanical feed device for the workpieces, with manual loading and/or unloading"
+            ],
+            "procedures": [
+              "EU-type examination (Module B)",
+              "Conformity based on full quality assurance (module H)",
+              "Conformity based on unit verification (Module G)"
+            ],
+            "annexes": [
+              "Annex I, Article 25(3) (b)",
+              "Annex I, Article 25(3) (c)",
+              "Annex I, Article 25(3) (d)"
+            ],
+            "association_ids": null
+          },
+          {
+            "item_id": null,
+            "product_id": null,
+            "product": [
+              "B.01.04. sawing machinery with movable blade(s) during cutting, having mechanical movement of the blade, with manual loading and/or unloading"
+            ],
+            "procedures": [
+              "EU-type examination (Module B)",
+              "Conformity based on full quality assurance (module H)",
+              "Conformity based on unit verification (Module G)"
+            ],
+            "annexes": [
+              "Annex I, Article 25(3) (b)",
+              "Annex I, Article 25(3) (c)",
+              "Annex I, Article 25(3) (d)"
+            ],
+            "association_ids": null
+          },
+          {
+            "item_id": null,
+            "product_id": null,
+            "product": [
+              "B.02. Hand-fed surface planing machinery for woodworking"
+            ],
+            "procedures": [
+              "EU-type examination (Module B)",
+              "Conformity based on full quality assurance (module H)",
+              "Conformity based on unit verification (Module G)"
+            ],
+            "annexes": [
+              "Annex I, Article 25(3) (b)",
+              "Annex I, Article 25(3) (c)",
+              "Annex I, Article 25(3) (d)"
+            ],
+            "association_ids": null
+          },
+          {
+            "item_id": null,
+            "product_id": null,
+            "product": [
+              "B.03. Thicknessers for one-side dressing having a built-in mechanical feed device, with manual loading and/or unloading for woodworking"
+            ],
+            "procedures": [
+              "EU-type examination (Module B)",
+              "Conformity based on full quality assurance (module H)",
+              "Conformity based on unit verification (Module G)"
+            ],
+            "annexes": [
+              "Annex I, Article 25(3) (b)",
+              "Annex I, Article 25(3) (c)",
+              "Annex I, Article 25(3) (d)"
+            ],
+            "association_ids": null
+          },
+          {
+            "item_id": null,
+            "product_id": null,
+            "product": [
+              "B.04.01. Band-saws with manual loading and/or unloading for working with wood and material with similar physical characteristics or for working with meat and material with similar physical characteristics, of type sawing machinery with fixed blade(s) during cutting, having a fixed or reciprocating-movement bed or support for the workpiece"
+            ],
+            "procedures": [
+              "EU-type examination (Module B)",
+              "Conformity based on full quality assurance (module H)",
+              "Conformity based on unit verification (Module G)"
+            ],
+            "annexes": [
+              "Annex I, Article 25(3) (b)",
+              "Annex I, Article 25(3) (c)",
+              "Annex I, Article 25(3) (d)"
+            ],
+            "association_ids": null
+          },
+          {
+            "item_id": null,
+            "product_id": null,
+            "product": [
+              "B.04.02. Band-saws with manual loading and/or unloading for working with wood and material with similar physical characteristics or for working with meat and material with similar physical characteristics, of type sawing machinery with blade(s) assembled on a carriage with reciprocating motion"
+            ],
+            "procedures": [
+              "EU-type examination (Module B)",
+              "Conformity based on full quality assurance (module H)",
+              "Conformity based on unit verification (Module G)"
+            ],
+            "annexes": [
+              "Annex I, Article 25(3) (b)",
+              "Annex I, Article 25(3) (c)",
+              "Annex I, Article 25(3) (d)"
+            ],
+            "association_ids": null
+          },
+          {
+            "item_id": null,
+            "product_id": null,
+            "product": [
+              "B.05. Combined machinery of the types referred to in points 1 to 4 and in point 7 for working with wood and material with similar physical characteristics"
+            ],
+            "procedures": [
+              "EU-type examination (Module B)",
+              "Conformity based on full quality assurance (module H)",
+              "Conformity based on unit verification (Module G)"
+            ],
+            "annexes": [
+              "Annex I, Article 25(3) (b)",
+              "Annex I, Article 25(3) (c)",
+              "Annex I, Article 25(3) (d)"
+            ],
+            "association_ids": null
+          },
+          {
+            "item_id": null,
+            "product_id": null,
+            "product": [
+              "B.06. Hand-fed tenoning machinery with several tool holders for woodworking"
+            ],
+            "procedures": [
+              "EU-type examination (Module B)",
+              "Conformity based on full quality assurance (module H)",
+              "Conformity based on unit verification (Module G)"
+            ],
+            "annexes": [
+              "Annex I, Article 25(3) (b)",
+              "Annex I, Article 25(3) (c)",
+              "Annex I, Article 25(3) (d)"
+            ],
+            "association_ids": null
+          },
+          {
+            "item_id": null,
+            "product_id": null,
+            "product": [
+              "B.07. Hand-fed vertical spindle moulding machinery for working with wood and material with similar physical characteristics"
+            ],
+            "procedures": [
+              "EU-type examination (Module B)",
+              "Conformity based on full quality assurance (module H)",
+              "Conformity based on unit verification (Module G)"
+            ],
+            "annexes": [
+              "Annex I, Article 25(3) (b)",
+              "Annex I, Article 25(3) (c)",
+              "Annex I, Article 25(3) (d)"
+            ],
+            "association_ids": null
+          },
+          {
+            "item_id": null,
+            "product_id": null,
+            "product": [
+              "B.08. Portable chainsaws for woodworking"
+            ],
+            "procedures": [
+              "EU-type examination (Module B)",
+              "Conformity based on full quality assurance (module H)",
+              "Conformity based on unit verification (Module G)"
+            ],
+            "annexes": [
+              "Annex I, Article 25(3) (b)",
+              "Annex I, Article 25(3) (c)",
+              "Annex I, Article 25(3) (d)"
+            ],
+            "association_ids": null
+          },
+          {
+            "item_id": null,
+            "product_id": null,
+            "product": [
+              "B.09. Presses, including press-brakes, for the cold working of metals, with manual loading and/or unloading, whose movable working parts may have a travel exceeding 6 mm and a speed exceeding 30 mm/s"
+            ],
+            "procedures": [
+              "EU-type examination (Module B)",
+              "Conformity based on full quality assurance (module H)",
+              "Conformity based on unit verification (Module G)"
+            ],
+            "annexes": [
+              "Annex I, Article 25(3) (b)",
+              "Annex I, Article 25(3) (c)",
+              "Annex I, Article 25(3) (d)"
+            ],
+            "association_ids": null
+          },
+          {
+            "item_id": null,
+            "product_id": null,
+            "product": [
+              "B.10. Injection or compression plastics-moulding machinery with manual loading or unloading"
+            ],
+            "procedures": [
+              "EU-type examination (Module B)",
+              "Conformity based on full quality assurance (module H)",
+              "Conformity based on unit verification (Module G)"
+            ],
+            "annexes": [
+              "Annex I, Article 25(3) (b)",
+              "Annex I, Article 25(3) (c)",
+              "Annex I, Article 25(3) (d)"
+            ],
+            "association_ids": null
+          },
+          {
+            "item_id": null,
+            "product_id": null,
+            "product": [
+              "B.11. Injection or compression rubber-moulding machinery with manual loading or unloading"
+            ],
+            "procedures": [
+              "EU-type examination (Module B)",
+              "Conformity based on full quality assurance (module H)",
+              "Conformity based on unit verification (Module G)"
+            ],
+            "annexes": [
+              "Annex I, Article 25(3) (b)",
+              "Annex I, Article 25(3) (c)",
+              "Annex I, Article 25(3) (d)"
+            ],
+            "association_ids": null
+          },
+          {
+            "item_id": null,
+            "product_id": null,
+            "product": [
+              "B.13. Manually loaded trucks for the collection of household refuse incorporating a compression mechanism"
+            ],
+            "procedures": [
+              "EU-type examination (Module B)",
+              "Conformity based on full quality assurance (module H)",
+              "Conformity based on unit verification (Module G)"
+            ],
+            "annexes": [
+              "Annex I, Article 25(3) (b)",
+              "Annex I, Article 25(3) (c)",
+              "Annex I, Article 25(3) (d)"
+            ],
+            "association_ids": null
+          },
+          {
+            "item_id": null,
+            "product_id": null,
+            "product": [
+              "B.14. Devices for the lifting of persons or of persons and goods involving a hazard of falling from a vertical height of more than 3 m"
+            ],
+            "procedures": [
+              "EU-type examination (Module B)",
+              "Conformity based on full quality assurance (module H)",
+              "Conformity based on unit verification (Module G)"
+            ],
+            "annexes": [
+              "Annex I, Article 25(3) (b)",
+              "Annex I, Article 25(3) (c)",
+              "Annex I, Article 25(3) (d)"
+            ],
+            "association_ids": null
+          },
+          {
+            "item_id": null,
+            "product_id": null,
+            "product": [
+              "B.16. Power-operated interlocking movable guards designed to be used as safeguards in machinery referred to in points 9, 10 and 11 of this Part"
+            ],
+            "procedures": [
+              "EU-type examination (Module B)",
+              "Conformity based on full quality assurance (module H)",
+              "Conformity based on unit verification (Module G)"
+            ],
+            "annexes": [
+              "Annex I, Article 25(3) (b)",
+              "Annex I, Article 25(3) (c)",
+              "Annex I, Article 25(3) (d)"
+            ],
+            "association_ids": null
+          }
+        ],
+        "products_keywords_notification_record": null,
+        "procedures_keywords_notification_record": null,
+        "annexes_keywords_notification_record": null,
+        "keyword_vs_items_consistent": null
+      },
+      "smcs_url": "https://webgate.ec.europa.eu/single-market-compliance-space/#/notified-bodies/notifications/1029648",
+      "scope_pdf_url": "https://api.tech.ec.europa.eu/nando-prod/files?repo=nando&id=a8d30e44cbe274e7bd9ee5e1842283dc54848837&group=NOTIFICATION&download=true",
+      "scope_pdf_url_note": "Individual notification linked by the public SMCS detail page.",
+      "pdf_list_entry": 19,
+      "evidence": {
+        "rss_guid": "https://webgate.ec.europa.eu/single-market-compliance-space/#/notified-bodies/notifications/1029648",
+        "rss_pubDate": "Wed, 30 Dec 2026 00:00:00 GMT",
+        "rss_label": "Active",
+        "pdf_sha256": "b022096c27048ab1b1f0bcb94e5d197625b48756c5c382b3ed1da91b005c8800",
+        "pdf_retrieved_at": "2026-12-30T10:08:06Z",
+        "pdf_list_page": 26,
+        "accreditation_standard": "EN ISO/IEC 17065; EN ISO/IEC 17021-1",
+        "national_accreditation_body": "ACCREDIA",
+        "accreditation_covers_notification": true
+      }
+    },
+    {
+      "nb_number": "NB 1016",
+      "nb_number_numeric": 1016,
+      "display_type_and_number": "NB 1016",
+      "official_name": "STATNI ZKUSEBNA STROJU, a. s.",
+      "country_iso2": "CZ",
+      "country_name": "Czech Republic",
+      "country_numeric_iso3166": 203,
+      "body_type": "NB",
+      "status": "published",
+      "notification_status_id": null,
+      "notification_if_latest_version": null,
+      "notification_version": 1,
+      "notification_id": 1029606,
+      "cs_id": "d5d6ba334be8d4bf7d16b205e5d98f6a07f108eb",
+      "organization_refe_cd": null,
+      "organization_version": 7,
+      "legislation_id": 162400,
+      "legislation_celex": "32023R1230",
+      "techcodex_module_id": "module-1",
+      "notification_date": null,
+      "valid_from": null,
+      "valid_to": null,
+      "notification_end_date": null,
+      "notification_last_approval_date": "2026-12-29T00:00:00Z",
+      "notification_update_date": null,
+      "notification_accreditation_flag": null,
+      "notification_accreditation_expiry_date": null,
+      "notification_monitoring_review_date": null,
+      "body_end_date": null,
+      "address": {
+        "street_and_number": "Tranovskeho 622/11",
+        "zip_and_city": "163 04 PRAHA 6",
+        "phone": "+420 235018111",
+        "fax": "+420 235315226",
+        "email": "info@statnizkusebna.cz",
+        "website": "www.statnizkusebna.cz"
+      },
+      "scope": {
+        "source": "SMCS public notification details, compared with the individual PDF and the official machinery list.",
+        "items": [
+          {
+            "item_id": null,
+            "product_id": null,
+            "product": [
+              "B.01.01 Circular saws (single- or multi-blade) for working with wood and material with similar physical characteristics or for working with meat and material with similar physical characteristics, of type sawing machinery with fixed blade(s) during cutting, having a fixed bed or support with manual feed of the workpiece or with a demountable power feed"
+            ],
+            "procedures": [
+              "EU-type examination (Module B)",
+              "Conformity based on unit verification (Module G)"
+            ],
+            "annexes": [
+              "Annex I, Article 25(3) (b)",
+              "Annex I, Article 25(3) (d)"
+            ],
+            "association_ids": null
+          },
+          {
+            "item_id": null,
+            "product_id": null,
+            "product": [
+              "B.01.02. Circular saws (single- or multi-blade) for working with wood and material with similar physical characteristics or for working with meat and material with similar physical characteristics, of type sawing machinery with fixed blade(s) during cutting, having a manually operated reciprocating saw-bench or carriage"
+            ],
+            "procedures": [
+              "EU-type examination (Module B)",
+              "Conformity based on unit verification (Module G)"
+            ],
+            "annexes": [
+              "Annex I, Article 25(3) (b)",
+              "Annex I, Article 25(3) (d)"
+            ],
+            "association_ids": null
+          },
+          {
+            "item_id": null,
+            "product_id": null,
+            "product": [
+              "B.01.03. Circular saws (single- or multi-blade) for working with wood and material with similar physical characteristics or for working with meat and material with similar physical characteristics, of type sawing machinery with fixed blade(s) during cutting, having a built-in mechanical feed device for the workpieces, with manual loading and/or unloading"
+            ],
+            "procedures": [
+              "EU-type examination (Module B)",
+              "Conformity based on unit verification (Module G)"
+            ],
+            "annexes": [
+              "Annex I, Article 25(3) (b)",
+              "Annex I, Article 25(3) (d)"
+            ],
+            "association_ids": null
+          },
+          {
+            "item_id": null,
+            "product_id": null,
+            "product": [
+              "B.01.04. sawing machinery with movable blade(s) during cutting, having mechanical movement of the blade, with manual loading and/or unloading"
+            ],
+            "procedures": [
+              "EU-type examination (Module B)",
+              "Conformity based on unit verification (Module G)"
+            ],
+            "annexes": [
+              "Annex I, Article 25(3) (b)",
+              "Annex I, Article 25(3) (d)"
+            ],
+            "association_ids": null
+          },
+          {
+            "item_id": null,
+            "product_id": null,
+            "product": [
+              "B.02. Hand-fed surface planing machinery for woodworking"
+            ],
+            "procedures": [
+              "EU-type examination (Module B)",
+              "Conformity based on unit verification (Module G)"
+            ],
+            "annexes": [
+              "Annex I, Article 25(3) (b)",
+              "Annex I, Article 25(3) (d)"
+            ],
+            "association_ids": null
+          },
+          {
+            "item_id": null,
+            "product_id": null,
+            "product": [
+              "B.03. Thicknessers for one-side dressing having a built-in mechanical feed device, with manual loading and/or unloading for woodworking"
+            ],
+            "procedures": [
+              "EU-type examination (Module B)",
+              "Conformity based on unit verification (Module G)"
+            ],
+            "annexes": [
+              "Annex I, Article 25(3) (b)",
+              "Annex I, Article 25(3) (d)"
+            ],
+            "association_ids": null
+          },
+          {
+            "item_id": null,
+            "product_id": null,
+            "product": [
+              "B.04.01. Band-saws with manual loading and/or unloading for working with wood and material with similar physical characteristics or for working with meat and material with similar physical characteristics, of type sawing machinery with fixed blade(s) during cutting, having a fixed or reciprocating-movement bed or support for the workpiece"
+            ],
+            "procedures": [
+              "EU-type examination (Module B)",
+              "Conformity based on unit verification (Module G)"
+            ],
+            "annexes": [
+              "Annex I, Article 25(3) (b)",
+              "Annex I, Article 25(3) (d)"
+            ],
+            "association_ids": null
+          },
+          {
+            "item_id": null,
+            "product_id": null,
+            "product": [
+              "B.04.02. Band-saws with manual loading and/or unloading for working with wood and material with similar physical characteristics or for working with meat and material with similar physical characteristics, of type sawing machinery with blade(s) assembled on a carriage with reciprocating motion"
+            ],
+            "procedures": [
+              "EU-type examination (Module B)",
+              "Conformity based on unit verification (Module G)"
+            ],
+            "annexes": [
+              "Annex I, Article 25(3) (b)",
+              "Annex I, Article 25(3) (d)"
+            ],
+            "association_ids": null
+          },
+          {
+            "item_id": null,
+            "product_id": null,
+            "product": [
+              "B.05. Combined machinery of the types referred to in points 1 to 4 and in point 7 for working with wood and material with similar physical characteristics"
+            ],
+            "procedures": [
+              "EU-type examination (Module B)",
+              "Conformity based on unit verification (Module G)"
+            ],
+            "annexes": [
+              "Annex I, Article 25(3) (b)",
+              "Annex I, Article 25(3) (d)"
+            ],
+            "association_ids": null
+          },
+          {
+            "item_id": null,
+            "product_id": null,
+            "product": [
+              "B.06. Hand-fed tenoning machinery with several tool holders for woodworking"
+            ],
+            "procedures": [
+              "EU-type examination (Module B)",
+              "Conformity based on unit verification (Module G)"
+            ],
+            "annexes": [
+              "Annex I, Article 25(3) (b)",
+              "Annex I, Article 25(3) (d)"
+            ],
+            "association_ids": null
+          },
+          {
+            "item_id": null,
+            "product_id": null,
+            "product": [
+              "B.07. Hand-fed vertical spindle moulding machinery for working with wood and material with similar physical characteristics"
+            ],
+            "procedures": [
+              "EU-type examination (Module B)",
+              "Conformity based on unit verification (Module G)"
+            ],
+            "annexes": [
+              "Annex I, Article 25(3) (b)",
+              "Annex I, Article 25(3) (d)"
+            ],
+            "association_ids": null
+          },
+          {
+            "item_id": null,
+            "product_id": null,
+            "product": [
+              "B.08. Portable chainsaws for woodworking"
+            ],
+            "procedures": [
+              "EU-type examination (Module B)",
+              "Conformity based on unit verification (Module G)"
+            ],
+            "annexes": [
+              "Annex I, Article 25(3) (b)",
+              "Annex I, Article 25(3) (d)"
+            ],
+            "association_ids": null
+          },
+          {
+            "item_id": null,
+            "product_id": null,
+            "product": [
+              "B.13. Manually loaded trucks for the collection of household refuse incorporating a compression mechanism"
+            ],
+            "procedures": [
+              "EU-type examination (Module B)",
+              "Conformity based on unit verification (Module G)"
+            ],
+            "annexes": [
+              "Annex I, Article 25(3) (b)",
+              "Annex I, Article 25(3) (d)"
+            ],
+            "association_ids": null
+          },
+          {
+            "item_id": null,
+            "product_id": null,
+            "product": [
+              "B.14. Devices for the lifting of persons or of persons and goods involving a hazard of falling from a vertical height of more than 3 m"
+            ],
+            "procedures": [
+              "EU-type examination (Module B)",
+              "Conformity based on unit verification (Module G)"
+            ],
+            "annexes": [
+              "Annex I, Article 25(3) (b)",
+              "Annex I, Article 25(3) (d)"
+            ],
+            "association_ids": null
+          },
+          {
+            "item_id": null,
+            "product_id": null,
+            "product": [
+              "B.18. Roll-over protective structures (ROPS)"
+            ],
+            "procedures": [
+              "EU-type examination (Module B)",
+              "Conformity based on unit verification (Module G)"
+            ],
+            "annexes": [
+              "Annex I, Article 25(3) (b)",
+              "Annex I, Article 25(3) (d)"
+            ],
+            "association_ids": null
+          },
+          {
+            "item_id": null,
+            "product_id": null,
+            "product": [
+              "B.19. Falling-object protective structures (FOPS)"
+            ],
+            "procedures": [
+              "EU-type examination (Module B)",
+              "Conformity based on unit verification (Module G)"
+            ],
+            "annexes": [
+              "Annex I, Article 25(3) (b)",
+              "Annex I, Article 25(3) (d)"
+            ],
+            "association_ids": null
+          }
+        ],
+        "products_keywords_notification_record": null,
+        "procedures_keywords_notification_record": null,
+        "annexes_keywords_notification_record": null,
+        "keyword_vs_items_consistent": null
+      },
+      "smcs_url": "https://webgate.ec.europa.eu/single-market-compliance-space/#/notified-bodies/notifications/1029606",
+      "scope_pdf_url": "https://api.tech.ec.europa.eu/nando-prod/files?repo=nando&id=d5d6ba334be8d4bf7d16b205e5d98f6a07f108eb&group=NOTIFICATION&download=true",
+      "scope_pdf_url_note": "Individual notification linked by the public SMCS detail page.",
+      "pdf_list_entry": 43,
+      "evidence": {
+        "rss_guid": "https://webgate.ec.europa.eu/single-market-compliance-space/#/notified-bodies/notifications/1029606",
+        "rss_pubDate": "Tue, 29 Dec 2026 00:00:00 GMT",
+        "rss_label": "Active",
+        "pdf_sha256": "1f3cbb056378f352dc14b2f9429d95fa7d767f9b66e8f1b9c1111d9024fdc777",
+        "pdf_retrieved_at": "2026-12-30T10:08:07Z",
+        "pdf_list_page": 53,
+        "accreditation_standard": "EN ISO/IEC 17065",
+        "national_accreditation_body": "CAI (Czech Accreditation Institute)",
+        "accreditation_covers_notification": true
       }
     }
   ]
