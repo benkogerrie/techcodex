@@ -1,7 +1,7 @@
 {
  "at-directory": {
-  "attemptedAt": "2026-12-30T10:35:32Z",
-  "checkedAt": "2026-12-30T10:35:32Z",
+  "attemptedAt": "2026-12-30T13:12:51Z",
+  "checkedAt": "2026-12-30T13:12:51Z",
   "counts": {
    "scopeLinks": 10
   },
@@ -9,8 +9,8 @@
   "result": "unchanged"
  },
  "bg-directory": {
-  "attemptedAt": "2026-12-30T10:35:33Z",
-  "checkedAt": "2026-12-30T10:35:33Z",
+  "attemptedAt": "2026-12-30T13:12:53Z",
+  "checkedAt": "2026-12-30T13:12:53Z",
   "counts": {
    "scopeLinks": 8
   },
@@ -18,8 +18,8 @@
   "result": "unchanged"
  },
  "cy-directory": {
-  "attemptedAt": "2026-12-30T10:35:34Z",
-  "checkedAt": "2026-12-30T10:35:34Z",
+  "attemptedAt": "2026-12-30T13:12:54Z",
+  "checkedAt": "2026-12-30T13:12:54Z",
   "counts": {
    "scopeLinks": 5
   },
@@ -27,8 +27,8 @@
   "result": "unchanged"
  },
  "ee-directory": {
-  "attemptedAt": "2026-12-30T10:35:36Z",
-  "checkedAt": "2026-12-30T10:35:36Z",
+  "attemptedAt": "2026-12-30T13:12:55Z",
+  "checkedAt": "2026-12-30T13:12:55Z",
   "counts": {
    "scopeLinks": 8
   },
@@ -36,8 +36,8 @@
   "result": "unchanged"
  },
  "gr-directory": {
-  "attemptedAt": "2026-12-30T10:35:37Z",
-  "checkedAt": "2026-12-30T10:35:37Z",
+  "attemptedAt": "2026-12-30T13:12:57Z",
+  "checkedAt": "2026-12-30T13:12:57Z",
   "counts": {
    "scopeLinks": 9
   },
@@ -45,14 +45,14 @@
   "result": "unchanged"
  },
  "ie-register": {
-  "attemptedAt": "2026-12-30T10:35:35Z",
-  "checkedAt": "2026-12-30T10:35:35Z",
+  "attemptedAt": "2026-12-30T13:12:55Z",
+  "checkedAt": "2026-12-30T13:12:55Z",
   "note": "Only the 5T and 394T references and schedules are compared. 394T is marked unavailable to the public.",
   "result": "unchanged"
  },
  "lu-directory": {
-  "attemptedAt": "2026-12-30T10:35:40Z",
-  "checkedAt": "2026-12-30T10:35:40Z",
+  "attemptedAt": "2026-12-30T13:13:00Z",
+  "checkedAt": "2026-12-30T13:13:00Z",
   "counts": {
    "scopeLinks": 6
   },
@@ -60,8 +60,8 @@
   "result": "unchanged"
  },
  "mt-directory": {
-  "attemptedAt": "2026-12-30T10:35:42Z",
-  "checkedAt": "2026-12-30T10:35:42Z",
+  "attemptedAt": "2026-12-30T13:13:01Z",
+  "checkedAt": "2026-12-30T13:13:01Z",
   "counts": {
    "scopeLinks": 3
   },
@@ -69,8 +69,8 @@
   "result": "unchanged"
  },
  "pt-directory": {
-  "attemptedAt": "2026-12-30T10:35:43Z",
-  "checkedAt": "2026-12-30T10:35:43Z",
+  "attemptedAt": "2026-12-30T13:13:02Z",
+  "checkedAt": "2026-12-30T13:13:02Z",
   "counts": {
    "scopeLinks": 8
   },
@@ -78,8 +78,8 @@
   "result": "unchanged"
  },
  "reach-candidate-list": {
-  "attemptedAt": "2026-12-30T10:35:54Z",
-  "checkedAt": "2026-12-30T10:35:54Z",
+  "attemptedAt": "2026-12-30T13:12:54Z",
+  "checkedAt": "2026-12-30T13:12:54Z",
   "comparison": {
    "coverage": {
     "additionalSwissReasons": 59,
@@ -114,15 +114,15 @@
     "https://www.fedlex.admin.ch/filestore/fedlex.data.admin.ch/eli/oce/2025/101/de/xlsx/fedlex-data-admin-ch-eli-oce-2025-101-de-xlsx.xlsx",
     "https://www.anmeldestelle.admin.ch/dam/de/sd-web/7A5uWyeM7l3m/Erl%C3%A4uterungen_%C3%84nderung_Anhang_3_ChemV_IKT1.2.27_July2026.pdf"
    ],
-   "startedAt": "2026-12-30T10:35:27Z",
+   "startedAt": "2026-12-30T13:12:47Z",
    "swiss": "unchanged"
   },
   "note": "All 253 identities and the list edition of 4 Feb 2026 were checked against French and Norwegian publications, with a second identity and reasons comparison to Swiss publications. The direct ECHA table is unverified. ECHA's date prevails for benzo[a]pyrene. Swiss sources give additional reasons for 37 entries. Three decision links and two member lists differ. Consult ECHA CHEM for individual decisions.",
   "result": "unchanged"
  },
  "ro-directory": {
-  "attemptedAt": "2026-12-30T10:35:44Z",
-  "checkedAt": "2026-12-30T10:35:44Z",
+  "attemptedAt": "2026-12-30T13:13:04Z",
+  "checkedAt": "2026-12-30T13:13:04Z",
   "counts": {
    "scopeLinks": 9
   },
@@ -130,8 +130,8 @@
   "result": "unchanged"
  },
  "si-directory": {
-  "attemptedAt": "2026-12-30T10:35:45Z",
-  "checkedAt": "2026-12-30T10:35:45Z",
+  "attemptedAt": "2026-12-30T13:13:05Z",
+  "checkedAt": "2026-12-30T13:13:05Z",
   "counts": {
    "scopeLinks": 8
   },
@@ -139,8 +139,8 @@
   "result": "unchanged"
  },
  "workplace-inspections": {
-  "attemptedAt": "2026-12-30T10:36:07Z",
-  "checkedAt": "2026-12-30T10:36:07Z",
+  "attemptedAt": "2026-12-30T13:13:26Z",
+  "checkedAt": "2026-12-30T13:13:26Z",
   "counts": {
    "unchanged": 24
   },
@@ -152,9 +152,9 @@
   "result": "unchanged",
   "added": [],
   "missing": [],
-  "attemptedAt": "2026-12-30T10:35:28Z",
+  "attemptedAt": "2026-12-30T13:12:48Z",
   "note": "CELLAR returned 229 publication links for 15 EU food acts.",
-  "checkedAt": "2026-12-30T10:35:28Z"
+  "checkedAt": "2026-12-30T13:12:48Z"
  },
  "food-editions": {
   "result": "unchanged",
@@ -162,13 +162,13 @@
   "editions": 60,
   "different": [],
   "unreadable": {},
-  "attemptedAt": "2026-12-30T10:38:37Z",
-  "checkedAt": "2026-12-30T10:38:37Z"
+  "attemptedAt": "2026-12-30T13:13:45Z",
+  "checkedAt": "2026-12-30T13:13:45Z"
  },
  "inspection-duties-eu": {
   "result": "unchanged",
-  "checkedAt": "2026-12-30T10:37:09Z",
-  "attemptedAt": "2026-12-30T10:37:16Z"
+  "checkedAt": "2026-12-30T13:14:07Z",
+  "attemptedAt": "2026-12-30T13:14:13Z"
  },
  "it-register": {
   "result": "unverified",
@@ -248,97 +248,97 @@
  },
  "machinery": {
   "result": "unchanged",
-  "checkedAt": "2026-12-30T10:37:06Z",
-  "attemptedAt": "2026-12-30T10:37:16Z"
+  "checkedAt": "2026-12-30T13:14:05Z",
+  "attemptedAt": "2026-12-30T13:14:13Z"
  },
  "reach-oel": {
   "result": "unchanged",
-  "checkedAt": "2026-12-30T10:37:06Z",
-  "attemptedAt": "2026-12-30T10:37:16Z"
+  "checkedAt": "2026-12-30T13:14:05Z",
+  "attemptedAt": "2026-12-30T13:14:13Z"
  },
  "nace": {
   "result": "unchanged",
-  "checkedAt": "2026-12-30T10:37:06Z",
-  "attemptedAt": "2026-12-30T10:37:16Z"
+  "checkedAt": "2026-12-30T13:14:05Z",
+  "attemptedAt": "2026-12-30T13:14:13Z"
  },
  "ai-act": {
   "result": "unchanged",
-  "checkedAt": "2026-12-30T10:37:06Z",
-  "attemptedAt": "2026-12-30T10:37:16Z"
+  "checkedAt": "2026-12-30T13:14:05Z",
+  "attemptedAt": "2026-12-30T13:14:13Z"
  },
  "cra": {
   "result": "unchanged",
-  "checkedAt": "2026-12-30T10:37:06Z",
-  "attemptedAt": "2026-12-30T10:37:16Z"
+  "checkedAt": "2026-12-30T13:14:05Z",
+  "attemptedAt": "2026-12-30T13:14:13Z"
  },
  "battery": {
   "result": "unchanged",
-  "checkedAt": "2026-12-30T10:37:06Z",
-  "attemptedAt": "2026-12-30T10:37:16Z"
+  "checkedAt": "2026-12-30T13:14:05Z",
+  "attemptedAt": "2026-12-30T13:14:13Z"
  },
  "nis2": {
   "result": "unchanged",
-  "checkedAt": "2026-12-30T10:37:06Z",
-  "attemptedAt": "2026-12-30T10:37:16Z"
+  "checkedAt": "2026-12-30T13:14:05Z",
+  "attemptedAt": "2026-12-30T13:14:13Z"
  },
  "espr": {
   "result": "unchanged",
-  "checkedAt": "2026-12-30T10:37:06Z",
-  "attemptedAt": "2026-12-30T10:37:16Z"
+  "checkedAt": "2026-12-30T13:14:05Z",
+  "attemptedAt": "2026-12-30T13:14:13Z"
  },
  "rohs-ppwr": {
   "result": "unchanged",
-  "checkedAt": "2026-12-30T10:37:06Z",
-  "attemptedAt": "2026-12-30T10:37:16Z"
+  "checkedAt": "2026-12-30T13:14:05Z",
+  "attemptedAt": "2026-12-30T13:14:13Z"
  },
  "data-act": {
   "result": "unchanged",
-  "checkedAt": "2026-12-30T10:37:06Z",
-  "attemptedAt": "2026-12-30T10:37:16Z"
+  "checkedAt": "2026-12-30T13:14:05Z",
+  "attemptedAt": "2026-12-30T13:14:13Z"
  },
  "standards-machinery": {
   "result": "unchanged",
-  "checkedAt": "2026-12-30T10:37:07Z",
-  "attemptedAt": "2026-12-30T10:37:16Z"
+  "checkedAt": "2026-12-30T13:14:06Z",
+  "attemptedAt": "2026-12-30T13:14:13Z"
  },
  "standards-ppe": {
   "result": "unchanged",
-  "checkedAt": "2026-12-30T10:37:08Z",
-  "attemptedAt": "2026-12-30T10:37:16Z"
+  "checkedAt": "2026-12-30T13:14:06Z",
+  "attemptedAt": "2026-12-30T13:14:13Z"
  },
  "nando": {
   "result": "unchanged",
-  "checkedAt": "2026-12-30T10:37:10Z",
-  "attemptedAt": "2026-12-30T10:37:16Z"
+  "checkedAt": "2026-12-30T13:14:09Z",
+  "attemptedAt": "2026-12-30T13:14:13Z"
  },
  "nl-bbl-bal": {
   "result": "unchanged",
-  "checkedAt": "2026-12-30T10:37:12Z",
-  "attemptedAt": "2026-12-30T10:37:16Z"
+  "checkedAt": "2026-12-30T13:14:10Z",
+  "attemptedAt": "2026-12-30T13:14:13Z"
  },
  "ea-directory": {
   "result": "unchanged",
-  "checkedAt": "2026-12-30T10:37:16Z",
-  "attemptedAt": "2026-12-30T10:37:16Z"
+  "checkedAt": "2026-12-30T13:14:13Z",
+  "attemptedAt": "2026-12-30T13:14:13Z"
  },
  "vehicle-safety": {
   "result": "unchanged",
-  "checkedAt": "2026-12-30T10:37:08Z",
-  "attemptedAt": "2026-12-30T10:37:16Z"
+  "checkedAt": "2026-12-30T13:14:07Z",
+  "attemptedAt": "2026-12-30T13:14:13Z"
  },
  "marine-equipment": {
   "result": "unchanged",
-  "checkedAt": "2026-12-30T10:37:09Z",
-  "attemptedAt": "2026-12-30T10:37:16Z"
+  "checkedAt": "2026-12-30T13:14:07Z",
+  "attemptedAt": "2026-12-30T13:14:13Z"
  },
  "standards-atex": {
   "result": "unchanged",
-  "checkedAt": "2026-12-30T10:37:08Z",
-  "attemptedAt": "2026-12-30T10:37:16Z"
+  "checkedAt": "2026-12-30T13:14:06Z",
+  "attemptedAt": "2026-12-30T13:14:13Z"
  },
  "standards-pressure": {
   "result": "unchanged",
-  "checkedAt": "2026-12-30T10:37:08Z",
-  "attemptedAt": "2026-12-30T10:37:16Z"
+  "checkedAt": "2026-12-30T13:14:07Z",
+  "attemptedAt": "2026-12-30T13:14:13Z"
  }
 }
