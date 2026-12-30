@@ -805,6 +805,25 @@ async function main() {
     fail("catalog.json mcp.get_article.breakdown is not 59/119/71", breakdown);
   }
 
+  // Every list outside the modules is announced in the catalog, the OpenAPI file and the homepage.
+  const lists = catalog.lists || [];
+  const listPaths = lists.map((l) => new URL(l.json).pathname);
+  const listSpec = JSON.parse((await get("/openapi.json")).body).paths;
+  const listHome = (await get("/")).body;
+  for (const p of ["/standards/machinery.json", "/standards/ppe.json", "/standards/atex.json", "/standards/pressure.json",
+    "/vehicles/safety.json", "/marine/equipment.json", "/progress.json"]) {
+    if (!listPaths.includes(p)) fail(`catalog.json lists misses ${p}`);
+  }
+  for (const p of [...listPaths, "/freshness.json"]) {
+    const documented = p.startsWith("/standards/") ? "/standards/{law}.json" : p;
+    const rows = listSpec[documented]?.get?.responses?.["200"]?.content?.["application/json"]?.schema?.required?.[0];
+    const res = await get(p);
+    if (!rows) fail(`openapi.json misses ${documented}`);
+    else if (res.status !== 200 || !Array.isArray(JSON.parse(res.body)[rows])) fail(`${p} has no ${rows} array`, res.status);
+    const page = p.startsWith("/standards/") ? "/standards" : p.replace(/\.json$/, "");
+    if (!listHome.includes(`href="${page}"`)) fail(`Homepage misses ${page}`);
+  }
+
   const batterySlug = "eu-battery-regulation-2023-1542";
   const batteryMod = catalog.modules?.find((m) => m.slug === batterySlug);
   if (batteryMod?.status !== "live") fail("catalog battery module is not live", batteryMod?.status);
