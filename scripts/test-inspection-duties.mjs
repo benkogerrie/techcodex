@@ -88,3 +88,15 @@ test("a directive reaches only the countries it is addressed to", () => {
   for (const code of EU27) assert.equal(levelOf(duties(code, "inland-vessel")), none.includes(code) ? "not_researched" : "eu_minimum", code);
   assert.doesNotMatch(JSON.stringify(duties("ES", "inland-vessel")), /10 years/);
 });
+
+test("reviewed limits and exemptions stay with the interval", () => {
+  const text = id => { const d = NATIONAL.find(x => x.id === id); return [d.applies, d.when, d.note].join(" "); };
+  assert.match(text("cz-gas"), /family houses is exempt/);
+  assert.match(text("se-door"), /harmonised EU rules/);
+  assert.match(text("ro-lift"), /1 year for lifts that serve public/);
+  assert.match(text("sk-gas"), /every 3 years and test every 6 years/);
+  assert.match(text("cz-fire"), /shorter interval/);
+  assert.equal(levelOf(duties("AT", "ventilation")), "national_unchecked");
+  assert.equal(findAsset("garage door"), "powered-door");
+  assert.deepEqual(findAsset("gas boiler").candidates, ["gas-installation", "heating-ac"]);
+});

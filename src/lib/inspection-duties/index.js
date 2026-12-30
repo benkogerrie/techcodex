@@ -7,7 +7,7 @@ export { AREAS, ASSETS, EU, NATIONAL, REGIMES, REPORT, REVIEWED, VEHICLE_ASSETS 
 export const LEVELS = {
   national: "A national rule is recorded here, with the source that was read. Read its scope: it can leave the interval to risk.",
   national_partial: "A national rule is recorded, but it covers only part of the asset or gives only a range.",
-  national_unchecked: "The interval comes from a professional overview that names the law. The act itself was not compared. Verify before relying on it.",
+  national_unchecked: "The interval comes from a professional overview that usually names the law. The act itself was not compared. Verify before relying on it.",
   reported: "The interval comes from a Commission report of 2025. National law decides and was not read.",
   eu_direct: "An EU regulation applies directly to the equipment it names. National law can add duties.",
   eu_minimum: "An EU directive sets a minimum or a limit. The duty of the owner follows from national law, which can be stricter and was not read.",
@@ -73,6 +73,8 @@ export function findAsset(value) {
   const hits = Object.entries(ASSETS).filter(([key, a]) => [v, single].some(x => a.words.split(" ").includes(x) || key === x) || key.replace(/-/g, " ") === v);
   if (["tank", "ship", "schip"].includes(v)) return { candidates: v === "tank" ? ["adr-pressure", "pressure-equipment"] : ["passenger-ship", "inland-vessel"] };
   if (v === "gas" || v === "pump" || v === "air" || v === "station" || v === "vessel") return { candidates: { gas: ["gas-installation", "adr-pressure", "refrigeration"], pump: ["refrigeration", "petrol-vapour"], air: ["heating-ac", "pressure-equipment"], station: ["petrol-vapour"], vessel: ["pressure-equipment", "inland-vessel", "passenger-ship"] }[v] };
+  if (/^gas (pipe|pipes|pipeline|pipelines|pipework|boiler|boilers)$/.test(v)) return { candidates: v.includes("boiler") ? ["gas-installation", "heating-ac"] : ["gas-installation"] };
+  if (/^(garage|rolling|roller|sliding|industrial) (door|gate|shutter)s?$/.test(v)) return "powered-door";
   if (hits.length) return hits.length === 1 ? hits[0][0] : { candidates: hits.map(([key]) => key) };
   const loose = Object.entries(ASSETS).filter(([, a]) => words.length && words.every(w => a.words.split(" ").includes(w) || a.title.toLowerCase().split(/[^\p{L}\p{N}]+/u).some(t => t === w || t === w + "s")));
   return loose.length === 1 ? loose[0][0] : { candidates: loose.map(([key]) => key) };
