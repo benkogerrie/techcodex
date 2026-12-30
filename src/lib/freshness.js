@@ -46,6 +46,7 @@ export function driftOf(source, registration) {
 export const foodSources = ["food-editions","food-publications"];
 const byTool = {
   lookup_food_law: foodSources, lookup_inspection_requirements: ["workplace-inspections"],
+  find_inspection_duties: ["inspection-duties-eu", "inspection-duties-national", "workplace-inspections"],
   lookup_substance: ["reach-oel", "reach-candidate-list"], lookup_classification: ["nace"],
 };
 const byRule = {

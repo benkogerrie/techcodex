@@ -92,6 +92,18 @@ SELECT DISTINCT ?c ?t WHERE { { ?b cdm:resource_legal_id_celex "32014L0090"^^xsd
   if (!known.includes("32026R1434") || !rows.some(r => r.c.value === "32026R1434")) throw Error("Incomplete list of marine equipment acts");
   return rows.filter(r => (/testing standards for marine equipment/i.test(r.t.value) || r.c.value.startsWith("32026R1434R")) && !known.includes(r.c.value)).map(r => "New act " + r.c.value);
 });
+// Inspection duties: any act that amends, corrects or repeals one of the EU laws and has not been read yet.
+await check("inspection-duties-eu", async () => {
+  const reviewed = JSON.parse(readFileSync("src/lib/inspection-duties/reviewed-acts.json", "utf8")), laws = Object.keys(reviewed);
+  const query = `PREFIX cdm: <http://publications.europa.eu/ontology/cdm#> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT DISTINCT ?n ?c WHERE { VALUES ?n { ${laws.map(l => `"${l}"^^xsd:string`).join(" ")} } ?w cdm:resource_legal_id_celex ?n .
+OPTIONAL { ?a cdm:resource_legal_amends_resource_legal|cdm:resource_legal_corrects_resource_legal|cdm:resource_legal_repeals_resource_legal ?w ; cdm:resource_legal_id_celex ?c } }`;
+  const rows = JSON.parse(await get("https://publications.europa.eu/webapi/rdf/sparql?query=" + encodeURIComponent(query), { headers: { Accept: "application/sparql-results+json" } })).results.bindings;
+  const found = law => rows.filter(r => r.n.value === law).flatMap(r => r.c ? [r.c.value] : []);
+  // Losing a known act means the query failed, not that nothing changed.
+  for (const law of laws) if (!rows.some(r => r.n.value === law) || !reviewed[law].every(c => found(law).includes(c))) throw Error("Incomplete list of acts for " + law);
+  return laws.flatMap(law => found(law).filter(c => !reviewed[law].includes(c)).map(c => law + ": new act " + c));
+});
 await check("nando", async () => {
   const differences = [];
   const update = JSON.parse(readFileSync("data/freshness/nando-supplement.json","utf8"));

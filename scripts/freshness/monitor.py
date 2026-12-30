@@ -23,6 +23,8 @@ def coverage():
     program = 'import {SOURCES} from "./scripts/freshness/registry.mjs"; console.log(JSON.stringify(SOURCES))'
     sources = json.loads(subprocess.check_output(["node", "--input-type=module", "-e", program], timeout=20))
     groups = {key: set() for key in ["feeds", "progress", "national", "supplement", "laws"]}
+    # Read by hand and labelled so. There is nothing to compare or to restart.
+    sources = [s for s in sources if s.get("result") != "not_monitored"]
     for source in sources:
         name = source["id"]
         if name in FOOD:

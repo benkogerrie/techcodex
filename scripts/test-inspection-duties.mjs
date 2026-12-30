@@ -1,0 +1,63 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { EU27 } from "../src/lib/countries.js";
+import { ASSETS, duties, EU, findAsset, levelOf, LEVELS, matrix, NATIONAL, publicView, readRegime, REGIMES, VEHICLE_ASSETS } from "../src/lib/inspection-duties/index.js";
+
+test("every record names an asset, an interval text and a source", () => {
+  assert.equal(new Set([...EU, ...NATIONAL].map(d => d.id)).size, EU.length + NATIONAL.length);
+  for (const d of [...EU, ...NATIONAL]) {
+    assert.ok(d.assets.length && d.assets.every(a => ASSETS[a]), d.id);
+    assert.ok(d.when && d.applies && d.who && d.name, d.id);
+  }
+  for (const d of NATIONAL) assert.ok(EU27.includes(d.country) && d.url.startsWith("https://") && ["law", "authority", "other"].includes(d.evidence), d.id);
+});
+test("each EU law has a reviewed list of acts, so a new act is noticed", () => {
+  const reviewed = JSON.parse(readFileSync("src/lib/inspection-duties/reviewed-acts.json", "utf8"));
+  assert.deepEqual([...new Set(EU.map(d => d.celex))].sort(), Object.keys(reviewed).sort());
+});
+test("vehicle tests cover 27 countries and never fall below the EU minimum", () => {
+  assert.deepEqual(Object.keys(REGIMES).sort(), [...EU27].sort());
+  for (const [code, row] of Object.entries(REGIMES)) {
+    assert.equal(row.length, VEHICLE_ASSETS.length, code);
+    const [first, ...next] = row[0].split("-").map(Number);
+    assert.ok(first <= 4 && next.every(n => n <= 2), code);
+    assert.ok(row[2] === "1" && Number(row[3].split("-")[0]) <= 1, code);
+  }
+});
+test("regimes read as plain text", () => {
+  assert.equal(readRegime("4-2-2"), "First after 4 years, then every 2 years.");
+  assert.equal(readRegime("3-2-1"), "First after 3 years, then after 2 years, then every year.");
+  assert.equal(readRegime("1"), "First after 1 year, then every year.");
+  assert.equal(readRegime("1-1-0.5"), "First after 1 year, then after 1 year, then every 6 months.");
+});
+test("levels: a gap stays a gap", () => {
+  assert.equal(levelOf(duties("CZ", "lift")), "national");
+  assert.equal(levelOf(duties("HU", "lift")), "not_researched");
+  assert.equal(levelOf(duties("HU", "refrigeration")), "eu_direct");
+  assert.equal(levelOf(duties("HU", "sprayer")), "eu_minimum");
+  assert.equal(levelOf(duties("HU", "crane")), "duty_only");
+  assert.equal(levelOf(duties("SE", "crane")), "duty_only");
+  // A blank in the Commission table: the EU rule on motorcycles leaves the choice to the country.
+  assert.equal(levelOf(duties("DK", "motorcycle")), "duty_only");
+  assert.equal(levelOf(duties("DK", "light-trailer")), "not_researched");
+  assert.match(LEVELS.not_researched, /does not mean/);
+});
+test("existing NL and DE rules join by asset", () => {
+  const rule = { country: "NL", equipment: "air-receiver", title: "x", applies: "a", timing: "t", inspector: "i", check: "c", citation: "s", url: "https://x" };
+  assert.equal(levelOf(duties("NL", "pressure-equipment", [rule])), "national");
+  assert.equal(duties("DE", "pressure-equipment", [rule]).national.length, 0);
+});
+test("asset words: a match, a choice, or nothing, never a guess", () => {
+  for (const [word, key] of [["apk", "passenger-car"], ["heftruck", "forklift"], ["Aufzug", "lift"], ["fire alarm", "fire-protection"], ["lift", "lift"], ["passenger car", "passenger-car"]]) assert.equal(findAsset(word), key, word);
+  assert.deepEqual(findAsset("boiler").candidates.sort(), ["heating-ac", "pressure-equipment"]);
+  assert.deepEqual(findAsset("playground").candidates, []);
+  assert.deepEqual(findAsset("").candidates, []);
+  assert.deepEqual(findAsset("constructor").candidates, []);
+});
+test("public view holds all countries and assets", () => {
+  const d = publicView([]);
+  assert.equal(d.countries.length, 27);
+  assert.equal(Object.values(d.counts).reduce((a, b) => a + b), 27 * Object.keys(ASSETS).length);
+  assert.equal(matrix([]).length, 27);
+});

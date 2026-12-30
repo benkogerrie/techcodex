@@ -1,0 +1,88 @@
+// Which inspection duties are recorded for a country, and where the record is thin.
+// Pure functions. The caller supplies the NL and DE rules of the existing module.
+import { countryName, EU27 } from "../countries.js";
+import { AREAS, ASSETS, EU, NATIONAL, REGIMES, REGIME_NOTES, REPORT, REVIEWED, VEHICLE_ASSETS } from "./data.js";
+export { AREAS, ASSETS, EU, NATIONAL, REGIMES, REPORT, REVIEWED, VEHICLE_ASSETS };
+
+export const LEVELS = {
+  national: "A national rule with its interval is recorded here, with the source that was read.",
+  reported: "The interval comes from a Commission report of 2025. National law decides and was not read.",
+  eu_direct: "An EU regulation applies directly. National law can add duties.",
+  eu_minimum: "An EU directive sets a minimum or a limit. National law can be stricter and was not read.",
+  duty_only: "An inspection duty exists, but the interval is national and is not recorded here.",
+  not_researched: "Nothing is recorded. This does not mean that no duty exists.",
+};
+export const EVIDENCE = { law: "Text of the national act was read", authority: "Explanation by a public authority or public institute", other: "Overview by an inspection or certification company. Verify in the act", report: "Commission report" };
+export const SCOPE = `Not complete. ${EU.length} EU duties from ${new Set(EU.map(d => d.celex)).size} laws and the vehicle tests reported for all 27 countries are recorded. National intervals for lifts, electrical, pressure and work equipment are recorded only where shown. A missing entry never means that there is no duty.`;
+export const EXCLUDED = ["duties under a permit, insurance, lease or manual", "regional and municipal rules", "gas and chimney checks, playgrounds, cooling towers, storage tanks, measuring instruments, railways and fairground rides", "periodic checks of people, companies or management systems"];
+const eurlex = celex => "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:" + celex;
+const byName = [...EU27].sort((a, b) => countryName(a) < countryName(b) ? -1 : 1);
+export const countries = byName.map(code => ({ code, name: countryName(code) }));
+
+export const readRegime = text => {
+  const [first, ...rest] = text.replace(/ \(.*/, "").split("-").map(Number), span = n => n === 0.5 ? "6 months" : n === 1 ? "1 year" : n + " years";
+  const extra = text.match(/\((.*)\)/)?.[1].replace("0.5-0.5", "every 6 months");
+  const every = n => n === 1 ? "every year" : "every " + span(n);
+  const steps = rest.length ? rest : [first];
+  const same = steps.every(n => n === steps[0]);
+  const next = same ? `then ${every(steps[0])}` : `then after ${steps.slice(0, -1).map(span).join(", ")}, then ${every(steps.at(-1))}`;
+  return `First after ${span(first)}, ${next}${extra ? `, ${extra}` : ""}.`;
+};
+const vehicle = (code, asset) => {
+  const regime = REGIMES[code][VEHICLE_ASSETS.indexOf(asset)];
+  if (regime === undefined) return [];
+  const source = { name: REPORT.name, url: REPORT.url };
+  if (!regime) return [{ level: "not_researched", title: "No regime in the Commission table", when: "The report shows no periodic test for this country. National law was not read.", source, evidence: "report" }];
+  const note = REGIME_NOTES[code + " " + asset];
+  return [{ level: "reported", title: "Roadworthiness test", regime, when: readRegime(regime), source, evidence: "report", ...(note && { note }) }];
+};
+const euEntry = d => ({ id: d.id, level: d.noInterval ? "duty_only" : d.form === "regulation" ? "eu_direct" : "eu_minimum", inspectedBy: d.authority ? "authority" : "arranged by owner or operator",
+  applies: d.applies, when: d.when, who: d.who, ...(d.note && { note: d.note }), source: { name: d.name, url: eurlex(d.celex) },
+  ...(d.form === "directive" && { nationalLaw: `https://eur-lex.europa.eu/legal-content/EN/NIM/?uri=CELEX:${d.celex}` }) });
+const natEntry = d => ({ id: d.id, level: d.noInterval ? "duty_only" : "national", applies: d.applies, when: d.when, who: d.who, ...(d.note && { note: d.note }), source: { name: d.name, url: d.url }, ...(d.also && { alsoRead: d.also }), evidence: d.evidence });
+/** The existing rules for NL and DE, in the same shape. */
+export const EXISTING = { "air-receiver": "pressure-equipment" };
+const modEntry = r => ({ id: `${r.country}-${r.equipment}`.toLowerCase(), level: "national", applies: r.applies, when: r.timing, who: r.inspector, note: r.check, source: { name: r.citation, url: r.url }, evidence: "law",
+  details: { tool: "lookup_inspection_requirements", arguments: { country: r.country, equipment: r.equipment } } });
+
+export function duties(code, asset, workplace = []) {
+  const national = [...NATIONAL.filter(d => d.country === code && d.assets.includes(asset)).map(natEntry),
+    ...workplace.filter(r => r.country === code && (EXISTING[r.equipment] ?? r.equipment) === asset).map(modEntry), ...vehicle(code, asset)];
+  return { national, eu: EU.filter(d => d.assets.includes(asset)).map(euEntry) };
+}
+const order = Object.keys(LEVELS);
+export const levelOf = ({ national, eu }) => [...national, ...eu].map(d => d.level).sort((a, b) => order.indexOf(a) - order.indexOf(b))[0] ?? "not_researched";
+export const matrix = workplace => countries.map(c => ({ ...c, levels: Object.fromEntries(Object.keys(ASSETS).map(a => [a, levelOf(duties(c.code, a, workplace))])) }));
+export const tally = workplace => { const n = Object.fromEntries(order.map(l => [l, 0])); for (const c of matrix(workplace)) for (const l of Object.values(c.levels)) n[l]++; return n; };
+
+/** An asset key, found by key, title or a common word in Dutch, English, German or French.
+ * An unclear word gives the possible keys instead of a guess. */
+export function findAsset(value) {
+  const v = String(value ?? "").trim().toLowerCase();
+  if (Object.hasOwn(ASSETS, v)) return v;
+  const words = v.split(/[^\p{L}\p{N}-]+/u).filter(Boolean);
+  const hits = Object.entries(ASSETS).filter(([key, a]) => a.words.split(" ").includes(v) || key.replace(/-/g, " ") === v);
+  if (hits.length) return hits.length === 1 ? hits[0][0] : { candidates: hits.map(([key]) => key) };
+  const loose = Object.entries(ASSETS).filter(([, a]) => words.length && words.every(w => a.words.split(" ").includes(w) || a.title.toLowerCase().split(/[^\p{L}\p{N}]+/u).includes(w)));
+  return loose.length === 1 ? loose[0][0] : { candidates: loose.map(([key]) => key) };
+}
+
+const label = d => [d.when, d.applies && `Applies to: ${d.applies}`, d.who && `By: ${d.who}`, d.note].filter(Boolean);
+/** Everything for the public page and files. EU duties stand once, countries refer to them. */
+export function publicView(workplace) {
+  const levels = matrix(workplace);
+  return {
+    reviewedAt: REVIEWED, scope: SCOPE, notCovered: EXCLUDED, levels: LEVELS, evidence: EVIDENCE, areas: AREAS, counts: tally(workplace),
+    assets: Object.entries(ASSETS).map(([id, { words, ...a }]) => ({ id, ...a, eu: EU.filter(d => d.assets.includes(id)).map(d => d.id) })),
+    eu: EU.map(d => ({ assets: d.assets, form: d.form, ...euEntry(d) })),
+    countries: levels.map(c => ({ ...c, national: Object.keys(ASSETS).flatMap(asset => duties(c.code, asset, workplace).national.map(d => ({ asset, ...d }))) })),
+  };
+}
+export function markdown(d) {
+  const title = id => d.assets.find(a => a.id === id).title;
+  return [`# ${d.title}`, "", d.description, "", d.scope, "", `Reviewed: ${d.reviewedAt}. [JSON](${d.json}) · [HTML](${d.html}) · MCP tool \`${d.check.tool}\` at ${d.check.mcp}`, "",
+    "Not covered: " + d.notCovered.join("; ") + ".", "", "## What each level means", "", ...Object.entries(d.levels).map(([k, t]) => `- ${k}: ${t}`), "",
+    "## EU duties", "", ...d.eu.flatMap(e => [`### ${e.assets.map(title).join(", ")}`, "", ...label(e).map(t => `- ${t}`), `- Level: ${e.level}`, `- Source: [${e.source.name}](${e.source.url})`, ...(e.nationalLaw ? [`- [National laws reported to the EU](${e.nationalLaw})`] : []), ""]),
+    "## Per country", "", ...d.countries.flatMap(c => [`### ${c.name} (${c.code})`, "", ...c.national.map(n => `- ${title(n.asset)} (${n.level}): ${label(n).join(" ")} Source: [${n.source.name}](${n.source.url})`),
+      `- Nothing recorded: ${Object.entries(c.levels).filter(([, l]) => l === "not_researched").map(([a]) => title(a)).join(", ") || "none"}`, ""]), d.disclaimer, ""].join("\n");
+}

@@ -114,7 +114,7 @@ async function runSuite(call, label) {
   const names = tools.map((t) => t.name).filter(name => name !== "lookup_food_law").sort();
   expect(listed.status === 200, `${label} tools/list HTTP 200`);
   expect(
-    names.join(",") === "compare_accreditation_scopes,find_accredited_companies,get_accreditation_changes,get_accreditation_scope,get_accreditation_status,get_article,get_country_progress,get_data_freshness,get_definition,get_module,get_section,get_verification_coverage,list_modules,lookup_classification,lookup_inspection_requirements,lookup_substance,search_accredited_activities,search_codex,search_eu_accreditations,verify_accreditation_scope,verify_batch,verify_claim",
+    names.join(",") === "compare_accreditation_scopes,find_accredited_companies,find_inspection_duties,get_accreditation_changes,get_accreditation_scope,get_accreditation_status,get_article,get_country_progress,get_data_freshness,get_definition,get_module,get_section,get_verification_coverage,list_modules,lookup_classification,lookup_inspection_requirements,lookup_substance,search_accredited_activities,search_codex,search_eu_accreditations,verify_accreditation_scope,verify_batch,verify_claim",
     `${label} tools/list names`,
     names,
   );
@@ -214,6 +214,14 @@ async function runSuite(call, label) {
   expect(notifiedBody.unconsolidated_amendment?.amending_act_celex==="32026R2810",label+" machinery article carries the published amendment");
   const czech=await scopeCall("get_country_progress",{country:"cz"});
   expect(czech.country==="CZ" && czech.lists.every(l=>["listed","listed_other_status","no_entry_found","not_verified"].includes(l.outcome) && l.checkedAt && l.official),label+" country progress with outcome, date and source",czech);
+  const liftCZ=await scopeCall("find_inspection_duties",{country:"cz",asset:"lift"});
+  expect(liftCZ.level==="national" && liftCZ.national[0].source.url.startsWith("https://") && liftCZ.freshness.some(f=>f.source==="inspection-duties-national" && f.status==="not_monitored"),label+" Czech lift duty with source and hand-read label",liftCZ);
+  const liftHU=await scopeCall("find_inspection_duties",{country:"HU",asset:"lift"});
+  expect(liftHU.level==="not_researched" && liftHU.national.length===0 && /does not mean/.test(liftHU.levels.not_researched),label+" no lift record is not a negative finding");
+  const liftNL=await scopeCall("find_inspection_duties",{country:"NL",asset:"lift"});
+  expect(liftNL.national[0]?.details?.tool==="lookup_inspection_requirements",label+" existing Dutch lift rule is joined");
+  const cars=await scopeCall("find_inspection_duties",{asset:"apk"});
+  expect(cars.countries.length===27 && cars.countries.every(c=>c.level==="reported"),label+" vehicle tests for 27 countries");
   const law=await scopeCall("get_module",{module:"eu-ai-act-2024-1689"});
   expect(law.freshness?.[0]?.source==="ai-act",label+" module freshness");
   const history=await scopeCall("get_accreditation_changes",{country:"NL"});
