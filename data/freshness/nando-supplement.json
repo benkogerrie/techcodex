@@ -1,12 +1,12 @@
 {
-  "checkedAt": "2026-12-30T08:58:48Z",
+  "checkedAt": "2026-12-30T10:08:07Z",
   "legislation_id": 162400,
   "legislation_celex": "32023R1230",
   "evidence": {
     "rss": {
       "id": "nando-rss-162400",
       "url": "https://api.tech.ec.europa.eu/nando-prod/files?repo=nando&name=Regulation%202023%2F1230.xml&group=RSS",
-      "retrieved_at": "2026-12-30T08:58:48Z",
+      "retrieved_at": "2026-12-30T10:08:03Z",
       "baseline_guids": [
         "https://webgate.ec.europa.eu/single-market-compliance-space/#/notified-bodies/notifications/1029647",
         "https://webgate.ec.europa.eu/single-market-compliance-space/#/notified-bodies/notifications/1029648",
@@ -19,14 +19,14 @@
         "https://webgate.ec.europa.eu/single-market-compliance-space/#/notified-bodies/notifications/1029325",
         "https://webgate.ec.europa.eu/single-market-compliance-space/#/notified-bodies/notifications/1029327"
       ],
-      "baseline_sha256": null,
+      "baseline_sha256": "5f9a3939fee15b96f920c16c3d6f84ea32210a30a168c9ed7f20439052a595a8",
       "baseline_items": 10,
       "baseline_newest_pubDate": "Wed, 30 Dec 2026 00:00:00 GMT"
     },
     "pdf_list": {
       "url": "https://api.tech.ec.europa.eu/nando-prod/files?repo=nando&name=Regulation%202023%2F1230.pdf&group=PDF_LIST&download=true",
-      "retrieved_at": "2026-12-30T08:58:48Z",
-      "sha256": null,
+      "retrieved_at": "2026-12-30T10:08:04Z",
+      "sha256": "4ee5ac37313620cda0d899ed0e91c4b5a8c29d98fd12a00daa073bbfc888401f",
       "creation_date": "2026-12-30",
       "entry_count": 66
     },
@@ -449,9 +449,9 @@
         "rss_guid": "https://webgate.ec.europa.eu/single-market-compliance-space/#/notified-bodies/notifications/1029647",
         "rss_pubDate": "Wed, 30 Dec 2026 00:00:00 GMT",
         "rss_label": "Expired",
-        "pdf_sha256": null,
-        "pdf_retrieved_at": null,
-        "pdf_list_page": null,
+        "pdf_sha256": "f8a216f51e21aff5e5caf2d36f9b050a9184b4803b7f13f2ead386d23c37873c",
+        "pdf_retrieved_at": "2026-12-30T10:08:05Z",
+        "pdf_list_page": 68,
         "accreditation_standard": "EN ISO/IEC 17065",
         "national_accreditation_body": "ACCREDIA",
         "accreditation_covers_notification": true,
@@ -855,9 +855,9 @@
         "rss_guid": "https://webgate.ec.europa.eu/single-market-compliance-space/#/notified-bodies/notifications/1029648",
         "rss_pubDate": "Wed, 30 Dec 2026 00:00:00 GMT",
         "rss_label": "Active",
-        "pdf_sha256": null,
-        "pdf_retrieved_at": null,
-        "pdf_list_page": null,
+        "pdf_sha256": "b022096c27048ab1b1f0bcb94e5d197625b48756c5c382b3ed1da91b005c8800",
+        "pdf_retrieved_at": "2026-12-30T10:08:06Z",
+        "pdf_list_page": 26,
         "accreditation_standard": "EN ISO/IEC 17065; EN ISO/IEC 17021-1",
         "national_accreditation_body": "ACCREDIA",
         "accreditation_covers_notification": true
@@ -1174,11 +1174,11 @@
         "rss_guid": "https://webgate.ec.europa.eu/single-market-compliance-space/#/notified-bodies/notifications/1029606",
         "rss_pubDate": "Tue, 29 Dec 2026 00:00:00 GMT",
         "rss_label": "Active",
-        "pdf_sha256": null,
-        "pdf_retrieved_at": null,
-        "pdf_list_page": null,
+        "pdf_sha256": "1f3cbb056378f352dc14b2f9429d95fa7d767f9b66e8f1b9c1111d9024fdc777",
+        "pdf_retrieved_at": "2026-12-30T10:08:07Z",
+        "pdf_list_page": 53,
         "accreditation_standard": "EN ISO/IEC 17065",
-        "national_accreditation_body": "CAI",
+        "national_accreditation_body": "CAI (Czech Accreditation Institute)",
         "accreditation_covers_notification": true
       }
     }
