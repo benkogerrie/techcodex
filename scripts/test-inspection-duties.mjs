@@ -32,14 +32,22 @@ test("regimes read as plain text", () => {
   assert.equal(readRegime("1-1-0.5"), "First after 1 year, then after 1 year, then every 6 months.");
 });
 test("levels: a gap stays a gap", () => {
-  assert.equal(levelOf(duties("CZ", "lift")), "national");
+  assert.equal(levelOf(duties("CZ", "crane")), "national");
+  assert.equal(levelOf(duties("CZ", "lift")), "national_partial");
+  // F-gas checks on some systems do not answer the question on fire protection.
+  assert.equal(levelOf(duties("HU", "fire-protection")), "not_researched");
+  assert.ok(duties("HU", "fire-protection").eu[0].partOnly);
   assert.equal(levelOf(duties("HU", "lift")), "not_researched");
   assert.equal(levelOf(duties("HU", "refrigeration")), "eu_direct");
   assert.equal(levelOf(duties("HU", "sprayer")), "eu_minimum");
   assert.equal(levelOf(duties("HU", "crane")), "duty_only");
+  for (const [c, a] of [["IT", "forklift"], ["GR", "lift"], ["SE", "lift"]]) assert.equal(levelOf(duties(c, a)), "national_partial", c + a);
+  assert.equal(levelOf(duties("HU", "truck")), "reported");
+  // Fall protection is personal protective equipment, not work equipment under 2009/104/EC.
+  assert.equal(levelOf(duties("HU", "fall-protection")), "not_researched");
   assert.equal(levelOf(duties("SE", "crane")), "duty_only");
   // A blank in the Commission table: the EU rule on motorcycles leaves the choice to the country.
-  assert.equal(levelOf(duties("DK", "motorcycle")), "duty_only");
+  assert.equal(levelOf(duties("DK", "motorcycle")), "not_researched");
   assert.equal(levelOf(duties("DK", "light-trailer")), "not_researched");
   assert.match(LEVELS.not_researched, /does not mean/);
 });
@@ -49,7 +57,9 @@ test("existing NL and DE rules join by asset", () => {
   assert.equal(duties("DE", "pressure-equipment", [rule]).national.length, 0);
 });
 test("asset words: a match, a choice, or nothing, never a guess", () => {
-  for (const [word, key] of [["apk", "passenger-car"], ["heftruck", "forklift"], ["Aufzug", "lift"], ["fire alarm", "fire-protection"], ["lift", "lift"], ["passenger car", "passenger-car"]]) assert.equal(findAsset(word), key, word);
+  for (const [word, key] of [["apk", "passenger-car"], ["heftruck", "forklift"], ["Aufzug", "lift"], ["fire alarm", "fire-protection"], ["lift", "lift"], ["lifts", "lift"], ["passenger car", "passenger-car"]]) assert.equal(findAsset(word), key, word);
+  assert.deepEqual(findAsset("trailer").candidates.sort(), ["light-trailer", "truck"]);
+  for (const [word, key] of [["goods lift", "lift"], ["electrical installation", "electrical"], ["taxi", "passenger-car"]]) assert.equal(findAsset(word), key, word);
   assert.deepEqual(findAsset("boiler").candidates.sort(), ["heating-ac", "pressure-equipment"]);
   assert.deepEqual(findAsset("playground").candidates, []);
   assert.deepEqual(findAsset("").candidates, []);
@@ -60,4 +70,9 @@ test("public view holds all countries and assets", () => {
   assert.equal(d.countries.length, 27);
   assert.equal(Object.values(d.counts).reduce((a, b) => a + b), 27 * Object.keys(ASSETS).length);
   assert.equal(matrix([]).length, 27);
+});
+test("a directive reaches only the countries it is addressed to", () => {
+  const none = "DK EE IE GR ES CY LV MT PT SI FI".split(" ");
+  for (const code of EU27) assert.equal(levelOf(duties(code, "inland-vessel")), none.includes(code) ? "not_researched" : "eu_minimum", code);
+  assert.doesNotMatch(JSON.stringify(duties("ES", "inland-vessel")), /10 years/);
 });

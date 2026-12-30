@@ -215,7 +215,7 @@ async function runSuite(call, label) {
   const czech=await scopeCall("get_country_progress",{country:"cz"});
   expect(czech.country==="CZ" && czech.lists.every(l=>["listed","listed_other_status","no_entry_found","not_verified"].includes(l.outcome) && l.checkedAt && l.official),label+" country progress with outcome, date and source",czech);
   const liftCZ=await scopeCall("find_inspection_duties",{country:"cz",asset:"lift"});
-  expect(liftCZ.level==="national" && liftCZ.national[0].source.url.startsWith("https://") && liftCZ.freshness.some(f=>f.source==="inspection-duties-national" && f.status==="not_monitored"),label+" Czech lift duty with source and hand-read label",liftCZ);
+  expect(liftCZ.level==="national_partial" && liftCZ.national[0].source.url.startsWith("https://") && liftCZ.freshness.some(f=>f.source==="inspection-duties-national" && f.status==="not_monitored"),label+" Czech lift duty with source and hand-read label",liftCZ);
   const liftHU=await scopeCall("find_inspection_duties",{country:"HU",asset:"lift"});
   expect(liftHU.level==="not_researched" && liftHU.national.length===0 && /does not mean/.test(liftHU.levels.not_researched),label+" no lift record is not a negative finding");
   const liftNL=await scopeCall("find_inspection_duties",{country:"NL",asset:"lift"});

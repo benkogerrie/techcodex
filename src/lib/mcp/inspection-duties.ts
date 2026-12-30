@@ -1,5 +1,5 @@
 import { countryCode } from "../countries.js";
-import { ASSETS, countries, duties, EVIDENCE, EXCLUDED, findAsset, levelOf, LEVELS, matrix, REVIEWED, SCOPE, tally } from "../inspection-duties/index.js";
+import { ASSETS, countries, duties, euDuties, EVIDENCE, EXCLUDED, findAsset, levelOf, LEVELS, matrix, READING, REVIEWED, SCOPE, tally } from "../inspection-duties/index.js";
 import { workplace } from "../inspection-duties";
 import { READ_ONLY_ANNOTATIONS } from "./protocol";
 import type { McpTool } from "./tools";
@@ -25,7 +25,7 @@ export const inspectionDutiesTool: McpTool = {
     if (found && typeof found !== "string")
       return invalid(found.candidates.length ? "Several assets match. Choose one." : "No recorded asset matches. This does not mean that no inspection is required.", { ...(found.candidates.length && { candidates: found.candidates }), assets: Object.keys(ASSETS), notCovered: EXCLUDED });
     const key = found as string | undefined, titles = ASSETS as Record<string, { title: string }>;
-    const base = { reviewedAt: REVIEWED, scope: SCOPE, levels: LEVELS };
+    const base = { reviewedAt: REVIEWED, scope: SCOPE, reading: READING, levels: LEVELS };
     if (place && key) {
       const d = duties(place.code, key, workplace);
       return { ok: true, data: { country: place.code, name: place.name, asset: key, title: titles[key].title, level: levelOf(d), ...d, evidence: EVIDENCE, ...base } };
@@ -33,12 +33,12 @@ export const inspectionDutiesTool: McpTool = {
     if (place) {
       const all = Object.keys(ASSETS).map(a => ({ asset: a, title: titles[a].title, ...duties(place.code, a, workplace) }));
       return { ok: true, data: { country: place.code, name: place.name, assets: all.map(a => ({ asset: a.asset, title: a.title, level: levelOf(a),
-        intervals: [...a.national, ...a.eu].map((e: any) => ({ level: e.level, when: e.when, source: e.source.name })) })),
-        notResearched: all.filter(a => levelOf(a) === "not_researched").map(a => a.asset), more: "Add asset for scope, inspector, notes and links.", ...base } };
+        intervals: [...a.national, ...a.eu].map((e: any) => ({ ...(e.id && { id: e.id }), level: e.level, ...(e.partOnly && { partOnly: true }), when: e.when, ...(e.applies && { applies: e.applies }), ...(e.note && { note: e.note }), source: e.source.name })) })),
+        notResearched: all.filter(a => levelOf(a) === "not_researched").map(a => a.asset), more: "Add asset for inspector and links.", ...base } };
     }
-    if (key) return { ok: true, data: { asset: key, title: titles[key].title, eu: duties("NL", key).eu,
-      countries: countries.map(c => { const d = duties(c.code, key, workplace); return { country: c.code, name: c.name, level: levelOf(d), national: d.national.map((n: any) => ({ level: n.level, when: n.when, source: n.source })) }; }), ...base } };
+    if (key) return { ok: true, data: { asset: key, title: titles[key].title, eu: euDuties(key),
+      countries: countries.map(c => { const d = duties(c.code, key, workplace); return { country: c.code, name: c.name, level: levelOf(d), national: d.national.map((n: any) => ({ level: n.level, when: n.when, ...(n.applies && { applies: n.applies }), ...(n.note && { note: n.note }), source: n.source })) }; }), ...base } };
     return { ok: true, data: { assets: Object.entries(titles).map(([id, a]) => ({ asset: id, title: a.title })), counts: tally(workplace), notCovered: EXCLUDED,
-      countries: matrix(workplace).map(c => ({ country: c.code, name: c.name, nationalRules: Object.entries(c.levels).filter(([, l]) => l === "national").map(([a]) => a) })), ...base } };
+      countries: matrix(workplace).map(c => ({ country: c.code, name: c.name, nationalRules: Object.entries(c.levels).filter(([, l]) => l.startsWith("national")).map(([a]) => a) })), ...base } };
   },
 };
