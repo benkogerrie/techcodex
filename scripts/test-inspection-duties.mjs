@@ -10,7 +10,7 @@ test("every record names an asset, an interval text and a source", () => {
     assert.ok(d.assets.length && d.assets.every(a => ASSETS[a]), d.id);
     assert.ok(d.when && d.applies && d.who && d.name, d.id);
   }
-  for (const d of NATIONAL) assert.ok(EU27.includes(d.country) && d.url.startsWith("https://") && ["law", "authority", "other"].includes(d.evidence), d.id);
+  for (const d of NATIONAL) assert.ok(EU27.includes(d.country) && d.url.startsWith("https://") && ["law", "authority", "overview"].includes(d.evidence), d.id);
 });
 test("each EU law has a reviewed list of acts, so a new act is noticed", () => {
   const reviewed = JSON.parse(readFileSync("src/lib/inspection-duties/reviewed-acts.json", "utf8"));
@@ -35,13 +35,13 @@ test("levels: a gap stays a gap", () => {
   assert.equal(levelOf(duties("CZ", "crane")), "national");
   assert.equal(levelOf(duties("CZ", "lift")), "national_partial");
   // F-gas checks on some systems do not answer the question on fire protection.
-  assert.equal(levelOf(duties("HU", "fire-protection")), "not_researched");
-  assert.ok(duties("HU", "fire-protection").eu[0].partOnly);
-  assert.equal(levelOf(duties("HU", "lift")), "not_researched");
+  assert.equal(levelOf(duties("MT", "fire-protection")), "not_researched");
+  assert.ok(duties("MT", "fire-protection").eu[0].partOnly);
+  assert.equal(levelOf(duties("MT", "lift")), "not_researched");
   assert.equal(levelOf(duties("HU", "refrigeration")), "eu_direct");
   assert.equal(levelOf(duties("HU", "sprayer")), "eu_minimum");
-  assert.equal(levelOf(duties("HU", "crane")), "duty_only");
-  for (const [c, a] of [["IT", "forklift"], ["GR", "lift"], ["SE", "lift"]]) assert.equal(levelOf(duties(c, a)), "national_partial", c + a);
+  assert.equal(levelOf(duties("MT", "crane")), "duty_only");
+  for (const [c, a] of [["IT", "forklift"], ["SI", "lift"]]) assert.equal(levelOf(duties(c, a)), "national_partial", c + a);
   assert.equal(levelOf(duties("HU", "truck")), "reported");
   // Fall protection is personal protective equipment, not work equipment under 2009/104/EC.
   assert.equal(levelOf(duties("HU", "fall-protection")), "not_researched");
@@ -64,6 +64,11 @@ test("asset words: a match, a choice, or nothing, never a guess", () => {
   assert.deepEqual(findAsset("playground").candidates, []);
   assert.deepEqual(findAsset("").candidates, []);
   assert.deepEqual(findAsset("constructor").candidates, []);
+});
+test("an interval from an overview never passes for checked law", () => {
+  for (const [c, a] of [["GR", "lift"], ["BE", "lift"], ["DK", "crane"]]) assert.equal(levelOf(duties(c, a)), "national_unchecked", c + a);
+  assert.match(LEVELS.national_unchecked, /not compared/);
+  for (const d of NATIONAL.filter(d => d.evidence === "overview")) assert.equal(duties(d.country, d.assets[0]).national.find(n => n.id === d.id).level, "national_unchecked", d.id);
 });
 test("part rules and side duties carry a mark", () => {
   const rule = (country, equipment) => ({ country, equipment, applies: "a", timing: "t", inspector: "i", check: "c", citation: "s", url: "https://x" });

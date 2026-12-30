@@ -3,7 +3,7 @@ import Base from "../layouts/Base.astro";
 import { inspectionList } from "../lib/inspection-duties";
 import { crumbs } from "../lib/seo";
 const d = inspectionList();
-const marks: Record<string, [string, string]> = { national: ["N", "National rule recorded"], national_partial: ["n", "National rule for part of this, or a range"], reported: ["R", "Reported by the Commission"], eu_direct: ["E", "EU regulation applies directly"],
+const marks: Record<string, [string, string]> = { national: ["N", "National rule recorded"], national_partial: ["n", "National rule for part of this, or a range"], national_unchecked: ["o", "From an overview, act not compared"], reported: ["R", "Reported by the Commission"], eu_direct: ["E", "EU regulation applies directly"],
   eu_minimum: ["M", "EU minimum, national law not read"], duty_only: ["D", "Duty known, interval not recorded"], not_researched: ["·", "Not researched"] };
 const title = (id: string) => d.assets.find(a => a.id === id)!.title;
 const level = (c: any, asset: string): string => c.levels[asset];
