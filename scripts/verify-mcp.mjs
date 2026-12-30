@@ -148,7 +148,7 @@ async function runSuite(call, label) {
   expect(moduleData?.count === 17, `${label} list_modules count`, moduleData?.count);
   expect(moduleData?.techcodex?.version === "0.5.0", `${label} list_modules techcodex.version`, moduleData?.techcodex?.version);
   for (const [slug, section, key, count] of [
-    ["eu-nando-notified-bodies", "notified-bodies", "notified_bodies", 520],
+    ["eu-nando-notified-bodies", "notified-bodies", "notified_bodies", 523],
     ["nl-bbl-bal-eu-crosswalk", "eu-crosswalk", "eu_crosswalk", 92],
     ["eu-accreditation-ea-rva", "rva-index", "registrations", 819],
   ]) {
@@ -160,7 +160,7 @@ async function runSuite(call, label) {
     expect(payload?.dataset?.[key]?.length === count, `${label} ${slug} source records`);
     if (key === "notified_bodies") {
       const current = payload.dataset[key].filter(r=>r.legislation_id===162400);
-      expect(new Set(current.map(r=>r.nb_number)).size === 63, label + " NANDO machinery entries");
+      expect(new Set(current.map(r=>r.nb_number)).size === 66, label + " NANDO machinery entries");
       expect(current.find(r=>r.notification_id===1029553)?.evidence?.warning?.includes("Expired"), label + " conflicting RSS retained");
     }
   }

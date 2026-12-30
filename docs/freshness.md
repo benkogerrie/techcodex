@@ -44,6 +44,8 @@ The 27 December NANDO API snapshot contains 517 notifications. The public supple
 
 PCA rotates the download paths for its Polish annexes. The index leads to each official profile and keeps the reviewed document hash, page where available and verification date. A URL change alone leaves the method comparison unchanged only if the official profile, registration, page, method labels and pinned PDF evidence still match. The comparison covers the directory and three pinned method registrations. The other PDF hashes and the 19 partial suspensions remain dated reviews.
 
+On 30 December 2026 three more entries under Regulation 2023/1230 were added: NB 0477, NB 0948 and NB 1016. That makes 523 notifications and 66 entries under this regulation. The RSS title of NB 0948 also conflicts with the end date on the detail page and PDF.
+
 ## Limits
 
 The NANDO check sees the ten latest notifications per act. The EA check sees names and acronyms. The check for harmonised standards searches the titles of decisions based on Regulation (EU) No 1025/2012. The vehicle safety check sees acts that amend or correct Regulation (EU) 2019/2144, not changes inside the listed UN Regulations. The marine equipment check sees new requirement acts under Directive 2014/90/EU and corrigenda of the current one, not new IMO resolutions or testing standards. Registers can change between two checks. No status confirms an individual accreditation.

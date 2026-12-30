@@ -23,7 +23,7 @@ function publish(mod: ModuleDoc, sections: Record<string, Content>): ModuleDoc {
 }
 
 // Preserve the original API census. The subsequent public portal review
-// supplies three notifications, without inferring any private API fields.
+// supplies six notifications, without inferring any private API fields.
 const { notified_bodies: original, legislations, cross_references, anomalies, reference_legislations, ...overview } = notifications;
 const notified_bodies = [...original,...supplement.notified_bodies];
 const machinery = new Set(notified_bodies.filter(r=>r.legislation_id===162400).map(r=>r.nb_number));
@@ -41,7 +41,7 @@ const nandoContent = publish(nando, {
     dataset: { ...overview, legislations, reference_legislations:predecessors,
       public_update:{ checkedAt:supplement.checkedAt, total_notifications:notified_bodies.length, machinery:machinery.size,
         evidence:supplement.evidence, notification_ids:supplement.notified_bodies.map(r=>r.notification_id),
-        note:"The API counts, internal fields and original PDF positions refer to the 27 December census. The new portal entries and the predecessor overlap use the 28 December list. Verify current scope and expiry at source." } },
+        note:"The API counts, internal fields and original PDF positions refer to the 27 December census. The new portal entries and the predecessor overlap use the 30 December list. Verify current scope and expiry at source." } },
     items: legislations.map(law => ({
       id: String(law.legislation_id), citation: law.celex, title: law.official_title_nando,
       text: law.legislation_status + " · " +
