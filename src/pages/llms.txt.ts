@@ -5,12 +5,14 @@ import { allModules, liveModules } from "../data/catalog";
 import { textResponse } from "../lib/markdown";
 import { STANDARDS_LAWS, standardsList } from "../lib/standards";
 import { vehicleSafetyList } from "../lib/vehicles";
+import { inspectionList } from "../lib/inspection-duties";
 import { marineList } from "../lib/marine";
 import { progressList } from "../lib/progress";
 
 export const GET: APIRoute = () => {
   const vehicles = vehicleSafetyList();
   const marine = marineList();
+  const duties = inspectionList();
   const progress = progressList();
   const lines: string[] = [
     `# ${SITE.name}`,
@@ -56,6 +58,10 @@ export const GET: APIRoute = () => {
     "## Country progress",
     "",
     `- [${progress.title}](${progress.md}) — ${progress.description} [JSON](${progress.json}) · [HTML](${progress.html}). Call get_country_progress for the state now, optionally with country.`,
+    "",
+    "## Statutory inspections",
+    "",
+    `- [${duties.title}](${duties.md}) — ${duties.description} [JSON](${duties.json}) · [HTML](${duties.html}). Call find_inspection_duties with country, asset or both. Not complete: read the level of each answer.`,
     "",
     "## Indexes",
     "",

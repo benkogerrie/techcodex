@@ -87,7 +87,8 @@ test("all 27 member routes, module and language coverage, including recent failu
   const sources = collect();
   assert.equal(new Set(sources.filter(s => s.country).map(s => s.country)).size,27);
   assert.equal(sources.filter(s => s.country && s.id.endsWith("-directory")).length,10);
-  assert.ok(sources.every(s => s.workflow && s.result !== "not_monitored"));
+  // National inspection intervals are read by hand. They must say so. Nothing else may.
+  assert.deepEqual(sources.filter(s => !s.workflow || s.result === "not_monitored").map(s => s.id),["inspection-duties-national"]);
   const ids = (tool,args) => sourcesFor(sources,tool,args).map(s => s.id);
   for (const [tool,args] of [["lookup_food_law",{}],["get_section",{module:"eu-food-law"}]])
     assert.deepEqual(ids(tool,args),["food-editions","food-publications"]);

@@ -1,0 +1,98 @@
+---
+import Base from "../layouts/Base.astro";
+import { inspectionList } from "../lib/inspection-duties";
+import { crumbs } from "../lib/seo";
+const d = inspectionList();
+const marks: Record<string, [string, string]> = { national: ["N", "National rule recorded"], national_partial: ["n", "National rule for part of this, or a range"], reported: ["R", "Reported by the Commission"], eu_direct: ["E", "EU regulation applies directly"],
+  eu_minimum: ["M", "EU minimum, national law not read"], duty_only: ["D", "Duty known, interval not recorded"], not_researched: ["·", "Not researched"] };
+const title = (id: string) => d.assets.find(a => a.id === id)!.title;
+const level = (c: any, asset: string): string => c.levels[asset];
+const mark = (c: any, asset: string) => marks[level(c, asset)];
+const counts: any = d.counts, evidences: any = d.evidence;
+const count = (k: string) => counts[k];
+const evidence = (n: any): string => evidences[n.evidence];
+const gaps = (c: any): string => d.assets.filter(a => c.levels[a.id] === "not_researched").map(a => a.title).join(", ") || "none of the listed assets";
+const name = (code: string): string => d.countries.find(c => c.code === code)!.name;
+const jsonLd = [{ "@context": "https://schema.org", "@type": "Dataset", name: d.title, description: d.description, url: d.html, dateModified: d.reviewedAt, isAccessibleForFree: true,
+  distribution: [{ "@type": "DataDownload", encodingFormat: "application/json", contentUrl: d.json }, { "@type": "DataDownload", encodingFormat: "text/markdown", contentUrl: d.md }] }];
+---
+<Base title={d.title} description={d.description} canonicalPath="/inspections" markdownPath="/inspections.md" jsonLd={jsonLd}
+  breadcrumbs={crumbs({ name: "Inspections", path: "/inspections" })} dateModified={d.reviewedAt}>
+  <div class="wrap">
+    <h1>{d.title}</h1>
+    <p class="lede">{d.description}</p>
+    <p><a href="/inspections.md">Markdown</a> · <a href="/inspections.json">JSON</a> · <a href="/mcp"><code>find_inspection_duties</code></a> · <a href="/freshness">Source checks</a></p>
+    <p class="note"><strong>Not complete.</strong> {d.scope.replace("Not complete. ", "")} Reviewed on {d.reviewedAt}.</p>
+
+    <h2 id="countries">Choose a country</h2>
+    <p class="jump">{d.countries.map(c => <a href={"#" + c.code.toLowerCase()}>{c.name}</a>)}</p>
+
+    <h2 id="coverage">What is recorded</h2>
+    <ul class="legend">{Object.entries(marks).map(([k, [m, t]]) => <li><span class={"mark " + k}>{m}</span> {t} <small>{count(k)}</small></li>)}</ul>
+    <div class="scroll" tabindex="0" role="region" aria-labelledby="coverage">
+      <table class="grid">
+        <thead><tr><th scope="col">Inspection of</th>{d.countries.map(c => <th scope="col"><a href={"#" + c.code.toLowerCase()} title={c.name}>{c.code}</a></th>)}</tr></thead>
+        {Object.entries(d.areas).map(([area, name]) => <tbody>
+          <tr><th scope="colgroup" colspan={28} class="area">{name}</th></tr>
+          {d.assets.filter(a => a.area === area).map(a => <tr><th scope="row">{a.title}</th>{d.countries.map(c => <td class={"mark " + level(c, a.id)} title={`${c.name}: ${mark(c, a.id)[1]}`}><span aria-hidden="true">{mark(c, a.id)[0]}</span><span class="sr">{mark(c, a.id)[1]}</span></td>)}</tr>)}
+        </tbody>)}
+      </table>
+    </div>
+
+    <h2 id="eu">EU duties</h2>
+    <p>A regulation applies directly. A directive sets a minimum that each country puts into its own law, which may be stricter. Exceptions for single countries are named.</p>
+    <div class="scroll" tabindex="0" role="region" aria-labelledby="eu">
+      <table class="facts">
+        <thead><tr><th scope="col">Inspection of</th><th scope="col">How often</th><th scope="col">Applies to</th><th scope="col">By whom</th><th scope="col">Law</th></tr></thead>
+        <tbody>{d.eu.map((e: any) => <tr id={e.id}>
+          <th scope="row">{e.assets.map(title).join(", ")}{e.partOnlyFor && <small>Covers only some of: {e.partOnlyFor.map(title).join(", ")}</small>}</th><td>{e.when}{e.note && <small>{e.note}</small>}</td><td>{e.applies}{e.notAddressedTo && <small>Not addressed to {e.notAddressedTo.map(name).join(", ")}.</small>}</td><td>{e.who}</td>
+          <td><a href={e.source.url}>{e.source.name}</a>{e.nationalLaw && <small><a href={e.nationalLaw}>National laws</a></small>}</td></tr>)}</tbody>
+      </table>
+    </div>
+
+    <h2>Per country</h2>
+    <p>{d.reading}</p>
+    {d.countries.map(c => <section id={c.code.toLowerCase()}>
+      <h3>{c.name}</h3>
+      <div class="scroll" tabindex="0" role="region" aria-label={c.name}>
+        <table class="facts">
+          <thead><tr><th scope="col">Inspection of</th><th scope="col">How often</th><th scope="col">Applies to</th><th scope="col">By whom</th><th scope="col">Source</th></tr></thead>
+          <tbody>{c.national.map((n: any) => <tr>
+            <th scope="row">{title(n.asset)}</th><td>{n.when}{n.note && <small>{n.note}</small>}</td><td>{n.applies ?? "—"}</td><td>{n.who ?? "—"}</td>
+            <td><a href={n.source.url}>{n.source.name}</a>{n.alsoRead && <small><a href={n.alsoRead.url}>{n.alsoRead.name}</a></small>}<small>{evidence(n)}</small></td></tr>)}</tbody>
+        </table>
+      </div>
+      <p class="gaps"><strong>Not researched:</strong> {gaps(c)}.</p>
+    </section>)}
+
+    <h2>Outside this overview</h2>
+    <ul>{d.notCovered.map(t => <li>{t[0].toUpperCase() + t.slice(1)}</li>)}</ul>
+    <p>For some duties in the Netherlands and Germany see also <a href="/modules/workplace-inspections">workplace inspections</a>, with points to check on site.</p>
+    <p class="note">{d.disclaimer}</p>
+  </div>
+</Base>
+
+<style>
+  .scroll { overflow-x: auto; }
+  .scroll:focus-visible { outline: 2px solid var(--navy); outline-offset: 3px; }
+  small { display: block; color: var(--muted); }
+  td, tbody th { vertical-align: top; text-align: left; }
+  .facts { min-width: 58rem; }
+  .facts tbody th { width: 11rem; }
+  .facts td:nth-child(2) { width: 21rem; }
+  .grid { font-size: .82rem; }
+  .grid th, .grid td { padding: .3rem .35rem; }
+  .grid tbody th[scope="row"] { min-width: 13rem; font-weight: 400; position: sticky; left: 0; background: var(--paper, #fff); }
+  .grid .area { font-weight: 600; padding-top: .9rem; }
+  .grid td { text-align: center; }
+  .mark { font-family: var(--mono); }
+  .mark.national, .mark.national_partial { color: var(--live); font-weight: 600; }
+  .mark.reported, .mark.eu_direct { color: var(--navy); }
+  .mark.duty_only { color: var(--oxblood); }
+  .mark.not_researched { color: var(--muted); }
+  .legend { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: .3rem 1.4rem; }
+  .legend small { display: inline; }
+  .jump { display: flex; flex-wrap: wrap; gap: .3rem .9rem; }
+  section { scroll-margin-top: 1rem; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+</style>

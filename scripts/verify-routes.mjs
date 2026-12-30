@@ -53,6 +53,9 @@ const STATIC_PATHS = [
   "/progress",
   "/progress.md",
   "/progress.json",
+  "/inspections",
+  "/inspections.md",
+  "/inspections.json",
   "/freshness",
   "/freshness.json",
   "/llms.txt",
@@ -103,6 +106,9 @@ const HEADER_PROBE_PATHS = [
   "/progress",
   "/progress.md",
   "/progress.json",
+  "/inspections",
+  "/inspections.md",
+  "/inspections.json",
   "/freshness",
   "/freshness.json",
   "/llms.txt",
@@ -805,7 +811,7 @@ async function main() {
   const listSpec = JSON.parse((await get("/openapi.json")).body).paths;
   const listHome = (await get("/")).body;
   for (const p of ["/standards/machinery.json", "/standards/ppe.json", "/standards/atex.json", "/standards/pressure.json",
-    "/vehicles/safety.json", "/marine/equipment.json", "/progress.json"]) {
+    "/vehicles/safety.json", "/marine/equipment.json", "/progress.json", "/inspections.json"]) {
     if (!listPaths.includes(p)) fail(`catalog.json lists misses ${p}`);
   }
   for (const p of [...listPaths, "/freshness.json"]) {

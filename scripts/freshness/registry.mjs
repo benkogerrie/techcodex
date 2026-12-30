@@ -48,6 +48,10 @@ export const SOURCES = [
   { id: "nl-bbl-bal", covers: "Dutch Bbl and Bal decrees", modules: ["nl-bbl-bal-eu-crosswalk"], snapshotAt: "2026-12-27", official: "https://wetten.overheid.nl/BWBR0041297" },
   { id: "ea-directory", covers: "Directory of European accreditation bodies (EA)", modules: ["eu-accreditation-ea-rva"], snapshotAt: "2026-12-27", official: "https://european-accreditation.org/ea-members/directory-of-ea-members-and-mla-signatories/" },
   { id: "workplace-inspections", covers: "Workplace inspection duties in NL and DE", modules: ["workplace-inspections"], snapshotAt: "2026-12-28", official: "https://wetten.overheid.nl/BWBR0008498/" },
+  { id: "inspection-duties-eu", covers: "EU laws behind the inspection duties per country · new amendments and corrigenda", snapshotAt: "2026-12-30", official: "https://eur-lex.europa.eu/" },
+  // Read by hand. No automatic comparison exists, and every answer says so.
+  { id: "inspection-duties-national", covers: "National inspection intervals and the vehicle tests reported by the Commission", snapshotAt: "2026-12-30", result: "not_monitored", official: "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=SWD:2025:96:FIN",
+    note: "Read once in the sources named with each rule. Open the national source before relying on an interval." },
   ...LISTS.map(l => ({ id: l.id, covers: l.title + " · all countries", feed: "data/progress/" + l.id + ".json", maxAgeHours: 48, workflow: "country-progress.yml", official: l.official })),
 ];
 
@@ -58,6 +62,7 @@ export function collect(state = { ...read("data/freshness/initial-checks.json"),
                         receipts = read("data/freshness/rechecks.json"),
                         measurements = read("data/freshness/independent.json")) {
   return SOURCES.map(({ feed, snapshot, published, check, celex, workflow, ...s }) => {
+    if (s.result === "not_monitored") return s;
     let seen = state[s.id] ?? {};
     if (s.id === "reach-candidate-list") seen = candidateEvidence(seen, measurements.ECHA);
     if (s.id === "workplace-inspections") seen = inspectionEvidence(seen, measurements.WORK);

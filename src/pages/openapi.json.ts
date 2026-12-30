@@ -72,6 +72,8 @@ export const GET: APIRoute = () => {
         "Safety requirements for new vehicles under Regulation (EU) 2019/2144, Annex II, by category, with dates for new types and for all new vehicles.", "entries"),
       "/marine/equipment.json": listPath("getMarineEquipment", "Marine equipment testing standards and transition dates",
         "Testing standards per item and row under Implementing Regulation (EU) 2026/1434, with the last date for placing on board where one is printed.", "entries"),
+      "/inspections.json": listPath("getInspectionDuties", "Statutory inspections per EU country",
+        "Which periodic inspections the law requires for vehicles, buildings, installations and equipment, how often and by whom. Gaps are marked. A missing entry is not proof that there is no duty.", "countries"),
       "/progress.json": listPath("getCountryProgress", "Official EU lists per country",
         "Which EU countries appear on the official lists for digital identity wallets and Cyber Resilience Act bodies, with the source and date of each reading. An absent entry is not proof that nothing exists.", "countries"),
       "/freshness.json": listPath("getFreshness", "Source checks",
