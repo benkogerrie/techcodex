@@ -7,16 +7,17 @@ export { AREAS, ASSETS, EU, NATIONAL, REGIMES, REPORT, REVIEWED, VEHICLE_ASSETS 
 export const LEVELS = {
   national: "A national rule is recorded here, with the source that was read. Read its scope: it can leave the interval to risk.",
   national_partial: "A national rule is recorded, but it covers only part of the asset or gives only a range.",
+  national_unchecked: "The interval comes from a professional overview that usually names the law. The act itself was not compared. Verify before relying on it.",
   reported: "The interval comes from a Commission report of 2025. National law decides and was not read.",
   eu_direct: "An EU regulation applies directly to the equipment it names. National law can add duties.",
   eu_minimum: "An EU directive sets a minimum or a limit. The duty of the owner follows from national law, which can be stricter and was not read.",
   duty_only: "An inspection duty exists, but the interval is national and is not recorded here.",
   not_researched: "No inspection rule for the asset as a whole is recorded. This does not mean that no duty exists.",
 };
-export const EVIDENCE = { law: "Text of the national act was read, sometimes on a site that republishes it", authority: "Explanation by a public authority or public institute", mixed: "National act or official guidance, as named", other: "Overview by an inspection or certification company. Verify in the act", report: "Commission report" };
+export const EVIDENCE = { law: "Text of the national act was read, sometimes on a site that republishes it", authority: "Explanation by a public authority or public institute", mixed: "National act or official guidance, as named", overview: "Professional overview that names the law. Act not compared", report: "Commission report" };
 export const SCOPE = `Not complete. ${EU.length} EU duties from ${new Set(EU.map(d => d.celex)).size} laws and the vehicle tests from a Commission table are recorded. National intervals for lifts, electrical, pressure and work equipment are recorded only where shown. A missing entry never means that there is no duty.`;
 export const READING = "National rules carry out the EU duties or add to them. Where both give an interval, follow national law, which may be stricter. An EU duty marked partOnly covers only some of these items, such as the tachograph in a truck. It does not answer the question for the whole asset.";
-export const EXCLUDED = ["duties under a permit, insurance, lease or manual", "regional and municipal rules", "gas and chimney checks, playgrounds, cooling towers, storage tanks, measuring instruments, railways and fairground rides", "periodic checks of people, companies or management systems"];
+export const EXCLUDED = ["duties under a permit, insurance, lease or manual", "regional and municipal rules", "chimney checks, playgrounds, cooling towers, storage tanks, measuring instruments, railways and fairground rides", "periodic checks of people, companies or management systems"];
 const eurlex = celex => "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:" + celex;
 const byName = [...EU27].sort((a, b) => countryName(a) < countryName(b) ? -1 : 1);
 export const countries = byName.map(code => ({ code, name: countryName(code) }));
@@ -41,7 +42,7 @@ const vehicle = (code, asset) => {
 const euEntry = d => ({ id: d.id, level: d.optional ? "not_researched" : d.noInterval ? "duty_only" : d.form === "regulation" ? "eu_direct" : "eu_minimum", inspectedBy: d.authority ? "authority" : "arranged by owner or operator",
   applies: d.applies, when: d.when, who: d.who, ...(d.note && { note: d.note }), ...(d.except && { notAddressedTo: d.except }), source: { name: d.name, url: eurlex(READ[d.celex] ?? d.celex) },
   ...(d.form === "directive" && { nationalLaw: `https://eur-lex.europa.eu/legal-content/EN/NIM/?uri=CELEX:${d.celex}` }) });
-const natEntry = d => ({ id: d.id, level: d.noInterval ? "duty_only" : d.partial ? "national_partial" : "national", applies: d.applies, when: d.when, who: d.who, ...(d.note && { note: d.note }), source: { name: d.name, url: d.url }, ...(d.also && { alsoRead: d.also }), evidence: d.evidence });
+const natEntry = d => ({ id: d.id, level: d.noInterval ? "duty_only" : d.evidence === "overview" ? "national_unchecked" : d.partial ? "national_partial" : "national", applies: d.applies, when: d.when, who: d.who, ...(d.note && { note: d.note }), source: { name: d.name, url: d.url }, ...(d.partial && { partOfAsset: true }), ...(d.also && { alsoRead: d.also }), evidence: d.evidence });
 /** The existing rules for NL and DE, in the same shape. */
 export const EXISTING = { "air-receiver": "pressure-equipment" };
 /** Cells where the existing rule covers only some of the asset, such as lifts without escalators. */
@@ -71,7 +72,9 @@ export function findAsset(value) {
   const words = v.split(/[^\p{L}\p{N}-]+/u).filter(Boolean).map(w => w.replace(/(.{3})s$/, "$1"));
   const hits = Object.entries(ASSETS).filter(([key, a]) => [v, single].some(x => a.words.split(" ").includes(x) || key === x) || key.replace(/-/g, " ") === v);
   if (["tank", "ship", "schip"].includes(v)) return { candidates: v === "tank" ? ["adr-pressure", "pressure-equipment"] : ["passenger-ship", "inland-vessel"] };
-  if (v === "gas" || v === "pump" || v === "air" || v === "station" || v === "vessel") return { candidates: { gas: ["adr-pressure", "refrigeration"], pump: ["refrigeration", "petrol-vapour"], air: ["heating-ac", "pressure-equipment"], station: ["petrol-vapour"], vessel: ["pressure-equipment", "inland-vessel", "passenger-ship"] }[v] };
+  if (v === "gas" || v === "pump" || v === "air" || v === "station" || v === "vessel") return { candidates: { gas: ["gas-installation", "adr-pressure", "refrigeration"], pump: ["refrigeration", "petrol-vapour"], air: ["heating-ac", "pressure-equipment"], station: ["petrol-vapour"], vessel: ["pressure-equipment", "inland-vessel", "passenger-ship"] }[v] };
+  if (/^gas (pipe|pipes|pipeline|pipelines|pipework|boiler|boilers)$/.test(v)) return v.includes("boiler") ? { candidates: ["gas-installation", "heating-ac"] } : "gas-installation";
+  if (/^(garage|rolling|roller|sliding|industrial) (door|gate|shutter)s?$/.test(v)) return "powered-door";
   if (hits.length) return hits.length === 1 ? hits[0][0] : { candidates: hits.map(([key]) => key) };
   const loose = Object.entries(ASSETS).filter(([, a]) => words.length && words.every(w => a.words.split(" ").includes(w) || a.title.toLowerCase().split(/[^\p{L}\p{N}]+/u).some(t => t === w || t === w + "s")));
   return loose.length === 1 ? loose[0][0] : { candidates: loose.map(([key]) => key) };
