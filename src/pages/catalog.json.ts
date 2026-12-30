@@ -7,10 +7,11 @@ import { jsonResponse } from "../lib/markdown";
 import { STANDARDS_LAWS, standardsList } from "../lib/standards";
 import { vehicleSafetyList } from "../lib/vehicles";
 import { marineList } from "../lib/marine";
+import { inspectionList } from "../lib/inspection-duties";
 import { progressList } from "../lib/progress";
 
 // Lists that are published outside the modules.
-const lists = [...STANDARDS_LAWS.map(standardsList), vehicleSafetyList(), marineList(), progressList()]
+const lists = [...STANDARDS_LAWS.map(standardsList), vehicleSafetyList(), marineList(), progressList(), inspectionList()]
   .map(({ title, description, html, md, json }) => ({ title, description, html, md, json }));
 
 export const GET: APIRoute = () => {

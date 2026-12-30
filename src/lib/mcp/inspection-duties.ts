@@ -23,7 +23,7 @@ export const inspectionDutiesTool: McpTool = {
     if (country !== undefined && !place) return invalid("Use an EU country.", { countries: countries.map(c => c.code) });
     const found = asset === undefined ? undefined : findAsset(asset);
     if (found && typeof found !== "string")
-      return invalid(found.candidates.length ? "Several assets match. Choose one." : "No recorded asset matches. This does not mean that no inspection is required.", { ...(found.candidates.length && { candidates: found.candidates }), assets: Object.keys(ASSETS), notCovered: EXCLUDED });
+      return invalid(found.candidates.length ? "This word is not specific enough. Choose one." : "No recorded asset matches. This does not mean that no inspection is required.", { ...(found.candidates.length && { candidates: found.candidates }), assets: Object.keys(ASSETS), notCovered: EXCLUDED });
     const key = found as string | undefined, titles = ASSETS as Record<string, { title: string }>;
     const base = { reviewedAt: REVIEWED, scope: SCOPE, reading: READING, levels: LEVELS };
     if (place && key) {
@@ -39,6 +39,6 @@ export const inspectionDutiesTool: McpTool = {
     if (key) return { ok: true, data: { asset: key, title: titles[key].title, eu: euDuties(key),
       countries: countries.map(c => { const d = duties(c.code, key, workplace); return { country: c.code, name: c.name, level: levelOf(d), national: d.national.map((n: any) => ({ level: n.level, when: n.when, ...(n.applies && { applies: n.applies }), ...(n.note && { note: n.note }), source: n.source })) }; }), ...base } };
     return { ok: true, data: { assets: Object.entries(titles).map(([id, a]) => ({ asset: id, title: a.title })), counts: tally(workplace), notCovered: EXCLUDED,
-      countries: matrix(workplace).map(c => ({ country: c.code, name: c.name, nationalRules: Object.entries(c.levels).filter(([, l]) => l.startsWith("national")).map(([a]) => a) })), ...base } };
+      countries: matrix(workplace).map(c => ({ country: c.code, name: c.name, nationalRules: Object.entries(c.levels).filter(([, l]) => l === "national").map(([a]) => a), partOfAsset: Object.entries(c.levels).filter(([, l]) => l === "national_partial").map(([a]) => a) })), ...base } };
   },
 };

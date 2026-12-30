@@ -11,11 +11,11 @@ export const LEVELS = {
   eu_direct: "An EU regulation applies directly to the equipment it names. National law can add duties.",
   eu_minimum: "An EU directive sets a minimum or a limit. The duty of the owner follows from national law, which can be stricter and was not read.",
   duty_only: "An inspection duty exists, but the interval is national and is not recorded here.",
-  not_researched: "Nothing is recorded. This does not mean that no duty exists.",
+  not_researched: "No inspection rule for the asset as a whole is recorded. This does not mean that no duty exists.",
 };
 export const EVIDENCE = { law: "Text of the national act was read, sometimes on a site that republishes it", authority: "Explanation by a public authority or public institute", mixed: "National act or official guidance, as named", other: "Overview by an inspection or certification company. Verify in the act", report: "Commission report" };
 export const SCOPE = `Not complete. ${EU.length} EU duties from ${new Set(EU.map(d => d.celex)).size} laws and the vehicle tests from a Commission table are recorded. National intervals for lifts, electrical, pressure and work equipment are recorded only where shown. A missing entry never means that there is no duty.`;
-export const READING = "National rules carry out the EU duties or add to them. Where both give an interval, follow national law, which may be stricter.";
+export const READING = "National rules carry out the EU duties or add to them. Where both give an interval, follow national law, which may be stricter. An EU duty marked partOnly covers only some of these items, such as the tachograph in a truck. It does not answer the question for the whole asset.";
 export const EXCLUDED = ["duties under a permit, insurance, lease or manual", "regional and municipal rules", "gas and chimney checks, playgrounds, cooling towers, storage tanks, measuring instruments, railways and fairground rides", "periodic checks of people, companies or management systems"];
 const eurlex = celex => "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:" + celex;
 const byName = [...EU27].sort((a, b) => countryName(a) < countryName(b) ? -1 : 1);
@@ -44,7 +44,9 @@ const euEntry = d => ({ id: d.id, level: d.optional ? "not_researched" : d.noInt
 const natEntry = d => ({ id: d.id, level: d.noInterval ? "duty_only" : d.partial ? "national_partial" : "national", applies: d.applies, when: d.when, who: d.who, ...(d.note && { note: d.note }), source: { name: d.name, url: d.url }, ...(d.also && { alsoRead: d.also }), evidence: d.evidence });
 /** The existing rules for NL and DE, in the same shape. */
 export const EXISTING = { "air-receiver": "pressure-equipment" };
-const modEntry = r => ({ id: `${r.country}-${r.equipment}`.toLowerCase(), level: r.equipment === "electrical" ? "national_partial" : "national", applies: r.applies, when: r.timing, who: r.inspector, note: r.check, source: { name: r.citation, url: r.url }, evidence: "mixed",
+/** Cells where the existing rule covers only some of the asset, such as lifts without escalators. */
+const PART = new Set(["NL electrical", "DE electrical", "NL lift", "DE lift", "DE fire-protection", "NL crane", "DE crane"]);
+const modEntry = r => ({ id: `${r.country}-${r.equipment}`.toLowerCase(), level: PART.has(r.country + " " + r.equipment) ? "national_partial" : "national", applies: r.applies, when: r.timing, who: r.inspector, note: r.check, source: { name: r.citation, url: r.url }, evidence: "mixed",
   details: { tool: "lookup_inspection_requirements", arguments: { country: r.country, equipment: r.equipment } } });
 
 export function duties(code, asset, workplace = []) {
@@ -68,6 +70,7 @@ export function findAsset(value) {
   if (Object.hasOwn(ASSETS, single)) return single;
   const words = v.split(/[^\p{L}\p{N}-]+/u).filter(Boolean).map(w => w.replace(/(.{3})s$/, "$1"));
   const hits = Object.entries(ASSETS).filter(([key, a]) => [v, single].some(x => a.words.split(" ").includes(x) || key === x) || key.replace(/-/g, " ") === v);
+  if (["tank", "ship", "schip"].includes(v)) return { candidates: v === "tank" ? ["adr-pressure", "pressure-equipment"] : ["passenger-ship", "inland-vessel"] };
   if (v === "gas" || v === "pump" || v === "air" || v === "station" || v === "vessel") return { candidates: { gas: ["adr-pressure", "refrigeration"], pump: ["refrigeration", "petrol-vapour"], air: ["heating-ac", "pressure-equipment"], station: ["petrol-vapour"], vessel: ["pressure-equipment", "inland-vessel", "passenger-ship"] }[v] };
   if (hits.length) return hits.length === 1 ? hits[0][0] : { candidates: hits.map(([key]) => key) };
   const loose = Object.entries(ASSETS).filter(([, a]) => words.length && words.every(w => a.words.split(" ").includes(w) || a.title.toLowerCase().split(/[^\p{L}\p{N}]+/u).some(t => t === w || t === w + "s")));
@@ -81,7 +84,7 @@ export function publicView(workplace) {
   return {
     reviewedAt: REVIEWED, scope: SCOPE, reading: READING, notCovered: EXCLUDED, levels: LEVELS, evidence: EVIDENCE, areas: AREAS, counts: tally(workplace),
     assets: Object.entries(ASSETS).map(([id, { words, ...a }]) => ({ id, ...a, eu: EU.filter(d => d.assets.includes(id)).map(d => d.id) })),
-    eu: EU.map(d => ({ assets: d.assets, form: d.form, ...euEntry(d) })),
+    eu: EU.map(d => ({ assets: d.assets, ...(d.sideOf && { partOnlyFor: d.sideOf }), form: d.form, ...euEntry(d) })),
     countries: levels.map(c => ({ ...c, national: Object.keys(ASSETS).flatMap(asset => duties(c.code, asset, workplace).national.map(d => ({ asset, ...d }))) })),
   };
 }
@@ -89,7 +92,7 @@ export function markdown(d) {
   const title = id => d.assets.find(a => a.id === id).title;
   return [`# ${d.title}`, "", d.description, "", d.scope, "", `Reviewed: ${d.reviewedAt}. [JSON](${d.json}) · [HTML](${d.html}) · MCP tool \`${d.check.tool}\` at ${d.check.mcp}`, "",
     "Not covered: " + d.notCovered.join("; ") + ".", "", "## What each level means", "", ...Object.entries(d.levels).map(([k, t]) => `- ${k}: ${t}`), "",
-    "## EU duties", "", ...d.eu.flatMap(e => [`### ${e.assets.map(title).join(", ")}`, "", ...label(e).map(t => `- ${t}`), `- Level: ${e.level}`, `- Source: [${e.source.name}](${e.source.url})`, ...(e.nationalLaw ? [`- [National laws reported to the EU](${e.nationalLaw})`] : []), ""]),
+    "## EU duties", "", ...d.eu.flatMap(e => [`### ${e.assets.map(title).join(", ")}`, "", ...label(e).map(t => `- ${t}`), `- Level: ${e.level}`, ...(e.partOnlyFor ? [`- Covers only some items of: ${e.partOnlyFor.map(title).join(", ")}`] : []), `- Source: [${e.source.name}](${e.source.url})`, ...(e.nationalLaw ? [`- [National laws reported to the EU](${e.nationalLaw})`] : []), ""]),
     "## Per country", "", d.reading, "", ...d.countries.flatMap(c => [`### ${c.name} (${c.code})`, "", ...c.national.map(n => `- ${title(n.asset)} (${n.level}): ${label(n).join(" ")} Source: [${n.source.name}](${n.source.url})`),
-      `- Nothing recorded: ${Object.entries(c.levels).filter(([, l]) => l === "not_researched").map(([a]) => title(a)).join(", ") || "none"}`, ""]), d.disclaimer, ""].join("\n");
+      `- Not researched: ${Object.entries(c.levels).filter(([, l]) => l === "not_researched").map(([a]) => title(a)).join(", ") || "none"}`, ""]), d.disclaimer, ""].join("\n");
 }

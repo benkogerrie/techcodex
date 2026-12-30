@@ -45,7 +45,7 @@ const jsonLd = [{ "@context": "https://schema.org", "@type": "Dataset", name: d.
       <table class="facts">
         <thead><tr><th scope="col">Inspection of</th><th scope="col">How often</th><th scope="col">Applies to</th><th scope="col">By whom</th><th scope="col">Law</th></tr></thead>
         <tbody>{d.eu.map((e: any) => <tr id={e.id}>
-          <th scope="row">{e.assets.map(title).join(", ")}</th><td>{e.when}{e.note && <small>{e.note}</small>}</td><td>{e.applies}{e.notAddressedTo && <small>Not addressed to {e.notAddressedTo.map(name).join(", ")}.</small>}</td><td>{e.who}</td>
+          <th scope="row">{e.assets.map(title).join(", ")}{e.partOnlyFor && <small>Covers only some of: {e.partOnlyFor.map(title).join(", ")}</small>}</th><td>{e.when}{e.note && <small>{e.note}</small>}</td><td>{e.applies}{e.notAddressedTo && <small>Not addressed to {e.notAddressedTo.map(name).join(", ")}.</small>}</td><td>{e.who}</td>
           <td><a href={e.source.url}>{e.source.name}</a>{e.nationalLaw && <small><a href={e.nationalLaw}>National laws</a></small>}</td></tr>)}</tbody>
       </table>
     </div>

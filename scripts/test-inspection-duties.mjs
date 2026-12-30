@@ -65,6 +65,13 @@ test("asset words: a match, a choice, or nothing, never a guess", () => {
   assert.deepEqual(findAsset("").candidates, []);
   assert.deepEqual(findAsset("constructor").candidates, []);
 });
+test("part rules and side duties carry a mark", () => {
+  const rule = (country, equipment) => ({ country, equipment, applies: "a", timing: "t", inspector: "i", check: "c", citation: "s", url: "https://x" });
+  for (const [c, e] of [["NL", "lift"], ["DE", "lift"], ["DE", "fire-protection"], ["DE", "crane"], ["NL", "crane"]]) assert.equal(levelOf(duties(c, e, [rule(c, e)])), "national_partial", c + e);
+  for (const c of ["FR", "ES"]) assert.equal(levelOf(duties(c, "lift")), "national_partial", c);
+  assert.deepEqual(publicView([]).eu.find(e => e.id === "eu-tachograph").partOnlyFor, ["truck", "bus", "passenger-car"]);
+  assert.deepEqual(findAsset("tank").candidates, ["adr-pressure", "pressure-equipment"]);
+});
 test("public view holds all countries and assets", () => {
   const d = publicView([]);
   assert.equal(d.countries.length, 27);
