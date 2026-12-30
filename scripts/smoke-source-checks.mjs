@@ -34,7 +34,7 @@ assert.equal(new Set(live.sources.map(row => row.id)).size, sources.length);
 const result = id => live.sources.find(row => row.id === id);
 for (const row of sources) {
   const x = result(row.id);
-  assert.notEqual(x.status,"not_monitored",row.id);
+  assert.equal(x.status === "not_monitored",row.id === "inspection-duties-national",row.id);
   assert.equal(evaluate(row,Date.parse(live.evaluatedAt)).status,x.status,row.id);
   assert.deepEqual(row.comparison,x.comparison,row.id);
 }

@@ -17,7 +17,8 @@ class Monitor(unittest.TestCase):
         self.assertEqual(len(groups["progress"]), 5)
         self.assertEqual(len(groups["supplement"]), 13)
         self.assertEqual(len(groups["national"]), 10)
-        self.assertEqual(len(groups["laws"] - {"vehicle-safety", "marine-equipment", "standards-atex", "standards-pressure"}), 15)
+        self.assertEqual(len(groups["laws"] - {"vehicle-safety", "marine-equipment", "standards-atex", "standards-pressure", "inspection-duties-eu"}), 15)
+        self.assertNotIn("inspection-duties-national", set().union(*groups.values()))
 
     def test_failed_comparison(self):
         old = {"result":"unchanged", "checkedAt":"2026-12-27T00:00:00Z"}

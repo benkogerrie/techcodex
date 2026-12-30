@@ -6,6 +6,7 @@ import { countries, equipment, inspectionSlug } from "../../data/inspections";
 import { euTool } from "./eu";
 import { freshnessTool } from "./freshness";
 import { countryProgressTool } from "./country-progress";
+import { inspectionDutiesTool } from "./inspection-duties";
 import { rvaTools } from "./rva";
 import { referenceModules } from "../../data/reference";
 import { allModules, findLiveModule, findModule, liveModules } from "../../data/catalog";
@@ -1111,6 +1112,7 @@ function lookupSubstanceTool(args: Record<string, unknown>): ToolOutcome {
 export const TOOLS: McpTool[] = [
   freshnessTool,
   countryProgressTool,
+  inspectionDutiesTool,
   ...verificationTools,
   foodTool,
   ...rvaTools,
@@ -1131,7 +1133,7 @@ export const TOOLS: McpTool[] = [
       const asset = args.equipment;
       if (Object.keys(args).length !== 2 || typeof country !== "string" ||
           !countries.includes(country) || typeof asset !== "string" || !equipment.includes(asset)) {
-        return {ok:false, error:{code:"invalid_params", message:"Choose NL or DE and one supported equipment type."}};
+        return {ok:false, error:{code:"invalid_params", message:"Choose NL or DE and one supported equipment type. For other EU countries and assets use find_inspection_duties."}};
       }
       return getSection({module: inspectionSlug, section: country.toLowerCase() + "-" + asset}, ctx);
     },

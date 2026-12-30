@@ -20,6 +20,8 @@ A user must be able to tell a current snapshot from an old one at the moment of 
 | IE and workplace inspections | Daily | 72 hours | Two INAB samples and 24 selected official sources for NL/DE duties |
 | AT, BG, CY, EE, GR, LU, MT, PT, RO, SI | Daily | 72 hours | Directory identities and links only. Individual entries are outside this comparison |
 | EU wallets and Cyber Resilience Act bodies per country | Daily | 48 hours | Published automatically, with each version and change kept. Unknown formats, signers and sudden losses await review |
+| EU laws behind the inspection duties per country | Daily | 72 hours | New amendments, corrigenda and repeals are reported. Read them, then update `data.js` and `reviewed-acts.json` in `src/lib/inspection-duties` |
+| National inspection intervals | None | None | Read by hand on the review date. Answers say `not_monitored` |
 | Food editions and publication history | Daily | 48 hours | Compare 60 publications and 229 relations for 15 EU acts independently |
 
 ## Jobs
