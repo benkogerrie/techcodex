@@ -1,5 +1,208 @@
 [
   {
+    "observed": "2026-12-31T10:00:43+00:00",
+    "registration": "D-PL-11200-04-00",
+    "company": "Steinbeis GmbH & Co. KG für Technologietransfer STZ BWF Esslingen",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-11200-04-00",
+    "kind": "link_changed",
+    "registerInfo": "Gültig seit: 14.01.2026",
+    "language": "DE",
+    "before": {
+      "sha": "ae65a64d53aeee68c1611a29386a58ef1edcb472b773cc7d87a1b34961697c59",
+      "pages": 2
+    },
+    "after": {
+      "sha": "ae65a64d53aeee68c1611a29386a58ef1edcb472b773cc7d87a1b34961697c59",
+      "pages": 2
+    },
+    "url": "https://www.dakks.de/files/data/as/pdf/D-PL-11200-04-00.pdf?v=1798650901"
+  },
+  {
+    "observed": "2026-12-31T10:00:43+00:00",
+    "registration": "D-PL-11200-04-01",
+    "company": "Steinbeis GmbH & Co. KG für Technologietransfer STZ BWF Esslingen",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-11200-04-01",
+    "kind": "link_changed",
+    "registerInfo": "Gültig seit: 14.01.2026",
+    "language": "DE",
+    "before": {
+      "sha": "754b35d18790569ba17aa5b26dd6e9cdc525d79198bfec74a745767b800d2c0c",
+      "pages": 6
+    },
+    "after": {
+      "sha": "754b35d18790569ba17aa5b26dd6e9cdc525d79198bfec74a745767b800d2c0c",
+      "pages": 6
+    },
+    "url": "https://www.dakks.de/files/data/as/pdf/D-PL-11200-04-01.pdf?v=1798650902"
+  },
+  {
+    "observed": "2026-12-31T10:00:43+00:00",
+    "registration": "D-PL-11200-04-02",
+    "company": "Steinbeis GmbH & Co. KG für Technologietransfer STZ BWF Esslingen",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-11200-04-02",
+    "kind": "link_changed",
+    "registerInfo": "Gültig seit: 14.01.2026",
+    "language": "DE",
+    "before": {
+      "sha": "f4dea4feca329fa170351376d5d5f9a29ce876b8530262539e5a6f6a1847fa05",
+      "pages": 2
+    },
+    "after": {
+      "sha": "f4dea4feca329fa170351376d5d5f9a29ce876b8530262539e5a6f6a1847fa05",
+      "pages": 2
+    },
+    "url": "https://www.dakks.de/files/data/as/pdf/D-PL-11200-04-02.pdf?v=1798650903"
+  },
+  {
+    "observed": "2026-12-31T10:00:43+00:00",
+    "registration": "D-PL-12028-01-00",
+    "company": "BCS Automotive Interface Solutions GmbH",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-12028-01-00",
+    "kind": "link_changed",
+    "registerInfo": "Gültig seit: 04.03.2026",
+    "language": "DE",
+    "before": {
+      "sha": "fb8da1e36917e3230c91549aaf92186d693ad3c67ad9f3e77ba1704096f60cea",
+      "pages": 2
+    },
+    "after": {
+      "sha": "fb8da1e36917e3230c91549aaf92186d693ad3c67ad9f3e77ba1704096f60cea",
+      "pages": 2
+    },
+    "url": "https://www.dakks.de/files/data/as/pdf/D-PL-12028-01-00.pdf?v=1798629301"
+  },
+  {
+    "observed": "2026-12-31T10:00:43+00:00",
+    "registration": "D-PL-12028-01-01",
+    "company": "BCS Automotive Interface Solutions GmbH",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-12028-01-01",
+    "kind": "link_changed",
+    "registerInfo": "Gültig seit: 20.01.2026",
+    "language": "DE",
+    "before": {
+      "sha": "b5be1f6dbe5690d99ba3e7166e6dc044d53d757c29360362180994b8a8107160",
+      "pages": 13
+    },
+    "after": {
+      "sha": "b5be1f6dbe5690d99ba3e7166e6dc044d53d757c29360362180994b8a8107160",
+      "pages": 13
+    },
+    "url": "https://www.dakks.de/files/data/as/pdf/D-PL-12028-01-01.pdf?v=1798629302"
+  },
+  {
+    "observed": "2026-12-31T10:00:43+00:00",
+    "registration": "D-PL-12028-01-02",
+    "company": "BCS Automotive Interface Solutions GmbH",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-12028-01-02",
+    "kind": "link_changed",
+    "registerInfo": "Gültig seit: 04.03.2026",
+    "language": "DE",
+    "before": {
+      "sha": "4be350ddd6115d8907bed2be91b5d278ed34f70fcab12156f127b4d0500ef305",
+      "pages": 6
+    },
+    "after": {
+      "sha": "4be350ddd6115d8907bed2be91b5d278ed34f70fcab12156f127b4d0500ef305",
+      "pages": 6
+    },
+    "url": "https://www.dakks.de/files/data/as/pdf/D-PL-12028-01-02.pdf?v=1798629303"
+  },
+  {
+    "observed": "2026-12-31T10:00:43+00:00",
+    "registration": "D-PL-13084-01-00",
+    "company": "Universitätsklinikum Regensburg Institut für Klinische Mikrobiologie und Hygiene",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-13084-01-00",
+    "kind": "suspension",
+    "registerInfo": "Vollständig ausgesetzt seit: 22.12.2026",
+    "previous": "A",
+    "status": "R"
+  },
+  {
+    "observed": "2026-12-31T10:00:43+00:00",
+    "registration": "D-PL-13084-01-00",
+    "company": "Universitätsklinikum Regensburg Institut für Klinische Mikrobiologie und Hygiene",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-13084-01-00",
+    "kind": "annex_removed",
+    "registerInfo": "Vollständig ausgesetzt seit: 22.12.2026",
+    "language": "DE",
+    "before": {
+      "sha": "8be7fe0e95575d600c2a779ea2d853eeacf9dcf9830fd3f57e9b706615aa489e",
+      "pages": 2
+    },
+    "after": null,
+    "url": null
+  },
+  {
+    "observed": "2026-12-31T10:00:43+00:00",
+    "registration": "D-PL-13084-01-01",
+    "company": "Universitätsklinikum Regensburg Institut für Klinische Mikrobiologie und Hygiene",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-13084-01-01",
+    "kind": "suspension",
+    "registerInfo": "Vollständig ausgesetzt seit: 22.12.2026",
+    "previous": "A",
+    "status": "R"
+  },
+  {
+    "observed": "2026-12-31T10:00:43+00:00",
+    "registration": "D-PL-13084-01-01",
+    "company": "Universitätsklinikum Regensburg Institut für Klinische Mikrobiologie und Hygiene",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-13084-01-01",
+    "kind": "annex_removed",
+    "registerInfo": "Vollständig ausgesetzt seit: 22.12.2026",
+    "language": "DE",
+    "before": {
+      "sha": "4308eaf8843c644d0bf556b789b589c7a51b662c015580f136988b5c1706b697",
+      "pages": 5
+    },
+    "after": null,
+    "url": null
+  },
+  {
+    "observed": "2026-12-31T10:00:43+00:00",
+    "registration": "D-PL-23572-01-00",
+    "company": "allgäuLab MVZ GmbH",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-23572-01-00",
+    "kind": "link_changed",
+    "registerInfo": "Gültig seit: 22.12.2026",
+    "language": "DE",
+    "before": {
+      "sha": "54d1c356e6e501bd2581e775fbbcf0031c7d2015792d7d2dd81b74384bbbf1ec",
+      "pages": 2
+    },
+    "after": {
+      "sha": "54d1c356e6e501bd2581e775fbbcf0031c7d2015792d7d2dd81b74384bbbf1ec",
+      "pages": 2
+    },
+    "url": "https://www.dakks.de/files/data/as/pdf/D-PL-23572-01-00.pdf?v=1798632902"
+  },
+  {
+    "observed": "2026-12-31T10:00:43+00:00",
+    "registration": "D-PL-23572-01-01",
+    "company": "allgäuLab MVZ GmbH",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-23572-01-01",
+    "kind": "link_changed",
+    "registerInfo": "Gültig seit: 22.12.2026",
+    "language": "DE",
+    "before": {
+      "sha": "46cbac8c9f247dd7e0095f0831689386f6b859f406bb3d47de8f6c1cfc2ad636",
+      "pages": 4
+    },
+    "after": {
+      "sha": "46cbac8c9f247dd7e0095f0831689386f6b859f406bb3d47de8f6c1cfc2ad636",
+      "pages": 4
+    },
+    "url": "https://www.dakks.de/files/data/as/pdf/D-PL-23572-01-01.pdf?v=1798632902"
+  },
+  {
+    "observed": "2026-12-31T10:00:43+00:00",
+    "registration": "D-ZE-16034-01-00",
+    "company": "ClarCert GmbH",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-ZE-16034-01-00",
+    "kind": "no_longer_listed",
+    "registerInfo": "Vollständig ausgesetzt seit: 30.12.2025",
+    "previous": "R"
+  },
+  {
     "observed": "2026-12-30T09:57:20+00:00",
     "registration": "D-K-11075-08-00",
     "company": "Bundesanstalt für Materialforschung und -prüfung (BAM) Fachbereich 8.1; Sensorik, mess- und prüftechnische Verfahren",
