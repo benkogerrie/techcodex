@@ -3,7 +3,7 @@
   "source": "https://danak.dk/find-en-akkrediteret-virksomhed",
   "terms": "https://datavejviser-indtastning.digst.govcloud.dk/dataset/danak-register-over-akkrediterede-virksomheder/resource/684f10de-f073-4304-963c-a13c8f9cdb33",
   "basis": "The Danish government catalogue marks the DANAK register HTML distribution as CC0 1.0. Only organisation names, case numbers, categories, cities and public profile links are indexed. Technical documents remain with DANAK.",
-  "checkedAt": "2026-12-28T15:11:33Z",
+  "checkedAt": "2026-12-31T13:31:11Z",
   "extent": "directory",
   "attribution": "DANAK · general register search · Danish government data catalogue · CC0 1.0",
   "scope": "205 distinct case numbers from DANAK’s sector searches (Prøvning 127, Kalibrering 38, Medicinsk undersøgelse 55). 2 blank results omitted. Other sectors excluded. Selected methods from 4 reviewed method lists only. DANAK warns of gaps in detailed searches. Check the current method table, site and status. The tensile test for 04-0445 leaves the site unspecified. A cited standard may form part of an in-house procedure.",
