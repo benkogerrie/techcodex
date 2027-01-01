@@ -52,7 +52,9 @@ const modEntry = r => ({ id: `${r.country}-${r.equipment}`.toLowerCase(), level:
 
 export function duties(code, asset, workplace = []) {
   const national = [...NATIONAL.filter(d => d.country === code && d.assets.includes(asset)).map(natEntry),
-    ...workplace.filter(r => r.country === code && (EXISTING[r.equipment] ?? r.equipment) === asset).map(modEntry), ...vehicle(code, asset)];
+    ...workplace.filter(r => r.country === code && (EXISTING[r.equipment] ?? r.equipment) === asset).map(modEntry)];
+  // An empty cell in the Commission table adds nothing once a national rule is recorded.
+  national.push(...vehicle(code, asset).filter(v => v.level !== "not_researched" || !national.length));
   return { national, eu: EU.filter(d => d.assets.includes(asset)).map(d => d.except?.includes(code) ? { id: d.id, level: "not_researched", when: "This Directive is not addressed to this country. National law was not read.", source: euEntry(d).source } : { ...euEntry(d), ...(d.sideOf?.includes(asset) && { partOnly: true }) }) };
 }
 const order = Object.keys(LEVELS);

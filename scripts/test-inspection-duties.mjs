@@ -130,3 +130,9 @@ test("a technical rule or standard is not presented as the law", () => {
   assert.match(rec("fr-work-fire").when, /from a standard/);
   assert.match(rec("pt-fire").when, /6 years .* 3 years in category 4/);
 });
+
+test("a country without a periodic test says so and does not show an empty table cell", () => {
+  const { national } = duties("IE", "motorcycle");
+  assert.equal(national.length, 1);
+  assert.match(national[0].when, /^No periodic test/);
+});
