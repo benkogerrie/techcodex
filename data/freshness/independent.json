@@ -68,11 +68,11 @@
   },
   "ECHA": {
     "result": "unchanged",
-    "attemptedAt": "2026-12-28T16:22:05Z",
+    "attemptedAt": "2027-01-01T11:19:38Z",
     "note": "All 253 identities and the list edition of 4 Feb 2026 were checked against French and Norwegian publications, with a second identity and reasons comparison to Swiss publications. The direct ECHA table is unverified. ECHA's date prevails for benzo[a]pyrene. Swiss sources give additional reasons for 37 entries. Three decision links and two member lists differ. Consult ECHA CHEM for individual decisions.",
     "comparison": {
       "method": "authority_crosscheck",
-      "startedAt": "2026-12-28T16:21:45Z",
+      "startedAt": "2027-01-01T11:19:20Z",
       "inputs": {
         "snapshot": "4179d9d207f01947565688e0ecbc5987f0689b34b8acaee49c911ff29cd87c43",
         "candidate.py": "cb0a0d8fad974bdd59e1d42ad0a6e95bee1251be71784f70a04cab8495994a1a",
@@ -107,23 +107,24 @@
         "https://www.anmeldestelle.admin.ch/dam/de/sd-web/7A5uWyeM7l3m/Erl%C3%A4uterungen_%C3%84nderung_Anhang_3_ChemV_IKT1.2.27_July2026.pdf"
       ]
     },
-    "checkedAt": "2026-12-28T16:22:05Z"
+    "checkedAt": "2027-01-01T11:19:38Z"
   },
   "WORK": {
-    "result": "unchanged",
-    "attemptedAt": "2026-12-28T16:33:56Z",
-    "note": "24/24 inspection sources match. Includes ten cited Dutch articles. Legal applicability requires review.",
+    "result": "changed",
+    "attemptedAt": "2027-01-01T11:19:45Z",
+    "note": "23/24 inspection sources match. Includes ten cited Dutch articles. Legal applicability requires review. Review changes to BWBR0041297.",
     "counts": {
-      "unchanged": 24
+      "unchanged": 23,
+      "changed": 1
     },
     "transientFailuresOnly": false,
-    "checkedAt": "2026-12-28T16:33:56Z",
+    "checkedAt": "2027-01-01T11:19:45Z",
     "inputs": {
       "scripts/freshness/supplement.py": "801371ca496df648c6151982222d0728ebe1523b2a57811506075f4ef1109f5f",
       "scripts/freshness/bund.py": "d98df1974000c08a12c33fa2f0f18c6260edb076492a2ba72c18f202a795909f",
       "data/freshness/supplement-pins.json": "10a8489b664e4326457a252eb797d33e0a7be74a0eb898b9a70c60796d184864",
       "src/data/inspections.ts": "b13bacddb98fba9e05511ede13adf88c1a830e817ff9518f482fdfadcd815397"
     },
-    "startedAt": "2026-12-28T16:33:18Z"
+    "startedAt": "2027-01-01T11:19:20Z"
   }
 }
