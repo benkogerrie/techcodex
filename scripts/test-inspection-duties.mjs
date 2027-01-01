@@ -125,8 +125,8 @@ test("an expired or unread source is never given as current law", () => {
 
 test("a technical rule or standard is not presented as the law", () => {
   const rec = id => NATIONAL.find(x => x.id === id);
-  assert.match(rec("de-gas").when, /law gives no fixed number/);
-  assert.match(rec("it-gas").when, /No fixed number/);
+  assert.match(rec("de-gas").when, /No fixed number in law was found/);
+  assert.match(rec("it-gas").when, /No inspection interval/);
   assert.match(rec("fr-work-fire").when, /from a standard/);
   assert.match(rec("pt-fire").when, /6 years .* 3 years in category 4/);
 });
