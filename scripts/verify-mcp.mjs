@@ -216,8 +216,8 @@ async function runSuite(call, label) {
   expect(czech.country==="CZ" && czech.lists.every(l=>["listed","listed_other_status","no_entry_found","not_verified"].includes(l.outcome) && l.checkedAt && l.official),label+" country progress with outcome, date and source",czech);
   const liftCZ=await scopeCall("find_inspection_duties",{country:"cz",asset:"lift"});
   expect(liftCZ.level==="national_partial" && liftCZ.national[0].source.url.startsWith("https://") && liftCZ.freshness.some(f=>f.source==="inspection-duties-national" && f.status==="not_monitored"),label+" Czech lift duty with source and hand-read label",liftCZ);
-  const liftHU=await scopeCall("find_inspection_duties",{country:"MT",asset:"lift"});
-  expect(liftHU.level==="not_researched" && liftHU.national.length===0 && /does not mean/.test(liftHU.levels.not_researched),label+" no lift record is not a negative finding");
+  const gapMT=await scopeCall("find_inspection_duties",{country:"MT",asset:"fire-protection"});
+  expect(gapMT.level==="not_researched" && gapMT.national.length===0 && /does not mean/.test(gapMT.levels.not_researched),label+" no recorded rule is not a negative finding");
   const liftNL=await scopeCall("find_inspection_duties",{country:"NL",asset:"lift"});
   expect(liftNL.national[0]?.details?.tool==="lookup_inspection_requirements",label+" existing Dutch lift rule is joined");
   const cars=await scopeCall("find_inspection_duties",{asset:"apk"});

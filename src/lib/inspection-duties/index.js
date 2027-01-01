@@ -42,7 +42,7 @@ const vehicle = (code, asset) => {
 const euEntry = d => ({ id: d.id, level: d.optional ? "not_researched" : d.noInterval ? "duty_only" : d.form === "regulation" ? "eu_direct" : "eu_minimum", inspectedBy: d.authority ? "authority" : "arranged by owner or operator",
   applies: d.applies, when: d.when, who: d.who, ...(d.note && { note: d.note }), ...(d.except && { notAddressedTo: d.except }), source: { name: d.name, url: eurlex(READ[d.celex] ?? d.celex) },
   ...(d.form === "directive" && { nationalLaw: `https://eur-lex.europa.eu/legal-content/EN/NIM/?uri=CELEX:${d.celex}` }) });
-const natEntry = d => ({ id: d.id, level: d.noInterval ? "duty_only" : d.evidence === "overview" ? "national_unchecked" : d.partial ? "national_partial" : "national", applies: d.applies, when: d.when, who: d.who, ...(d.note && { note: d.note }), source: { name: d.name, url: d.url }, ...(d.partial && { partOfAsset: true }), ...(d.also && { alsoRead: d.also }), evidence: d.evidence });
+const natEntry = d => ({ id: d.id, level: d.noInterval ? "duty_only" : d.evidence === "overview" ? "national_unchecked" : d.partial ? "national_partial" : "national", applies: d.applies, when: d.when, who: d.who, ...(d.note && { note: d.note }), source: { name: d.name, url: d.url }, ...(d.partial && { partOfAsset: true }), ...(d.also && { alsoRead: d.also }), evidence: d.evidence, ...(d.read && { readOn: d.read }) });
 /** The existing rules for NL and DE, in the same shape. */
 export const EXISTING = { "air-receiver": "pressure-equipment" };
 /** Cells where the existing rule covers only some of the asset, such as lifts without escalators. */
