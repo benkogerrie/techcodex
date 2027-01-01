@@ -1,7 +1,7 @@
 {
  "id": "eudi-candidate-wallets",
  "title": "Candidate European Digital Identity Wallets",
- "checkedAt": "2026-12-31T15:36:54Z",
+ "checkedAt": "2027-01-01T15:58:03Z",
  "official": "https://eidas.ec.europa.eu/efda/wallet-candidate",
  "source": "https://eidas.ec.europa.eu/efda/api/v2/wallet/published-lists/CANDIDATE_WALLET",
  "version": {
