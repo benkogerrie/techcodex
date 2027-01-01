@@ -122,3 +122,11 @@ test("an expired or unread source is never given as current law", () => {
   assert.match(rec("gr-electrical").when, /10 years/);
   assert.match(rec("ie-electrical").when, /no fixed number/);
 });
+
+test("a technical rule or standard is not presented as the law", () => {
+  const rec = id => NATIONAL.find(x => x.id === id);
+  assert.match(rec("de-gas").when, /law gives no fixed number/);
+  assert.match(rec("it-gas").when, /No fixed number/);
+  assert.match(rec("fr-work-fire").when, /from a standard/);
+  assert.match(rec("pt-fire").when, /6 years .* 3 years in category 4/);
+});
