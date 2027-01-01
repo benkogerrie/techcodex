@@ -113,3 +113,12 @@ test("every country has a lift rule, apart from the two in the older module", ()
     assert.ok(duties(code, "lift").national.length, code);
   }
 });
+
+test("an expired or unread source is never given as current law", () => {
+  const rec = id => NATIONAL.find(x => x.id === id);
+  assert.match(rec("ee-fire").applies, /not recorded/);
+  assert.equal(rec("pt-electrical").evidence, "overview");
+  assert.equal(rec("be-electrical").evidence, "overview");
+  assert.match(rec("gr-electrical").when, /10 years/);
+  assert.match(rec("ie-electrical").when, /no fixed number/);
+});
