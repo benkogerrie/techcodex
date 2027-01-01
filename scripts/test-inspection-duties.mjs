@@ -37,7 +37,7 @@ test("levels: a gap stays a gap", () => {
   // F-gas checks on some systems do not answer the question on fire protection.
   assert.equal(levelOf(duties("MT", "fire-protection")), "not_researched");
   assert.ok(duties("MT", "fire-protection").eu[0].partOnly);
-  assert.equal(levelOf(duties("MT", "lift")), "not_researched");
+  assert.equal(levelOf(duties("MT", "ventilation")), "not_researched");
   assert.equal(levelOf(duties("HU", "refrigeration")), "eu_direct");
   assert.equal(levelOf(duties("HU", "sprayer")), "eu_minimum");
   assert.equal(levelOf(duties("MT", "crane")), "duty_only");
@@ -66,7 +66,7 @@ test("asset words: a match, a choice, or nothing, never a guess", () => {
   assert.deepEqual(findAsset("constructor").candidates, []);
 });
 test("an interval from an overview never passes for checked law", () => {
-  for (const [c, a] of [["GR", "lift"], ["BE", "lift"], ["DK", "crane"]]) assert.equal(levelOf(duties(c, a)), "national_unchecked", c + a);
+  for (const [c, a] of [["BE", "lift"], ["LT", "lift"], ["RO", "pressure-equipment"]]) assert.equal(levelOf(duties(c, a)), "national_unchecked", c + a);
   assert.match(LEVELS.national_unchecked, /not compared/);
   for (const d of NATIONAL.filter(d => d.evidence === "overview")) assert.equal(duties(d.country, d.assets[0]).national.find(n => n.id === d.id).level, "national_unchecked", d.id);
 });
@@ -96,7 +96,17 @@ test("reviewed limits and exemptions stay with the interval", () => {
   assert.match(text("ro-lift"), /1 year for lifts that serve public/);
   assert.match(text("sk-gas"), /every 3 years and test every 6 years/);
   assert.match(text("cz-fire"), /shorter interval/);
-  assert.equal(levelOf(duties("AT", "ventilation")), "national_unchecked");
+  assert.match(text("hr-electrical"), /15 years for homes/);
+  assert.match(text("hu-lift"), /every six months/);
+  assert.match(text("at-fire"), /27 months/);
+  assert.equal(levelOf(duties("AT", "gas-installation")), "national_unchecked");
   assert.equal(findAsset("garage door"), "powered-door");
   assert.deepEqual(findAsset("gas boiler").candidates, ["gas-installation", "heating-ac"]);
+});
+
+test("every country has a lift rule, apart from the two in the older module", () => {
+  for (const { code } of EU27.map(c => typeof c === "string" ? { code: c } : c)) {
+    if (["NL", "DE"].includes(code)) continue;
+    assert.ok(duties(code, "lift").national.length, code);
+  }
 });
