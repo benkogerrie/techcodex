@@ -824,6 +824,16 @@ async function main() {
     if (!listHome.includes(`href="${page}"`)) fail(`Homepage misses ${page}`);
   }
 
+  // The workplace module already holds the NL and DE rules. A new record must not repeat one.
+  for (const c of JSON.parse((await get("/inspections.json")).body).countries) {
+    const seen = new Set();
+    for (const r of c.national) {
+      const fromModule = r.evidence === "mixed";
+      if (seen.has(r.asset) && fromModule) fail(`/inspections.json gives ${c.code} ${r.asset} twice`);
+      seen.add(r.asset);
+    }
+  }
+
   const batterySlug = "eu-battery-regulation-2023-1542";
   const batteryMod = catalog.modules?.find((m) => m.slug === batterySlug);
   if (batteryMod?.status !== "live") fail("catalog battery module is not live", batteryMod?.status);
