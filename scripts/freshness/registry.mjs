@@ -51,7 +51,7 @@ export const SOURCES = [
   { id: "inspection-duties-eu", covers: "EU laws behind the inspection duties per country · new amendments and corrigenda", snapshotAt: "2026-12-30", official: "https://eur-lex.europa.eu/" },
   // Read by hand. No automatic comparison exists, and every answer says so.
   { id: "inspection-duties-national", covers: "National inspection intervals and the vehicle tests reported by the Commission", snapshotAt: "2026-12-30", result: "not_monitored", official: "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=SWD:2025:96:FIN",
-    note: "Read once in the sources named with each rule. Open the national source before relying on an interval." },
+    note: "Read once in the sources named with each rule. Rules read after the snapshot date carry their own readOn date. Open the national source before relying on an interval." },
   ...LISTS.map(l => ({ id: l.id, covers: l.title + " · all countries", feed: "data/progress/" + l.id + ".json", maxAgeHours: 48, workflow: "country-progress.yml", official: l.official })),
 ];
 

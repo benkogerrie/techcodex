@@ -96,6 +96,9 @@ test("reviewed limits and exemptions stay with the interval", () => {
   assert.match(text("ro-lift"), /1 year for lifts that serve public/);
   assert.match(text("sk-gas"), /every 3 years and test every 6 years/);
   assert.match(text("cz-fire"), /shorter interval/);
+  assert.equal(levelOf(duties("HR", "lift")), "national_partial");
+  assert.equal(levelOf(duties("CY", "lift")), "national_unchecked");
+  assert.match(text("gr-lift"), /general public/);
   assert.match(text("hr-electrical"), /15 years for homes/);
   assert.match(text("hu-lift"), /every six months/);
   assert.match(text("at-fire"), /27 months/);
