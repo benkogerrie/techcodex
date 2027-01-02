@@ -1,7 +1,7 @@
 {
  "id": "eudi-wallet-assessors",
  "title": "Bodies designated to certify wallets",
- "checkedAt": "2027-01-01T15:58:03Z",
+ "checkedAt": "2027-01-02T14:44:48Z",
  "official": "https://eidas.ec.europa.eu/efda/wallet/certification-supervision-lists/conformity-assessment-bodies",
  "source": "https://eidas.ec.europa.eu/efda/api/v2/wallet/sab/cab/published",
  "version": {
