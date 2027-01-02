@@ -1,47 +1,21 @@
 {
   "FR": {
-    "result": "unchanged",
-    "startedAt": "2026-12-28T16:02:33Z",
-    "checkedAt": "2026-12-28T16:06:54Z",
-    "checkerSha256": "dbf1917b24d77064fc4f0ac6a041b2cf6898d9342a3971b4535d2aa22e1417b9",
-    "snapshotSha256": "53672e011c18c9e328eba0df33a1a051961f8675dd6c6a2e3221842adde424ff",
-    "importerSha256": "bb79ad281a3a21ef353d28ea1a98b8b654dc252ddc57609cc09b01ef82772192",
-    "helperSha256": "37ada515c2fb8092fce64544bbffdbd5941ac6c1fb6a479a30ddebc696b281bf",
-    "validatorSha256": "2d3df14f87781e7ad717015ad671732fb76b8713261c751d05b9315b969f5d81",
-    "records": 120,
-    "coverage": {
-      "registrationsCompared": 99,
-      "retainedRegistrations": 21,
-      "retainedMethodRows": 8,
-      "listedLinksCompared": 13,
-      "linksListedBySource": 0,
-      "retainedLinks": 13
-    },
-    "frameSha256": "e184078033cf710bbae02beb9514130cf291070523b70b90c70d251fede54265",
-    "candidateFrameSha256": "e184078033cf710bbae02beb9514130cf291070523b70b90c70d251fede54265",
-    "candidateSha256": "53672e011c18c9e328eba0df33a1a051961f8675dd6c6a2e3221842adde424ff"
+    "result": "unverified",
+    "startedAt": "2027-01-02T11:18:46Z",
+    "attemptedAt": "2027-01-02T11:20:47Z",
+    "lastError": {
+      "at": "2027-01-02T11:20:47Z",
+      "message": "Source check failed (HTTP 302)"
+    }
   },
   "IT": {
-    "result": "unchanged",
-    "startedAt": "2026-12-28T16:02:33Z",
-    "checkedAt": "2026-12-28T16:03:57Z",
-    "checkerSha256": "dbf1917b24d77064fc4f0ac6a041b2cf6898d9342a3971b4535d2aa22e1417b9",
-    "snapshotSha256": "d935a15eda9826570f6b1fb34a626d280058c606ba29ba8a0e382f7f84042caf",
-    "importerSha256": "74f89ec93ca67a1eb2a08cacaeb4673935eeae4f535e5f1adf983acaf65ed134",
-    "helperSha256": "37ada515c2fb8092fce64544bbffdbd5941ac6c1fb6a479a30ddebc696b281bf",
-    "validatorSha256": "2d3df14f87781e7ad717015ad671732fb76b8713261c751d05b9315b969f5d81",
-    "records": 167,
-    "coverage": {
-      "registrationsCompared": 165,
-      "retainedRegistrations": 2,
-      "retainedMethodRows": 3,
-      "listedLinksCompared": 0,
-      "linksListedBySource": 0,
-      "retainedLinks": 0
-    },
-    "frameSha256": "15a4d1f249ab82892f726d3d0accc5bfa856881955e82d91f9fc82fd2aa86ff4",
-    "candidateFrameSha256": "15a4d1f249ab82892f726d3d0accc5bfa856881955e82d91f9fc82fd2aa86ff4",
-    "candidateSha256": "d935a15eda9826570f6b1fb34a626d280058c606ba29ba8a0e382f7f84042caf"
+    "result": "unverified",
+    "startedAt": "2027-01-02T11:18:46Z",
+    "attemptedAt": "2027-01-02T11:19:48Z",
+    "lastError": {
+      "at": "2027-01-02T11:19:48Z",
+      "message": "Source check failed (HTTP 503)"
+    }
   },
   "LT": {
     "result": "unchanged",
