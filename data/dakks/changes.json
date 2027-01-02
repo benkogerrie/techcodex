@@ -1,5 +1,95 @@
 [
   {
+    "observed": "2027-01-02T00:22:05+00:00",
+    "registration": "D-PL-21456-01-00",
+    "company": "Agrarservice Rotenburg GmbH MRLab",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-21456-01-00",
+    "kind": "no_longer_listed",
+    "registerInfo": "Zurückgezogen seit: 30.06.2026",
+    "previous": "Z"
+  },
+  {
+    "observed": "2027-01-02T00:22:05+00:00",
+    "registration": "D-PL-21456-01-01",
+    "company": "Agrarservice Rotenburg GmbH MRLab",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-21456-01-01",
+    "kind": "no_longer_listed",
+    "registerInfo": "Zurückgezogen seit: 30.06.2026",
+    "previous": "Z"
+  },
+  {
+    "observed": "2027-01-02T00:22:05+00:00",
+    "registration": "D-PL-21498-01-00",
+    "company": "IFK Ingenieurbüro für Geotechnik GmbH",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-21498-01-00",
+    "kind": "no_longer_listed",
+    "registerInfo": "Zurückgezogen seit: 30.06.2026",
+    "previous": "Z"
+  },
+  {
+    "observed": "2027-01-02T00:22:05+00:00",
+    "registration": "D-PL-21498-01-01",
+    "company": "IFK Ingenieurbüro für Geotechnik GmbH",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-21498-01-01",
+    "kind": "no_longer_listed",
+    "registerInfo": "Zurückgezogen seit: 30.06.2026",
+    "previous": "Z"
+  },
+  {
+    "observed": "2027-01-02T00:22:05+00:00",
+    "registration": "D-PL-21498-01-02",
+    "company": "IFK Ingenieurbüro für Geotechnik GmbH",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-21498-01-02",
+    "kind": "no_longer_listed",
+    "registerInfo": "Zurückgezogen seit: 30.06.2026",
+    "previous": "Z"
+  },
+  {
+    "observed": "2027-01-02T00:22:05+00:00",
+    "registration": "D-PL-21792-01-02",
+    "company": "Probanda GmbH",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-21792-01-02",
+    "kind": "no_longer_listed",
+    "registerInfo": "Zurückgezogen seit: 30.06.2026",
+    "previous": "Z"
+  },
+  {
+    "observed": "2027-01-02T00:22:05+00:00",
+    "registration": "D-ZE-16064-03-00",
+    "company": "GZQ GmbH",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-ZE-16064-03-00",
+    "kind": "no_longer_listed",
+    "registerInfo": "Zurückgezogen seit: 30.06.2026",
+    "previous": "Z"
+  },
+  {
+    "observed": "2027-01-02T00:22:05+00:00",
+    "registration": "D-ZM-12088-01-00",
+    "company": "SGS-TÜV Saar GmbH",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-ZM-12088-01-00",
+    "kind": "no_longer_listed",
+    "registerInfo": "Zurückgezogen seit: 30.06.2026",
+    "previous": "Z"
+  },
+  {
+    "observed": "2027-01-02T00:22:05+00:00",
+    "registration": "D-ZM-12088-01-04",
+    "company": "SGS-TÜV Saar GmbH",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-ZM-12088-01-04",
+    "kind": "no_longer_listed",
+    "registerInfo": "Zurückgezogen seit: 30.06.2026",
+    "previous": "Z"
+  },
+  {
+    "observed": "2027-01-02T00:22:05+00:00",
+    "registration": "D-ZM-12088-01-06",
+    "company": "SGS-TÜV Saar GmbH",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-ZM-12088-01-06",
+    "kind": "no_longer_listed",
+    "registerInfo": "Zurückgezogen seit: 30.06.2026",
+    "previous": "Z"
+  },
+  {
     "observed": "2026-12-31T10:00:43+00:00",
     "registration": "D-PL-11200-04-00",
     "company": "Steinbeis GmbH & Co. KG für Technologietransfer STZ BWF Esslingen",

@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-31T10:00:43+00:00",
-  "registrations": 8720,
+  "checkedAt": "2027-01-02T00:22:05+00:00",
+  "registrations": 8710,
   "withAnnex": 8478,
   "linked": 9733,
   "indexed": 9661,
@@ -11,15 +11,15 @@
     "A": 8537,
     "T": 4,
     "R": 67,
-    "Z": 112
+    "Z": 102
   },
   "editions": {
     "DE": 8306,
     "EN": 1355
   },
-  "newEvents": 13,
+  "newEvents": 10,
   "recent": 50,
-  "notices": 183,
+  "notices": 173,
   "sourceEditions": 9733,
   "sourcePages": 57963,
   "withheld": 72
