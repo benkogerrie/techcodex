@@ -1,5 +1,86 @@
 [
   {
+    "observed": "2027-01-02T09:44:05+00:00",
+    "registration": "D-IS-11196-01-00",
+    "company": "S.I.G. - DR.-ING. STEFFEN GmbH",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-IS-11196-01-00",
+    "kind": "no_longer_listed",
+    "registerInfo": "Zurückgezogen seit: 01.07.2026",
+    "previous": "Z"
+  },
+  {
+    "observed": "2027-01-02T09:44:05+00:00",
+    "registration": "D-PL-11196-01-00",
+    "company": "S.I.G. - DR.-ING. STEFFEN GmbH Geotechnik und Kunststofflabor",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-11196-01-00",
+    "kind": "no_longer_listed",
+    "registerInfo": "Zurückgezogen seit: 01.07.2026",
+    "previous": "Z"
+  },
+  {
+    "observed": "2027-01-02T09:44:05+00:00",
+    "registration": "D-PL-11196-01-01",
+    "company": "S.I.G. - DR.-ING. STEFFEN GmbH Geotechnik und Kunststofflabor",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-11196-01-01",
+    "kind": "no_longer_listed",
+    "registerInfo": "Zurückgezogen seit: 01.07.2026",
+    "previous": "Z"
+  },
+  {
+    "observed": "2027-01-02T09:44:05+00:00",
+    "registration": "D-PL-11196-01-02",
+    "company": "S.I.G. - DR.-ING. STEFFEN GmbH Geotechnik und Kunststofflabor",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-11196-01-02",
+    "kind": "no_longer_listed",
+    "registerInfo": "Zurückgezogen seit: 01.07.2026",
+    "previous": "Z"
+  },
+  {
+    "observed": "2027-01-02T09:44:05+00:00",
+    "registration": "D-PL-21213-01-00",
+    "company": "parts and particles GbR",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-21213-01-00",
+    "kind": "no_longer_listed",
+    "registerInfo": "Zurückgezogen seit: 01.07.2026",
+    "previous": "Z"
+  },
+  {
+    "observed": "2027-01-02T09:44:05+00:00",
+    "registration": "D-PL-21841-01-00",
+    "company": "DREWAG - Stadtwerke Dresden GmbH Trinkwasserlabor",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-21841-01-00",
+    "kind": "no_longer_listed",
+    "registerInfo": "Zurückgezogen seit: 01.07.2026",
+    "previous": "Z"
+  },
+  {
+    "observed": "2027-01-02T09:44:05+00:00",
+    "registration": "D-PL-22810-01-00",
+    "company": "Sachverständigen-Ring, Dipl.-Ing. Hans-Ulrich Mücke GmbH",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-22810-01-00",
+    "kind": "no_longer_listed",
+    "registerInfo": "Zurückgezogen seit: 01.07.2026",
+    "previous": "Z"
+  },
+  {
+    "observed": "2027-01-02T09:44:05+00:00",
+    "registration": "D-PL-22810-01-01",
+    "company": "Sachverständigen-Ring, Dipl.-Ing. Hans-Ulrich Mücke GmbH",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-22810-01-01",
+    "kind": "no_longer_listed",
+    "registerInfo": "Zurückgezogen seit: 01.07.2026",
+    "previous": "Z"
+  },
+  {
+    "observed": "2027-01-02T09:44:05+00:00",
+    "registration": "D-PL-22810-01-02",
+    "company": "Sachverständigen-Ring, Dipl.-Ing. Hans-Ulrich Mücke GmbH",
+    "source": "https://www.dakks.de/de/akkreditierte-stelle.html?id=D-PL-22810-01-02",
+    "kind": "no_longer_listed",
+    "registerInfo": "Zurückgezogen seit: 01.07.2026",
+    "previous": "Z"
+  },
+  {
     "observed": "2027-01-02T00:22:05+00:00",
     "registration": "D-PL-21456-01-00",
     "company": "Agrarservice Rotenburg GmbH MRLab",
